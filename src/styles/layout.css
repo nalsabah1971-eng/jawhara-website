@@ -55,7 +55,7 @@ html[lang="ar"] .rail-label { letter-spacing: 0; font-size: 0.78rem; }
 .intro { position: fixed; inset: 0; z-index: 1000; color: var(--paper); display: grid; place-items: center; }
 .intro-cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, 1fr); }
 .intro-col { background: var(--ink); position: relative; margin-inline-end: -1px; }
-.intro-line { position: absolute; bottom: 0; left: 50%; width: 1px; background: linear-gradient(to top, rgb(238 233 221 / 0.55), rgb(238 233 221 / 0.12)); transform-origin: bottom; }
+.intro-line { position: absolute; bottom: 0; left: 50%; width: 1px; background: linear-gradient(to top, rgb(251 248 242 / 0.55), rgb(251 248 242 / 0.12)); transform-origin: bottom; }
 .intro-line::before { content: ""; position: absolute; top: 0; left: -4px; width: 9px; height: 1px; background: var(--paper); }
 .intro-core { position: relative; display: grid; justify-items: center; gap: 1.6rem; text-align: center; padding: 2rem; }
 .intro-mark { height: clamp(5rem, 16vh, 9rem); background: linear-gradient(160deg, #e9cf86, var(--brass) 55%, #8a6a22); }
@@ -70,10 +70,10 @@ html[lang="ar"] .rail-label { letter-spacing: 0; font-size: 0.78rem; }
 .intro-core, .intro-caption, .intro-credit, .intro-skip, .intro-count { z-index: 3; }
 .intro-frame { position: absolute; inset-block: 0; left: 50%; translate: -50% 0; height: 100%; aspect-ratio: 9 / 16; max-width: 100%; overflow: hidden; background: var(--ink); }
 .intro-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.intro-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(11 22 38 / 0.35), transparent 22%, transparent 55%, rgb(11 22 38 / 0.75)); pointer-events: none; }
+.intro-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(34 28 20 / 0.35), transparent 22%, transparent 55%, rgb(34 28 20 / 0.75)); pointer-events: none; }
 .intro--film .intro-core { position: absolute; inset-inline: 0; bottom: 18vh; gap: 1.1rem; pointer-events: none; }
 .intro--film .intro-mark { height: clamp(3.6rem, 10vh, 6rem); }
-.intro--film .intro-word { font-size: clamp(1.4rem, 2.6vw, 2.3rem); text-shadow: 0 1px 24px rgb(11 22 38 / 0.6); }
+.intro--film .intro-word { font-size: clamp(1.4rem, 2.6vw, 2.3rem); text-shadow: 0 1px 24px rgb(34 28 20 / 0.6); }
 .intro-caption { position: absolute; inset-inline-start: var(--gutter); bottom: 1.4rem; display: flex; align-items: baseline; gap: 0.9rem; margin: 0; }
 .intro-caption .num { font-size: 0.8rem; letter-spacing: 0.14em; opacity: 0.7; }
 .intro-caption-name { font-family: var(--display); font-size: clamp(1.15rem, 1.8vw, 1.6rem); display: grid; animation: intro-cap 0.7s var(--ease-out, cubic-bezier(.16,1,.3,1)) both; }

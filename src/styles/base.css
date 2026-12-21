@@ -1,17 +1,19 @@
 /* ==========================================================================
    Jawhara — design tokens
-   Concept: "Seven Elevations". An architect's drawing sheet: bone paper,
-   Gulf-night ink, the cobalt of curtain-wall glass, and the brass of the mark.
+   Palette taken from the Jawhara logo: its gold (#D0AC6D) on white.
+   --cobalt is kept as the token name for the accent, now a deep gold that
+   stays readable as text (4.7:1 on paper); --gold is the logo colour itself.
    ========================================================================== */
 :root {
-  --paper: #eee9dd;
-  --paper-2: #e3ddce;
-  --ink: #0b1626;
-  --ink-2: #14253d;
-  --cobalt: #1b4bd1;
-  --cobalt-deep: #12338f;
-  --sky: #a9c6ee;
-  --brass: #b08d3c;
+  --paper: #fbf8f2;
+  --paper-2: #f3ecdf;
+  --ink: #221c14;
+  --ink-2: #2f271c;
+  --cobalt: #8a6a2e;
+  --cobalt-deep: #6e5422;
+  --sky: #e6cf9d;
+  --brass: #d0ac6d;
+  --gold: #d0ac6d;
   --line: color-mix(in srgb, currentColor 22%, transparent);
   --line-soft: color-mix(in srgb, currentColor 12%, transparent);
 
@@ -60,14 +62,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
 h1:focus { outline: none; }
 :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
-.on-ink :focus-visible, .on-cobalt :focus-visible { outline-color: var(--paper); }
+.on-ink :focus-visible { outline-color: var(--paper); }
+.on-cobalt :focus-visible { outline-color: var(--ink); }
 ::selection { background: var(--cobalt); color: var(--paper); }
 
 .display { font-family: var(--display); font-weight: 300; line-height: 0.96; letter-spacing: -0.035em; font-variation-settings: "opsz" 144; }
 html[lang="ar"] .display { font-weight: 400; line-height: 1.25; letter-spacing: 0; }
 .display em { font-style: italic; font-weight: 300; color: var(--cobalt); }
 html[lang="ar"] .display em { font-style: normal; }
-.on-ink .display em, .on-cobalt .display em { color: var(--sky); }
+.on-ink .display em { color: var(--sky); }
+.on-cobalt .display em { color: var(--ink); }
 
 .label {
   font-family: var(--body); font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
@@ -83,7 +87,7 @@ html[lang="ar"] .label { letter-spacing: 0; font-size: 0.85rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .on-ink { background: var(--ink); color: var(--paper); }
-.on-cobalt { background: var(--cobalt); color: var(--paper); }
+.on-cobalt { background: var(--gold); color: var(--ink); }
 .on-paper2 { background: var(--paper-2); }
 
 .wrap { padding-inline: var(--gutter); }
