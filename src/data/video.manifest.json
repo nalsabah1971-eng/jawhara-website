@@ -1,6 +1,7 @@
 {
   "loops": {
     "salwa-tower": {
+      "hd": true,
       "base": "/media/video/salwa-tower",
       "duration": 5.5,
       "sources": [
@@ -8,6 +9,7 @@
       ]
     },
     "shaikha-tower": {
+      "hd": true,
       "base": "/media/video/shaikha-tower",
       "duration": 7.6,
       "sources": [
@@ -15,6 +17,7 @@
       ]
     },
     "downtown-tower": {
+      "hd": true,
       "base": "/media/video/downtown-tower",
       "duration": 7.27,
       "sources": [
@@ -22,6 +25,7 @@
       ]
     },
     "pearl-tower-1": {
+      "hd": true,
       "base": "/media/video/pearl-tower-1",
       "duration": 5.63,
       "sources": [
@@ -30,6 +34,7 @@
       ]
     },
     "pearl-tower-2": {
+      "hd": true,
       "base": "/media/video/pearl-tower-2",
       "duration": 6.53,
       "sources": [
@@ -38,6 +43,7 @@
       ]
     },
     "al-jawhara-tower": {
+      "hd": true,
       "base": "/media/video/al-jawhara-tower",
       "duration": 5.37,
       "sources": [
@@ -46,6 +52,7 @@
       ]
     },
     "al-jawhara-aerial": {
+      "hd": true,
       "base": "/media/video/al-jawhara-aerial",
       "duration": 3.8,
       "sources": [
@@ -54,6 +61,7 @@
     }
   },
   "film": {
+    "hd": true,
     "base": "/media/video/film",
     "duration": 23.83,
     "chapters": [
@@ -129,6 +137,7 @@
     ]
   },
   "intro": {
+    "hd": true,
     "base": "/media/video/intro",
     "duration": 10.17,
     "chapters": [
