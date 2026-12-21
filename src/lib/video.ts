@@ -4,9 +4,10 @@ import manifest from "../data/video.manifest.json";
 export interface Chapter { slug: string; start: number; end: number }
 export interface Clip { base: string; duration: number; sources: string[]; chapters?: Chapter[] }
 
-const m = manifest as unknown as { loops: Record<string, Clip>; film: Clip | null };
+const m = manifest as unknown as { loops: Record<string, Clip>; film: Clip | null; intro?: Clip | null };
 export const loopFor = (name: string): Clip | null => m.loops[name] ?? null;
 export const film = (): Clip | null => m.film;
+export const intro = (): Clip | null => m.intro ?? null;
 
 /** Background video is an enhancement: never on reduced motion or data-saver connections. */
 export function videoAllowed() {

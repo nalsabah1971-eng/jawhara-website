@@ -120,5 +120,48 @@
       "https://www.instagram.com/reel/DJFNbcAMwtB/",
       "https://www.instagram.com/reel/DQreUZmjKNi/"
     ]
+  },
+  "intro": {
+    "base": "/media/video/intro",
+    "duration": 9.87,
+    "chapters": [
+      {
+        "slug": "pearl-tower-2",
+        "start": 0.0,
+        "end": 1.8
+      },
+      {
+        "slug": "shaikha-tower",
+        "start": 1.8,
+        "end": 3.5
+      },
+      {
+        "slug": "al-jawhara-tower",
+        "start": 3.5,
+        "end": 5.1
+      },
+      {
+        "slug": "downtown-tower",
+        "start": 5.1,
+        "end": 6.6
+      },
+      {
+        "slug": "salwa-tower",
+        "start": 6.6,
+        "end": 7.5
+      },
+      {
+        "slug": "salwa-tower",
+        "start": 7.5,
+        "end": 9.87
+      }
+    ],
+    "sources": [
+      "https://www.instagram.com/reel/DHTt4wMsi2A/",
+      "https://www.instagram.com/reel/DHq-LQjM6j2/",
+      "https://www.instagram.com/reel/DIwRw_OsGfz/",
+      "https://www.instagram.com/reel/DJFNbcAMwtB/",
+      "https://www.instagram.com/reel/DQreUZmjKNi/"
+    ]
   }
 }

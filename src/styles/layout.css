@@ -63,6 +63,29 @@ html[lang="ar"] .rail-label { letter-spacing: 0; font-size: 0.78rem; }
 .intro-count { position: absolute; inset-inline-start: var(--gutter); bottom: 1.6rem; font-size: 0.8rem; letter-spacing: 0.14em; opacity: 0.7; }
 .intro-skip { position: absolute; inset-inline-end: var(--gutter); bottom: 1.1rem; padding: 0.6rem 0; opacity: 0.75; }
 .intro-skip:hover { opacity: 1; }
+/* drone montage */
+.intro-ambient { position: absolute; inset: -6%; width: 112%; height: 112%; filter: blur(28px) saturate(1.1); opacity: 0.42; pointer-events: none; }
+.intro--film .intro-line { z-index: 1; }
+.intro-frame { z-index: 2; }
+.intro-core, .intro-caption, .intro-credit, .intro-skip, .intro-count { z-index: 3; }
+.intro-frame { position: absolute; inset-block: 0; left: 50%; translate: -50% 0; height: 100%; aspect-ratio: 9 / 16; max-width: 100%; overflow: hidden; background: var(--ink); }
+.intro-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.intro-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(11 22 38 / 0.35), transparent 22%, transparent 55%, rgb(11 22 38 / 0.75)); pointer-events: none; }
+.intro--film .intro-core { position: absolute; inset-inline: 0; bottom: 18vh; gap: 1.1rem; pointer-events: none; }
+.intro--film .intro-mark { height: clamp(3.6rem, 10vh, 6rem); }
+.intro--film .intro-word { font-size: clamp(1.4rem, 2.6vw, 2.3rem); text-shadow: 0 1px 24px rgb(11 22 38 / 0.6); }
+.intro-caption { position: absolute; inset-inline-start: var(--gutter); bottom: 1.4rem; display: flex; align-items: baseline; gap: 0.9rem; margin: 0; }
+.intro-caption .num { font-size: 0.8rem; letter-spacing: 0.14em; opacity: 0.7; }
+.intro-caption-name { font-family: var(--display); font-size: clamp(1.15rem, 1.8vw, 1.6rem); display: grid; animation: intro-cap 0.7s var(--ease-out, cubic-bezier(.16,1,.3,1)) both; }
+.intro-caption-name small { font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.6; margin-top: 0.25rem; }
+.intro-credit { position: absolute; inset-inline-start: var(--gutter); top: 1.6rem; opacity: 0.55; font-size: 0.66rem; }
+@keyframes intro-cap { from { opacity: 0; transform: translateY(0.6em); } }
+@media (max-width: 899.98px) {
+  .intro-ambient { display: none; }
+  .intro-frame { inset: 0; left: 0; translate: none; width: 100%; aspect-ratio: auto; }
+  .intro-caption { bottom: 4.2rem; }
+  .intro--film .intro-core { bottom: 24vh; }
+}
 
 /* ---------- footer ---------- */
 .footer { padding-top: clamp(4rem, 8vw, 8rem); }

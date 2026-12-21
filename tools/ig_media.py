@@ -75,7 +75,7 @@ def encode(master: Path, name: str):
     run("-i", master, "-frames:v", "1", "-vf", "scale=720:1280", "-c:v", "libwebp", "-quality", "78", OUT / f"{name}-poster.webp")
 
 def videos(only=None):
-    manifest = {"loops": {}, "film": None}
+    manifest = {"loops": {}, "film": None, "intro": None}
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
         for slug, segs in EDL["loops"].items():
@@ -92,9 +92,21 @@ def videos(only=None):
                 chapters.append({"slug": s[3], "start": round(at, 2), "end": round(at + dur, 2)}); at += dur
             manifest["film"] = {"base": "/media/video/film", "duration": round(at, 2), "chapters": chapters, "sources": sorted({EDL["posts"][s[0]]["url"] for s in EDL["film"]})}
             print("film", round(at, 2))
+        if not only or only == "intro":
+            # Opening sequence: aerial shots only, joined with short dissolves. Chapter i starts where
+            # shot i is fully on screen (after the dissolve), so the caption changes with the picture.
+            X = 0.3
+            parts = [segment(tmp, f"intro{i}", s[0], s[1], s[2]) for i, s in enumerate(EDL["intro"])]
+            master = tmp / "intro.mp4"; join(parts, master, dissolve=X); encode(master, "intro")
+            d, at, chapters = durations(parts), 0.0, []
+            for i, (s, dur) in enumerate(zip(EDL["intro"], d)):
+                end = at + dur - (X if i < len(d) - 1 else 0)
+                chapters.append({"slug": s[3], "start": round(at, 2), "end": round(end, 2)}); at = end
+            manifest["intro"] = {"base": "/media/video/intro", "duration": round(durations([master])[0], 2), "chapters": chapters, "sources": sorted({EDL["posts"][s[0]]["url"] for s in EDL["intro"]})}
+            print("intro", manifest["intro"]["duration"])
     p = ROOT / "src/data/video.manifest.json"
     if only and p.exists():
-        old = json.loads(p.read_text()); old["loops"].update(manifest["loops"]); manifest["film"] = manifest["film"] or old.get("film"); manifest = {**old, **manifest, "loops": old["loops"]}
+        old = json.loads(p.read_text()); old["loops"].update(manifest["loops"]); manifest["film"] = manifest["film"] or old.get("film"); manifest["intro"] = manifest["intro"] or old.get("intro"); manifest = {**old, **manifest, "loops": old["loops"]}
     p.write_text(json.dumps(manifest, indent=2))
 
 if __name__ == "__main__":

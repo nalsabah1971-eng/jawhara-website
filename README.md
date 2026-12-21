@@ -107,6 +107,10 @@ video tracks (silent) live in `media/originals/instagram/`.
 * The source reels are 720×1280. **No AI video super-resolution was applied** (no GPU was available); the
   videos are published at their native 720p. Replace a reel's file in `media/originals/instagram/` with the
   original camera file and re-run the script to get a sharper result with the same edit.
+* The opening sequence (`src/components/Intro.tsx`) plays `intro` from the EDL: six aerial shots of the real towers,
+  each captioned with its tower. Returning visitors see only the last shot; Save-Data, a slow start or blocked
+  autoplay fall back to the abstract version. Re-cut it by editing `intro` in `edl.json` and running
+  `python3 tools/ig_media.py --only intro`.
 * Loops play only when on screen, never with reduced motion or Save-Data, and always have a pause button.
 * `media.videos` in `properties.ts` names the loop for each tower. Silk Tower has none (no footage was published).
 
