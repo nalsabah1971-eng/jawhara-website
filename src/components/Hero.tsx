@@ -1,90 +1,145 @@
-import type { CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { properties } from "../data/properties";
 import { districts } from "../data/site";
 import { useI18n } from "../lib/i18n";
 import { gsap, MQ, scrollToEl, useGsap } from "../lib/motion";
 import { onIntroDone } from "../lib/intro";
-import { asset } from "../lib/media";
-import { setHandoff } from "../lib/transition";
-import Picture from "./Picture";
-import VideoLoop from "./VideoLoop";
+import { pub } from "../lib/media";
+import { heroFilm, isSmall, lazyVideo, videoAllowed } from "../lib/video";
 import { Arrow } from "./Bits";
 
-// Drone footage of the lead tower only (no interiors): media/instagram/edl.json > loops > al-jawhara-aerial.
-const HERO_LOOP = "al-jawhara-aerial";
-
 /**
- * Homepage hero. A centred headline, then the seven towers as a lineup of whole photographs: every image
- * keeps its own proportions (equal heights, natural widths), so no tower is cropped or squeezed.
- * Motion is soft and physical: copy rises out of a blur, the towers rise in a staggered wave, and on scroll
- * the lineup opens up while the headline recedes. Reduced motion: everything is simply in place.
+ * Homepage hero: the towers from the air. A looping drone montage of six of the seven towers
+ * (media/instagram/edl.json > hero; Jawhara's own footage, no Silk Tower footage exists), shown the way the
+ * opening sequence shows it: a full-height portrait frame over a blurred wash of the same footage on wide
+ * screens, full screen on phones. The tower on screen is named, with a progress bar per tower; each name
+ * jumps the film to that tower. Without video (reduced motion, data saver) the poster still stands in.
  */
 export default function Hero() {
   const { t, href, pick } = useI18n();
-  // Sum of the image ratios sets how tall the row can be and still fit the width without cropping.
-  const ratioSum = properties.reduce((s, p) => s + asset(p.media.hero).ratio, 0);
+  const clip = heroFilm();
+  const chapters = useMemo(() => clip?.chapters ?? [], [clip]);
+  const towers = useMemo(() => chapters.map((c) => properties.find((p) => p.slug === c.slug)!).filter(Boolean), [chapters]);
+  const video = useRef<HTMLVideoElement>(null);
+  const ambient = useRef<HTMLCanvasElement>(null);
+  const ctl = useRef<ReturnType<typeof lazyVideo> | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [live, setLive] = useState(false);
+  const [chapter, setChapter] = useState(0);
+  const [prog, setProg] = useState(0);
+
+  useEffect(() => {
+    const v = video.current;
+    if (!clip || !v || !videoAllowed()) return;
+    let raf = 0;
+    const onTime = () => {
+      const i = chapters.findIndex((c) => v.currentTime >= c.start && v.currentTime < c.end);
+      if (i < 0) return;
+      setChapter(i);
+      const c = chapters[i];
+      setProg(Math.min(1, (v.currentTime - c.start) / (c.end - c.start)));
+    };
+    // Start the film only once the opening sequence has gone, so the two never decode at once.
+    const off = onIntroDone(() => {
+      ctl.current = lazyVideo(v, clip, setPlaying);
+      setLive(true);
+      const cv = ambient.current, g = cv?.getContext("2d");
+      if (cv && g && !isSmall()) {
+        const draw = () => {
+          if (v.readyState >= 2 && !v.paused) { const h = (cv.width / v.videoWidth) * v.videoHeight; g.drawImage(v, 0, (cv.height - h) / 2, cv.width, h); }
+          raf = requestAnimationFrame(draw);
+        };
+        raf = requestAnimationFrame(draw);
+      }
+    });
+    v.addEventListener("timeupdate", onTime);
+    return () => { off?.(); cancelAnimationFrame(raf); v.removeEventListener("timeupdate", onTime); ctl.current?.dispose(); ctl.current = null; };
+  }, [clip, chapters]);
+
+  const jump = (i: number) => {
+    const v = video.current;
+    if (!v || !chapters[i]) return;
+    v.currentTime = chapters[i].start + 0.05;
+    setChapter(i); setProg(0);
+    if (v.paused) ctl.current?.toggle();
+  };
 
   const scope = useGsap<HTMLElement>(({ mm, reduced }) => {
     if (reduced) return;
-    const soft = { autoAlpha: 0, y: 34, filter: "blur(12px)" };
-    gsap.set(".ah-rise", soft);
-    gsap.set(".ah-card", { autoAlpha: 0, y: 90, scale: 0.94, filter: "blur(8px)" });
+    gsap.set(".fh-rise", { autoAlpha: 0, y: 34, filter: "blur(12px)" });
+    gsap.set(".fh-index li, .fh-now", { autoAlpha: 0, y: 20 });
+    gsap.set(".fh-frame video", { scale: 1.08 });
     const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } })
-      .to(".ah-rise", { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1.25, stagger: 0.09, clearProps: "filter" }, 0)
-      .to(".ah-card", { autoAlpha: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 1.4, ease: "expo.out", stagger: { each: 0.07, from: "center" }, clearProps: "filter" }, 0.35);
+      .to(".fh-frame video", { scale: 1, duration: 3, ease: "power2.out" }, 0)
+      .to(".fh-rise", { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1.25, stagger: 0.09, clearProps: "filter" }, 0.2)
+      .to(".fh-index li, .fh-now", { autoAlpha: 1, y: 0, duration: 1, stagger: 0.06, ease: "expo.out" }, 0.5);
     const off = onIntroDone(() => tl.play());
 
+    // Scroll: the copy recedes and, on wide screens, the film frame draws back into a rounded card.
+    gsap.timeline({ scrollTrigger: { trigger: ".fhero", start: "top top", end: "bottom top", scrub: 0.7 } })
+      .to(".fh-copy, .fh-index, .fh-now", { y: -70, autoAlpha: 0, ease: "none" }, 0);
     mm.add(MQ.desktop, () => {
-      // Scroll: the headline recedes, the lineup opens up and the outer towers drift a little faster.
-      gsap.timeline({ scrollTrigger: { trigger: ".ahero", start: "top top", end: "bottom top", scrub: 0.8 } })
-        .to(".ah-head", { y: -80, autoAlpha: 0, scale: 0.96, ease: "none" }, 0)
-        .to(".ah-row", { scale: 1.08, y: -40, ease: "none" }, 0)
-        .to(".ah-card", { y: (i: number) => -Math.abs(i - 3) * 18, ease: "none" }, 0);
+      gsap.timeline({ scrollTrigger: { trigger: ".fhero", start: "top top", end: "bottom top", scrub: 0.7 } })
+        .to(".fh-frame", { scale: 0.86, borderRadius: 28, ease: "none" }, 0)
+        .to(".fh-ambient", { autoAlpha: 0, ease: "none" }, 0);
     });
     return off;
   }, []);
 
+  const current = towers[chapter];
+  const poster = clip ? `${pub(clip.base)}-poster.webp` : undefined;
+
   return (
-    <section className="ahero" ref={scope} aria-labelledby="hero-title" style={{ ["--ratios" as string]: ratioSum } as CSSProperties}>
-      <div className="ah-head">
-        <p className="label ah-rise ah-eyebrow">{t.home.eyebrow}</p>
-        <h1 id="hero-title" className="display ah-title">
-          <span className="ah-rise">{t.home.h1a}</span>{" "}
-          <span className="ah-rise"><em>{t.home.h1b}</em></span>{" "}
-          <span className="ah-rise">{t.home.h1c}</span>
+    <section className="fhero on-ink" ref={scope} aria-labelledby="hero-title">
+      {clip && <canvas className="fh-ambient" ref={ambient} width={64} height={36} aria-hidden="true" />}
+      <div className="fh-frame">
+        {clip && <video ref={video} muted loop playsInline preload="none" poster={poster} aria-hidden="true" tabIndex={-1} disablePictureInPicture />}
+      </div>
+
+      <div className="fh-copy">
+        <p className="label fh-rise">{t.home.eyebrow}</p>
+        <h1 id="hero-title" className="display fh-title">
+          <span className="fh-rise">{t.home.h1a}</span>{" "}
+          <span className="fh-rise"><em>{t.home.h1b}</em></span>{" "}
+          <span className="fh-rise">{t.home.h1c}</span>
         </h1>
-        <p className="lede ah-rise ah-lede">{t.home.lede}</p>
-        <div className="ah-actions ah-rise">
-          <button className="pill" onClick={() => scrollToEl("#collection")}>{t.home.sevenTitle}<Arrow /></button>
-          <Link className="pill ghost" to={href("/leasing")}>{t.home.leaseCta}<Arrow /></Link>
+        <p className="lede fh-rise fh-lede">{t.home.lede}</p>
+        <div className="fh-actions fh-rise">
+          <button className="pill light" onClick={() => scrollToEl("#collection")}>{t.home.sevenTitle}<Arrow /></button>
+          <Link className="pill ghost-light" to={href("/leasing")}>{t.home.leaseCta}<Arrow /></Link>
         </div>
       </div>
 
-      <ol className="ah-row">
-        {properties.map((p, i) => {
-          const a = asset(p.media.hero);
-          return (
-            <li key={p.slug} className="ah-card">
-              <Link
-                to={href(`/towers/${p.slug}`)}
-                className="ah-link"
-                onClick={(e) => setHandoff(e.currentTarget.querySelector(".pic"), p.media.hero)}
-              >
-                <span className="ah-img" style={{ aspectRatio: String(a.ratio) }}>
-                  <Picture id={p.media.hero} fill eager sizes="20vw" alt="" />
-                  {i === 0 && <VideoLoop name={HERO_LOOP} className="ah-vloop" />}
-                </span>
-                <span className="ah-cap">
+      {towers.length > 0 && (
+        <>
+          <ol className="fh-index" aria-label={t.film.index}>
+            {towers.map((p, i) => (
+              <li key={p.slug} className={i === chapter ? "is-on" : ""}>
+                <button onClick={() => jump(i)} aria-current={i === chapter ? "true" : undefined}>
                   <span className="num">{p.index}</span>
-                  <span className="ah-name">{pick(p.name)}</span>
-                  <span className="ah-district">{pick(districts[p.district])}</span>
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ol>
+                  <span className="fh-name">{pick(p.name)}<small>{pick(districts[p.district])}</small></span>
+                  <i className="fh-bar" aria-hidden="true"><b style={{ transform: `scaleX(${i === chapter ? prog : i < chapter ? 1 : 0})` }} /></i>
+                </button>
+              </li>
+            ))}
+          </ol>
+          {current && (
+            <p className="fh-now">
+              <span key={current.slug} className="fh-now-name" aria-hidden="true">
+                <span className="num">{current.index}</span> {pick(current.name)} <small>{pick(districts[current.district])}</small>
+              </span>
+              <Link to={href(`/towers/${current.slug}`)} aria-label={`${t.film.enter}: ${pick(current.name)}`}>{t.film.enter} →</Link>
+            </p>
+          )}
+          <p className="fh-credit label bare">{t.film.source}</p>
+          {live && (
+            <button className="vloop-toggle fh-toggle" onClick={() => ctl.current?.toggle()} aria-label={playing ? t.film.pause : t.film.play}>
+              <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span>
+            </button>
+          )}
+        </>
+      )}
     </section>
   );
 }

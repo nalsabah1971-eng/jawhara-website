@@ -438,5 +438,43 @@
       36.95,
       "salwa-tower"
     ]
+  ],
+  "hero": [
+    [
+      "DJFNbcAMwtB",
+      30.15,
+      32.45,
+      "shaikha-tower"
+    ],
+    [
+      "DHq-LQjM6j2",
+      2.55,
+      4.55,
+      "al-jawhara-tower"
+    ],
+    [
+      "DIWeD_9sicK",
+      23.3,
+      24.85,
+      "pearl-tower-1"
+    ],
+    [
+      "DIwRw_OsGfz",
+      14.9,
+      16.75,
+      "downtown-tower"
+    ],
+    [
+      "DHTt4wMsi2A",
+      24.4,
+      27.4,
+      "pearl-tower-2"
+    ],
+    [
+      "DQreUZmjKNi",
+      34.55,
+      37.0,
+      "salwa-tower"
+    ]
   ]
 }
