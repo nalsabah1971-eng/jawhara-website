@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useI18n } from "../lib/i18n";
+import { wordsIn } from "../lib/apple";
 import { gsap, lockScroll, useMotion } from "../lib/motion";
 import { site } from "../data/site";
 import { Ltr, Mark } from "./Bits";
@@ -45,7 +46,7 @@ export default function Nav() {
       const ctx = gsap.context(() => {
         if (reduced) return;
         gsap.fromTo(el, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.8, ease: "expo.inOut" });
-        gsap.from(".menu-link .wi", { yPercent: 110, duration: 0.9, stagger: 0.06, delay: 0.25, ease: "expo.out" });
+        wordsIn(".menu-link .wi", { duration: 0.9, delay: 0.25 });
         gsap.from(".menu-foot > *", { autoAlpha: 0, y: 16, stagger: 0.05, delay: 0.5 });
       }, el);
       el.querySelector<HTMLElement>("a")?.focus();

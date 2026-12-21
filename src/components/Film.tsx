@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { properties } from "../data/properties";
 import { districts } from "../data/site";
 import { useI18n } from "../lib/i18n";
+import { wordsIn } from "../lib/apple";
 import { gsap, MQ, useGsap } from "../lib/motion";
 import { film, lazyVideo, videoAllowed } from "../lib/video";
 import { setHandoff } from "../lib/transition";
@@ -64,7 +65,7 @@ export default function Film() {
   const nameRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     if (!nameRef.current || !playing) return;
-    gsap.fromTo(nameRef.current.querySelectorAll(".wi"), { yPercent: 110 }, { yPercent: 0, duration: 0.8, stagger: 0.05, ease: "expo.out" });
+    wordsIn(nameRef.current.querySelectorAll(".wi"), { duration: 0.8, stagger: 0.05 });
   }, [chapter, playing]);
 
   if (!clip) return null;

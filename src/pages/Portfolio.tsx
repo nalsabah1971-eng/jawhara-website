@@ -5,6 +5,7 @@ import { districts } from "../data/site";
 import type { District } from "../data/types";
 import { useI18n } from "../lib/i18n";
 import { Flip, gsap, MQ, ScrollTrigger, useGsap, useMotion } from "../lib/motion";
+import { riseIn, wordsIn } from "../lib/apple";
 import { useSeo } from "../lib/seo";
 import { setHandoff } from "../lib/transition";
 import Picture from "../components/Picture";
@@ -19,8 +20,9 @@ export default function Portfolio() {
 
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
-      gsap.from(".ph-title .wi", { yPercent: 115, duration: 1.2, stagger: 0.08, ease: "expo.out", delay: 0.1 });
-      gsap.from(".idx-row", { autoAlpha: 0, y: 40, duration: 1, stagger: 0.07, ease: "expo.out", delay: 0.35 });
+      wordsIn(".ph-title .wi", { delay: 0.1 });
+      riseIn(".ph-head > :not(h1), .ph > :not(h1):not(.ph-title)", { delay: 0.35 });
+      riseIn(".idx-row", { delay: 0.35, stagger: 0.07 });
     });
   }, [lang]);
 

@@ -42,7 +42,7 @@ export default function Seven() {
         gsap.fromTo(panel.querySelector(".seven-img .pic"), { xPercent: -6 * sign * -1 }, { xPercent: 6 * sign * -1, ease: "none", scrollTrigger: common });
         gsap.fromTo(panel.querySelector(".seven-num"), { xPercent: 28 * -sign }, { xPercent: -28 * -sign, ease: "none", scrollTrigger: common });
         gsap.from(panel.querySelectorAll(".seven-rise"), {
-          yPercent: 60, autoAlpha: 0, duration: 0.9, stagger: 0.07, ease: "expo.out",
+          y: 30, autoAlpha: 0, filter: "blur(10px)", duration: 1, stagger: 0.08, ease: "power3.out", clearProps: "filter",
           scrollTrigger: { trigger: panel, containerAnimation: walk, start: "left 72%", toggleActions: "play none none reverse" },
         });
       });

@@ -222,3 +222,18 @@ html[lang="ar"] .direct-row .ltr { font-family: var(--serif); letter-spacing: -0
 .notfound { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 1.6rem; }
 .notfound h1 { font-size: var(--fs-h1); }
 .notfound-num { font-size: clamp(8rem, 26vw, 26rem); color: transparent; -webkit-text-stroke: 1px var(--line); line-height: 0.8; font-family: var(--serif); }
+
+/* ================= Apple-style finish (applies site-wide) ================= */
+/* words rise out of a blur rather than sliding up behind a mask */
+.w { overflow: visible; }
+/* buttons and filter chips are pills; they lift slightly on hover */
+.btn { border-radius: 999px; gap: 1.2rem; padding-inline: 1.6rem; transition: color 0.5s var(--ease-out), transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out); }
+.btn:hover, .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 30px -14px rgb(11 22 38 / 0.5); }
+.chip { border-radius: 999px; }
+/* photographs sit in softly rounded frames */
+.gallery-btn, .chapter-img, .next-img, .twin-img, .idx-img, .finder-img, .citymap-card-img, .film-frame, .seven-img, .lightbox-pic {
+  border-radius: clamp(12px, 1.2vw, 20px); overflow: hidden; isolation: isolate;
+}
+/* form fields: rounded, quiet, with a clear focus ring */
+.field input, .field select, .field textarea { border: 1px solid var(--line); border-radius: 12px; padding: 0.75rem 1rem; transition: border-color 0.3s, box-shadow 0.3s; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--cobalt); box-shadow: 0 0 0 4px rgb(27 75 209 / 0.18); }

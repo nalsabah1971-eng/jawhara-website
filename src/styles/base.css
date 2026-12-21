@@ -131,3 +131,4 @@ html[lang="ar"] .w { padding: 0.25em 0.05em 0.3em; margin: -0.25em -0.05em -0.3e
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+

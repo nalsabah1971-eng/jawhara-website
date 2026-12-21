@@ -1,4 +1,5 @@
 import { useI18n } from "../lib/i18n";
+import { riseIn, wordsIn } from "../lib/apple";
 import { gsap, MQ, useGsap } from "../lib/motion";
 import { useSeo } from "../lib/seo";
 import { site } from "../data/site";
@@ -10,7 +11,8 @@ export default function Contact() {
   useSeo(t.seo.contact);
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
-      gsap.from(".ph-title .wi", { yPercent: 115, duration: 1.2, stagger: 0.06, ease: "expo.out", delay: 0.1 });
+      wordsIn(".ph-title .wi", { delay: 0.1 });
+      riseIn(".ph-head > :not(h1), .ph > :not(h1):not(.ph-title)", { delay: 0.35 });
       gsap.from(".direct > *", { "--draw": 0, autoAlpha: 0, y: 24, duration: 0.9, stagger: 0.08, delay: 0.4, ease: "expo.out" });
     });
   }, [lang]);

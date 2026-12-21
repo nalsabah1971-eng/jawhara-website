@@ -4,6 +4,7 @@ import { bySlug, properties } from "../data/properties";
 import { districts, site, spaceTypeLabels } from "../data/site";
 import { useI18n } from "../lib/i18n";
 import { Flip, gsap, MQ, scrollToEl, useGsap, useMotion } from "../lib/motion";
+import { frameIn, riseIn, riseOnScroll, settle, wordsIn } from "../lib/apple";
 import { useSeo } from "../lib/seo";
 import { asset, focusOf, src } from "../lib/media";
 import { takeHandoff } from "../lib/transition";
@@ -60,12 +61,12 @@ function TowerView({ slug }: { slug: string }) {
 
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
-      gsap.from(".th-title .wi", { yPercent: 115, duration: 1.2, stagger: 0.08, ease: "expo.out", delay: 0.35 });
-      gsap.from(".th-fade", { autoAlpha: 0, y: 20, duration: 0.9, stagger: 0.07, delay: 0.6 });
+      wordsIn(".th-title .wi", { delay: 0.35 });
+      riseIn(".th-fade", { delay: 0.6 });
       gsap.from(".th-index", { xPercent: lang === "ar" ? -30 : 30, autoAlpha: 0, duration: 1.6, ease: "expo.out", delay: 0.2 });
-      gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => gsap.from(el, { autoAlpha: 0, y: 36, duration: 1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 86%" } }));
-      gsap.utils.toArray<HTMLElement>(".gallery-btn").forEach((el) =>
-        gsap.fromTo(el, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.3, ease: "expo.inOut", scrollTrigger: { trigger: el, start: "top 88%" } }));
+      riseOnScroll(".reveal, .tower h2.label, .gallery-note");
+      frameIn(".gallery-btn");
+      settle(".gallery-btn .pic");
       gsap.from(".amen li", { "--draw": 0, autoAlpha: 0, duration: 0.9, stagger: 0.06, ease: "expo.out", scrollTrigger: { trigger: ".amen", start: "top 82%" } });
     });
     mm.add(MQ.desktop, () => {

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { properties } from "../data/properties";
 import { useI18n } from "../lib/i18n";
+import { frameIn, riseIn, riseOnScroll, settle, wordsIn } from "../lib/apple";
 import { gsap, MQ, useGsap } from "../lib/motion";
 import { useSeo } from "../lib/seo";
 import Picture from "../components/Picture";
@@ -13,16 +14,17 @@ export default function About() {
   useSeo(t.seo.about);
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
-      gsap.from(".ph-title .wi", { yPercent: 115, duration: 1.2, stagger: 0.05, ease: "expo.out", delay: 0.1 });
+      wordsIn(".ph-title .wi", { delay: 0.1 });
+      riseIn(".ph-head > :not(h1), .ph > :not(h1):not(.ph-title)", { delay: 0.35 });
       gsap.utils.toArray<HTMLElement>(".chapter").forEach((c) => {
-        gsap.fromTo(c.querySelector(".chapter-img"), { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: c, start: "top 78%" } });
-        gsap.from(c.querySelectorAll(".chapter-text > *"), { autoAlpha: 0, y: 30, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: c, start: "top 74%" } });
+        frameIn(c.querySelector(".chapter-img"));
+        riseOnScroll(c.querySelectorAll(".chapter-text > *"));
       });
       gsap.from(".values li", { "--draw": 0, autoAlpha: 0, y: 20, duration: 0.9, stagger: 0.07, ease: "expo.out", scrollTrigger: { trigger: ".values", start: "top 80%" } });
       gsap.fromTo(".quote .wi", { opacity: 0.16 }, { opacity: 1, stagger: 0.4, ease: "none", scrollTrigger: { trigger: ".quote", start: "top 80%", end: "bottom 55%", scrub: 0.4 } });
     });
     mm.add(MQ.desktop, () => {
-      gsap.utils.toArray<HTMLElement>(".chapter-img .pic").forEach((el) => gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } }));
+      settle(".chapter-img .pic");
     });
   }, [lang]);
 

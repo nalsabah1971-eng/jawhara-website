@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useI18n } from "../lib/i18n";
+import { riseOnScroll, wordsIn } from "../lib/apple";
 import { gsap, MQ, useGsap } from "../lib/motion";
 import { useSeo } from "../lib/seo";
 import { site } from "../data/site";
@@ -38,9 +39,11 @@ export default function Home() {
       // Why: each row is a floor; its datum line is drawn as it arrives.
       gsap.utils.toArray<HTMLElement>(".why-row").forEach((row) => {
         gsap.from(row, { "--draw": 0, duration: 1.2, ease: "expo.inOut", scrollTrigger: { trigger: row, start: "top 88%" } });
-        gsap.from(row.querySelectorAll(".why-cell"), { yPercent: 40, autoAlpha: 0, duration: 0.9, stagger: 0.06, ease: "expo.out", scrollTrigger: { trigger: row, start: "top 88%" } });
       });
-      gsap.from(".lease-title .wi", { yPercent: 115, duration: 1.1, stagger: 0.05, ease: "expo.out", scrollTrigger: { trigger: ".lease", start: "top 70%" } });
+      riseOnScroll(".why-cell");
+      wordsIn(".lease-title .wi", { scrollTrigger: { trigger: ".lease", start: "top 70%" } });
+      // section openings rise softly out of a blur as they arrive
+      riseOnScroll(".manifesto-grid > .label, .manifesto-foot > *, .where-head > *, .why-head > *, .lease-grid > .label, .lease-side > *");
       gsap.from(".citymap-pin", { autoAlpha: 0, y: -30, duration: 0.8, stagger: 0.07, ease: "expo.out", scrollTrigger: { trigger: ".citymap", start: "top 65%" } });
       gsap.from(".citymap-coast", { strokeDashoffset: 1, duration: 2.2, ease: "power2.inOut", scrollTrigger: { trigger: ".citymap", start: "top 75%" } });
     });

@@ -4,7 +4,8 @@ import { properties } from "../data/properties";
 import { districts, site, spaceTypeLabels } from "../data/site";
 import type { District, SpaceType } from "../data/types";
 import { useI18n } from "../lib/i18n";
-import { gsap, MQ, scrollToEl, useGsap } from "../lib/motion";
+import { riseIn, wordsIn } from "../lib/apple";
+import { MQ, scrollToEl, useGsap } from "../lib/motion";
 import { useSeo } from "../lib/seo";
 import Picture from "../components/Picture";
 import EnquiryForm from "../components/EnquiryForm";
@@ -33,8 +34,9 @@ export default function Leasing() {
 
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
-      gsap.from(".ph-title .wi", { yPercent: 115, duration: 1.2, stagger: 0.08, ease: "expo.out", delay: 0.1 });
-      gsap.from(".finder-step", { autoAlpha: 0, y: 30, duration: 0.9, stagger: 0.1, delay: 0.35 });
+      wordsIn(".ph-title .wi", { delay: 0.1 });
+      riseIn(".ph-head > :not(h1), .ph > :not(h1):not(.ph-title)", { delay: 0.35 });
+      riseIn(".finder-step", { delay: 0.35, stagger: 0.1 });
     });
   }, [lang]);
 

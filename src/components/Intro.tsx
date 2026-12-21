@@ -53,7 +53,7 @@ export default function Intro() {
         gsap.timeline({ delay, defaults: { ease: "expo.out" } })
           .fromTo(".intro-core", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 })
           .from(".intro-mark", { autoAlpha: 0, y: 30, duration: 0.9 })
-          .from(".intro-word .wi", { yPercent: 110, duration: 0.9, stagger: 0.06 }, 0.2);
+          .from(".intro-word .wi", { yPercent: 35, autoAlpha: 0, filter: "blur(8px)", duration: 1, stagger: 0.07, ease: "power3.out" }, 0.2);
       };
 
       const abstract = () => {
@@ -66,7 +66,7 @@ export default function Intro() {
         else m
           .from(".intro-line", { scaleY: 0, duration: 1.3, stagger: 0.08, ease: "expo.inOut" })
           .from(".intro-mark", { autoAlpha: 0, y: 30, duration: 0.9 }, 0.7)
-          .from(".intro-word .wi", { yPercent: 110, duration: 0.9, stagger: 0.06 }, 1.0)
+          .from(".intro-word .wi", { yPercent: 35, autoAlpha: 0, filter: "blur(8px)", duration: 1, stagger: 0.07, ease: "power3.out" }, 1.0)
           .add(() => { out.current?.play(); }, "+=0.45");
         main.current = m;
       };
