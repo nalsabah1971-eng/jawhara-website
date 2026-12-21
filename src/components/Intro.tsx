@@ -77,7 +77,8 @@ export default function Intro() {
       const chapters = film.chapters ?? [];
       const lastStart = chapters.at(-1)?.start ?? 0;
       gsap.set(".intro-core", { autoAlpha: 0 });
-      gsap.set(".intro-frame", { clipPath: "inset(0% 50% 0% 50%)" });
+      gsap.set(".intro-frame, .intro-ambient", { autoAlpha: 0 });
+      gsap.set(".intro-frame video", { scale: 1.08 });
       gsap.set(".intro-caption, .intro-credit", { autoAlpha: 0 });
       gsap.set(".intro-line", { scaleY: 0 });
 
@@ -87,7 +88,9 @@ export default function Intro() {
         started = true;
         window.clearTimeout(timer);
         main.current = gsap.timeline({ defaults: { ease: "expo.inOut" } })
-          .to(".intro-frame", { clipPath: "inset(0% 0% 0% 0%)", duration: returning ? 0.8 : 1.4 })
+          .to(".intro-frame", { autoAlpha: 1, duration: returning ? 0.6 : 1.1, ease: "power2.out" })
+          .to(".intro-frame video", { scale: 1, duration: returning ? 2.4 : 3.2, ease: "power2.out" }, 0)
+          .to(".intro-ambient", { autoAlpha: 0.42, duration: 1.6, ease: "power2.out" }, 0.3)
           .to(".intro-line", { scaleY: 1, duration: 1.3, stagger: 0.08 }, 0.1)
           .to(".intro-caption, .intro-credit", { autoAlpha: 1, duration: 0.6, ease: "power2.out" }, 0.6);
         if (returning) showMark(0.3);
