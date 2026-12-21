@@ -1,63 +1,45 @@
-/* ================= HERO: the towers from the air ================= */
-/* Same presentation as the opening sequence: a full-height portrait film over a blurred wash of itself. */
-.fhero { --fw: min(100%, calc(100svh * 9 / 16)); position: relative; height: 100svh; min-height: 34rem; overflow: clip; isolation: isolate; display: grid; }
-.fh-ambient { position: absolute; inset: -6%; width: 112%; height: 112%; filter: blur(30px) saturate(1.1) brightness(0.8); opacity: 0.5; pointer-events: none; z-index: 0; }
-.fh-frame { position: absolute; inset-block: 0; left: 50%; translate: -50% 0; width: var(--fw); overflow: hidden; background: var(--ink-2) center / cover no-repeat; z-index: 1; transform-origin: 50% 40%; will-change: transform; }
-.fh-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.fh-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(34 28 20 / 0.7), rgb(34 28 20 / 0.25) 14%, transparent 26%, transparent 60%, rgb(34 28 20 / 0.55)); pointer-events: none; }
-.fh-copy, .fh-index, .fh-now, .fh-credit, .fh-toggle { z-index: 2; }
-.fh-copy { position: absolute; inset-inline-start: var(--gutter); bottom: clamp(2.5rem, 9vh, 6rem); width: calc(50% - var(--fw) / 2 - var(--gutter) * 1.6); display: grid; gap: clamp(0.9rem, 2vh, 1.4rem); }
-.fh-copy .label { opacity: 0.8; }
-.fh-title { font-size: clamp(2.4rem, 3.9vw, 4.6rem); line-height: 1.02; margin: 0; text-wrap: balance; }
-.fh-title > span { display: inline-block; }
-.fh-title em { padding-inline-end: 0.14em; }
-html[lang="ar"] .fh-title { font-size: clamp(2.2rem, 3.5vw, 4rem); line-height: 1.3; }
-.fh-lede { font-size: clamp(1rem, 1.15vw, 1.15rem); margin: 0; opacity: 0.85; }
-.fh-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.3rem; }
-.fh-index { position: absolute; inset-inline-end: calc(var(--gutter) * 1.6); bottom: clamp(2.5rem, 9vh, 6rem); width: min(19rem, calc(50% - var(--fw) / 2 - var(--gutter) * 2.4)); list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
-.fh-index button { width: 100%; display: grid; grid-template-columns: 2.2rem 1fr; align-items: baseline; row-gap: 0.55rem; padding-block: 0.55rem; color: inherit; text-align: start; opacity: 0.5; transition: opacity 0.4s; }
-.fh-index li.is-on button, .fh-index button:hover, .fh-index button:focus-visible { opacity: 1; }
-.fh-index .num { font-size: 0.72rem; letter-spacing: 0.14em; }
-.fh-name { font-family: var(--display); font-size: clamp(1.05rem, 1.35vw, 1.35rem); display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-.fh-name small { font-family: var(--sans); font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
-html[lang="ar"] .fh-name small { letter-spacing: 0; font-size: 0.78rem; }
-.fh-bar { display: block; grid-column: 1 / -1; position: relative; height: 2px; background: rgb(244 236 222 / 0.2); border-radius: 2px; overflow: hidden; }
-.fh-bar b { position: absolute; inset: 0; background: var(--gold); transform-origin: var(--origin-start, left); transition: transform 0.3s linear; }
-.fh-now { display: none; }
-.fh-credit { position: absolute; top: calc(var(--nav-h) + 0.4rem); inset-inline-end: calc(var(--gutter) * 1.6); font-size: 0.62rem; opacity: 0.5; margin: 0; }
-.fh-toggle { inset-inline-end: auto; inset-inline-start: calc(50% + var(--fw) / 2 - 3.75rem); bottom: 1rem; border-radius: 999px; }
-[dir="rtl"] .fh-toggle { inset-inline-start: calc(50% + var(--fw) / 2 - 3.75rem); }
-
-.pill { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.95rem 1.6rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: inherit; font-size: 1rem; border: 0; cursor: pointer; text-decoration: none; transition: transform 0.4s var(--ease-out), background 0.3s, color 0.3s, box-shadow 0.4s; }
-.pill.light { background: var(--paper); color: var(--ink); }
-.pill.ghost-light { background: rgb(34 28 20 / 0.25); color: var(--paper); box-shadow: inset 0 0 0 1px rgb(244 236 222 / 0.45); backdrop-filter: blur(8px); }
-.pill:hover, .pill:focus-visible { transform: translateY(-2px) scale(1.02); background: var(--gold); color: var(--ink); box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.5); }
+/* ================= HERO: headline + a lineup of whole towers ================= */
+.ahero {
+  --gap: clamp(8px, 1vw, 16px);
+  /* tallest row that still fits the width with every photo at its own proportions */
+  --h: min(56svh, calc((100vw - 2 * var(--gutter) - 6 * var(--gap)) / var(--ratios)));
+  position: relative; padding: calc(var(--nav-h) + clamp(2rem, 7vh, 5rem)) var(--gutter) clamp(3rem, 8vh, 6rem);
+  display: grid; justify-items: center; row-gap: clamp(2.5rem, 7vh, 5rem); overflow: clip;
+}
+.ah-head { display: grid; justify-items: center; text-align: center; gap: clamp(1rem, 2.2vh, 1.6rem); max-width: 62rem; will-change: transform, opacity; }
+.ah-title { font-size: clamp(2.8rem, 6.2vw, 6.6rem); line-height: 1.02; margin: 0; text-wrap: balance; }
+.ah-title > span { display: inline-block; }
+html[lang="ar"] .ah-title { font-size: clamp(2.6rem, 5.6vw, 5.8rem); line-height: 1.25; }
+.ah-lede { max-width: 36rem; margin: 0; }
+.ah-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.4rem; }
+.pill { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.95rem 1.6rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: inherit; font-size: 1rem; border: 0; cursor: pointer; text-decoration: none; transition: transform 0.4s var(--ease-out), background 0.3s, box-shadow 0.4s; }
+.pill.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(34 28 20 / 0.28); }
+.pill:hover, .pill:focus-visible { transform: translateY(-2px) scale(1.02); background: var(--cobalt); color: var(--paper); box-shadow: 0 12px 30px -12px rgb(125 95 39 / 0.55); }
 .pill .arr { width: 1em; height: 1em; }
-
-/* phones and portrait tablets: the film fills the screen, the towers become story-style bars at the top */
+.ah-row { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-start; justify-content: center; gap: var(--gap); width: 100%; transform-origin: 50% 20%; will-change: transform; }
+.ah-card { flex: none; will-change: transform, opacity; }
+.ah-link { display: grid; gap: 0.85rem; color: inherit; text-decoration: none; }
+.ah-img { position: relative; display: block; height: var(--h); border-radius: clamp(10px, 1.1vw, 18px); overflow: hidden; background: var(--sky); box-shadow: 0 1px 0 rgb(34 28 20 / 0.04), 0 18px 40px -28px rgb(34 28 20 / 0.45); transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out); isolation: isolate; }
+.ah-img .pic img { transition: opacity 0.7s ease, transform 1.2s var(--ease-out); }
+.ah-cap { display: grid; justify-items: center; text-align: center; gap: 0.15rem; font-size: 0.82rem; line-height: 1.3; }
+.ah-cap .num { font-size: 0.7rem; letter-spacing: 0.14em; opacity: 0.55; }
+.ah-name { font-weight: 500; }
+.ah-district { font-size: 0.72rem; opacity: 0.6; }
+.ah-vloop { pointer-events: none; }
+.ah-vloop .vloop-toggle { pointer-events: auto; width: 2rem; height: 2rem; inset-inline-end: 0.5rem; bottom: 0.5rem; border-radius: 999px; font-size: 0.6rem; }
+@media (hover: hover) {
+  .ah-link:hover .ah-img, .ah-link:focus-visible .ah-img { transform: translateY(-10px); box-shadow: 0 30px 50px -28px rgb(34 28 20 / 0.6); }
+  .ah-link:hover .ah-img .pic img { transform: scale(1.04); }
+}
 @media (max-width: 899.98px) {
-  .fhero { --fw: 100%; height: 100svh; }
-  .fh-ambient { display: none; }
-  .fh-frame { inset: 0; left: 0; translate: none; }
-  .fh-frame::after { background: linear-gradient(to bottom, rgb(34 28 20 / 0.75), rgb(34 28 20 / 0.3) 22%, transparent 32%, transparent 40%, rgb(34 28 20 / 0.88) 78%); }
-  .fh-copy { width: auto; inset-inline-end: var(--gutter); bottom: max(2rem, env(safe-area-inset-bottom)); }
-  .fh-title { font-size: clamp(2.4rem, 10.5vw, 4.4rem); }
-  .fh-lede { font-size: 1rem; }
-  .fh-actions .pill { padding: 0.85rem 1.3rem; font-size: 0.95rem; }
-  .fh-index { top: calc(var(--nav-h) + 0.2rem); bottom: auto; inset-inline: var(--gutter); width: auto; display: flex; gap: 4px; }
-  .fh-index li { flex: 1; }
-  .fh-index button { display: block; padding-block: 0.7rem; opacity: 1; }
-  .fh-index .num, .fh-index .fh-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .fh-bar { background: rgb(244 236 222 / 0.3); }
-  .fh-bar b { background: var(--paper); }
-  .fh-now { position: absolute; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; top: calc(var(--nav-h) + 2.4rem); inset-inline: var(--gutter); margin: 0; font-size: 0.85rem; }
-  .fh-now-name { font-family: var(--display); font-size: 1.15rem; animation: intro-cap 0.7s var(--ease-out) both; }
-  .fh-now-name .num { font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.14em; opacity: 0.7; margin-inline-end: 0.4rem; }
-  .fh-now-name small { font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; margin-inline-start: 0.4rem; }
-  .fh-now a { font-size: 0.8rem; opacity: 0.85; white-space: nowrap; }
-  .fh-credit { display: none; }
-  .fh-toggle { inset-inline-start: auto; inset-inline-end: var(--gutter); bottom: auto; top: calc(var(--nav-h) + 4.6rem); width: 2.2rem; height: 2.2rem; }
-  [dir="rtl"] .fh-toggle { inset-inline-start: auto; }
+  /* phones: the lineup becomes a swipeable row at a generous height, still uncropped */
+  .ahero { --h: 50svh; padding-inline: 0; row-gap: 2.4rem; }
+  .ah-head { padding-inline: var(--gutter); }
+  .ah-title { font-size: clamp(2.5rem, 11.5vw, 4.4rem); }
+  .ah-row { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .ah-row::-webkit-scrollbar { display: none; }
+  .ah-card { scroll-snap-align: start; }
+  .ah-card:last-child { padding-inline-end: var(--gutter); }
 }
 
 /* ================= MANIFESTO ================= */
@@ -237,4 +219,5 @@ html[lang="ar"] .citymap text { letter-spacing: 0; font-size: 15px; }
 .vloop-toggle { position: absolute; z-index: 2; inset-inline-end: 1rem; bottom: 1rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; font-size: 0.7rem; letter-spacing: -0.1em; color: var(--paper); background: rgb(34 28 20 / 0.45); backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1px rgb(244 236 222 / 0.35); transition: background 0.3s; }
 .vloop-toggle:hover { background: rgb(34 28 20 / 0.75); }
 .vloop-toggle:focus-visible { outline-color: var(--paper); }
-
+.ah-title em { padding-inline-end: 0.14em; }
+.ah-eyebrow::before { display: none; }

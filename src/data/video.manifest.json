@@ -180,49 +180,5 @@
       "https://www.instagram.com/reel/DQreUZmjKNi/"
     ]
   },
-  "hero": {
-    "hd": true,
-    "base": "/media/video/hero",
-    "duration": 11.63,
-    "chapters": [
-      {
-        "slug": "shaikha-tower",
-        "start": 0.0,
-        "end": 1.97
-      },
-      {
-        "slug": "al-jawhara-tower",
-        "start": 1.97,
-        "end": 3.63
-      },
-      {
-        "slug": "pearl-tower-1",
-        "start": 3.63,
-        "end": 4.9
-      },
-      {
-        "slug": "downtown-tower",
-        "start": 4.9,
-        "end": 6.47
-      },
-      {
-        "slug": "pearl-tower-2",
-        "start": 6.47,
-        "end": 9.17
-      },
-      {
-        "slug": "salwa-tower",
-        "start": 9.17,
-        "end": 11.6
-      }
-    ],
-    "sources": [
-      "https://www.instagram.com/reel/DHTt4wMsi2A/",
-      "https://www.instagram.com/reel/DHq-LQjM6j2/",
-      "https://www.instagram.com/reel/DIWeD_9sicK/",
-      "https://www.instagram.com/reel/DIwRw_OsGfz/",
-      "https://www.instagram.com/reel/DJFNbcAMwtB/",
-      "https://www.instagram.com/reel/DQreUZmjKNi/"
-    ]
-  }
+  "hero": null
 }
