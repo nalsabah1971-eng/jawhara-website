@@ -80,8 +80,14 @@ def videos(only=None):
         tmp = Path(t)
         for slug, segs in EDL["loops"].items():
             if only and only != slug: continue
-            parts = [segment(tmp, f"{slug}{i}", *s) for i, s in enumerate(segs)]
-            master = tmp / f"{slug}.mp4"; join(parts, master, dissolve=0.35); encode(master, slug)
+            parts = [segment(tmp, f"{slug}{i}", *s[:3]) for i, s in enumerate(segs)]
+            if len(segs) == 1 and segs[0][3:] == ["pingpong"]:
+                # one short shot: play it forward then backward, so the loop drifts with no visible seam
+                rev = tmp / f"{slug}-rev.mp4"; run("-i", parts[0], "-vf", "reverse", "-an", "-c:v", "libx264", "-crf", "12", "-preset", "fast", rev)
+                master = tmp / f"{slug}.mp4"; join([parts[0], rev], master)
+            else:
+                master = tmp / f"{slug}.mp4"; join(parts, master, dissolve=0.35)
+            encode(master, slug)
             manifest["loops"][slug] = {"base": f"/media/video/{slug}", "duration": round(durations([master])[0], 2), "sources": sorted({EDL["posts"][s[0]]["url"] for s in segs})}
             print("loop", slug, manifest["loops"][slug]["duration"])
         if not only or only == "film":

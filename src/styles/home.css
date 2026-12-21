@@ -22,6 +22,12 @@ html[lang="ar"] .hero h1 { font-size: clamp(2.8rem, 6.4vw, 7.4rem); line-height:
 .hero-slit-name { opacity: 0; transform: translateY(6px); transition: opacity 0.4s, transform 0.5s var(--ease-out); text-transform: uppercase; }
 html[lang="ar"] .hero-slit-name { letter-spacing: 0; font-size: 0.85rem; }
 .hero-slit.is-lead .hero-slit-name { opacity: 1; transform: none; }
+/* the lead's name stays within its own column so it never runs into the next number */
+.hero-slit.is-lead .hero-slit-tag { inset-inline-end: 0; }
+.hero-slit.is-lead .hero-slit-name { white-space: normal; line-height: 1.35; }
+/* drone loop over the lead still; clicks fall through to the tower link, except the pause button */
+.hero-vloop { pointer-events: none; }
+.hero-vloop .vloop-toggle { pointer-events: auto; width: 2.2rem; height: 2.2rem; inset-inline-end: 0.6rem; bottom: 0.6rem; }
 .hero-datum { position: absolute; inset-inline: calc(var(--gutter) * -1) calc(var(--gutter) * -1); bottom: 3.4rem; height: 1px; background: var(--ink); transform-origin: var(--origin-start, left); margin-inline-start: -100vw; }
 .hero-scroll { position: absolute; inset-inline-start: var(--gutter); bottom: 1.25rem; opacity: 0.6; }
 .glass { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s; }

@@ -44,6 +44,13 @@
         "https://www.instagram.com/reel/DHq-LQjM6j2/",
         "https://www.instagram.com/reel/DIWeD_9sicK/"
       ]
+    },
+    "al-jawhara-aerial": {
+      "base": "/media/video/al-jawhara-aerial",
+      "duration": 3.8,
+      "sources": [
+        "https://www.instagram.com/reel/DHq-LQjM6j2/"
+      ]
     }
   },
   "film": {
