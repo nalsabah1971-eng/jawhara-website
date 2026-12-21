@@ -1,85 +1,90 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { properties } from "../data/properties";
+import { districts } from "../data/site";
 import { useI18n } from "../lib/i18n";
 import { gsap, MQ, scrollToEl, useGsap } from "../lib/motion";
 import { onIntroDone } from "../lib/intro";
+import { asset } from "../lib/media";
 import { setHandoff } from "../lib/transition";
 import Picture from "./Picture";
-import { Arrow, Words } from "./Bits";
 import VideoLoop from "./VideoLoop";
+import { Arrow } from "./Bits";
 
-// Sliver heights are a composition, not data: they do not represent the real towers' heights.
 // Drone footage of the lead tower only (no interiors): media/instagram/edl.json > loops > al-jawhara-aerial.
 const HERO_LOOP = "al-jawhara-aerial";
 
-const RISE = [1, 0.8, 0.9, 0.7, 0.76, 0.94, 0.64];
-
+/**
+ * Homepage hero. A centred headline, then the seven towers as a lineup of whole photographs: every image
+ * keeps its own proportions (equal heights, natural widths), so no tower is cropped or squeezed.
+ * Motion is soft and physical: copy rises out of a blur, the towers rise in a staggered wave, and on scroll
+ * the lineup opens up while the headline recedes. Reduced motion: everything is simply in place.
+ */
 export default function Hero() {
   const { t, href, pick } = useI18n();
+  // Sum of the image ratios sets how tall the row can be and still fit the width without cropping.
+  const ratioSum = properties.reduce((s, p) => s + asset(p.media.hero).ratio, 0);
 
   const scope = useGsap<HTMLElement>(({ mm, reduced }) => {
     if (reduced) return;
-    gsap.set(".hero-slit-in, .hero-vloop", { clipPath: "inset(100% 0 0 0)" });
-    gsap.set(".hero-slit-tag", { autoAlpha: 0 });
-    gsap.set(".hero h1 .wi", { yPercent: 115 });
-    gsap.set(".hero-fade", { autoAlpha: 0, y: 18 });
-    gsap.set(".hero-datum", { scaleX: 0 });
-    const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } })
-      .to(".hero-datum", { scaleX: 1, duration: 1.4, ease: "expo.inOut" }, 0)
-      .to(".hero-slit-in", { clipPath: "inset(0% 0 0 0)", duration: 1.5, ease: "expo.inOut", stagger: 0.07 }, 0.05)
-      .to(".hero-vloop", { clipPath: "inset(0% 0 0 0)", duration: 1.5, ease: "expo.inOut" }, 0.05)
-      .to(".hero-slit-tag", { autoAlpha: 1, duration: 0.6, stagger: 0.05 }, 1.1)
-      .to(".hero h1 .wi", { yPercent: 0, duration: 1.1, stagger: 0.07 }, 0.25)
-      .to(".hero-fade", { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0.9);
+    const soft = { autoAlpha: 0, y: 34, filter: "blur(12px)" };
+    gsap.set(".ah-rise", soft);
+    gsap.set(".ah-card", { autoAlpha: 0, y: 90, scale: 0.94, filter: "blur(8px)" });
+    const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } })
+      .to(".ah-rise", { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1.25, stagger: 0.09, clearProps: "filter" }, 0)
+      .to(".ah-card", { autoAlpha: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 1.4, ease: "expo.out", stagger: { each: 0.07, from: "center" }, clearProps: "filter" }, 0.35);
     const off = onIntroDone(() => tl.play());
 
     mm.add(MQ.desktop, () => {
-      // Leaving the lobby: the skyline sinks behind the datum.
-      gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.6 } })
-        .to(".hero-slit-in .pic", { yPercent: 7, ease: "none" }, 0)
-        .to(".hero-copy", { yPercent: -14, ease: "none" }, 0);
+      // Scroll: the headline recedes, the lineup opens up and the outer towers drift a little faster.
+      gsap.timeline({ scrollTrigger: { trigger: ".ahero", start: "top top", end: "bottom top", scrub: 0.8 } })
+        .to(".ah-head", { y: -80, autoAlpha: 0, scale: 0.96, ease: "none" }, 0)
+        .to(".ah-row", { scale: 1.08, y: -40, ease: "none" }, 0)
+        .to(".ah-card", { y: (i: number) => -Math.abs(i - 3) * 18, ease: "none" }, 0);
     });
     return off;
   }, []);
 
   return (
-    <section className="hero" ref={scope} aria-labelledby="hero-title">
-      <div className="hero-copy">
-        <p className="label hero-fade">{t.home.eyebrow}</p>
-        <h1 id="hero-title" className="display">
-          <span className="hero-line"><Words text={t.home.h1a} /></span>
-          <span className="hero-line"><em><Words text={t.home.h1b} /></em></span>
-          <span className="hero-line"><Words text={t.home.h1c} /></span>
+    <section className="ahero" ref={scope} aria-labelledby="hero-title" style={{ ["--ratios" as string]: ratioSum } as CSSProperties}>
+      <div className="ah-head">
+        <p className="label ah-rise ah-eyebrow">{t.home.eyebrow}</p>
+        <h1 id="hero-title" className="display ah-title">
+          <span className="ah-rise">{t.home.h1a}</span>{" "}
+          <span className="ah-rise"><em>{t.home.h1b}</em></span>{" "}
+          <span className="ah-rise">{t.home.h1c}</span>
         </h1>
-        <p className="lede hero-fade">{t.home.lede}</p>
-        <div className="hero-actions hero-fade">
-          <button className="btn" onClick={() => scrollToEl("#collection")}>{t.home.sevenTitle}<Arrow /></button>
-          <Link className="btn ghost" to={href("/leasing")}>{t.home.leaseCta}<Arrow /></Link>
+        <p className="lede ah-rise ah-lede">{t.home.lede}</p>
+        <div className="ah-actions ah-rise">
+          <button className="pill" onClick={() => scrollToEl("#collection")}>{t.home.sevenTitle}<Arrow /></button>
+          <Link className="pill ghost" to={href("/leasing")}>{t.home.leaseCta}<Arrow /></Link>
         </div>
       </div>
 
-      <div className="hero-sky">
-        <ol className="hero-slits">
-          {properties.map((p, i) => (
-            <li key={p.slug} className={`hero-slit ${i === 0 ? "is-lead" : ""}`} style={{ ["--rise" as string]: RISE[i] }}>
+      <ol className="ah-row">
+        {properties.map((p, i) => {
+          const a = asset(p.media.hero);
+          return (
+            <li key={p.slug} className="ah-card">
               <Link
                 to={href(`/towers/${p.slug}`)}
-                className="hero-slit-link"
+                className="ah-link"
                 onClick={(e) => setHandoff(e.currentTarget.querySelector(".pic"), p.media.hero)}
-                aria-label={pick(p.name)}
               >
-                <span className="hero-slit-in">
-                  <Picture id={p.media.hero} fill eager={i < 3} sizes={i === 0 ? "(min-width: 900px) 22vw, 30vw" : "(min-width: 900px) 12vw, 14vw"} alt="" />
+                <span className="ah-img" style={{ aspectRatio: String(a.ratio) }}>
+                  <Picture id={p.media.hero} fill eager sizes="20vw" alt="" />
+                  {i === 0 && <VideoLoop name={HERO_LOOP} className="ah-vloop" />}
                 </span>
-                <span className="hero-slit-tag"><span className="num">{p.index}</span><span className="hero-slit-name">{pick(p.name)}</span></span>
+                <span className="ah-cap">
+                  <span className="num">{p.index}</span>
+                  <span className="ah-name">{pick(p.name)}</span>
+                  <span className="ah-district">{pick(districts[p.district])}</span>
+                </span>
               </Link>
-              {i === 0 && <VideoLoop name={HERO_LOOP} className="hero-vloop" />}
             </li>
-          ))}
-        </ol>
-        <span className="hero-datum" aria-hidden="true" />
-      </div>
-      <span className="hero-scroll label bare hero-fade" aria-hidden="true">{t.home.scroll}</span>
+          );
+        })}
+      </ol>
     </section>
   );
 }
