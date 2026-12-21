@@ -1,18 +1,17 @@
 import { pub } from "../lib/media";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { properties } from "../data/properties";
 import { districts } from "../data/site";
 import { useI18n } from "../lib/i18n";
-import { wordsIn } from "../lib/apple";
+import { lines, riseOnScroll } from "../lib/reveal";
 import { gsap, MQ, useGsap } from "../lib/motion";
 import { film, lazyVideo, videoAllowed } from "../lib/video";
-import { setHandoff } from "../lib/transition";
-import { Arrow } from "./Bits";
+import Go from "./Go";
+import { Arrow, Line } from "./Bits";
 
 /**
  * "Seen from the air" — the homepage film, cut from the company's own Instagram reels.
- * The frame opens from a single slit as the section arrives; as the film plays, the tower on
+ * The frame is uncovered from the ground up as the section arrives; as the film plays, the tower on
  * screen is named beside it, and every name in the index jumps the film to that tower.
  */
 export default function Film() {
@@ -53,11 +52,8 @@ export default function Film() {
 
   const scope = useGsap<HTMLElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
-      gsap.fromTo(".film-frame", { clipPath: "inset(0 46% 0 46%)" }, {
-        clipPath: "inset(0 0% 0 0%)", ease: "none",
-        scrollTrigger: { trigger: ".film", start: "top 85%", end: "top 15%", scrub: 0.6 },
-      });
-      gsap.from(".film-index li", { autoAlpha: 0, y: 24, stagger: 0.05, duration: 0.8, ease: "expo.out", scrollTrigger: { trigger: ".film", start: "top 60%" } });
+      gsap.fromTo(".film-frame", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.3, ease: "power4.inOut", scrollTrigger: { trigger: ".film-stage", start: "top 78%" } });
+      riseOnScroll(".film-head > *, .film-now");
     });
   }, [lang]);
 
@@ -65,7 +61,7 @@ export default function Film() {
   const nameRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     if (!nameRef.current || !playing) return;
-    wordsIn(nameRef.current.querySelectorAll(".wi"), { duration: 0.8, stagger: 0.05 });
+    lines(nameRef.current.querySelectorAll(".ln-i"), { duration: 0.7 });
   }, [chapter, playing]);
 
   if (!clip) return null;
@@ -73,14 +69,13 @@ export default function Film() {
     <section className="film on-ink section" ref={scope} aria-labelledby="film-title">
       <div className="wrap film-grid">
         <header className="film-head">
-          <p className="label">{t.film.label}</p>
           <h2 id="film-title" className="display">{t.film.title}</h2>
           <p className="muted">{t.film.body}</p>
           <ol className="film-index" aria-label={t.film.index}>
             {featured.map((p) => (
               <li key={p.slug}>
                 <button className={current?.slug === p.slug ? "is-on" : ""} onClick={() => jump(p.slug)} disabled={!allowed}>
-                  <span className="num">{p.index}</span>{pick(p.name)}
+                  {pick(p.name)}
                 </button>
               </li>
             ))}
@@ -89,7 +84,8 @@ export default function Film() {
 
         <div className="film-stage">
           <div className="film-frame">
-            <video ref={video} muted loop playsInline preload="none" poster={`${pub(clip.base)}-poster.webp`} aria-label={t.film.title} disablePictureInPicture />
+            <img src={`${pub(clip.base)}-poster.webp`} alt="" loading="lazy" decoding="async" />
+            <video ref={video} muted loop playsInline preload="none" aria-label={t.film.title} disablePictureInPicture />
             <span className="film-bar" aria-hidden="true"><i style={{ transform: `scaleX(${progress})` }} /></span>
             {allowed && (
               <button className="vloop-toggle film-toggle" onClick={() => ctl.current?.toggle()} aria-label={playing ? t.film.pause : t.film.play}>
@@ -103,13 +99,9 @@ export default function Film() {
         <div className="film-now" aria-live="off">
           {current && (
             <>
-              <p className="label bare muted"><span className="num">{current.index}</span> · {pick(districts[current.district])}</p>
-              <p className="display film-name" ref={nameRef}>
-                {pick(current.name).split(" ").map((w, i) => <span className="w" key={i}><span className="wi">{w}</span>{" "}</span>)}
-              </p>
-              <Link className="ulink film-enter" to={href(`/towers/${current.slug}`)} onClick={() => setHandoff(document.querySelector(".film-frame"), current.media.hero)}>
-                {t.film.enter} <Arrow />
-              </Link>
+              <p className="display film-name" ref={nameRef}><Line>{pick(current.name)}</Line></p>
+              <p>{pick(districts[current.district])}</p>
+              <Go className="more" to={href(`/towers/${current.slug}`)}>{t.home.enter}<Arrow /></Go>
             </>
           )}
         </div>

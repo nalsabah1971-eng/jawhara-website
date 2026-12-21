@@ -1,11 +1,11 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
-import { I18nProvider } from "./lib/i18n";
-import { MotionProvider, ScrollTrigger, scrollToTop } from "./lib/motion";
+import { Route, Routes, useLocation, useNavigationType } from "react-router-dom";
+import { I18nProvider, langOf, stripLang } from "./lib/i18n";
+import { MotionProvider, ScrollTrigger, getLenis, scrollToTop } from "./lib/motion";
+import { uncover } from "./lib/transition";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
-import Intro from "./components/Intro";
-import LevelRail from "./components/LevelRail";
+import ContactBar from "./components/ContactBar";
 import Home from "./pages/Home";
 
 const Portfolio = lazy(() => import("./pages/Portfolio"));
@@ -24,20 +24,38 @@ const pages = [
   { path: "contact", el: <Contact /> },
 ];
 
+const jump = (y: number) => { const l = getLenis(); if (l) { l.resize(); l.scrollTo(y, { immediate: true, force: true }); } else window.scrollTo(0, y); };
+
+/** Rendered inside Suspense next to the routes, so its effects run only once the new page is really there. */
 function RouteEffects() {
-  const { pathname, hash } = useLocation();
-  const first = useRef(true);
-  const mounted = useRef(false);
+  const { pathname, hash, key } = useLocation();
+  const type = useNavigationType();
+  const prev = useRef<string | null>(null);
+  const saved = useRef(new Map<string, number>());
+  const ratio = useRef(0);
+
   useLayoutEffect(() => {
-    if (first.current) { first.current = false; return; }
-    if (!hash) scrollToTop(true);
-  }, [pathname, hash]);
+    if (prev.current === null || prev.current === pathname) return;
+    const sameInOtherLanguage = stripLang(prev.current) === stripLang(pathname) && langOf(prev.current) !== langOf(pathname);
+    if (sameInOtherLanguage) { const r = ratio.current; requestAnimationFrame(() => { ScrollTrigger.refresh(); jump(r * (document.documentElement.scrollHeight - innerHeight)); }); }
+    else if (type === "POP") { const y = saved.current.get(key) ?? 0; scrollToTop(true); window.setTimeout(() => { ScrollTrigger.refresh(); jump(y); }, 60); }
+    else if (!hash) scrollToTop(true);
+  }, [pathname, hash, key, type]);
+
   useEffect(() => {
-    // Move focus to the new page's heading for keyboard / screen-reader users, then re-measure.
-    const h = document.querySelector<HTMLElement>("main h1");
-    if (h && mounted.current) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
-    mounted.current = true;
-    const id = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+    const on = () => { saved.current.set(key, scrollY); ratio.current = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight); };
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [key]);
+
+  useEffect(() => {
+    if (prev.current !== null && prev.current !== pathname) {
+      const h = document.querySelector<HTMLElement>("main h1"); // keyboard and screen-reader users land on the new page
+      if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    }
+    prev.current = pathname;
+    uncover();
+    const id = window.setTimeout(() => ScrollTrigger.refresh(), 200);
     return () => window.clearTimeout(id);
   }, [pathname]);
   return null;
@@ -47,10 +65,7 @@ export default function App() {
   return (
     <I18nProvider>
       <MotionProvider>
-        <RouteEffects />
-        <Intro />
         <Nav />
-        <LevelRail />
         <main id="main">
           <Suspense fallback={<div className="route-fallback" aria-hidden="true" />}>
             <Routes>
@@ -61,9 +76,11 @@ export default function App() {
                 </Route>
               ))}
             </Routes>
+            <RouteEffects />
           </Suspense>
         </main>
         <Footer />
+        <ContactBar />
       </MotionProvider>
     </I18nProvider>
   );

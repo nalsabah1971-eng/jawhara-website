@@ -45,7 +45,13 @@
       "alt": {
         "en": "Shaikha Tower: paired dark-glass and white volumes carrying the tower's name",
         "ar": "برج شيخة: كتلتان من الزجاج الداكن والأبيض تحملان اسم البرج"
-      }
+      },
+      "crop": [
+        0,
+        0,
+        0.0,
+        0.075
+      ]
     },
     "shaikha-tower/exterior-aerial-coast": {
       "property": "shaikha-tower",
@@ -90,7 +96,13 @@
       "alt": {
         "en": "Downtown Tower: blue curtain wall seen from the street in Sharq",
         "ar": "برج داون تاون: واجهة زجاجية زرقاء من مستوى الشارع في شرق"
-      }
+      },
+      "crop": [
+        0.012,
+        0.006,
+        0.012,
+        0.012
+      ]
     },
     "downtown-tower/exterior-terrace-signage": {
       "property": "downtown-tower",
@@ -150,7 +162,13 @@
       "alt": {
         "en": "Pearl Towers from the air",
         "ar": "أبراج اللؤلؤة من الجو"
-      }
+      },
+      "crop": [
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ]
     },
     "pearl-towers/exterior-twin-facade": {
       "property": "pearl-towers",
@@ -165,7 +183,13 @@
       "alt": {
         "en": "The twin glass volumes of the Pearl Towers",
         "ar": "الكتلتان الزجاجيتان التوأم لأبراج اللؤلؤة"
-      }
+      },
+      "crop": [
+        0.015,
+        0,
+        0.015,
+        0.05
+      ]
     },
     "pearl-towers/interior-reception": {
       "property": "pearl-towers",
@@ -270,7 +294,13 @@
       "alt": {
         "en": "Salwa Tower from the air",
         "ar": "برج سلوى من الجو"
-      }
+      },
+      "crop": [
+        0.03,
+        0.01,
+        0.03,
+        0.012
+      ]
     },
     "salwa-tower/exterior-dusk": {
       "property": "salwa-tower",
@@ -316,7 +346,13 @@
         "en": "Curved blue glass tower beside the Liberation Tower, Al-Qibla",
         "ar": "برج زجاجي أزرق منحنٍ بجوار برج التحرير، القبلة"
       },
-      "published": false
+      "published": false,
+      "crop": [
+        0.02,
+        0.01,
+        0.02,
+        0.012
+      ]
     },
     "kuwait-city/qibla-dome-tower": {
       "property": "kuwait-city",
@@ -417,7 +453,13 @@
       "alt": {
         "en": "The podium of Salwa Tower on Abdulaziz Hamad Al-Saqr Street",
         "ar": "قاعدة برج سلوى على شارع عبدالعزيز حمد الصقر"
-      }
+      },
+      "crop": [
+        0,
+        0,
+        0,
+        0.09
+      ]
     },
     "salwa-tower/ig-retail-unit": {
       "property": "salwa-tower",
@@ -740,7 +782,13 @@
       "alt": {
         "en": "Office space in Pearl Tower 1 with floor-to-ceiling glazing",
         "ar": "مساحة مكتبية في برج اللؤلؤة ١ بزجاج من الأرض إلى السقف"
-      }
+      },
+      "crop": [
+        0.075,
+        0.045,
+        0.085,
+        0.045
+      ]
     },
     "al-jawhara-tower/ig-lattice-sea": {
       "property": "al-jawhara-tower",

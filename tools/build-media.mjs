@@ -12,6 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SATURATION = 0.84; // keep in step with tools/cutouts.py
 const WIDTHS = [480, 800, 1200, 1800];
 const catalog = JSON.parse(await readFile(path.join(ROOT, "media/catalog.json"), "utf8"));
 const exists = (p) => access(p).then(() => true, () => false);
@@ -35,8 +36,13 @@ const manifest = { generatedAt: new Date().toISOString(), origin: catalog.origin
 for (const [id, meta] of Object.entries(catalog.assets)) {
   const master = await findMaster(id);
   if (!master) { console.warn("missing master for", id); continue; }
-  const img = sharp(master.file).rotate();
-  const { width, height } = await img.metadata();
+  // `crop` (catalog.json): fractions trimmed from left, top, right, bottom — baked-in corners, frames and badges.
+  // SATURATION: one calm, consistent grade across phone, drone and brochure photographs.
+  const full = await sharp(master.file).metadata();
+  const [cl, ct, cr, cb] = meta.crop ?? [0, 0, 0, 0];
+  const left = Math.round(cl * full.width), top = Math.round(ct * full.height);
+  const width = Math.round(full.width * (1 - cl - cr)), height = Math.round(full.height * (1 - ct - cb));
+  const img = sharp(master.file).extract({ left, top, width, height }).modulate({ saturation: SATURATION });
   const outDir = path.join(ROOT, "public/media", path.dirname(id));
   await mkdir(outDir, { recursive: true });
   const widths = WIDTHS.filter((w) => w <= width);

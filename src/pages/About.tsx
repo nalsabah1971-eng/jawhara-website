@@ -1,71 +1,44 @@
-import { Link } from "react-router-dom";
-import { properties } from "../data/properties";
 import { useI18n } from "../lib/i18n";
-import { frameIn, riseIn, riseOnScroll, settle, wordsIn } from "../lib/apple";
-import { gsap, MQ, useGsap } from "../lib/motion";
+import { pub } from "../lib/media";
+import { MQ, useGsap } from "../lib/motion";
+import { lines, rise, riseOnScroll, unveil } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
+import { asset } from "../lib/media";
+import Go from "../components/Go";
 import Picture from "../components/Picture";
-import { Arrow, Words } from "../components/Bits";
+import { Arrow, Line } from "../components/Bits";
 
-const CHAPTER_IMAGES = [properties[0], properties[5], properties[1]]; // real towers, captioned by name
+/** Real photographs of the portfolio, captioned; one per chapter, each cropped by hand. */
+const IMG: Array<[string, string]> = [["pearl-towers/ig-beside-al-jawhara", "50% 40%"], ["silk-tower/exterior-street-b", "50% 20%"], ["salwa-tower/ig-lift-lobby", "50% 45%"]];
 
 export default function About() {
-  const { t, href, pick, lang } = useI18n();
-  useSeo(t.seo.about);
+  const { t, href, lang } = useI18n(), a = t.about;
+  useSeo({ ...t.seo.about, image: pub("/og/home.jpg") });
+  const [h1a, h1b] = a.h1.split(/(?<=\.)\s/);
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
-      wordsIn(".ph-title .wi", { delay: 0.1 });
-      riseIn(".ph-head > :not(h1), .ph > :not(h1):not(.ph-title)", { delay: 0.35 });
-      gsap.utils.toArray<HTMLElement>(".chapter").forEach((c) => {
-        frameIn(c.querySelector(".chapter-img"));
-        riseOnScroll(c.querySelectorAll(".chapter-text > *"));
-      });
-      gsap.from(".values li", { "--draw": 0, autoAlpha: 0, y: 20, duration: 0.9, stagger: 0.07, ease: "expo.out", scrollTrigger: { trigger: ".values", start: "top 80%" } });
-      gsap.fromTo(".quote .wi", { opacity: 0.16 }, { opacity: 1, stagger: 0.4, ease: "none", scrollTrigger: { trigger: ".quote", start: "top 80%", end: "bottom 55%", scrub: 0.4 } });
-    });
-    mm.add(MQ.desktop, () => {
-      settle(".chapter-img .pic");
+      lines(".page-h1 .ln-i", { delay: 0.1 }); rise(".ab-head > p", { delay: 0.35 });
+      unveil(".ab .shot"); riseOnScroll(".ab-ch-text > *, .ab-quote p, .ab-values li");
     });
   }, [lang]);
-
   return (
-    <div ref={scope} className="page about">
-      <header className="ph wrap">
-        <p className="label">{t.about.title}</p>
-        <h1 className="display ph-title"><Words text={t.about.h1} /></h1>
-        <p className="lede">{t.about.lede}</p>
+    <div ref={scope} className="page ab">
+      <header className="ab-head wrap">
+        <h1 className="display page-h1"><Line>{h1a}</Line> <Line>{h1b}</Line></h1>
+        <p>{a.lede}</p>
       </header>
-
-      <div className="chapters wrap">
-        {t.about.chapters.map(([label, title, body], i) => (
-          <section className="chapter" key={label}>
-            <figure className="chapter-img">
-              <Picture id={CHAPTER_IMAGES[i].media.hero} fill sizes="(min-width: 900px) 24vw, 60vw" />
-              <figcaption><span className="num">{CHAPTER_IMAGES[i].index}</span> {pick(CHAPTER_IMAGES[i].name)}</figcaption>
-            </figure>
-            <div className="chapter-text">
-              <p className="label"><span className="num">0{i + 1}</span> {label}</p>
-              <h2 className="display">{title}</h2>
-              <p className="lede">{body}</p>
-            </div>
-          </section>
-        ))}
-      </div>
-
-      <section className="quote on-ink section">
-        <p className="display wrap"><Words text={t.about.quote} /></p>
-      </section>
-
-      <section className="section wrap">
-        <p className="label">{t.about.valuesLabel}</p>
-        <ol className="values">
-          {t.about.values.map(([title, body], i) => (
-            <li key={title}><span className="num">0{i + 1}</span><h3 className="display">{title}</h3><p>{body}</p></li>
-          ))}
-        </ol>
-        <div className="about-cta">
-          <Link className="btn" to={href("/portfolio")}>{t.home.allTowers}<Arrow /></Link>
-          <Link className="btn ghost" to={href("/contact")}>{t.nav.contact}<Arrow /></Link>
+      {a.chapters.map(([, title, body], i) => (
+        <section className={`ab-ch ab-ch-${i} wrap`} key={title}>
+          <figure><div className="shot"><Picture id={IMG[i][0]} fill focus={IMG[i][1]} sizes="(min-width: 900px) 60vw, 100vw" /></div><figcaption>{asset(IMG[i][0]).alt[lang]}</figcaption></figure>
+          <div className="ab-ch-text"><h2 className="display">{title}</h2><p>{body}</p></div>
+        </section>
+      ))}
+      <section className="ab-quote section wrap"><p className="display">{a.quote}</p></section>
+      <section className="ab-values on-ink section" aria-labelledby="val-h">
+        <div className="wrap ab-values-in">
+          <h2 id="val-h" className="display">{a.valuesLabel}</h2>
+          <ul>{a.values.map(([k, v]) => <li key={k}><h3>{k}</h3><p>{v}</p></li>)}</ul>
+          <Go className="btn light" to={href("/portfolio")}>{t.home.allTowers}<Arrow /></Go>
         </div>
       </section>
     </div>

@@ -64,7 +64,6 @@ export const properties: Property[] = [
       gallery: ["al-jawhara-tower/ig-lattice-sea", "pearl-towers/ig-beside-al-jawhara", "al-jawhara-tower/ig-retail-unit", "al-jawhara-tower/poster-profile-cover"],
       videos: ["al-jawhara-tower"],
     },
-    layout: "triptych",
     coordinates: { lat: 29.3712, lng: 47.976, precision: "district" },
     units: [],
     seo: {
@@ -128,7 +127,6 @@ export const properties: Property[] = [
       gallery: ["shaikha-tower/ig-crown", "shaikha-tower/ig-aerial", "shaikha-tower/exterior-aerial-coast", "shaikha-tower/ig-facade-up", "shaikha-tower/ig-retail-unit", "shaikha-tower/collage-crown-signage"],
       videos: ["shaikha-tower"],
     },
-    layout: "diptych",
     coordinates: { lat: 29.3735, lng: 47.9705, precision: "district" },
     units: [],
     seo: {
@@ -185,7 +183,6 @@ export const properties: Property[] = [
       gallery: ["downtown-tower/ig-aerial", "downtown-tower/ig-rooftop", "downtown-tower/exterior-terrace-signage", "downtown-tower/ig-entrance", "downtown-tower/collage-terrace-signage"],
       videos: ["downtown-tower"],
     },
-    layout: "diptych",
     coordinates: { lat: 29.3786, lng: 47.9921, precision: "district" },
     units: [],
     seo: {
@@ -242,7 +239,6 @@ export const properties: Property[] = [
       gallery: ["pearl-towers/ig-lobby", "pearl-towers/ig-office-interior", "pearl-towers/ig-boardroom", "pearl-towers/interior-reception", "pearl-towers/ig-lobby-wide", "pearl-towers/ig-office", "pearl-towers/collage-aerial-signage"],
       videos: ["pearl-tower-1"],
     },
-    layout: "mosaic",
     coordinates: { lat: 29.3686, lng: 47.9722, precision: "district" },
     twin: "pearl-tower-2",
     units: [],
@@ -300,7 +296,6 @@ export const properties: Property[] = [
       gallery: ["pearl-towers/exterior-twin-facade", "pearl-towers/ig-twin-podium", "pearl-towers/ig-twin-aerial", "pearl-towers/ig-pearls-sea", "pearl-towers/exterior-aerial"],
       videos: ["pearl-tower-2"],
     },
-    layout: "diptych",
     coordinates: { lat: 29.3686, lng: 47.9752, precision: "district" },
     twin: "pearl-tower-1",
     units: [],
@@ -369,7 +364,6 @@ export const properties: Property[] = [
       gallery: ["silk-tower/exterior-street-b", "silk-tower/collage-crown-signage"],
       videos: [], // no footage retrieved yet
     },
-    layout: "slits",
     coordinates: { lat: 29.3815, lng: 47.9885, precision: "district" },
     units: [],
     seo: {
@@ -433,7 +427,6 @@ export const properties: Property[] = [
       gallery: ["salwa-tower/ig-aerial-stadium", "salwa-tower/ig-lobby", "salwa-tower/ig-liberation", "salwa-tower/ig-lift-lobby", "salwa-tower/ig-aerial-signage", "salwa-tower/exterior-dusk", "salwa-tower/ig-retail-unit", "salwa-tower/ig-podium"],
       videos: ["salwa-tower"],
     },
-    layout: "slits",
     coordinates: { lat: 29.366, lng: 47.969, precision: "district" },
     units: [],
     seo: {

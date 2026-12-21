@@ -1,184 +1,139 @@
 {
-  "loops": {
-    "salwa-tower": {
-      "hd": true,
-      "base": "/media/video/salwa-tower",
-      "duration": 5.5,
-      "sources": [
-        "https://www.instagram.com/reel/DQreUZmjKNi/"
-      ]
-    },
-    "shaikha-tower": {
-      "hd": true,
-      "base": "/media/video/shaikha-tower",
-      "duration": 7.6,
-      "sources": [
-        "https://www.instagram.com/reel/DJFNbcAMwtB/"
-      ]
-    },
-    "downtown-tower": {
-      "hd": true,
-      "base": "/media/video/downtown-tower",
-      "duration": 7.27,
-      "sources": [
-        "https://www.instagram.com/reel/DIwRw_OsGfz/"
-      ]
-    },
-    "pearl-tower-1": {
-      "hd": true,
-      "base": "/media/video/pearl-tower-1",
-      "duration": 5.63,
-      "sources": [
-        "https://www.instagram.com/reel/DIHOxgBsBV0/",
-        "https://www.instagram.com/reel/DIWeD_9sicK/"
-      ]
-    },
-    "pearl-tower-2": {
-      "hd": true,
-      "base": "/media/video/pearl-tower-2",
-      "duration": 6.53,
-      "sources": [
-        "https://www.instagram.com/reel/DHTt4wMsi2A/",
-        "https://www.instagram.com/reel/DIHOxgBsBV0/"
-      ]
-    },
-    "al-jawhara-tower": {
-      "hd": true,
-      "base": "/media/video/al-jawhara-tower",
-      "duration": 5.37,
-      "sources": [
-        "https://www.instagram.com/reel/DHq-LQjM6j2/",
-        "https://www.instagram.com/reel/DIWeD_9sicK/"
-      ]
-    },
-    "al-jawhara-aerial": {
-      "hd": true,
-      "base": "/media/video/al-jawhara-aerial",
-      "duration": 3.8,
-      "sources": [
-        "https://www.instagram.com/reel/DHq-LQjM6j2/"
-      ]
-    }
+ "loops": {
+  "salwa-tower": {
+   "hd": true,
+   "base": "/media/video/salwa-tower",
+   "duration": 5.5,
+   "sources": [
+    "https://www.instagram.com/reel/DQreUZmjKNi/"
+   ]
   },
-  "film": {
-    "hd": true,
-    "base": "/media/video/film",
-    "duration": 23.83,
-    "chapters": [
-      {
-        "slug": "shaikha-tower",
-        "start": 0.0,
-        "end": 2.4
-      },
-      {
-        "slug": "salwa-tower",
-        "start": 2.4,
-        "end": 4.8
-      },
-      {
-        "slug": "al-jawhara-tower",
-        "start": 4.8,
-        "end": 6.77
-      },
-      {
-        "slug": "pearl-tower-1",
-        "start": 6.77,
-        "end": 8.33
-      },
-      {
-        "slug": "downtown-tower",
-        "start": 8.33,
-        "end": 10.2
-      },
-      {
-        "slug": "salwa-tower",
-        "start": 10.2,
-        "end": 12.9
-      },
-      {
-        "slug": "pearl-tower-1",
-        "start": 12.9,
-        "end": 14.57
-      },
-      {
-        "slug": "pearl-tower-1",
-        "start": 14.57,
-        "end": 16.33
-      },
-      {
-        "slug": "downtown-tower",
-        "start": 16.33,
-        "end": 18.5
-      },
-      {
-        "slug": "pearl-tower-2",
-        "start": 18.5,
-        "end": 21.1
-      },
-      {
-        "slug": "shaikha-tower",
-        "start": 21.1,
-        "end": 22.77
-      },
-      {
-        "slug": "salwa-tower",
-        "start": 22.77,
-        "end": 23.83
-      }
-    ],
-    "sources": [
-      "https://www.instagram.com/reel/DHTt4wMsi2A/",
-      "https://www.instagram.com/reel/DHq-LQjM6j2/",
-      "https://www.instagram.com/reel/DIHOxgBsBV0/",
-      "https://www.instagram.com/reel/DIWeD_9sicK/",
-      "https://www.instagram.com/reel/DIwRw_OsGfz/",
-      "https://www.instagram.com/reel/DJFNbcAMwtB/",
-      "https://www.instagram.com/reel/DQreUZmjKNi/"
-    ]
+  "shaikha-tower": {
+   "hd": true,
+   "base": "/media/video/shaikha-tower",
+   "duration": 7.6,
+   "sources": [
+    "https://www.instagram.com/reel/DJFNbcAMwtB/"
+   ]
   },
-  "intro": {
-    "hd": true,
-    "base": "/media/video/intro",
-    "duration": 10.17,
-    "chapters": [
-      {
-        "slug": "shaikha-tower",
-        "start": 0.0,
-        "end": 1.97
-      },
-      {
-        "slug": "al-jawhara-tower",
-        "start": 1.97,
-        "end": 3.57
-      },
-      {
-        "slug": "pearl-tower-2",
-        "start": 3.57,
-        "end": 5.37
-      },
-      {
-        "slug": "downtown-tower",
-        "start": 5.37,
-        "end": 6.87
-      },
-      {
-        "slug": "salwa-tower",
-        "start": 6.87,
-        "end": 7.77
-      },
-      {
-        "slug": "salwa-tower",
-        "start": 7.77,
-        "end": 10.13
-      }
-    ],
-    "sources": [
-      "https://www.instagram.com/reel/DHTt4wMsi2A/",
-      "https://www.instagram.com/reel/DHq-LQjM6j2/",
-      "https://www.instagram.com/reel/DIwRw_OsGfz/",
-      "https://www.instagram.com/reel/DJFNbcAMwtB/",
-      "https://www.instagram.com/reel/DQreUZmjKNi/"
-    ]
+  "downtown-tower": {
+   "hd": true,
+   "base": "/media/video/downtown-tower",
+   "duration": 7.27,
+   "sources": [
+    "https://www.instagram.com/reel/DIwRw_OsGfz/"
+   ]
   },
-  "hero": null
+  "pearl-tower-1": {
+   "hd": true,
+   "base": "/media/video/pearl-tower-1",
+   "duration": 5.63,
+   "sources": [
+    "https://www.instagram.com/reel/DIHOxgBsBV0/",
+    "https://www.instagram.com/reel/DIWeD_9sicK/"
+   ]
+  },
+  "pearl-tower-2": {
+   "hd": true,
+   "base": "/media/video/pearl-tower-2",
+   "duration": 6.53,
+   "sources": [
+    "https://www.instagram.com/reel/DHTt4wMsi2A/",
+    "https://www.instagram.com/reel/DIHOxgBsBV0/"
+   ]
+  },
+  "al-jawhara-tower": {
+   "hd": true,
+   "base": "/media/video/al-jawhara-tower",
+   "duration": 5.37,
+   "sources": [
+    "https://www.instagram.com/reel/DHq-LQjM6j2/",
+    "https://www.instagram.com/reel/DIWeD_9sicK/"
+   ]
+  },
+  "al-jawhara-aerial": {
+   "hd": true,
+   "base": "/media/video/al-jawhara-aerial",
+   "duration": 3.8,
+   "sources": [
+    "https://www.instagram.com/reel/DHq-LQjM6j2/"
+   ]
+  }
+ },
+ "film": {
+  "hd": true,
+  "base": "/media/video/film",
+  "duration": 23.83,
+  "chapters": [
+   {
+    "slug": "shaikha-tower",
+    "start": 0.0,
+    "end": 2.4
+   },
+   {
+    "slug": "salwa-tower",
+    "start": 2.4,
+    "end": 4.8
+   },
+   {
+    "slug": "al-jawhara-tower",
+    "start": 4.8,
+    "end": 6.77
+   },
+   {
+    "slug": "pearl-tower-1",
+    "start": 6.77,
+    "end": 8.33
+   },
+   {
+    "slug": "downtown-tower",
+    "start": 8.33,
+    "end": 10.2
+   },
+   {
+    "slug": "salwa-tower",
+    "start": 10.2,
+    "end": 12.9
+   },
+   {
+    "slug": "pearl-tower-1",
+    "start": 12.9,
+    "end": 14.57
+   },
+   {
+    "slug": "pearl-tower-1",
+    "start": 14.57,
+    "end": 16.33
+   },
+   {
+    "slug": "downtown-tower",
+    "start": 16.33,
+    "end": 18.5
+   },
+   {
+    "slug": "pearl-tower-2",
+    "start": 18.5,
+    "end": 21.1
+   },
+   {
+    "slug": "shaikha-tower",
+    "start": 21.1,
+    "end": 22.77
+   },
+   {
+    "slug": "salwa-tower",
+    "start": 22.77,
+    "end": 23.83
+   }
+  ],
+  "sources": [
+   "https://www.instagram.com/reel/DHTt4wMsi2A/",
+   "https://www.instagram.com/reel/DHq-LQjM6j2/",
+   "https://www.instagram.com/reel/DIHOxgBsBV0/",
+   "https://www.instagram.com/reel/DIWeD_9sicK/",
+   "https://www.instagram.com/reel/DIwRw_OsGfz/",
+   "https://www.instagram.com/reel/DJFNbcAMwtB/",
+   "https://www.instagram.com/reel/DQreUZmjKNi/"
+  ]
+ }
 }

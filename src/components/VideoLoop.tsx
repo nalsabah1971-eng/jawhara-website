@@ -1,4 +1,3 @@
-import { pub } from "../lib/media";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../lib/i18n";
 import { lazyVideo, loopFor, videoAllowed } from "../lib/video";
@@ -22,7 +21,7 @@ export default function VideoLoop({ name, className = "" }: { name: string; clas
   if (!clip || !allowed) return null;
   return (
     <div className={`vloop ${playing ? "is-playing" : ""} ${className}`}>
-      <video ref={ref} muted loop playsInline preload="none" poster={`${pub(clip.base)}-poster.webp`} aria-hidden="true" tabIndex={-1} disablePictureInPicture />
+      <video ref={ref} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} disablePictureInPicture />
       <button className="vloop-toggle" onClick={() => ctl.current?.toggle()} aria-label={playing ? t.film.pause : t.film.play}>
         <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span>
       </button>

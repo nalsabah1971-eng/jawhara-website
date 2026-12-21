@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { copy, type Copy } from "../data/copy";
 import type { L10n, Lang } from "../data/types";
@@ -9,8 +9,8 @@ interface I18n {
   t: Copy;
   /** Localise an internal path: "/leasing" → "/ar/leasing" when Arabic. */
   href: (path: string) => string;
-  /** The current page in the other language. */
-  switchHref: string;
+  /** The current page in the other language (router path; the visitor stays where they were on the page). */
+  switchTo: string;
   pick: <T>(v: L10n<T>) => T;
 }
 
@@ -30,15 +30,16 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       dir: lang === "ar" ? "rtl" : "ltr",
       t: copy[lang],
       href: (p) => withLang(lang, p),
-      switchHref: import.meta.env.BASE_URL.replace(/\/$/, "") + withLang(other, stripLang(pathname)) + search + hash,
+      switchTo: withLang(other, stripLang(pathname)) + search + hash,
       pick: (v) => v[lang],
     };
   }, [lang, pathname, search, hash]);
 
-  useEffect(() => {
+  // Before children lay out: their first measurement must already see the right direction.
+  if (typeof document !== "undefined" && document.documentElement.lang !== lang) {
     document.documentElement.lang = lang;
     document.documentElement.dir = value.dir;
-  }, [lang, value.dir]);
+  }
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

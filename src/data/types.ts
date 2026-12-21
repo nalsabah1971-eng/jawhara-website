@@ -44,8 +44,6 @@ export interface Property {
   features: Feature[];
   /** Media ids (see src/data/media.manifest.json). `hero` is also used for shared-element transitions. */
   media: { hero: string; gallery: string[]; videos: string[] };
-  /** How the property page composes its gallery — driven by the photographs that exist. */
-  layout: "slits" | "diptych" | "triptych" | "mosaic";
   coordinates: Coordinates;
   /** Slug of a related property (Pearl Tower 1 ⇄ Pearl Tower 2). */
   twin?: string;

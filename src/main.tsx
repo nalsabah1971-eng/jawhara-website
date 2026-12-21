@@ -1,13 +1,11 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import "@fontsource-variable/fraunces/opsz.css";
-import "@fontsource-variable/inter-tight";
-import "@fontsource-variable/reem-kufi";
-import "@fontsource/ibm-plex-sans-arabic/400.css";
-import "@fontsource/ibm-plex-sans-arabic/500.css";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/alexandria";
 import "./styles/base.css";
 import "./styles/layout.css";
+import "./styles/stage.css";
 import "./styles/home.css";
 import "./styles/pages.css";
 import App from "./App";

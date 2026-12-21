@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T09:56:54.118Z",
+  "generatedAt": "2026-12-21T20:32:16.857Z",
   "origin": "Company profile (15722298-Jawhara-Al-Shuwaikh-International-Real-Estate_1.pptx)",
   "unavailable": [
     {
@@ -48,7 +48,7 @@
         1800
       ],
       "base": "/media/al-jawhara-tower/exterior-aerial-sea",
-      "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACQBACdASoQACIAPt1apE2opSOiNUgBEBuJYgCxHyGD8fN3Vn/hSTrLMJkMyYAA/t7nbMwnyg8soXAPa37oooyPaHp5o7ddHgRrxsi+zj5fDcXQfOxOP0Rgo9ftJKTfVy/k4pgVq68z0GDmwRU7tn9gJPoAbWDBv7BIfzUGwAA=",
+      "placeholder": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASoQACIAPt1Yo02opSMiNUgBEBuJYgCo9Cza0g0U1Lkd1mtGygAA/t7NJqwEiM79BxpwjwI1thIchwTtYnIMGuVi3XG8f7P4YsVII02VVJi6vnweedQKr6Hd40aMbKmcywd/f1vb45Pu4En1LGFoG2um9DnAAAAA",
       "color": "rgb(8,40,72)"
     },
     "al-jawhara-tower/poster-profile-cover": {
@@ -90,7 +90,7 @@
         1800
       ],
       "base": "/media/al-jawhara-tower/poster-profile-cover",
-      "placeholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdL1AB7uzRyuhw8tUqZYAA/uQpqTu7N686ZkWpocoHAhXfr70sj7bUlwnJnryKPWyZz7mwOk98jhpRez717gnu3kdg7T76pCxssuvSM7l8ORRmBv+XWb+xnadp7IbQHYcnFT0p1tO4LKVQAA==",
+      "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JaACdAB4KfcgKaK5MF2cAAP7agB258XxLD+r/Oa4DCUAglfKMZ9zFLB9Hv737ZM5Ex1NFBP9FLgSV5lfQ6S6cN8PcJrKUfVJU712t76xS6vWvRB6CXA1A+jt5OEtu+ZR2dLvTqgOVwAAA",
       "color": "rgb(8,40,88)"
     },
     "shaikha-tower/exterior-twin-signage": {
@@ -107,6 +107,12 @@
         "en": "Shaikha Tower: paired dark-glass and white volumes carrying the tower's name",
         "ar": "برج شيخة: كتلتان من الزجاج الداكن والأبيض تحملان اسم البرج"
       },
+      "crop": [
+        0,
+        0,
+        0,
+        0.075
+      ],
       "type": "image",
       "stage": "ai-enhanced",
       "source": "media/originals/shaikha-tower/exterior-twin-signage.jpeg",
@@ -116,7 +122,7 @@
       ],
       "masterResolution": [
         2004,
-        4320
+        3996
       ],
       "process": [
         "real-esrgan general-x4v3 (dni 0.5) 4x",
@@ -124,7 +130,7 @@
         "global grade",
         "unsharp"
       ],
-      "ratio": 0.4639,
+      "ratio": 0.5015,
       "widths": [
         480,
         800,
@@ -132,7 +138,7 @@
         1800
       ],
       "base": "/media/shaikha-tower/exterior-twin-signage",
-      "placeholder": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBQCdASoQACIAPuVipk2pJaOiNVgIASAciWwAnTMy5cmAmQAFEz+oDKEcYQldxlnWAAD52ll1LIXuElOHR3UU1vN/Fysf6RKJRATBFi3V9mIOr5/pccSKSax/q+DIdT/ykhdOF67ijsEmh7R4uquoykktvAq0rCuV2UtvsloF7gs3yEn+XCFRiin5ngc7tRSvBe7WDnTyzhGYM+jJQ31/wX5vEDq4rWU87VRaMlyaQAAA",
+      "placeholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADwAwCdASoQACAAPu1kqk4ppaQiMAgBMB2JbACdAGj5fsU/+rgvZaDwAPpfkjz4pUD7ZzOk09uPK98cREXmiC+dtPpo282MvsufRPa/aogcomc7O4Wx/+OBx+ZtWxuNxf+H1iOXGtxnn/wzrCfuRDH7lL4KR9b+dzgBg5C2nioB58O9wHVyw/2yfjcPfPiYoJ0aEl4pAVHJ51rAh4YTO9AA",
       "color": "rgb(248,248,248)"
     },
     "shaikha-tower/exterior-aerial-coast": {
@@ -174,7 +180,7 @@
         1800
       ],
       "base": "/media/shaikha-tower/exterior-aerial-coast",
-      "placeholder": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACQBACdASoQACEAPu1mqE8ppaOiKqwBMB2JagCdLwG4AFLxLxqsTBR1h0V/ZYAA9x7DqVNdFhQG/WSNT5ZA6o2xlAQDW4YFNTP9B9utQxrAfo9/4tD286MCF6iTf/LdBa1//+scI3v2pBxUbMciRobtY8ylluMWnsIwI9KbBihMu2u1oE+dEbi0TA+x6gLZpO9cOWZClP30yGzxOfh4+9NAAAA=",
+      "placeholder": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACQBACdASoQACEAPu1mqU6ppaOiKqwBMB2JaACdMoAG1wd8uh4xGjDxhAr37IAA/cuC12qc4TlF1w4vcB86nOiVGNzxuD/R/lXeEfKfP8W+INN19+C+c4VlV8k8VYYXwq/qWHqcE1FkN3hrsVz000u2aD/0zwXy66fams6EWc4VSROK47RF8pY9XAzGB7/UAMm4M3cb4iYAAA==",
       "color": "rgb(56,168,248)"
     },
     "shaikha-tower/collage-crown-signage": {
@@ -216,7 +222,7 @@
         1800
       ],
       "base": "/media/shaikha-tower/collage-crown-signage",
-      "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBACdASoQABwAPu1kqU2ppaQiMAgBMB2JZgCdMoADK9/nMCIjcqNzq4QA/u1rYgTRj/AJDUvhorTvR0nQkMmMtfn9iXiJtwga3lzSmDCXCUPrWiVyz17KQNh5mHW6kNKhVIatTMLtOmVzIg8RBcJTnQF2egLGO5aqY4hfnMiz/yrQkBUk7ovuUGAMvzuAAAA=",
+      "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoQABwAPu1kqU4ppaOiMAgBMB2JYgCdMoADK9/nMCCnfqHqswAA/u1rYgTRj/AJDUvhMSU6Quen9GNQV60kiPnFH49wA7UFeLNk7v9qtZvr28bJ0ddSzhGDd/F7R2enQKEjCJKLCndBnM42o14L77yXbrv1aby66Xe5KGRyAAA=",
       "color": "rgb(8,24,56)"
     },
     "downtown-tower/exterior-street": {
@@ -233,6 +239,12 @@
         "en": "Downtown Tower: blue curtain wall seen from the street in Sharq",
         "ar": "برج داون تاون: واجهة زجاجية زرقاء من مستوى الشارع في شرق"
       },
+      "crop": [
+        0.012,
+        0.006,
+        0.012,
+        0.012
+      ],
       "type": "image",
       "stage": "ai-enhanced",
       "source": "media/originals/downtown-tower/exterior-street.jpeg",
@@ -241,8 +253,8 @@
         2160
       ],
       "masterResolution": [
-        1932,
-        4320
+        1886,
+        4242
       ],
       "process": [
         "real-esrgan general-x4v3 (dni 0.5) 4x",
@@ -250,7 +262,7 @@
         "global grade",
         "unsharp"
       ],
-      "ratio": 0.4472,
+      "ratio": 0.4446,
       "widths": [
         480,
         800,
@@ -258,7 +270,7 @@
         1800
       ],
       "base": "/media/downtown-tower/exterior-street",
-      "placeholder": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAADQBACdASoQACQAPt1cpU2opSOiNUgBEBuJaACsAmwAhjOoGSCD10IT664U3fZZAAD4DBw2Mwxxrmg46LEjLeIRvDkOaNwF46l0o3tjgXCP3KLG84ufpc4PbD5PLuzuuNxN55tznZRhFCn3Jk693Ul9NHOLTL71xOFfVL0QZZotWg0iMf0stcgA8gfD3KFkYwMXCpsLWcCmQwE4nPXLWMSlfSHXXpMJ73mJ17PbP/yhy+x7n6BhCVSol5Vo4/hNP+XSn2fXv9rTZtq1uaqTeuF2xKZQAA==",
+      "placeholder": "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAABQBQCdASoQACQAPt1apE2opSOiNUgBEBuJZACsMy/DTXW4ylPOCbhWN0ef58PUvNallAAA+EKlFdRtftFPzuXT7ybBuwpasBAw+jMqdK2ZjGuB4Yx6eYCqNSrpRoXBqa51YpAN+cXZcbio70A7BDGJjj0N1BaCnu1ncFb9B/FF3NeVRvGw2CR5uZMui6lQy5OFN882UdSZ/QtSJpm4xHQGInCF+19bR9ZzrnHEgHehwqBNnNJYdm2xaQvP4963XSbAVZ6hnOhhZZG+ajZQuMgA",
       "color": "rgb(104,168,232)"
     },
     "downtown-tower/exterior-terrace-signage": {
@@ -300,7 +312,7 @@
         1800
       ],
       "base": "/media/downtown-tower/exterior-terrace-signage",
-      "placeholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAACwBQCdASoQACIAPulgp02pJaOiNVgIASAdCWoAnTKDLJp/x3jBbU+BDTUS0gnBf0lEsbol3gAA/q6NS0erCF3LcQApVktm8hqQriRX/JqABYG1xMP40yVcjnUetJOFgYi9ehWpOJrymWFm5gczxNpMHZWaDjPGToXSgUeWbkfS7lU05iRAgqRWvqJVh0IS/EqeFbth4zrkFjSPQ3C20AAA",
+      "placeholder": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBQCdASoQACIAPt1cpE2opSOiNUgBEBuJZACdMtPgpn/3QADLyBo3c32hoUab5ADlZbjAcIAA/sMs0llYq6Hrt+mnYxktgyLyYrx3PB7dfo4/E6BgXhI7GOQJ5MPuGdOk99DcF0QCSdaV5YRFxdA624YKRnvSXa8lDYW27uCw92RxVJZSMgZ4xobcxcPpeGp3oaKdFFga7oN+IEAAAA==",
       "color": "rgb(200,200,200)"
     },
     "downtown-tower/collage-terrace-signage": {
@@ -342,7 +354,7 @@
         1800
       ],
       "base": "/media/downtown-tower/collage-terrace-signage",
-      "placeholder": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADwAwCdASoQABwAPu1iqU2ppaOiMAgBMB2JaACdACEs3oV9P6+KzhQAAP7DS8K8tc69vqUC1P30IuY9zt7OiLrZN9YsSL9+HjaLpWnZr3xfubrjhkvuie6OSl9wk9DU7Ss5bLRSIl36C5wWyljl996cBFHysDKxxkKQf56mHPVwuHfTUljmpiZMxhLrDSg+jFTUAAAA",
+      "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwAwCdASoQABwAPu1iqU2ppaOiMAgBMB2JYgCdACEQjLf7luW/6KMAAP7TIXYW1g4GCu7J6J6BL46Z+Ao0H6iXsAW17DEL0Lw14+Dnh6O2PWZdgl90T1P5/IlGRalQzKQ/OMUoAIjWofGZa4iN0V+yRDQCRWqU2uTbATm32lO6Ix7zmO1BeQEGsHxcxwHCgAA=",
       "color": "rgb(200,200,200)"
     },
     "pearl-towers/exterior-street": {
@@ -384,7 +396,7 @@
         1800
       ],
       "base": "/media/pearl-towers/exterior-street",
-      "placeholder": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBACdASoQABsAPu1krU2ppaSiMAgBMB2JYgCdAGcMeC9z6iKVYgzJlUAA8C4z6di57yg3uCVXLg1Q0/ooplEmdpNeqzVhxHdzIH+2Z4/jLlNZx22dTsLihDBOePwl1zHI52joVNM9u7Xg/i7C5pdX5MfCPAE5DBhUmFSm4gI3iDB8rxRQXFQwx8tPx0SI95rNrtW+Z9d6CyTSzbPBGvUAAAA=",
+      "placeholder": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADwAwCdASoQABsAPu1mqk2ppaQiMAgBMB2JQBYdjOAoEqMOm8TkLqFaAPAuM+nYs/105rrn5tZHpPGrksaFV+JBXE1SsqJon8tDBcvUqbdRDOtSG1w7sSw8bQq+eR+EqhMFm2t7/WVx/Orhx2c2lNU5ilV6CclEZzMW/vMY3JOfjwBjBBySvxzvJfwxVTanzZ6njLo9Cp+//k6HcAAAAA==",
       "color": "rgb(248,248,200)"
     },
     "pearl-towers/exterior-aerial": {
@@ -401,6 +413,12 @@
         "en": "Pearl Towers from the air",
         "ar": "أبراج اللؤلؤة من الجو"
       },
+      "crop": [
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ],
       "type": "image",
       "stage": "ai-enhanced",
       "source": "media/originals/pearl-towers/exterior-aerial.jpeg",
@@ -409,8 +427,8 @@
         750
       ],
       "masterResolution": [
-        3576,
-        3000
+        3504,
+        2940
       ],
       "process": [
         "real-esrgan general-x4v3 (dni 0.5) 4x",
@@ -418,7 +436,7 @@
         "global grade",
         "unsharp"
       ],
-      "ratio": 1.192,
+      "ratio": 1.1918,
       "widths": [
         480,
         800,
@@ -426,7 +444,7 @@
         1800
       ],
       "base": "/media/pearl-towers/exterior-aerial",
-      "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQAgCdASoQAA0AA4BaJQBOkCYiPL9l8PsAAP7CmyANLDbI/iKmoze3RKrubLS/L+AOfJy29/9grwWuNO1ffRjVJJ17/2iuqZiQBKlksAtkXx5SKjAPvBi+KqouLWMb6kVIAAAA",
+      "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoQAA0AA4BaJYwCdIBgFwJ53a2YwAD+rdttgw+TZniMEpjYW007UXyTj/JLFAKF3btgN682B5khp+KaJAxXMcAonPlUXjLIF4tbPsb8n5N+ckqavPvHEAAA",
       "color": "rgb(232,216,184)"
     },
     "pearl-towers/exterior-twin-facade": {
@@ -443,6 +461,12 @@
         "en": "The twin glass volumes of the Pearl Towers",
         "ar": "الكتلتان الزجاجيتان التوأم لأبراج اللؤلؤة"
       },
+      "crop": [
+        0.015,
+        0,
+        0.015,
+        0.05
+      ],
       "type": "image",
       "stage": "ai-enhanced",
       "source": "media/originals/pearl-towers/exterior-twin-facade.jpeg",
@@ -451,8 +475,8 @@
         648
       ],
       "masterResolution": [
-        3576,
-        2592
+        3469,
+        2462
       ],
       "process": [
         "real-esrgan general-x4v3 (dni 0.5) 4x",
@@ -460,7 +484,7 @@
         "global grade",
         "unsharp"
       ],
-      "ratio": 1.3796,
+      "ratio": 1.409,
       "widths": [
         480,
         800,
@@ -468,7 +492,7 @@
         1800
       ],
       "base": "/media/pearl-towers/exterior-twin-facade",
-      "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAwAA4BaJYgCdAD7y1MuqoAA/uFA6S88wlYvSOPy8ddHkUdptFx2MYVMBCiLXZS4uPxqmDdTdUgHMJy+p39ZjteAL68p30P9L8tAQImAAA==",
+      "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAsAA4BaJQBOkCYiiNhoMuEAAP7e79HB9KPc0aJ9jySC/TXVvFpGmrCmo35BcW1IEnccEfJoCBp3mXzI622i5qogDelPWQbAAA==",
       "color": "rgb(184,200,216)"
     },
     "pearl-towers/interior-reception": {
@@ -510,7 +534,7 @@
         1800
       ],
       "base": "/media/pearl-towers/interior-reception",
-      "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAwAgCdASoQAAwAA4BaJaACdAEUgJc8FpWswAD+8bPlD+qRHgx2oykyQlICbiK4pnlw5+7i8AYUdUSSZEYtplAdiiiJv3GRJEhP4iEmS458KFsS0BncCyJQAWUQJvwAAAA=",
+      "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAwAA4BaJZACdACzKvznTghQAP7xs+UP6bM/aKtnmzXrsqbg10wzaul7lM47ZY3z7T3hM8PfvyhjHkvHnXOfG9H1l/P0lu6mlyuxt9b8Aeivwy1C4AAA",
       "color": "rgb(8,8,8)"
     },
     "pearl-towers/collage-aerial-signage": {
@@ -552,7 +576,7 @@
         1800
       ],
       "base": "/media/pearl-towers/collage-aerial-signage",
-      "placeholder": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYwC7MoS8l0ABgaadi/IfY3F544OAAP6KBwXtZPa991ZicjgvnbJ83FGh6K5aSs5vVUNF5np7mxpRFTtS/0Br95qu3zaUj8+UTi/ZYRLTBINelxd70ds4qYg913TBhd5L3f20lUytsU7qp4T0+mnY6/kagfYn1t7n080z0W50JQxPwXAAAA==",
+      "placeholder": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBACdASoQABgAPu1iqU2ppaQiMAgBMB2JZQC7ACHfLEJfTvSwxld67wAA/ooHBe1k9r33VmJyOC+dsnzHeud+01YSCnPBVttk2ey97/qwiq42fc+zJT59XgZq/NW2zGpvAbEAYvt5l550dfwm7m5uiysZY2eN+/t2udWHtLI1Iy0/uHacYTbYESdPRVvnOh5BveGvKtV3W1y0gz7l21bbgAA=",
       "color": "rgb(24,24,24)"
     },
     "silk-tower/exterior-street-a": {
@@ -594,7 +618,7 @@
         1800
       ],
       "base": "/media/silk-tower/exterior-street-a",
-      "placeholder": "data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAADQBQCdASoQACUAPu1orFCppaQiqqgBMB2JYgCsOUFS3fAhwBfHnJc10GcEMvFe5/YnfkYIRuzAAP7Ybb62CwpHfxldMfX94cR6p2a4SfTOhxUomNJGrGFUgXMm38asYQ79FA8flEelaOW0OzfH42advliEQsrmNmdWTbO6KZY8BW1J8llrhCsT9FPVIsQB3gSzB0Ha7x1n+kpJB8SeDjcjIT+XkhTxDkWH5Em001avD+1j6yekDmiuHdTCOmwXh3eIcGBE2CBLfX3j8NvS2L9XZZnAjFkaQ7qtS8Ehwu+lDUzgRJRempJF83gAAA==",
+      "placeholder": "data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAAAQBQCdASoQACUAPu1orFCppaQiqqgBMB2JQBOnKAN8AvTgOItlvJNBIAC+ME7fRrZUAP7Ybb61mgdg+/DoYQ8S7671QX6oAesaEuHPHEbJKKBsUSGYcRMZsAWM7vE4rAp+FBWsi9ux9xhy25tdQYTiIV76V4YllCJU0fztKBunPsHAPcE1k9UrBqx54qvykuWkK8BmZqyG2mbHfIFyaOMnMnKEVsepT5z/LRPKGhXkXHzxIerSJjHEaYECW+wAsHNGfTvZWwF3a0LpklSqjwyVQms2dF9QMfJFCBQA",
       "color": "rgb(8,24,56)"
     },
     "silk-tower/exterior-street-b": {
@@ -636,7 +660,7 @@
         1800
       ],
       "base": "/media/silk-tower/exterior-street-b",
-      "placeholder": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAADwBQCdASoQACUAPulep02pJSOiNVgIASAdCWgArDlBUpD/xNge8yDd5aYTET8OP8UKjdUDiL4nAAD+1279ner7HHMZzqHFmtdtsAJai8IXQ/TBIIM0UTgJSrQmYs5cVZP5gDXM7i+vksXGNsqsImH83t41Mr5dBkGSmMim3hucVK+EoWVo2Qg3cCPpHSXzFYPiX8uf9qXqff7MUWx1pvHIMuU7QECmuJ+5OqI0SGfO1uOvj7egfkd39IT5gmr+f17ayhKWqo76CmibeXrXDSTRKW4FrmvwAAA=",
+      "placeholder": "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAAAQBQCdASoQACUAPu1cqE2ppKOiNVgIATAdiWIAnTMv5cExyg1i5XEa0CNy0FLWt5WAAP7Xbv2d6jvRRQIOnXY4jqX9ZJSIq+x7h/h4s+MXcxRHt9m/dMdta+C0TDQwySsiy2HY64gIl4CUt8ZAmdgsXSFFJA8zhB4s+vS6ZekpXBStYCFxtegnfT/ckEIbbO7aHQ/Y7RgLCxChDQVvl8ZTR+C3+JWj4M/R2H09o//9Tfkd+OAtg7fiYgmlQ6fq0ccLe6aTrUqqGDxOqQAPoAAA",
       "color": "rgb(8,24,56)"
     },
     "silk-tower/collage-crown-signage": {
@@ -678,7 +702,7 @@
         1800
       ],
       "base": "/media/silk-tower/collage-crown-signage",
-      "placeholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JYgCdACHetCpoLVQyo52gAP7xydwZfFFIUWmjAFoTAngcwX3WashrjETF9cp6PydPDrdtptFpBalotiB1ewrrbRNZ84t3YDW/x5/6VuI8h9TH/1aCj3iErGfhFYLhfFocJuOEfSCNkcEAR2AAAA==",
+      "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoQABgAPu1kqk4ppaQiMAgBMB2JQAALfQvcnWGTHsnl8mAA/vHJ3Bl8UUhRaaMAWhMCeBzBfdZqyGuMRMX1yno/J08Ot22m6Gn72D9Kxmr4ED9K5YzMYqSXSUKJ28eMxZHArtS/9jF+zSQYvHG8D/7YC4siQb9tAAA=",
       "color": "rgb(248,248,248)"
     },
     "salwa-tower/exterior-street-palms": {
@@ -719,7 +743,7 @@
         1200
       ],
       "base": "/media/salwa-tower/exterior-street-palms",
-      "placeholder": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABwBQCdASoQADcAPu1urlIppiQiqAgBMB2JaAC2zJSVo5jpA+tTp4z8evCEiakb7Cg1NNcAAP7YrS6SFvPxHuMZrnwxJNu+s3NSIhfXXwLw/A/87fiDrL/BaWf0K9ZdL/mJta6OR3SSCpVjPSKBMzkKFwJ0v44rNLVyCThFFqPT30f/4Bn8jNg/Ywol0e/NFDuHwv6G59FyeGoVLgAyAiGvS0FBwTNpC9rd+0zHqk+FoRmulSbR1wstBXr9heXgh/HPQaII9d8frAHFgAA=",
+      "placeholder": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAABwBQCdASoQADcAPu1ur1IppiQiqAgBMB2JZAC7L1yEqHDcy1dNu4jwWoVr51HfEJlOzdwAAP7LAMKvDTDqoT/RyV2Wg/ZRc/jxuDvvAlbbKy3+j+LGnXNo5fm02iWdn0kLrxOkHxMqzsfMdfcH3jiS5k3RncICf2e2KcKzPaUZkoAiUJ7+VP+AhMEth1HycLNz45Pvs5z2qO/DQcZ7SwrVDTp6qQDv/zwwAzTFEUdCqUHNoi7kNc14y9k/oi3igXJos0J9vAAAAA==",
       "color": "rgb(40,104,168)"
     },
     "salwa-tower/exterior-aerial": {
@@ -736,6 +760,12 @@
         "en": "Salwa Tower from the air",
         "ar": "برج سلوى من الجو"
       },
+      "crop": [
+        0.03,
+        0.01,
+        0.03,
+        0.012
+      ],
       "type": "image",
       "stage": "ai-enhanced",
       "source": "media/originals/salwa-tower/exterior-aerial.jpeg",
@@ -744,8 +774,8 @@
         2160
       ],
       "masterResolution": [
-        1260,
-        4320
+        1184,
+        4225
       ],
       "process": [
         "real-esrgan general-x4v3 (dni 0.5) 4x",
@@ -753,14 +783,13 @@
         "global grade",
         "unsharp"
       ],
-      "ratio": 0.2917,
+      "ratio": 0.2802,
       "widths": [
         480,
-        800,
-        1200
+        800
       ],
       "base": "/media/salwa-tower/exterior-aerial",
-      "placeholder": "data:image/webp;base64,UklGRjABAABXRUJQVlA4ICQBAAAwBgCdASoQADcAPu1irFAppSQisBgIATAdiUAXZfgZUD4yQAdczMwj9KKN6br9XqdS9V8HD2qzFyboAP70zreJ48yeiIyAZ62NTuQV4FVJbppn8Dw8/hOPyOzM9DAKXXBjLzpFBbxNPWr4HRE1bxw08Amjpl7PutSAd+3wjMc5/pS8tyXIxLcFFJ5C6xqybVqjvvbCCHNuS6vDA/wp86a9/iL+GErXs90tuv/M0AuplrFxSeVqubxfhOjuCMt8VgzEbWmHo/D8ygJ/w5Q80dfsOG8Zz3ynofTiXlt+dlDhF+pBfZlQEQdcgVH8fZpwNER7ZcoHPKy1kZzJxoEyfCs5Vb1WX4Jr2Li+VvDVqpS6j177bSfJnLRZIRMBGJYxsBG60zgA",
+      "placeholder": "data:image/webp;base64,UklGRiwBAABXRUJQVlA4ICABAAAwBgCdASoQADkAPu1krU+ppSQiMBgIATAdiWURQAPcrM6YD4BdKq071pcEswzWiU9lQhreHBz+FyIAAP72Bfu8e8fWqyj24jCT4BNnQjtqAhmaGl8TMSqPwFAyVpWldl0lKznHcOeT0S2v58a/aAPByjTYiXw8FF73MQDez5fiNyX5/f9OTBjwkoJ+ZcqCb7GxV62Y2PG09eDaUpktqJQc3eOPY+/FzOUQJxt7cqFPIlz9rffAdWTgkiCvtEf9aGqiP5r4VUMwgJGg11oF5Y4q94vkdtcPh+C/520BkhGjNGGa+zs9g5jq0TpWdmj2WyklzMRuxiQrPo+itzjBAGWoGDd3oUTPmdZp3HsCGB9mp/6cXfm9sOc7Zv/LFObSgAA=",
       "color": "rgb(248,232,232)"
     },
     "salwa-tower/exterior-dusk": {
@@ -801,7 +830,7 @@
         1200
       ],
       "base": "/media/salwa-tower/exterior-dusk",
-      "placeholder": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAADwBACdASoQADAAPt1YpE2opSOiNUgBEBuJYgCxHy/Lb5ts2Y/VkZ2vz4LEqki3qVAA/vT5s2CRqtm+5+k+2U+K0navN/INjcNzbDX/NHGO8yw6dtkspkW5QxDNYjm7LFGTIbLK5gHHok0h3TxPVo3PJske1QZit4/YBD6wp+4O2MJTOqSP2n3yxmuBmBbxJj8NsZnR7z3G25zYoT7hykZ6Mg6zQfx+ZHUwBoQqgWgQ7iiE0hPUT40mT9p5ZLuAAAA=",
+      "placeholder": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADQBACdASoQADAAPt1YpE2opSOiNUgBEBuJQBYj5flt822bMfqw2BZPTXW8lZ09gAD+9PmzYJGq2b7n6T7ZT4rSdq838g2Nw3NsNf80cY7zLDp22SymRbGtIjm7LP9Zwj3V7wlqj7BV7T45LEK1VGmnqnBwSuHNitikwWPwQvd3JPB7tejP4maeTOLw81w1ZQYRFhC5XQKHcIYInvpQsTnRtlR5VFlPUh9D2/aBVQWjnDhqWgA=",
       "color": "rgb(248,248,248)"
     },
     "salwa-tower/collage-aerial-signage": {
@@ -843,7 +872,7 @@
         1800
       ],
       "base": "/media/salwa-tower/collage-aerial-signage",
-      "placeholder": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JQBOgMZUR0FgqCYm63wy3AAD4L4CnzW1dTdLdFYQn9DrpdNmtzD+mhxHhXHnkbHnuJvsGrJC2ij+aaUQAowJ8RiPE8v96jVzM1GCeQQybKgPeEzG+V+bFOhWV3LyVi/Zmggaw+UPh2Yfe8L+p6YD5lrrTBBJqttPYaDPKeTubJCtlL4zssCkKbrrWHRLggAA=",
+      "placeholder": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAwBACdASoQABwAPu1iqU2ppaOiMAgBMB2JYwC06YzQjoLBUExO1i4ltAAA+C+IqwnsmnjezFf1FuU0Rfn6j8So3/IZMBD3H4QNgPmNQU+tEmjFIzto5B+haRUn2ScY9eZmowmNy2EUMbcJHj/aHt/z3UKIaR0gtk1tdJ0TRz0l840AFtFmoWEgnDFyM3zA9kGq8p5Y5eCFS/hwJfDxA1MnN4OFEuCAAAA=",
       "color": "rgb(248,232,232)"
     },
     "kuwait-city/qibla-curved-tower": {
@@ -861,6 +890,12 @@
         "ar": "برج زجاجي أزرق منحنٍ بجوار برج التحرير، القبلة"
       },
       "published": false,
+      "crop": [
+        0.02,
+        0.01,
+        0.02,
+        0.012
+      ],
       "type": "image",
       "stage": "ai-enhanced",
       "source": "media/originals/kuwait-city/qibla-curved-tower.jpeg",
@@ -869,8 +904,8 @@
         2160
       ],
       "masterResolution": [
-        2028,
-        4320
+        1947,
+        4225
       ],
       "process": [
         "real-esrgan general-x4v3 (dni 0.5) 4x",
@@ -878,7 +913,7 @@
         "global grade",
         "unsharp"
       ],
-      "ratio": 0.4694,
+      "ratio": 0.4608,
       "widths": [
         480,
         800,
@@ -886,7 +921,7 @@
         1800
       ],
       "base": "/media/kuwait-city/qibla-curved-tower",
-      "placeholder": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBACdASoQACIAPt1apE2opSOiNUgBEBuJQBadA1I/bvY5XXuBDMZbAyJAAP1zwkq5A8ZXSR7yNF0nxN0Ng08FEzgnznNWGBWkTWq7o6y8gOb1o9zuTt1zudb/eVqCWldbZROQQ6hv924tidLGEojmvYhANx0mJmF2MErIIALNCtEFXW8Vr17cx5Gr1DA3vqQdKs8vUMAAAA==",
+      "placeholder": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBACdASoQACMAPt1apU2opSOiNUgBEBuJQBOmUACMI5zzsgG4QEaICNu1WAD9EhvlBVk9oHWmRktdo7lXoYeWl2giR4QUyMEyWLnR+GMjA5/vWSuYuA4B46K9nkB/XUknaTu8QT69wv/IXVOlwGau+q0sSgIO/s2Upp2rrkGOubwNOyitaRZ7rhdILJE+TatqHOEuyHgAAA==",
       "color": "rgb(88,120,168)"
     },
     "kuwait-city/qibla-dome-tower": {
@@ -929,7 +964,7 @@
         1800
       ],
       "base": "/media/kuwait-city/qibla-dome-tower",
-      "placeholder": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABwBACdASoQABwAPu1iqk2ppaQiMAgBMB2JbACdMoRwABtYq8herNNFfd4pEAD52mD+HdkUbk6AjNfsipmjfYDlE6qyXmc2moV85ftStCmGXI/dEMFJlAl/jxHHOJXaF/GSWyuiz1QXV+f3goMXWsg9E7nFDUSOhI4Zrt9zy4J1SF0RKlVESpC7YEsWTaqw3h+N8zGXVQDA1Zv75mMYS09zjitCMhJ3g1G1q1i9nYoAAA==",
+      "placeholder": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBACdASoQABwAPu1iqk2ppaQiMAgBMB2JbACdMoRwJoACZe0zx2FQclZHJEAA6HMFJtTPoeXp/eK24DatHm5EM1ChQ204OQoUPl+Jzbq8dcfD1cKyaLly1MEhLHfntAPxCSKGVszet3b6dRxthiDmvXCcr5mHtAORZq256i0aqHUASXp6GASIYgJovPmpWGqywi+OiDagz1julr7J6yyjgVIAAA==",
       "color": "rgb(40,136,232)"
     },
     "salwa-tower/ig-aerial-stadium": {
@@ -973,7 +1008,7 @@
         1800
       ],
       "base": "/media/salwa-tower/ig-aerial-stadium",
-      "placeholder": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JYgCdMoAlvxOdheB+aC8ZSKcOuJAA/rwxEXhpMkQPAgPqhD54C+1nMf3qf3wO6eXysSgt+Dh/+oKVZImHI5Q3FuCqnwF1xAO57+uKiLn2F84e2vt4FYxa2MoU7jmVm5ouwBjUrNA6oDvH7NjcrQC9TTAa4lLkx/yhG49ybaQH607PEkQk81ESNrIQclzeDS6MGOjwQ85VVqaw5b0eyEAA",
+      "placeholder": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAACQBACdASoQABwAPu1iqU2ppaQiMAgBMB2JQBOnKAFSvLbKTurdxIw/3MMpX5AA/rwxjmopMxEGpXVRhm3BzCO39K+NYL0jqtckToxZFHzVNeUS1bqbL8AieaVLAJV0PBVYAyWXm8CeioUDgD8S8cPsHPmC8MVhH7fOyT9mNGQkdlW/hTb5lwHoGnbHzukehAVFIB2g0A+Y0auCIKUBK7Fcaq+c0KeE9Ey5ubChgAA=",
       "color": "rgb(24,40,40)"
     },
     "salwa-tower/ig-liberation": {
@@ -1017,7 +1052,7 @@
         1800
       ],
       "base": "/media/salwa-tower/ig-liberation",
-      "placeholder": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAQBACdASoQABwAPu1kqk2ppaQiMAgBMB2JQBhT+ABW4nVx//LuREzMAAD+7V+8SuiloQ6KUSobyBIOgOg6pM5QWHD4DTJkavCAjde7UQ/1fMMacYgIMt3l4sqDyukVzTumoqEG9I0Gj9eIWgOh+kti5X8eHr7rT8sOu7IFGQ9NCkr97Doi22PHpO9tRZndtT+fP1E71MY2jcNNzEVa+5XtSuJIy1XAAAA=",
+      "placeholder": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAwBACdASoQABwAPu1kqU2ppaQiMAgBMB2JYwDA+8ACtxOrj/+tm9xfdMAA/u1fvEropaEOilEqG8gSDoDoOqTOUFhw+A0yZGrwgI3XvYd3OSmEGytVKVlaWY+BHTcL4WFsRP5a6BALH+vELQHQ/R4Dn++cBfrlwZNKelrC/7QAMM1qckd4rG7j2Aq2wMKNfo/u9LVhOuMimwrKJplP+QqdQPZZIXGqrgAAAA==",
       "color": "rgb(232,232,232)"
     },
     "salwa-tower/ig-lobby": {
@@ -1061,7 +1096,7 @@
         1800
       ],
       "base": "/media/salwa-tower/ig-lobby",
-      "placeholder": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADQAwCdASoQABwAPu1iqU2ppaOiMAgBMB2JQBYdgVpNz9Nlg7Nk54AA/sFUgaf5t7JeQgpFlnslJI3ASoS5RGKvryrBXxh4mksqHtsgglrzGZKZqUvUDPujEOvnRsFKFcTMU+6MdvDi/f/S7vtsWsKxOGd+hwsznyH1/eBqloxVnN6KkL67iWbIwWURhEX3P2LL3lixXLPnFDlXll1q+XqMSCZPEFH2gAA=",
+      "placeholder": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADQAwCdASoQABwAPu1iqU2ppaOiMAgBMB2JQBOgMZAI3E+w6kUF4AAA/sFUgae+T8lUkeY++GG0x7aHmwJ/f1ib5zbUgj8v/xPnVKvqvGSUyV77EgFcWFjmyU55ERhozkff92JMG7wb7N6QM7bYEeC4EKMuboz9+FG/OWbWPxHAY8JcWP/ABf4McJ4W0RD8cQbT+7wQm236zCIj0JdjGZIpGSYAAA==",
       "color": "rgb(8,8,8)"
     },
     "salwa-tower/ig-lift-lobby": {
@@ -1105,7 +1140,7 @@
         1800
       ],
       "base": "/media/salwa-tower/ig-lift-lobby",
-      "placeholder": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JQBWAMYnO8YLB8leMosWzugQAAP7QvhjX88R6RhUd9JXD6y+D+0f6Y74DwOiCvUpIBoWk1RkMBdDz9jgdbmJD/9yEZxGGstZCQ0hzBKb7D/gOHL5lDDu1gww6IdIKirgUMFXnIR19aRasnveLslVJKuMaXc6DLu6f5PbclrJNSLJ7QiJ0AA==",
+      "placeholder": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JYwCdABIjKiFnexn5sdd9gAD+0L4Y1/VD4ye24I//asal2eWAj5zTydCyido8W+sYOfyYP/LQdLoQhq2/r9pkxx5OprABTipbXuP4Jup/S9o1L7lULPw4QxEMUPeihlCR1sYQYxmT2VLW7cy9svAPnJ6gqy0W6FjMYYSDLD1V1ks/gAA=",
       "color": "rgb(152,136,104)"
     },
     "salwa-tower/ig-podium": {
@@ -1124,6 +1159,12 @@
         "en": "The podium of Salwa Tower on Abdulaziz Hamad Al-Saqr Street",
         "ar": "قاعدة برج سلوى على شارع عبدالعزيز حمد الصقر"
       },
+      "crop": [
+        0,
+        0,
+        0,
+        0.09
+      ],
       "type": "image",
       "stage": "ai-enhanced",
       "source": "media/originals/salwa-tower/ig-podium.png",
@@ -1133,7 +1174,7 @@
       ],
       "masterResolution": [
         2430,
-        4320
+        3931
       ],
       "process": [
         "real-esrgan general-x4v3 (dni 0.5) 4x",
@@ -1141,7 +1182,7 @@
         "global grade",
         "unsharp"
       ],
-      "ratio": 0.5625,
+      "ratio": 0.6182,
       "widths": [
         480,
         800,
@@ -1149,7 +1190,7 @@
         1800
       ],
       "base": "/media/salwa-tower/ig-podium",
-      "placeholder": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JQBYhhMBwAyy2m48iwUMXAAD+Z6AKhX8rlljwi9UoqkfDDsjIPfwnkdbbmNYedFxXIOspqehNxBBZiHL32MQIM9txXVzH4VDg4UjXAqlIXld7Ck6HV0CJielJGqkAZSZtn9efq8zrGbDvKl2mIQJt11AztdEwqoe+1nafGuigzGQaH8DVuD6TcKkAAA==",
+      "placeholder": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABQBACdASoQABoAPu1iqU2ppaOiMAgBMB2JQBdj+ABTJ5DrwSQPec8hTvAAAP6YlFpBkCDDJg6gkcTHegNkMmjBA4c/pKFSCg0mhwJerLN861QEDh3cTO0FW1Wwc3EfwZgIIiuLlHkXTlq9wD6hF+OaI7S0yHi3ZjPYahjzX7W6xm7WW90yCRNBJyKoVxs5mti1BFmUVJJfkE1mioAAAA==",
       "color": "rgb(40,40,40)"
     },
     "salwa-tower/ig-retail-unit": {
@@ -1193,7 +1234,7 @@
         1800
       ],
       "base": "/media/salwa-tower/ig-retail-unit",
-      "placeholder": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoQABwAPu1iqU2ppaQiMAgBMB2JZwAAW4up6f2AKGQqwbavFAAA/uzvVh/lHYuJ1nlXx4ivZmISiQUuiuYSHNERn9fsUGNezZYpLPidO+0yIArW0Bu9QMDzweOFJ7ZhRnkcBGEJbq1O0BSeSz0O44WfuEAAAA==",
+      "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoQABwAPu1kqU2ppaQiMAgBMB2JZwAAW4up6f2AKCS0pvK9gAD+7O9WH+Udi4nWeVfHiK9mYhKJBS6K5hIc0RGf1+xQV8/ftOFJjb4uw2l3Vt3VzMrxuSSsHjhSe2YUXND39QqH//mQrmiK9JwYCAAA",
       "color": "rgb(24,24,24)"
     },
     "salwa-tower/ig-aerial-signage": {
@@ -1237,7 +1278,7 @@
         1800
       ],
       "base": "/media/salwa-tower/ig-aerial-signage",
-      "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAkAA4BaJQBOj+ACuI7SxxZYAPynX0OQOu9jQZlOjWPLHTWnCEStTfQ9PobbWFd7IDpF30bGa6a1rD3I5kr0eb5aw9sKBwAAAA==",
+      "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkAA4BaJQBdgCPb6d/70IAA/KdfQ5A7MQEUmVdEZTlBlIPf9kpxLZk1yI+/+2EbnIw965PQJI8l+Y9UNJPBtImFQAAA",
       "color": "rgb(184,184,184)"
     },
     "shaikha-tower/ig-crown": {
@@ -1281,7 +1322,7 @@
         1800
       ],
       "base": "/media/shaikha-tower/ig-crown",
-      "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JbACdMoAC2/DXae3F2u2JQAD+3r8r76t+mxTYilMbmcU6fAOMxaTD9W32tYZYKkN+D4uP46/s/gTvSy+Hsdt6tSKLAFSuGYMhFQtkHM1WYUhj3IRU9ne+mY3z6ihdX01RqutbE/MzWSK/Fu+9EKItQobBzGAhYAA=",
+      "placeholder": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoQABwAPu1iqU2ppaQiMAgBMB2JZACdABuymtQO8JxhzykAAP7e4CM+uQBtCdiQsuGe740lr7OBKcoInfwpX0r2Y4PAGyzagrV4EEhiiVUkUvPlHiEaK2+RhRE/w10pTJAz418rIIbMGA2WZ0jghRnGsQFkYMgoVgTWHeQ1Vbi/Vl03AAA=",
       "color": "rgb(248,248,248)"
     },
     "shaikha-tower/ig-aerial": {
@@ -1325,7 +1366,7 @@
         1800
       ],
       "base": "/media/shaikha-tower/ig-aerial",
-      "placeholder": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACwBACdASoQABwAPu1kqk2ppaQiMAgBMB2JZACdMoR3Ac+ZBvXUjQnbzXNb+CQAAP7tRF0e7UgY2Qv0REg7zjonP9OY957lQBzAhnnTzT7SgraOoy1CLNdV2hsQO0Ia4vMAH3u/k+OfrcQ75IqKagyp6J4qfLzyVwSU+DdCGNl/IqCbLawOh4SqcuVwG7N6tcXFnHmAZwAAAA==",
+      "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAwBACdASoQABwAPu1krU2ppaSiMAgBMB2JQBOmUABp12nUUpTUth0lZ4AA/u1EVv9h3L3HfRqbAmHY/0lDnac3OwWztT4Pry+yCoM0+c4xoKqUDSsqSzz18nqetnfkXR4nZ2jB+KBRep9UI2shi0Ri6YESMVYeahd/jBRldPq+v+dSsrafGuWTs+aTeoAAAAA=",
       "color": "rgb(216,248,248)"
     },
     "shaikha-tower/ig-facade-up": {
@@ -1369,7 +1410,7 @@
         1800
       ],
       "base": "/media/shaikha-tower/ig-facade-up",
-      "placeholder": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBACdASoQABwAPu1krU2ppaSiMAgBMB2JZgCdAFm2D0GrssObINjv6ADKvI32k9jGzW4MShMl/fosXzfATng0SXA6Ik4qYO4QE0tX0w4ffrZjNVVNatuXwN6P4N863ohu+3mkx7EFbbr7IUV3eujrbYdXAIzEruaXWBXjfST1UTwC1tDQIrJgacMAAA==",
+      "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwAwCdASoQABwALrV2u12jqampiYC0SxAE6AHS2+fF1pMAAMq8hXnJ4EmzlDeyqLGNwn0JLmwxL93UR1xVobSmJPYNy7LAv3o05wK6BW2cL2DoKj6hhiTlDoPnXNAlfIjY60OwKK9Ni+d31UqHsShAKRDN5AAAAAA=",
       "color": "rgb(120,168,232)"
     },
     "shaikha-tower/ig-retail-unit": {
@@ -1413,7 +1454,7 @@
         1800
       ],
       "base": "/media/shaikha-tower/ig-retail-unit",
-      "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoQABwAPu1iqk2ppaQiMAgBMB2JZQDE2CHUZdtd8myJYLaIQAD+7D2wMFuRs8UYzhMcqRr175Nyut2S2iQLsoYaGUz7hIhTTQCzaFDc7XlMhipHSrix/UdjyzwA+raymplxGL+AAAA=",
+      "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JZQDG9CHUZdtzt7OUGkeOAAD+6+4yq5QTTZjyc9re49K2tXhtyut2TOOnhTLAfxPZlMrsz76PW5xy1erYiVCS5aU0+uX+csbSo3JAAEAucRcAAAA=",
       "color": "rgb(40,40,24)"
     },
     "downtown-tower/ig-aerial": {
@@ -1457,7 +1498,7 @@
         1800
       ],
       "base": "/media/downtown-tower/ig-aerial",
-      "placeholder": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACwBACdASoQABwAPu1iqU2ppaQiMAgBMB2JZgCdMoMYBFABjIQFbuNxMgpdhVRAAP3NLXnqVnfYuc/1aymaDwSC9oG7W4iu9oY5caWF3pDh+U3iLBibnC8llfM+xfuCOMx5vC48Sy/b7z89Cm1nQqUU+kcnUNVrEsbg8bmlzBM6CmjsTzovYAu5UdxDxcm9gabSCkEAAAA=",
+      "placeholder": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABwBACdASoQABwAPu1iqU2ppaQiMAgBMB2JYgCdMoMggDkAGTXKWFBlax4xQAD+U/ayqW1AqNH4FckzR3snU09AvHhnH7u+osH9R4h7mR3fezay9js7LqXwpJ+1eL2R4b2EoVbsKezopU4RAErR9BRPsTK4p6MEt4ChV6hJbHN8x5i9Z04DYT+pgdczWTiVharVAAAA",
       "color": "rgb(120,184,232)"
     },
     "downtown-tower/ig-entrance": {
@@ -1501,7 +1542,7 @@
         1800
       ],
       "base": "/media/downtown-tower/ig-entrance",
-      "placeholder": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAwBACdASoQABwAPu1qrU8ppiQiMAgBMB2JaACdAYxEtlZ2rOkXaE+OIwAA4nNyBuvKfo6GjFlxxFz/8s3EBDZVxvoTnWTyx70mBB4QpB4PO/i0+dLejQPVpW/X5e92aMmOIly7+Ojw/S+DC5OSEWO1AFZGzK5QP4/BfXVeRbdeb6Da18fenXOLcUTcfM5iG/7+mX2zqyyxF+OBoaAAAA==",
+      "placeholder": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADQAwCdASoQABwALrV2u12jqampiYC0SxAE6AxiK2VebnkMsjUHFIAA+XSj+aL6FYfxAGKzNQLj/GLXSwLiohWN4UJh5r6B+/rARHF5dcpQnZAGG+Y9an9ew3IH6myH/CFA/zpb0aB6voOFIMrF2t3i6u2h/ZuiIFUi5eAOE0J5pdzJSdKVuBZ/8a10DK2RHQCjvgmOOKW0WsZdX504AA==",
       "color": "rgb(200,184,168)"
     },
     "downtown-tower/ig-rooftop": {
@@ -1545,7 +1586,7 @@
         1800
       ],
       "base": "/media/downtown-tower/ig-rooftop",
-      "placeholder": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACQBACdASoQABwAPu1kqU2ppaQiMAgBMB2JaAC7L1yrohbnzReEOwk450NUa4AA/tRePf8AXoMZIb8eYzHhW9SxUYTyxW2BTjwv3IUedyA6ly7bXjuiL+EF5Jprg5X67DLuDvFBw4HzEe66n5QD7HQlWREqHVvl1FdaLCmDOIOZTb6LfDTK3LD7Q8/bokbFobyxwI4+3SE3/fYR/g3zuV0MV+Wj+Pf/HfV312OG9VgYw4AA",
+      "placeholder": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBACdASoQABwAPu1iqU2ppaQiMAgBMB2JYgC7BagBnO1yw796/DBo89s8AAD+1Gb9rYPAsxtSdVkhDarFzFsXWBJXxNiE+9M6l8IiSxCrpOmGjzYlSSEBafg+DkHcaYyITWjCSO19QYg3qO30v58chFp2vm2lTsXmuUVwwGJQ+Dg+422/KJAz7xVF33aAS+C3qrgupP/NhH73eA5yjwPyR3vU73WOGWRk0AEAAAA=",
       "color": "rgb(232,216,200)"
     },
     "pearl-towers/ig-lobby": {
@@ -1589,7 +1630,7 @@
         1800
       ],
       "base": "/media/pearl-towers/ig-lobby",
-      "placeholder": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACwBACdASoQABwAPu1iqU2ppaOiMAgBMB2JYgCdMoRwACx/hWOw/xsXquLhZFkAAP55F0B+IHcOtzmx7PVHxcQxgr8+3I5fbKiWMOLhQq2nPq0Wo+q4TR7bpnNFyuSo6EDx7OaR8hxH4cnu9069ryBrp+iQN9biQoaD28iDcNnYfv/pdhzHP8yfDVNsSG0O1BAAAA==",
+      "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JQBOmUI7gBY/wWcLjkCy/+DpzVi5QAAD+eRdAfiB3Drc5sez1R8XEM18h6Wr9d4UJLV1DaUlnYLyp5BB2xVC3Pl0J5frL3lhAzNyWwinQlNO9YbaFKP0z6obKL6l8yFxYjAmKFf/aY0hI4JBQ4Fx2kiF4tQAA",
       "color": "rgb(24,8,8)"
     },
     "pearl-towers/ig-lobby-wide": {
@@ -1633,7 +1674,7 @@
         1800
       ],
       "base": "/media/pearl-towers/ig-lobby-wide",
-      "placeholder": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JaACdMoADgnO3KjYUqKwb2Yc8xbgA/uzuC7PL28g13v2jsGJoe85RpuoF7j5+kdDtmwoXZVjNJJUiEboLak14IXOf/mC7f6ossQSQrs9f7Yos753WlqcKuRXfWK3XUReKWa9Dh53+hvwB7dGWLBvgEcxiy1j32g/CWAV5AAA=",
+      "placeholder": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQBACdASoQABwAPu1iqU2ppaOiMAgBMB2JYgCdMoADgnOzK8rLXxEkJEAAAP7s7guzy9vIU/nEbN7RBaeqsqsMr7WOArGZsBlMguRz2Aa5oRQd08GkB4sGn7jaxYMRAySM+e9yUmNOqRolL++d1panCrkV31djnR/Jr6xq5HGRzrEMUqzc8ZBc3evatv6lRlohIsQA",
       "color": "rgb(8,8,8)"
     },
     "pearl-towers/ig-office": {
@@ -1677,7 +1718,7 @@
         1800
       ],
       "base": "/media/pearl-towers/ig-office",
-      "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAgCdASoQABwAA4BaJZwDLLYxjyI9GyO7DEvZP+rycAD44B9+DRnPvyGr/jeJWe0Fy5XPhwCDeP8GCvMS6ssl0Y2hAFE2ftmFXPFH2FheQVlRgOHkjPtvh9lYXsNUNe1L7wDvvHPKWLpGKRbaoVlZ8aKm/x6B0GZSOw5pFrwUOi/GRB3ZcAAA",
+      "placeholder": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAQBACdASoQABwAPu1krU2ppaSiMAgBMB2JZwDMHYx2yTfg5rAVxIeJAAD44CotQ7IQyciioy7RrR/UpELJeAkiy1oOHfRUwiVHqxDvuFyyL1w0PMmAziLtXd0ogoGp6j4SojeeW3bxSccYfIfbILZdGmdufMGJdOVZR5tW9Id73iIER8Pmm239/AgeN4Vh0h3A1LSga5eKjNgA",
       "color": "rgb(248,248,248)"
     },
     "pearl-towers/ig-boardroom": {
@@ -1721,7 +1762,7 @@
         1800
       ],
       "base": "/media/pearl-towers/ig-boardroom",
-      "placeholder": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBACdASoQABwAPu1kq04ppaQiMAgBMB2JaQDMHGZHMGRyby8vgo/5pexgAP713IUw457Wu9Qx8WxTXmHYsYv/dzu7c8P8tuk3qDt6xedWbGyti5E8RO87tZScWZlkVufmeoHKbc+oJYC3FhCp6tS7i2MswrVaqaJJFeMVErDlpaYKf7AnrDSRipidn48U1CTG3NGvEAA=",
+      "placeholder": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAQBACdASoQABwAPu1kqU2ppaQiMAgBMB2JaQDMHGYLBLZrbGVM/61sAAD+9fB30rnLiBj4kVchESaEASTA5rlqf6YJ3t22AR+jJsNsMfaeaCtu89Kqxu0A3ERlqpuf1VBIaXsd08i0CcQKUGQJVZcek6LKQnMWczOPCF1KVgWvO4Sb7H39SJlWd2Gr+RfwLk/tU9a2qR6AAA==",
       "color": "rgb(72,72,72)"
     },
     "pearl-towers/ig-twin-podium": {
@@ -1765,7 +1806,7 @@
         1800
       ],
       "base": "/media/pearl-towers/ig-twin-podium",
-      "placeholder": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAADwBACdASoQABwAPu1iqU2ppaOiMAgBMB2JaACdMoR3AB61lWEk3SmDgBPB+mVQ0MAAzj96qcc+DGYRXO3Hx7kNgNMLyNwmEbljx7GCovxgBwiAkLgGhJ2pQjQ98j/U26/97fTg6Q4+lXau7ngKc1XXS7UqjDiNS7Y3fBuwDZuABwIloO/yCyqduhAAs/vZroZ+MRS0uvuSFDV97TATioOX/NMC1jPo+mXheysCw2wJua+PEDCHAXa1bbDhgAAA",
+      "placeholder": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAACQBACdASoQABwAPu1kqk4ppaQiMAgBMB2JYgCdMoACxIpeLJR/Dme0D8a2YhoAzj84D9p9qeAT1VmFYVvv5c8U7ZWYi4uZzlZ3tsaGWHzwBnNXmOuCJh+bp9lt5BM7RFVflXkOE5s5z6q3ui0De27jBPAvG/4DhAlm32swZuoSuVWBn3YiXfNBlWqf3wrui1orjWP0kBw7jlsXwMl+/GR4iL+4qMvI2CtmT0GkuMAAAA==",
       "color": "rgb(8,72,152)"
     },
     "pearl-towers/ig-twin-aerial": {
@@ -1809,7 +1850,7 @@
         1800
       ],
       "base": "/media/pearl-towers/ig-twin-aerial",
-      "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBACdASoQABwAPu1oqk6ppiQiMAgBMB2JZwC/OGt/4zj2zVHXw4qfRG8LEAD+/TL4cbm7qTMKzEgm8/i+HkOzyybilimn86mI8lppDlhUnVNqQ65t99NmkOi1yjaDWwXhhWiIgO+BU5uMBWNuu0N7OirkB5RKTeM6681oPUnNVZXdg8CuKQAA",
+      "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoQABwAPu1kq04ppaQiMAgBMB2JZwDLLGldc/qe4OGNav1+gRQAAP79f9AhS+1/hfnUtUjzBnxNwekU6NhJECh6IKPzckhKKayFYXpN9v1XjCbTNfUCt4W6GUePrwFI+xAulLJ0ZjFBQPjeLn7Ra8HyJJiRws7QNOZGudTXW5BehpQA",
       "color": "rgb(232,232,232)"
     },
     "pearl-towers/ig-pearls-sea": {
@@ -1853,7 +1894,7 @@
         1800
       ],
       "base": "/media/pearl-towers/ig-pearls-sea",
-      "placeholder": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBACdASoQABwAPu1krU6ppaSiMAgBMB2JaACw7CHUsZhT3wo2zTeAK4AA/tNzZha768LzFYLwmwDLrWNKm9j0VIRm9Am+cfvkG3+PnebfJ2tY65AjhmA3N0bcXn0vfglegFFAn5hD35+fbnO8VeED/yntXAUzI/MBxVT2/y5APxpcM8U052rzCBgpXp1b3E9gAA==",
+      "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoQABwAPu1krU6ppaSiMAgBMB2JZgC7ACHfUVREMukLSf4kB4AA/tNrxBHaI8cABjOkkWwEYGWkTlWuUysnK9ReTy2awRcs5qfXtDrpcTFLcGDiS9QJ3QdAhXpAn5hD36CBkq0zfapQ7ElrQLe43urd4gExg43xZkuN3IdQgi1vWD+Rce4mMwAA",
       "color": "rgb(136,216,248)"
     },
     "pearl-towers/ig-beside-al-jawhara": {
@@ -1897,7 +1938,7 @@
         1800
       ],
       "base": "/media/pearl-towers/ig-beside-al-jawhara",
-      "placeholder": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBACdASoQABwAPu1kqU2ppaQiMAgBMB2JbACdMoMYAElQ8yHH9Y6CHHqXkAAA/lGs3W32DRk1B6yE4e7nnmbIJNa2ukUVsjSUoyj6/Ai00b6+0FxMEg2N0uCRzZ04nTNk6p6sYhJLL0UVKr0Fqjqe8b9VNsm7tbir7O27B8kGTBW8vJkkit2OejdgHE6wOOXLBB6MMxrkrkdW/R3lGULIngAAAA==",
+      "placeholder": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABQBACdASoQABwAPu1mqk2ppaQiMAgBMB2JZgCdMoAC7cJwlEfGVZqXBoaAAP6M6eLzOj66v5ZcOKlOsu869MQtFGLC71zl4Meq4A0+6Jf8b16EazJwdfzPDSo7O40wQfidgRgSWVnXZXjgZDG9BtcBldTKwVTR08XKSrOH9gQ1hTDiKkQ4RqSmKbnj5M7JyvrisOwUh6IXKW/Fzkkwk0BRAAA=",
       "color": "rgb(152,152,152)"
     },
     "pearl-towers/ig-pearls-coast": {
@@ -1941,7 +1982,7 @@
         1800
       ],
       "base": "/media/pearl-towers/ig-pearls-coast",
-      "placeholder": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAwBACdASoQABwAPu1iqk4ppaQiMAgBMB2JZACdAB6QRXIoiDzMyeUdXIAAzj4u23swyA9/tG+Sa6pSMDjtmBFQZ42IkKXNUR5gDu7gqxD1pIoyp48lVfUCVV0pIMMl9OpXgAmfC95eEON7GTzJ240FKmWQ/bjfIHxsymGtyPGHU3U4jcRYvdxfZS3Y8a2s6kHqCWDHGmkro7Ku7hej56PFsg1bdVyVLDozk8a1jqloYN2lnC0AAA==",
+      "placeholder": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACQBACdASoQABwAPu1oqk6ppiQiMAgBMB2JQBOgZYAxIi43WVSH3AH18uXeRQAAzj7Y4K6TR1dAGmgTFxfqyp0hwB9zUIiEV0/iDMSzhMZOYXxLau89LGa/KZPGS8InSrjrdJVjtqJAAqBNFshouhwa+xQwW0UjuS2Elzr7ZQYNuxTGOdpbdI2UzDdBEuexH9VVNwTQrvWmhmee+f5067wPzI3RtzZ2r5OZzilwIiR0AAAA",
       "color": "rgb(8,8,24)"
     },
     "pearl-towers/ig-office-interior": {
@@ -1960,6 +2001,12 @@
         "en": "Office space in Pearl Tower 1 with floor-to-ceiling glazing",
         "ar": "مساحة مكتبية في برج اللؤلؤة ١ بزجاج من الأرض إلى السقف"
       },
+      "crop": [
+        0.075,
+        0.045,
+        0.085,
+        0.045
+      ],
       "type": "image",
       "stage": "ai-enhanced",
       "source": "media/originals/pearl-towers/ig-office-interior.png",
@@ -1968,8 +2015,8 @@
         1350
       ],
       "masterResolution": [
-        3456,
-        4320
+        2903,
+        3931
       ],
       "process": [
         "real-esrgan general-x4v3 (dni 0.5) 4x",
@@ -1977,7 +2024,7 @@
         "global grade",
         "unsharp"
       ],
-      "ratio": 0.8,
+      "ratio": 0.7385,
       "widths": [
         480,
         800,
@@ -1985,7 +2032,7 @@
         1800
       ],
       "base": "/media/pearl-towers/ig-office-interior",
-      "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZwAAPBQXLWO0QH1agAD+tor/QEVba5GbkZA8IEhFKHfgnBpVGoVas5RJlPKvUFcFvmD/6YxZuIfcpvnJU2NjB/CI5Cw9ouD1/scge13uM5zqybpsAAAA",
+      "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoQABYAPu1iqU2ppaQiMAgBMB2JZwAAUSP5kOGw3orY5aeAAP5oKAJ6+BFRBD4EYax8ofZwsFJHAozBRiTVLjEMRFtwjMz3iVJHGM9PBqpGc6KsYo2tTQHvWnmrHCc/FBRPurq/1FsLDGAEB8eBAAAA",
       "color": "rgb(120,120,104)"
     },
     "al-jawhara-tower/ig-lattice-sea": {
@@ -2029,7 +2076,7 @@
         1800
       ],
       "base": "/media/al-jawhara-tower/ig-lattice-sea",
-      "placeholder": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABwBACdASoQABwAPu1krU2ppaSiMAgBMB2JaACdMoR3ACWYp2N/DYX6vSNoAAD+3udszCSy8yNtcQTWAgGJvjPd+Uf0Ea0bWX15PRQ3nV8weeWCOPJJe6Z6EOzSFdnIxqSfUoY6fWdb8XGuHPi6a+ZohLtrYZIuP3s6eLRoKgAAAA==",
+      "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoQABwAPu1qrU8ppiQiMAgBMB2JZgCdMoADTridcw0JI0mAAP7ezysE6roP58J96AEc0xlzZwDr6JVdLXljS6Y9Y1foaEgju/4RwyKz7dsrTcHf3LW0pxfPRyHJZBpgWhEd6SSFRwJJSHC45iAAAA==",
       "color": "rgb(8,40,72)"
     },
     "al-jawhara-tower/ig-retail-unit": {
@@ -2073,7 +2120,7 @@
         1800
       ],
       "base": "/media/al-jawhara-tower/ig-retail-unit",
-      "placeholder": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADQBACdASoQABwAPu1orU6ppiSiMAgBMB2JaACdAYxO7NLdKI3f9VAp4eRSYn7FoAD+4wQ27PKLOW0JjoXsrQdsovcqmhfjz0PGdBbMZCgSNbqin+vm/oX26vFJC2xyYdCcWmBmcqGxWJeq/svymF5nK3iZz0Sn3QhS1X0OU1qagt47mR8Y0/wuDuO8/EQ1o9lw7ZiN7uJpIWpAAAA=",
+      "placeholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADQBACdASoQABwAPu1iqk2ppaQiMAgBMB2JZACdAYww7OklSB//KZGrm9OpLhsYQAD+47tPyv+pHaMwjo7/o+kcLGKLoBDgUYwdSAtLOP3R709UYWBGiegFGpjDIvUm0Z5NlI/HYNPyrzWpOmXXBDrclhs3GUj0hznofiQe+PXKOippXyhyiCXG++Zl7dZDyjc+RggTWY40Jd+IHmExlkAA",
       "color": "rgb(40,40,40)"
     },
     "kuwait-city/ig-liberation-skyline": {
@@ -2117,7 +2164,7 @@
         1800
       ],
       "base": "/media/kuwait-city/ig-liberation-skyline",
-      "placeholder": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACwBACdASoQABwAPu1iqk2ppaQiMAgBMB2JagCdMoR8edCXGHwK81fRAsUupvgAAP7c8K1GlRcM1v/XRA29Hz6tGsdZN1sSPhlS70TI50ORj5Q8aKK9/hTP/5m3Xvg19IvfuKZ/+QY8E5n0ncf7RJtZkql/T6Ya4A+g5G0Xb8kOB+tpKy4TtBaTi+lydIoJSnUV3xzu0UrLwrCYHCeyvwqtgAA=",
+      "placeholder": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADQBACdASoQABwAPu1iqU2ppaQiMAgBMB2JaACdMoKAAHo6xjHb1v6ECJlR3KozAAD+wDmSWA032ej30y1ixUMzx76L1qqTf3RMkXmxCaC6el0CG/j/+Ic/SrRR9BXi/xb4gqKH7eg0IgKz/HKd6gm0DV05Ebxccv5qs0dWiPUPEEDefBBbu3JQAQ+fbZt0yID3PSB6ASXsO4AA",
       "color": "rgb(40,120,200)"
     }
   }

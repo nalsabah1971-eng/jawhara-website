@@ -24,7 +24,7 @@ export default function EnquiryForm({ towers: towersProp, onTowersChange, kind: 
   const setTowers = onTowersChange ?? setOwn;
   const [space, setSpace] = useState<string>(spaceProp);
   const [v, setV] = useState({ name: "", company: "", phone: "", email: "", area: "", budget: "", timing: "", date: "", message: "" });
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed" | "email" | "wa">("idle");
   const [copied, setCopied] = useState(false);
   const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV((s) => ({ ...s, [k]: e.target.value }));
 
@@ -48,7 +48,7 @@ export default function EnquiryForm({ towers: towersProp, onTowersChange, kind: 
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!site.enquiryEndpoint) { window.location.href = mailto; return; }
+    if (!site.enquiryEndpoint) { window.location.href = mailto; setStatus("email"); return; }
     setStatus("sending");
     try {
       const res = await fetch(site.enquiryEndpoint, {
@@ -67,7 +67,7 @@ export default function EnquiryForm({ towers: towersProp, onTowersChange, kind: 
   return (
     <form className="form" onSubmit={submit} noValidate={false}>
       <fieldset className="form-seg">
-        <legend className="label bare">{f.kind}</legend>
+        <legend>{f.kind}</legend>
         {(["enquiry", "viewing"] as const).map((k) => (
           <label key={k} className={`chip ${kind === k ? "is-on" : ""}`}>
             <input type="radio" name={id("kind")} checked={kind === k} onChange={() => setKind(k)} />{k === "enquiry" ? f.kindEnquiry : f.kindViewing}
@@ -77,7 +77,7 @@ export default function EnquiryForm({ towers: towersProp, onTowersChange, kind: 
 
       {!lockTower && (
         <fieldset className="form-seg">
-          <legend className="label bare">{f.towers}</legend>
+          <legend>{f.towers}</legend>
           {properties.map((p) => (
             <label key={p.slug} className={`chip ${towers.includes(p.slug) ? "is-on" : ""}`}>
               <input type="checkbox" checked={towers.includes(p.slug)} onChange={() => toggleTower(p.slug)} />{pick(p.name)}
@@ -136,22 +136,23 @@ export default function EnquiryForm({ towers: towersProp, onTowersChange, kind: 
       </div>
 
       <details className="form-preview">
-        <summary className="label bare">{f.preview}</summary>
+        <summary>{f.preview}</summary>
         <pre dir="auto">{message}</pre>
       </details>
 
       {!site.enquiryEndpoint && <p className="form-note muted">{f.handoff}</p>}
+      {(status === "email" || status === "wa") && <p className="form-status is-ok" role="status">{status === "wa" ? f.handedWa : f.handedEmail}</p>}
       {status === "failed" && <p className="form-status is-bad" role="alert">{f.failed}</p>}
 
       <div className="form-actions">
         {site.enquiryEndpoint ? (
-          <button className="btn cobalt" type="submit" disabled={status === "sending"}>{status === "sending" ? f.sending : f.submit}<Arrow /></button>
+          <button className="btn" type="submit" disabled={status === "sending"}>{status === "sending" ? f.sending : f.submit}<Arrow /></button>
         ) : (
-          <button className="btn cobalt" type="submit">{f.sendEmail}<Arrow /></button>
+          <button className="btn" type="submit">{f.sendEmail}<Arrow /></button>
         )}
         {site.enquiryEndpoint && <a className="btn ghost" href={mailto} onClick={(e) => { if (!valid(e.currentTarget.closest("form"))) e.preventDefault(); }}>{f.sendEmail}<Arrow /></a>}
         {site.whatsapp.enabled && (
-          <a className="btn ghost" href={wa} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (!valid(e.currentTarget.closest("form"))) e.preventDefault(); }}>{f.sendWhatsApp}<Arrow /></a>
+          <a className="btn ghost" href={wa} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (!valid(e.currentTarget.closest("form"))) e.preventDefault(); else setStatus("wa"); }}>{f.sendWhatsApp}<Arrow /></a>
         )}
         <button type="button" className="btn ghost" onClick={async () => { try { await navigator.clipboard.writeText(message); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard unavailable */ } }}>
           <span aria-live="polite">{copied ? f.copied : f.copy}</span>

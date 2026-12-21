@@ -4,11 +4,9 @@ import manifest from "../data/video.manifest.json";
 export interface Chapter { slug: string; start: number; end: number }
 export interface Clip { hd?: boolean; base: string; duration: number; sources: string[]; chapters?: Chapter[] }
 
-const m = manifest as unknown as { loops: Record<string, Clip>; film: Clip | null; intro?: Clip | null };
+const m = manifest as unknown as { loops: Record<string, Clip>; film: Clip | null };
 export const loopFor = (name: string): Clip | null => m.loops[name] ?? null;
 export const film = (): Clip | null => m.film;
-export const intro = (): Clip | null => m.intro ?? null;
-export const heroFilm = (): Clip | null => (m as { hero?: Clip | null }).hero ?? null;
 
 /** Background video is an enhancement: never on reduced motion or data-saver connections. */
 export function videoAllowed() {
@@ -22,7 +20,7 @@ export const isSmall = () => window.matchMedia("(max-width: 899.98px)").matches;
 /** Attach sources only once the element is near the viewport; play while visible, pause when not. */
 /**
  * Sources for a clip, best first. AI-enhanced clips (hd) have 1080x1920 files for wide screens; full-screen
- * phone video (hero, intro) gets the 720 file, smaller phone tiles the 540 one.
+ * phone video gets the 720 file, smaller phone tiles the 540 one.
  */
 export function videoSources(clip: Clip, fullScreen = false): Array<[string, string]> {
   const b = pub(clip.base);

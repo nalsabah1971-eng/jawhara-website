@@ -11,10 +11,12 @@ interface Props {
   className?: string;
   alt?: string;
   style?: CSSProperties;
+  /** object-position override for a crop chosen by hand. */
+  focus?: string;
 }
 
 /** Responsive AVIF/WebP picture with blurred placeholder, driven entirely by the media manifest. */
-export default function Picture({ id, sizes, eager, fill, className = "", alt, style }: Props) {
+export default function Picture({ id, sizes, eager, fill, className = "", alt, style, focus }: Props) {
   const a = asset(id);
   const { lang } = useI18n();
   const img = useRef<HTMLImageElement>(null);
@@ -57,7 +59,7 @@ export default function Picture({ id, sizes, eager, fill, className = "", alt, s
           loading={eager ? "eager" : "lazy"}
           decoding="async"
           fetchPriority={eager ? "high" : undefined}
-          style={{ objectPosition: focusOf(a) }}
+          style={{ objectPosition: focus ?? focusOf(a) }}
           onLoad={() => setLoaded(true)}
           draggable={false}
         />
