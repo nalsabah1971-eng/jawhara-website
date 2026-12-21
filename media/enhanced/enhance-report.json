@@ -1,0 +1,884 @@
+[
+  {
+    "id": "al-jawhara-tower/exterior-aerial-sea",
+    "source": "media/originals/al-jawhara-tower/exterior-aerial-sea.jpeg",
+    "sourceSize": [
+      1014,
+      2160
+    ],
+    "enhancedSize": [
+      2028,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.50",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "al-jawhara-tower/ig-lattice-sea",
+    "source": "media/originals/al-jawhara-tower/ig-lattice-sea.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "al-jawhara-tower/ig-retail-unit",
+    "source": "media/originals/al-jawhara-tower/ig-retail-unit.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "al-jawhara-tower/poster-profile-cover",
+    "source": "media/originals/al-jawhara-tower/poster-profile-cover.png",
+    "sourceSize": [
+      1151,
+      1745
+    ],
+    "enhancedSize": [
+      2849,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.62",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "downtown-tower/exterior-street",
+    "source": "media/originals/downtown-tower/exterior-street.jpeg",
+    "sourceSize": [
+      966,
+      2160
+    ],
+    "enhancedSize": [
+      1932,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.50",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "downtown-tower/exterior-terrace-signage",
+    "source": "media/originals/downtown-tower/exterior-terrace-signage.jpeg",
+    "sourceSize": [
+      1008,
+      2160
+    ],
+    "enhancedSize": [
+      2016,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.50",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "downtown-tower/ig-aerial",
+    "source": "media/originals/downtown-tower/ig-aerial.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "downtown-tower/ig-entrance",
+    "source": "media/originals/downtown-tower/ig-entrance.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "downtown-tower/ig-rooftop",
+    "source": "media/originals/downtown-tower/ig-rooftop.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "downtown-tower/collage-terrace-signage",
+    "source": "media/originals/general/portfolio-collage.jpeg",
+    "sourceSize": [
+      584,
+      1030
+    ],
+    "enhancedSize": [
+      2336,
+      4120
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x1.00",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "silk-tower/collage-crown-signage",
+    "source": "media/originals/general/portfolio-collage.jpeg",
+    "sourceSize": [
+      687,
+      1030
+    ],
+    "enhancedSize": [
+      2748,
+      4120
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x1.00",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "shaikha-tower/collage-crown-signage",
+    "source": "media/originals/general/portfolio-collage.jpeg",
+    "sourceSize": [
+      589,
+      1030
+    ],
+    "enhancedSize": [
+      2356,
+      4120
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x1.00",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "salwa-tower/collage-aerial-signage",
+    "source": "media/originals/general/portfolio-collage.jpeg",
+    "sourceSize": [
+      584,
+      1033
+    ],
+    "enhancedSize": [
+      2336,
+      4132
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x1.00",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/collage-aerial-signage",
+    "source": "media/originals/general/portfolio-collage.jpeg",
+    "sourceSize": [
+      687,
+      1033
+    ],
+    "enhancedSize": [
+      2748,
+      4132
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x1.00",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "kuwait-city/qibla-dome-tower",
+    "source": "media/originals/general/portfolio-collage.jpeg",
+    "sourceSize": [
+      589,
+      1033
+    ],
+    "enhancedSize": [
+      2356,
+      4132
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x1.00",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "kuwait-city/ig-liberation-skyline",
+    "source": "media/originals/kuwait-city/ig-liberation-skyline.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "kuwait-city/qibla-curved-tower",
+    "source": "media/originals/kuwait-city/qibla-curved-tower.jpeg",
+    "sourceSize": [
+      1014,
+      2160
+    ],
+    "enhancedSize": [
+      2028,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.50",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/exterior-aerial",
+    "source": "media/originals/pearl-towers/exterior-aerial.jpeg",
+    "sourceSize": [
+      894,
+      750
+    ],
+    "enhancedSize": [
+      3576,
+      3000
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x1.00",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/exterior-street",
+    "source": "media/originals/pearl-towers/exterior-street.jpeg",
+    "sourceSize": [
+      1281,
+      2181
+    ],
+    "enhancedSize": [
+      2537,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.50",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/exterior-twin-facade",
+    "source": "media/originals/pearl-towers/exterior-twin-facade.jpeg",
+    "sourceSize": [
+      894,
+      648
+    ],
+    "enhancedSize": [
+      3576,
+      2592
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x1.00",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/ig-beside-al-jawhara",
+    "source": "media/originals/pearl-towers/ig-beside-al-jawhara.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/ig-boardroom",
+    "source": "media/originals/pearl-towers/ig-boardroom.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/ig-lobby-wide",
+    "source": "media/originals/pearl-towers/ig-lobby-wide.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/ig-lobby",
+    "source": "media/originals/pearl-towers/ig-lobby.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/ig-office-interior",
+    "source": "media/originals/pearl-towers/ig-office-interior.png",
+    "sourceSize": [
+      1080,
+      1350
+    ],
+    "enhancedSize": [
+      3456,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.80",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/ig-office",
+    "source": "media/originals/pearl-towers/ig-office.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/ig-pearls-coast",
+    "source": "media/originals/pearl-towers/ig-pearls-coast.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/ig-pearls-sea",
+    "source": "media/originals/pearl-towers/ig-pearls-sea.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/ig-twin-aerial",
+    "source": "media/originals/pearl-towers/ig-twin-aerial.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/ig-twin-podium",
+    "source": "media/originals/pearl-towers/ig-twin-podium.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/interior-reception",
+    "source": "media/originals/pearl-towers/interior-reception.png",
+    "sourceSize": [
+      879,
+      636
+    ],
+    "enhancedSize": [
+      3516,
+      2544
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x1.00",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "salwa-tower/exterior-aerial",
+    "source": "media/originals/salwa-tower/exterior-aerial.jpeg",
+    "sourceSize": [
+      630,
+      2160
+    ],
+    "enhancedSize": [
+      1260,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.50",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "salwa-tower/exterior-dusk",
+    "source": "media/originals/salwa-tower/exterior-dusk.jpeg",
+    "sourceSize": [
+      720,
+      2160
+    ],
+    "enhancedSize": [
+      1440,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.50",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "salwa-tower/exterior-street-palms",
+    "source": "media/originals/salwa-tower/exterior-street-palms.jpeg",
+    "sourceSize": [
+      630,
+      2160
+    ],
+    "enhancedSize": [
+      1260,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.50",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "salwa-tower/ig-aerial-signage",
+    "source": "media/originals/salwa-tower/ig-aerial-signage.png",
+    "sourceSize": [
+      934,
+      524
+    ],
+    "enhancedSize": [
+      3736,
+      2096
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x1.00",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "salwa-tower/ig-aerial-stadium",
+    "source": "media/originals/salwa-tower/ig-aerial-stadium.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "salwa-tower/ig-liberation",
+    "source": "media/originals/salwa-tower/ig-liberation.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "salwa-tower/ig-lift-lobby",
+    "source": "media/originals/salwa-tower/ig-lift-lobby.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "salwa-tower/ig-lobby",
+    "source": "media/originals/salwa-tower/ig-lobby.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "salwa-tower/ig-podium",
+    "source": "media/originals/salwa-tower/ig-podium.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "salwa-tower/ig-retail-unit",
+    "source": "media/originals/salwa-tower/ig-retail-unit.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "shaikha-tower/exterior-aerial-coast",
+    "source": "media/originals/shaikha-tower/exterior-aerial-coast.jpeg",
+    "sourceSize": [
+      1059,
+      2160
+    ],
+    "enhancedSize": [
+      2118,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.50",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "shaikha-tower/exterior-twin-signage",
+    "source": "media/originals/shaikha-tower/exterior-twin-signage.jpeg",
+    "sourceSize": [
+      1002,
+      2160
+    ],
+    "enhancedSize": [
+      2004,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.50",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "shaikha-tower/ig-aerial",
+    "source": "media/originals/shaikha-tower/ig-aerial.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "shaikha-tower/ig-crown",
+    "source": "media/originals/shaikha-tower/ig-crown.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "shaikha-tower/ig-facade-up",
+    "source": "media/originals/shaikha-tower/ig-facade-up.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "shaikha-tower/ig-retail-unit",
+    "source": "media/originals/shaikha-tower/ig-retail-unit.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "silk-tower/exterior-street-a",
+    "source": "media/originals/silk-tower/exterior-street-a.jpeg",
+    "sourceSize": [
+      936,
+      2160
+    ],
+    "enhancedSize": [
+      1872,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.50",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "silk-tower/exterior-street-b",
+    "source": "media/originals/silk-tower/exterior-street-b.jpeg",
+    "sourceSize": [
+      936,
+      2160
+    ],
+    "enhancedSize": [
+      1872,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.50",
+      "global grade",
+      "unsharp"
+    ]
+  }
+]

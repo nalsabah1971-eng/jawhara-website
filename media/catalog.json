@@ -1,0 +1,804 @@
+{
+  "_readme": "Hand-authored facts about every asset. tools/build-media.mjs merges this with measured data into src/data/media.manifest.json. To replace an asset with a better original, drop a file with the same id at media/overrides/<id>.(jpg|png|tif) and run `npm run media`.",
+  "origin": "Company profile (15722298-Jawhara-Al-Shuwaikh-International-Real-Estate_1.pptx)",
+  "assets": {
+    "al-jawhara-tower/exterior-aerial-sea": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "slide": 4,
+      "identifiedBy": "Lattice-framed tower; matches the profile cover artwork lettered برج الجوهرة and the Al Jawhara Instagram reel",
+      "placement": "hero, portfolio strip, property hero",
+      "focus": [
+        0.62,
+        0.32
+      ],
+      "alt": {
+        "en": "Al Jawhara Tower: dark glass behind a white structural lattice, Kuwait Bay beyond",
+        "ar": "برج الجوهرة: زجاج داكن خلف إطار إنشائي أبيض، وخلفه جون الكويت"
+      }
+    },
+    "al-jawhara-tower/poster-profile-cover": {
+      "property": "al-jawhara-tower",
+      "kind": "artwork",
+      "slide": 1,
+      "identifiedBy": "Arabic title on artwork: برج الجوهرة",
+      "placement": "property gallery (framed, small) — contains baked-in lettering",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "en": "Al Jawhara Tower cover artwork from the company profile",
+        "ar": "العمل الفني لغلاف الملف التعريفي: برج الجوهرة"
+      }
+    },
+    "shaikha-tower/exterior-twin-signage": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "slide": 5,
+      "identifiedBy": "Building signage: SHEIKHA",
+      "placement": "portfolio strip, property hero",
+      "focus": [
+        0.45,
+        0.35
+      ],
+      "alt": {
+        "en": "Shaikha Tower: paired dark-glass and white volumes carrying the tower's name",
+        "ar": "برج شيخة: كتلتان من الزجاج الداكن والأبيض تحملان اسم البرج"
+      }
+    },
+    "shaikha-tower/exterior-aerial-coast": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "slide": 5,
+      "identifiedBy": "Building signage: SHEIKHA",
+      "placement": "property gallery",
+      "focus": [
+        0.65,
+        0.4
+      ],
+      "alt": {
+        "en": "Shaikha Tower above Al-Qibla with the coastline beyond",
+        "ar": "برج شيخة مطلاً على القبلة والساحل"
+      }
+    },
+    "shaikha-tower/collage-crown-signage": {
+      "property": "shaikha-tower",
+      "kind": "detail",
+      "slide": 3,
+      "identifiedBy": "Building signage: شيخة",
+      "placement": "property gallery, map card",
+      "focus": [
+        0.6,
+        0.2
+      ],
+      "alt": {
+        "en": "Shaikha Tower crown with Arabic signage",
+        "ar": "قمة برج شيخة واللوحة العربية"
+      }
+    },
+    "downtown-tower/exterior-street": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "slide": 6,
+      "identifiedBy": "Profile slide 6 (Downtown Tower spotlight)",
+      "placement": "portfolio strip, property hero",
+      "focus": [
+        0.4,
+        0.3
+      ],
+      "alt": {
+        "en": "Downtown Tower: blue curtain wall seen from the street in Sharq",
+        "ar": "برج داون تاون: واجهة زجاجية زرقاء من مستوى الشارع في شرق"
+      }
+    },
+    "downtown-tower/exterior-terrace-signage": {
+      "property": "downtown-tower",
+      "kind": "detail",
+      "slide": 6,
+      "identifiedBy": "Building signage: DOWNTOWN TOWER",
+      "placement": "property gallery",
+      "focus": [
+        0.75,
+        0.4
+      ],
+      "alt": {
+        "en": "Downtown Tower signage beside a glazed dining terrace",
+        "ar": "لوحة برج داون تاون بجوار شرفة مطعم زجاجية"
+      }
+    },
+    "downtown-tower/collage-terrace-signage": {
+      "property": "downtown-tower",
+      "kind": "detail",
+      "slide": 3,
+      "identifiedBy": "Building signage: DOWNTOWN TOWER",
+      "placement": "map card",
+      "focus": [
+        0.8,
+        0.4
+      ],
+      "alt": {
+        "en": "Downtown Tower vertical signage",
+        "ar": "اللوحة العمودية لبرج داون تاون"
+      }
+    },
+    "pearl-towers/exterior-street": {
+      "property": "pearl-towers",
+      "kind": "exterior",
+      "slide": 7,
+      "identifiedBy": "Building signage: PEARLS",
+      "placement": "portfolio strip, property hero (Pearl Tower 1 & 2)",
+      "focus": [
+        0.45,
+        0.3
+      ],
+      "alt": {
+        "en": "Pearl Towers: stone and dark-glass tower on Ali Al-Salem Street",
+        "ar": "أبراج اللؤلؤة: برج من الحجر والزجاج الداكن في شارع علي السالم"
+      }
+    },
+    "pearl-towers/exterior-aerial": {
+      "property": "pearl-towers",
+      "kind": "exterior",
+      "slide": 7,
+      "identifiedBy": "Building signage: PEARLS",
+      "placement": "property gallery",
+      "focus": [
+        0.4,
+        0.4
+      ],
+      "alt": {
+        "en": "Pearl Towers from the air",
+        "ar": "أبراج اللؤلؤة من الجو"
+      }
+    },
+    "pearl-towers/exterior-twin-facade": {
+      "property": "pearl-towers",
+      "kind": "exterior",
+      "slide": 7,
+      "identifiedBy": "Profile slide 7 (Pearl Towers 1 and 2)",
+      "placement": "property hero (Pearl Tower 2), gallery",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "The twin glass volumes of the Pearl Towers",
+        "ar": "الكتلتان الزجاجيتان التوأم لأبراج اللؤلؤة"
+      }
+    },
+    "pearl-towers/interior-reception": {
+      "property": "pearl-towers",
+      "kind": "interior",
+      "slide": 7,
+      "identifiedBy": "Reception signage: PEARL 1",
+      "placement": "property gallery (Pearl Tower 1)",
+      "focus": [
+        0.55,
+        0.5
+      ],
+      "alt": {
+        "en": "Reception lobby of Pearl Tower 1",
+        "ar": "بهو الاستقبال في برج اللؤلؤة ١"
+      }
+    },
+    "pearl-towers/collage-aerial-signage": {
+      "property": "pearl-towers",
+      "kind": "exterior",
+      "slide": 3,
+      "identifiedBy": "Building signage: PEARLS",
+      "placement": "map card, gallery",
+      "focus": [
+        0.45,
+        0.4
+      ],
+      "alt": {
+        "en": "Pearl Towers signage above Al-Qibla",
+        "ar": "لوحة أبراج اللؤلؤة فوق القبلة"
+      }
+    },
+    "silk-tower/exterior-street-a": {
+      "property": "silk-tower",
+      "kind": "exterior",
+      "slide": 8,
+      "identifiedBy": "Building signage: SILK TOWER",
+      "placement": "portfolio strip, property hero",
+      "focus": [
+        0.4,
+        0.3
+      ],
+      "alt": {
+        "en": "Silk Tower: stepped, curved glass bands above the street",
+        "ar": "برج الحرير: أشرطة زجاجية منحنية ومتدرجة فوق الشارع"
+      }
+    },
+    "silk-tower/exterior-street-b": {
+      "property": "silk-tower",
+      "kind": "exterior",
+      "slide": 8,
+      "identifiedBy": "Building signage: SILK TOWER",
+      "placement": "property gallery",
+      "focus": [
+        0.6,
+        0.3
+      ],
+      "alt": {
+        "en": "Silk Tower facade seen from below",
+        "ar": "واجهة برج الحرير من الأسفل"
+      }
+    },
+    "silk-tower/collage-crown-signage": {
+      "property": "silk-tower",
+      "kind": "detail",
+      "slide": 3,
+      "identifiedBy": "Building signage: SILK TOWER",
+      "placement": "property gallery, map card",
+      "focus": [
+        0.5,
+        0.3
+      ],
+      "alt": {
+        "en": "Silk Tower rooftop signage over Sharq",
+        "ar": "لوحة برج الحرير على السطح مطلة على شرق"
+      }
+    },
+    "salwa-tower/exterior-street-palms": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "slide": 9,
+      "identifiedBy": "Building signage: SALWA",
+      "placement": "portfolio strip, property hero",
+      "focus": [
+        0.5,
+        0.3
+      ],
+      "alt": {
+        "en": "Salwa Tower: slender blue glass tower above palm trees",
+        "ar": "برج سلوى: برج زجاجي أزرق نحيل فوق أشجار النخيل"
+      }
+    },
+    "salwa-tower/exterior-aerial": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "slide": 9,
+      "identifiedBy": "Building signage: SALWA TOWER",
+      "placement": "property gallery",
+      "focus": [
+        0.5,
+        0.35
+      ],
+      "alt": {
+        "en": "Salwa Tower from the air",
+        "ar": "برج سلوى من الجو"
+      }
+    },
+    "salwa-tower/exterior-dusk": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "slide": 9,
+      "identifiedBy": "Building signage: SALWA TOWER",
+      "placement": "property gallery",
+      "focus": [
+        0.4,
+        0.4
+      ],
+      "alt": {
+        "en": "Salwa Tower at dusk with the Liberation Tower",
+        "ar": "برج سلوى عند الغروب مع برج التحرير"
+      }
+    },
+    "salwa-tower/collage-aerial-signage": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "slide": 3,
+      "identifiedBy": "Building signage: SALWA TOWER",
+      "placement": "map card",
+      "focus": [
+        0.35,
+        0.45
+      ],
+      "alt": {
+        "en": "Salwa Tower signage with the city beyond",
+        "ar": "لوحة برج سلوى والمدينة في الخلفية"
+      }
+    },
+    "kuwait-city/qibla-curved-tower": {
+      "property": "kuwait-city",
+      "kind": "exterior",
+      "slide": 4,
+      "identifiedBy": "UNCONFIRMED. Appears on profile slide 4, but it is not the tower lettered برج الجوهرة on the profile cover; both stand near the Liberation Tower. Not published until the company confirms which building this is.",
+      "placement": "not published (pending confirmation)",
+      "focus": [
+        0.62,
+        0.35
+      ],
+      "alt": {
+        "en": "Curved blue glass tower beside the Liberation Tower, Al-Qibla",
+        "ar": "برج زجاجي أزرق منحنٍ بجوار برج التحرير، القبلة"
+      },
+      "published": false
+    },
+    "kuwait-city/qibla-dome-tower": {
+      "property": "kuwait-city",
+      "kind": "exterior",
+      "slide": 3,
+      "identifiedBy": "UNCONFIRMED. Profile slide 3 collage tile and the Al Jawhara reel show this domed tower beside the Liberation Tower; it is not the lattice-framed Al Jawhara Tower. Not published until confirmed.",
+      "placement": "not published (pending confirmation)",
+      "focus": [
+        0.4,
+        0.45
+      ],
+      "alt": {
+        "en": "Domed glass tower and the Liberation Tower, Al-Qibla",
+        "ar": "برج زجاجي بقبة وبرج التحرير، القبلة"
+      },
+      "published": false
+    },
+    "salwa-tower/ig-aerial-stadium": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DQreUZmjKNi/",
+      "frameTime": 35.6,
+      "identifiedBy": "Caption: برج سلوى; SALWA signage visible",
+      "placement": "gallery, film",
+      "focus": [
+        0.6,
+        0.4
+      ],
+      "alt": {
+        "en": "Salwa Tower from the air, its name running down the facade",
+        "ar": "برج سلوى من الجو واسمه على الواجهة"
+      }
+    },
+    "salwa-tower/ig-liberation": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DQreUZmjKNi/",
+      "frameTime": 3.5,
+      "identifiedBy": "Caption: برج سلوى; SALWA signage visible",
+      "placement": "gallery, film",
+      "focus": [
+        0.4,
+        0.4
+      ],
+      "alt": {
+        "en": "Salwa Tower signage with the Liberation Tower behind",
+        "ar": "لوحة برج سلوى وخلفها برج التحرير"
+      }
+    },
+    "salwa-tower/ig-lobby": {
+      "property": "salwa-tower",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DQreUZmjKNi/",
+      "frameTime": 28.8,
+      "identifiedBy": "Caption: برج سلوى; SALWA signage visible",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "Salwa Tower reception lobby: marble, warm light and the tower emblem",
+        "ar": "بهو استقبال برج سلوى: رخام وإضاءة دافئة وشعار البرج"
+      }
+    },
+    "salwa-tower/ig-lift-lobby": {
+      "property": "salwa-tower",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DQreUZmjKNi/",
+      "frameTime": 31.2,
+      "identifiedBy": "Caption: برج سلوى; SALWA signage visible",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "Lift lobby in Salwa Tower",
+        "ar": "بهو المصاعد في برج سلوى"
+      }
+    },
+    "salwa-tower/ig-podium": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DQreUZmjKNi/",
+      "frameTime": 5.8,
+      "identifiedBy": "Caption: برج سلوى; SALWA signage visible",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "alt": {
+        "en": "The podium of Salwa Tower on Abdulaziz Hamad Al-Saqr Street",
+        "ar": "قاعدة برج سلوى على شارع عبدالعزيز حمد الصقر"
+      }
+    },
+    "salwa-tower/ig-retail-unit": {
+      "property": "salwa-tower",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DQreUZmjKNi/",
+      "frameTime": 14.0,
+      "identifiedBy": "Caption: برج سلوى; SALWA signage visible",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "A glazed retail unit in Salwa Tower, before fit-out",
+        "ar": "محل بواجهة زجاجية في برج سلوى قبل التجهيز"
+      }
+    },
+    "salwa-tower/ig-aerial-signage": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/p/DSAiqQyDCbo/",
+      "frameTime": null,
+      "identifiedBy": "Caption: برج سلوى; SALWA signage visible",
+      "placement": "gallery",
+      "focus": [
+        0.45,
+        0.4
+      ],
+      "alt": {
+        "en": "Salwa Tower above Al-Qibla",
+        "ar": "برج سلوى فوق القبلة"
+      }
+    },
+    "shaikha-tower/ig-crown": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DJFNbcAMwtB/",
+      "frameTime": 1.0,
+      "identifiedBy": "Caption: برج شيخه; شيخة / SHEIKHA signage visible",
+      "placement": "gallery, film",
+      "focus": [
+        0.5,
+        0.3
+      ],
+      "alt": {
+        "en": "The crown of Shaikha Tower with its Arabic name",
+        "ar": "قمة برج شيخة واسمه بالعربية"
+      }
+    },
+    "shaikha-tower/ig-aerial": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DJFNbcAMwtB/",
+      "frameTime": 31.5,
+      "identifiedBy": "Caption: برج شيخه; شيخة / SHEIKHA signage visible",
+      "placement": "gallery, film",
+      "focus": [
+        0.5,
+        0.35
+      ],
+      "alt": {
+        "en": "Shaikha Tower from the air",
+        "ar": "برج شيخة من الجو"
+      }
+    },
+    "shaikha-tower/ig-facade-up": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DJFNbcAMwtB/",
+      "frameTime": 4.5,
+      "identifiedBy": "Caption: برج شيخه; شيخة / SHEIKHA signage visible",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "Looking up the glass facade at Shaikha Tower",
+        "ar": "نظرة إلى أعلى على الواجهة الزجاجية في برج شيخة"
+      }
+    },
+    "shaikha-tower/ig-retail-unit": {
+      "property": "shaikha-tower",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DJFNbcAMwtB/",
+      "frameTime": 21.0,
+      "identifiedBy": "Caption: برج شيخه; شيخة / SHEIKHA signage visible",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "alt": {
+        "en": "A shell-and-core retail unit in Shaikha Tower",
+        "ar": "محل على الهيكل في برج شيخة"
+      }
+    },
+    "downtown-tower/ig-aerial": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIwRw_OsGfz/",
+      "frameTime": 15.8,
+      "identifiedBy": "Caption: #داونتاون_تاور; DOWNTOWN signage visible",
+      "placement": "gallery, film",
+      "focus": [
+        0.4,
+        0.35
+      ],
+      "alt": {
+        "en": "Downtown Tower: blue curtain wall and rooftop floors in Sharq",
+        "ar": "برج داون تاون: واجهة زجاجية زرقاء وطوابق السطح في شرق"
+      }
+    },
+    "downtown-tower/ig-entrance": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIwRw_OsGfz/",
+      "frameTime": 28.2,
+      "identifiedBy": "Caption: #داونتاون_تاور; DOWNTOWN signage visible",
+      "placement": "gallery, film",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "alt": {
+        "en": "Downtown Tower entrance and forecourt parking",
+        "ar": "مدخل برج داون تاون ومواقف الساحة الأمامية"
+      }
+    },
+    "downtown-tower/ig-rooftop": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIwRw_OsGfz/",
+      "frameTime": 8.6,
+      "identifiedBy": "Caption: #داونتاون_تاور; DOWNTOWN signage visible",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The glazed rooftop floors of Downtown Tower",
+        "ar": "طوابق السطح الزجاجية في برج داون تاون"
+      }
+    },
+    "pearl-towers/ig-lobby": {
+      "property": "pearl-towers",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIHOxgBsBV0/",
+      "frameTime": 2.3,
+      "identifiedBy": "Caption: برج بيرل; PEARLS signage, PEARL 1 reception",
+      "placement": "gallery (Pearl Tower 1), film",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "Pearl reception lobby",
+        "ar": "بهو الاستقبال في برج اللؤلؤة"
+      }
+    },
+    "pearl-towers/ig-lobby-wide": {
+      "property": "pearl-towers",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIHOxgBsBV0/",
+      "frameTime": 3.2,
+      "identifiedBy": "Caption: برج بيرل; PEARLS signage, PEARL 1 reception",
+      "placement": "gallery (Pearl Tower 1)",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "Pearl lobby with lifts",
+        "ar": "بهو اللؤلؤة والمصاعد"
+      }
+    },
+    "pearl-towers/ig-office": {
+      "property": "pearl-towers",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIHOxgBsBV0/",
+      "frameTime": 10.6,
+      "identifiedBy": "Caption: برج بيرل; PEARLS signage, PEARL 1 reception",
+      "placement": "gallery (Pearl Tower 1)",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "alt": {
+        "en": "A furnished top-floor office in the Pearl Towers",
+        "ar": "مكتب مفروش في الطابق الأعلى بأبراج اللؤلؤة"
+      }
+    },
+    "pearl-towers/ig-boardroom": {
+      "property": "pearl-towers",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIHOxgBsBV0/",
+      "frameTime": 12.0,
+      "identifiedBy": "Caption: برج بيرل; PEARLS signage, PEARL 1 reception",
+      "placement": "gallery (Pearl Tower 1), film",
+      "focus": [
+        0.4,
+        0.5
+      ],
+      "alt": {
+        "en": "Boardroom with a view to the Liberation Tower, Pearl Towers",
+        "ar": "قاعة اجتماعات تطل على برج التحرير، أبراج اللؤلؤة"
+      }
+    },
+    "pearl-towers/ig-twin-podium": {
+      "property": "pearl-towers",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIWeD_9sicK/",
+      "frameTime": 0.8,
+      "identifiedBy": "Caption: ابراج بيرل; PEARLS / PEARL 1 signage visible",
+      "placement": "gallery (Pearl Tower 2)",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "The two Pearl towers rising from their shared podium",
+        "ar": "برجا اللؤلؤة فوق القاعدة المشتركة"
+      }
+    },
+    "pearl-towers/ig-twin-aerial": {
+      "property": "pearl-towers",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIHOxgBsBV0/",
+      "frameTime": 30.3,
+      "identifiedBy": "Caption: برج بيرل; PEARLS signage, PEARL 1 reception",
+      "placement": "gallery (Pearl Tower 2), film",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The Pearl twin towers above Al-Qibla",
+        "ar": "برجا اللؤلؤة التوأم فوق القبلة"
+      }
+    },
+    "pearl-towers/ig-pearls-sea": {
+      "property": "pearl-towers",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIWeD_9sicK/",
+      "frameTime": 24.0,
+      "identifiedBy": "Caption: ابراج بيرل; PEARLS / PEARL 1 signage visible",
+      "placement": "gallery, film",
+      "focus": [
+        0.4,
+        0.45
+      ],
+      "alt": {
+        "en": "Pearl Towers with Kuwait Bay beyond",
+        "ar": "أبراج اللؤلؤة وخلفها جون الكويت"
+      }
+    },
+    "pearl-towers/ig-beside-al-jawhara": {
+      "property": "pearl-towers",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIWeD_9sicK/",
+      "frameTime": 2.4,
+      "identifiedBy": "Caption: ابراج بيرل; PEARLS / PEARL 1 signage visible",
+      "placement": "gallery (Al Jawhara Tower)",
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "alt": {
+        "en": "Pearl Towers beside Al Jawhara Tower on Ali Al-Salem Street",
+        "ar": "أبراج اللؤلؤة بجوار برج الجوهرة على شارع علي السالم"
+      }
+    },
+    "pearl-towers/ig-pearls-coast": {
+      "property": "pearl-towers",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DHTt4wMsi2A/",
+      "frameTime": 26.0,
+      "identifiedBy": "Caption: ابراج بيرل; PEARLS signage visible",
+      "placement": "gallery (Pearl Tower 2), film",
+      "focus": [
+        0.55,
+        0.45
+      ],
+      "alt": {
+        "en": "Pearl Towers above the coast",
+        "ar": "أبراج اللؤلؤة فوق الساحل"
+      }
+    },
+    "pearl-towers/ig-office-interior": {
+      "property": "pearl-towers",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/p/DHY3BHds69Y/",
+      "frameTime": null,
+      "identifiedBy": "Caption: برج بيرل ١",
+      "placement": "gallery (Pearl Tower 1)",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "Office space in Pearl Tower 1 with floor-to-ceiling glazing",
+        "ar": "مساحة مكتبية في برج اللؤلؤة ١ بزجاج من الأرض إلى السقف"
+      }
+    },
+    "al-jawhara-tower/ig-lattice-sea": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DHq-LQjM6j2/",
+      "frameTime": 3.5,
+      "identifiedBy": "Caption: برج الجوهرة; lattice-framed tower matches the profile artwork lettered برج الجوهرة",
+      "placement": "gallery, film",
+      "focus": [
+        0.6,
+        0.35
+      ],
+      "alt": {
+        "en": "Al Jawhara Tower against the sea",
+        "ar": "برج الجوهرة أمام البحر"
+      }
+    },
+    "al-jawhara-tower/ig-retail-unit": {
+      "property": "al-jawhara-tower",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DHq-LQjM6j2/",
+      "frameTime": 13.0,
+      "identifiedBy": "Caption: برج الجوهرة; lattice-framed tower matches the profile artwork lettered برج الجوهرة",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "alt": {
+        "en": "A retail unit in Al Jawhara Tower, before fit-out",
+        "ar": "محل في برج الجوهرة قبل التجهيز"
+      }
+    },
+    "kuwait-city/ig-liberation-skyline": {
+      "property": "kuwait-city",
+      "kind": "city",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DHq-LQjM6j2/",
+      "frameTime": 25.8,
+      "identifiedBy": "Caption: برج الجوهرة; lattice-framed tower matches the profile artwork lettered برج الجوهرة",
+      "placement": "city imagery (no tower named)",
+      "focus": [
+        0.4,
+        0.35
+      ],
+      "alt": {
+        "en": "The Liberation Tower above Al-Qibla",
+        "ar": "برج التحرير فوق القبلة"
+      }
+    }
+  },
+  "unavailable": [
+    {
+      "source": "https://www.instagram.com/jawhara.kwt/",
+      "status": "partly retrieved",
+      "reason": "The public profile page showed 12 posts to a visitor who was not signed in; all 12 were reviewed. Nothing behind a login was accessed, so any older posts were not retrieved."
+    }
+  ]
+}

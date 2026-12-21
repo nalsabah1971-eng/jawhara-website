@@ -1,0 +1,7 @@
+node_modules
+dist
+*.log
+.env.local
+.env
+# 4320 px PNG masters (625 MB) — regenerate with tools/enhance.py, or use the masters archive
+media/enhanced/**/*.png

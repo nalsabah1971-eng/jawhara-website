@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Jawhara — design tokens
+   Concept: "Seven Elevations". An architect's drawing sheet: bone paper,
+   Gulf-night ink, the cobalt of curtain-wall glass, and the brass of the mark.
+   ========================================================================== */
+:root {
+  --paper: #eee9dd;
+  --paper-2: #e3ddce;
+  --ink: #0b1626;
+  --ink-2: #14253d;
+  --cobalt: #1b4bd1;
+  --cobalt-deep: #12338f;
+  --sky: #a9c6ee;
+  --brass: #b08d3c;
+  --line: color-mix(in srgb, currentColor 22%, transparent);
+  --line-soft: color-mix(in srgb, currentColor 12%, transparent);
+
+  --serif: "Fraunces Variable", "Times New Roman", serif;
+  --sans: "Inter Tight Variable", system-ui, sans-serif;
+  --display: var(--serif);
+  --body: var(--sans);
+
+  --gutter: clamp(1.25rem, 3.4vw, 3.5rem);
+  --nav-h: 4.5rem;
+  --ease-arch: cubic-bezier(0.7, 0, 0.15, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --fs-mega: clamp(3.2rem, 10.2vw, 11.5rem);
+  --fs-h1: clamp(2.7rem, 7vw, 7.5rem);
+  --fs-h2: clamp(2.1rem, 4.6vw, 4.6rem);
+  --fs-h3: clamp(1.4rem, 2.2vw, 2.1rem);
+  --fs-lede: clamp(1.1rem, 1.45vw, 1.4rem);
+  --fs-body: 1rem;
+  --fs-label: 0.72rem;
+}
+html[lang="ar"] {
+  --display: "Reem Kufi Variable", "IBM Plex Sans Arabic", sans-serif;
+  --body: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --fs-mega: clamp(3rem, 9vw, 10rem);
+  --fs-h1: clamp(2.5rem, 6.2vw, 6.6rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+html.is-locked { overflow: hidden; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: var(--fs-body); line-height: 1.55;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+h1, h2, h3, h4, p, figure, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, picture, svg, canvas, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+h1:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.on-ink :focus-visible, .on-cobalt :focus-visible { outline-color: var(--paper); }
+::selection { background: var(--cobalt); color: var(--paper); }
+
+.display { font-family: var(--display); font-weight: 300; line-height: 0.96; letter-spacing: -0.035em; font-variation-settings: "opsz" 144; }
+html[lang="ar"] .display { font-weight: 400; line-height: 1.25; letter-spacing: 0; }
+.display em { font-style: italic; font-weight: 300; color: var(--cobalt); }
+html[lang="ar"] .display em { font-style: normal; }
+.on-ink .display em, .on-cobalt .display em { color: var(--sky); }
+
+.label {
+  font-family: var(--body); font-size: var(--fs-label); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 0.7em;
+}
+html[lang="ar"] .label { letter-spacing: 0; font-size: 0.85rem; }
+.label::before { content: ""; width: 1.6em; height: 1px; background: currentColor; opacity: 0.6; }
+.label.bare::before { display: none; }
+.num { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum"; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.lede { font-size: var(--fs-lede); line-height: 1.45; max-width: 34em; }
+.muted { opacity: 0.68; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.on-ink { background: var(--ink); color: var(--paper); }
+.on-cobalt { background: var(--cobalt); color: var(--paper); }
+.on-paper2 { background: var(--paper-2); }
+
+.wrap { padding-inline: var(--gutter); }
+.section { padding-block: clamp(5rem, 11vw, 11rem); position: relative; }
+
+/* Split words (rendered by <Words/>; never split Arabic into letters) */
+.words { display: inline; }
+.w { display: inline-block; overflow: clip; vertical-align: top; padding: 0.08em 0.12em 0.14em; margin: -0.08em -0.12em -0.14em; }
+html[lang="ar"] .w { padding: 0.25em 0.05em 0.3em; margin: -0.25em -0.05em -0.3em; }
+.wi { display: inline-block; will-change: transform; }
+
+/* Buttons: squared, architectural */
+.btn {
+  --bg: var(--ink); --fg: var(--paper);
+  position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 2.2rem;
+  min-height: 3.4rem; padding: 0.9rem 1.3rem; background: var(--bg); color: var(--fg);
+  font-size: 0.95rem; font-weight: 500; letter-spacing: 0.01em; overflow: clip; isolation: isolate;
+  transition: color 0.5s var(--ease-out);
+}
+.btn::before { content: ""; position: absolute; inset: 0; background: var(--cobalt); transform: translateY(101%); transition: transform 0.55s var(--ease-arch); z-index: -1; }
+.btn:hover::before, .btn:focus-visible::before { transform: none; }
+.btn:hover, .btn:focus-visible { color: var(--paper); }
+.btn .arr { width: 1.05em; height: 1.05em; transition: transform 0.5s var(--ease-out); }
+.btn:hover .arr { transform: translateX(0.3em); }
+[dir="rtl"] .arr { scale: -1 1; }
+[dir="rtl"] .btn:hover .arr { transform: translateX(-0.3em); }
+.btn.ghost { --bg: transparent; --fg: currentColor; box-shadow: inset 0 0 0 1px var(--line); }
+.btn.light { --bg: var(--paper); --fg: var(--ink); }
+.btn.cobalt { --bg: var(--cobalt); } .btn.cobalt::before { background: var(--ink); }
+.on-cobalt .btn.light::before { background: var(--ink); }
+.btn[disabled] { opacity: 0.5; pointer-events: none; }
+
+.ulink { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size 0.5s var(--ease-out); padding-bottom: 0.1em; }
+.ulink:hover { background-size: 0 1px; background-position: 100% 100%; }
+
+/* Responsive picture */
+.pic { position: relative; display: block; overflow: clip; background-size: cover; background-position: center; }
+.pic img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.7s ease; }
+.pic.is-loaded img { opacity: 1; }
+.pic.fill, .pic.fill picture { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pic picture { display: block; width: 100%; height: 100%; }
+
+.route-fallback { min-height: 100vh; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

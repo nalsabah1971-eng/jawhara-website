@@ -1,0 +1,71 @@
+{
+  "_readme": "Edit decision list for media retrieved from https://www.instagram.com/jawhara.kwt/ (public posts, retrieved 2026-12-21). Sources are the silent 720x1280 video tracks and full-size photos in media/originals/instagram/. Every still and every cut below was chosen by eye: only shots without burned-in captions, price overlays or third-party watermarks. Run: python3 tools/ig_media.py --models <dir>",
+  "posts": {
+    "DQreUZmjKNi": { "url": "https://www.instagram.com/reel/DQreUZmjKNi/", "type": "reel", "property": "salwa-tower", "identifiedBy": "Caption: برج سلوى; SALWA signage visible" },
+    "DJFNbcAMwtB": { "url": "https://www.instagram.com/reel/DJFNbcAMwtB/", "type": "reel", "property": "shaikha-tower", "identifiedBy": "Caption: برج شيخه; شيخة / SHEIKHA signage visible" },
+    "DIwRw_OsGfz": { "url": "https://www.instagram.com/reel/DIwRw_OsGfz/", "type": "reel", "property": "downtown-tower", "identifiedBy": "Caption: #داونتاون_تاور; DOWNTOWN signage visible" },
+    "DIWeD_9sicK": { "url": "https://www.instagram.com/reel/DIWeD_9sicK/", "type": "reel", "property": "pearl-towers", "identifiedBy": "Caption: ابراج بيرل; PEARLS / PEARL 1 signage visible" },
+    "DIHOxgBsBV0": { "url": "https://www.instagram.com/reel/DIHOxgBsBV0/", "type": "reel", "property": "pearl-towers", "identifiedBy": "Caption: برج بيرل; PEARLS signage, PEARL 1 reception" },
+    "DHTt4wMsi2A": { "url": "https://www.instagram.com/reel/DHTt4wMsi2A/", "type": "reel", "property": "pearl-towers", "identifiedBy": "Caption: ابراج بيرل; PEARLS signage visible" },
+    "DHq-LQjM6j2": { "url": "https://www.instagram.com/reel/DHq-LQjM6j2/", "type": "reel", "property": "al-jawhara-tower", "identifiedBy": "Caption: برج الجوهرة; lattice-framed tower matches the profile artwork lettered برج الجوهرة" },
+    "DHY3BHds69Y": { "url": "https://www.instagram.com/p/DHY3BHds69Y/", "type": "carousel", "property": "pearl-towers", "identifiedBy": "Caption: برج بيرل ١" },
+    "DSAiqQyDCbo": { "url": "https://www.instagram.com/p/DSAiqQyDCbo/", "type": "carousel", "property": "salwa-tower", "identifiedBy": "Caption: برج سلوى; SALWA signage visible" }
+  },
+  "notUsed": [
+    { "url": "https://www.instagram.com/reel/DPrQcfuDIUU/", "reason": "Third-party watermark on every shot" },
+    { "url": "https://www.instagram.com/reel/DPonHRZjExK/", "reason": "Third-party watermark, burned-in subtitles, hand-held phone in frame" },
+    { "url": "https://www.instagram.com/p/DHyk5Z2M3Jx/", "reason": "Eid greeting artwork, no property" },
+    { "url": "https://www.instagram.com/p/DSAiqQyDCbo/ (slide 1), https://www.instagram.com/p/DHY3BHds69Y/ (slide 1)", "reason": "Designed posters with lettering over the photograph" }
+  ],
+  "stills": [
+    { "id": "salwa-tower/ig-aerial-stadium", "src": "DQreUZmjKNi", "t": 35.6 },
+    { "id": "salwa-tower/ig-liberation", "src": "DQreUZmjKNi", "t": 3.5 },
+    { "id": "salwa-tower/ig-lobby", "src": "DQreUZmjKNi", "t": 28.8 },
+    { "id": "salwa-tower/ig-lift-lobby", "src": "DQreUZmjKNi", "t": 31.2 },
+    { "id": "salwa-tower/ig-podium", "src": "DQreUZmjKNi", "t": 5.8 },
+    { "id": "salwa-tower/ig-retail-unit", "src": "DQreUZmjKNi", "t": 14.0 },
+    { "id": "salwa-tower/ig-aerial-signage", "src": "DSAiqQyDCbo-2.jpg", "crop": [72, 792, 1006, 1316] },
+    { "id": "shaikha-tower/ig-crown", "src": "DJFNbcAMwtB", "t": 1.0 },
+    { "id": "shaikha-tower/ig-aerial", "src": "DJFNbcAMwtB", "t": 31.5 },
+    { "id": "shaikha-tower/ig-facade-up", "src": "DJFNbcAMwtB", "t": 4.5 },
+    { "id": "shaikha-tower/ig-retail-unit", "src": "DJFNbcAMwtB", "t": 21.0 },
+    { "id": "downtown-tower/ig-aerial", "src": "DIwRw_OsGfz", "t": 15.8 },
+    { "id": "downtown-tower/ig-entrance", "src": "DIwRw_OsGfz", "t": 28.2 },
+    { "id": "downtown-tower/ig-rooftop", "src": "DIwRw_OsGfz", "t": 8.6 },
+    { "id": "pearl-towers/ig-lobby", "src": "DIHOxgBsBV0", "t": 2.3 },
+    { "id": "pearl-towers/ig-lobby-wide", "src": "DIHOxgBsBV0", "t": 3.2 },
+    { "id": "pearl-towers/ig-office", "src": "DIHOxgBsBV0", "t": 10.6 },
+    { "id": "pearl-towers/ig-boardroom", "src": "DIHOxgBsBV0", "t": 12.0 },
+    { "id": "pearl-towers/ig-twin-podium", "src": "DIWeD_9sicK", "t": 0.8 },
+    { "id": "pearl-towers/ig-twin-aerial", "src": "DIHOxgBsBV0", "t": 30.3 },
+    { "id": "pearl-towers/ig-pearls-sea", "src": "DIWeD_9sicK", "t": 24.0 },
+    { "id": "pearl-towers/ig-beside-al-jawhara", "src": "DIWeD_9sicK", "t": 2.4 },
+    { "id": "pearl-towers/ig-pearls-coast", "src": "DHTt4wMsi2A", "t": 26.0 },
+    { "id": "pearl-towers/ig-office-interior", "src": "DHY3BHds69Y-2.jpg" },
+    { "id": "al-jawhara-tower/ig-lattice-sea", "src": "DHq-LQjM6j2", "t": 3.5 },
+    { "id": "al-jawhara-tower/ig-retail-unit", "src": "DHq-LQjM6j2", "t": 13.0 },
+    { "id": "kuwait-city/ig-liberation-skyline", "src": "DHq-LQjM6j2", "t": 25.8 }
+  ],
+  "loops": {
+    "salwa-tower": [["DQreUZmjKNi", 34.6, 37.0], ["DQreUZmjKNi", 2.95, 4.05], ["DQreUZmjKNi", 27.5, 30.2]],
+    "shaikha-tower": [["DJFNbcAMwtB", 28.4, 34.3], ["DJFNbcAMwtB", 3.45, 5.5]],
+    "downtown-tower": [["DIwRw_OsGfz", 14.9, 16.75], ["DIwRw_OsGfz", 6.7, 10.6], ["DIwRw_OsGfz", 27.05, 29.25]],
+    "pearl-tower-1": [["DIHOxgBsBV0", 0.05, 1.85], ["DIHOxgBsBV0", 1.95, 3.65], ["DIHOxgBsBV0", 11.15, 12.95], ["DIWeD_9sicK", 0.05, 1.55]],
+    "pearl-tower-2": [["DHTt4wMsi2A", 0.05, 1.3], ["DHTt4wMsi2A", 24.4, 28.35], ["DIHOxgBsBV0", 29.25, 31.3]],
+    "al-jawhara-tower": [["DHq-LQjM6j2", 2.55, 4.55], ["DIWeD_9sicK", 1.7, 3.3], ["DHq-LQjM6j2", 11.95, 14.45]]
+  },
+  "film": [
+    ["DJFNbcAMwtB", 28.6, 31.0, "shaikha-tower"],
+    ["DQreUZmjKNi", 34.6, 37.0, "salwa-tower"],
+    ["DHq-LQjM6j2", 2.55, 4.55, "al-jawhara-tower"],
+    ["DIWeD_9sicK", 23.3, 24.85, "pearl-tower-1"],
+    ["DIwRw_OsGfz", 14.9, 16.75, "downtown-tower"],
+    ["DQreUZmjKNi", 27.5, 30.2, "salwa-tower"],
+    ["DIHOxgBsBV0", 1.95, 3.65, "pearl-tower-1"],
+    ["DIHOxgBsBV0", 11.15, 12.95, "pearl-tower-1"],
+    ["DIwRw_OsGfz", 27.05, 29.25, "downtown-tower"],
+    ["DHTt4wMsi2A", 24.4, 27.0, "pearl-tower-2"],
+    ["DJFNbcAMwtB", 0.05, 1.75, "shaikha-tower"],
+    ["DQreUZmjKNi", 2.95, 4.05, "salwa-tower"]
+  ]
+}
