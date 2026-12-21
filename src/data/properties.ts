@@ -296,8 +296,8 @@ export const properties: Property[] = [
       },
     ],
     media: {
-      hero: "pearl-towers/exterior-twin-facade",
-      gallery: ["pearl-towers/ig-pearls-coast", "pearl-towers/ig-twin-podium", "pearl-towers/ig-twin-aerial", "pearl-towers/ig-pearls-sea", "pearl-towers/exterior-aerial"],
+      hero: "pearl-towers/ig-pearls-coast",
+      gallery: ["pearl-towers/exterior-twin-facade", "pearl-towers/ig-twin-podium", "pearl-towers/ig-twin-aerial", "pearl-towers/ig-pearls-sea", "pearl-towers/exterior-aerial"],
       videos: ["pearl-tower-2"],
     },
     layout: "diptych",
