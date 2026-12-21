@@ -55,7 +55,7 @@ html[lang="ar"] .rail-label { letter-spacing: 0; font-size: 0.78rem; }
 .intro { position: fixed; inset: 0; z-index: 1000; color: var(--paper); display: grid; place-items: center; }
 .intro-cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, 1fr); }
 .intro-col { background: var(--ink); position: relative; margin-inline-end: -1px; }
-.intro-line { position: absolute; bottom: 0; left: 50%; width: 1px; background: linear-gradient(to top, rgb(251 248 242 / 0.55), rgb(251 248 242 / 0.12)); transform-origin: bottom; }
+.intro-line { position: absolute; bottom: 0; left: 50%; width: 1px; background: linear-gradient(to top, rgb(244 236 222 / 0.55), rgb(244 236 222 / 0.12)); transform-origin: bottom; }
 .intro-line::before { content: ""; position: absolute; top: 0; left: -4px; width: 9px; height: 1px; background: var(--paper); }
 .intro-core { position: relative; display: grid; justify-items: center; gap: 1.6rem; text-align: center; padding: 2rem; }
 .intro-mark { height: clamp(5rem, 16vh, 9rem); background: linear-gradient(160deg, #e9cf86, var(--brass) 55%, #8a6a22); }

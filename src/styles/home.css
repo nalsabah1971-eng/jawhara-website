@@ -14,7 +14,7 @@ html[lang="ar"] .ah-title { font-size: clamp(2.6rem, 5.6vw, 5.8rem); line-height
 .ah-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.4rem; }
 .pill { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.95rem 1.6rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: inherit; font-size: 1rem; border: 0; cursor: pointer; text-decoration: none; transition: transform 0.4s var(--ease-out), background 0.3s, box-shadow 0.4s; }
 .pill.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(34 28 20 / 0.28); }
-.pill:hover, .pill:focus-visible { transform: translateY(-2px) scale(1.02); background: var(--cobalt); color: var(--paper); box-shadow: 0 12px 30px -12px rgb(138 106 46 / 0.55); }
+.pill:hover, .pill:focus-visible { transform: translateY(-2px) scale(1.02); background: var(--cobalt); color: var(--paper); box-shadow: 0 12px 30px -12px rgb(125 95 39 / 0.55); }
 .pill .arr { width: 1em; height: 1em; }
 .ah-row { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-start; justify-content: center; gap: var(--gap); width: 100%; transform-origin: 50% 20%; will-change: transform; }
 .ah-card { flex: none; will-change: transform, opacity; }
@@ -197,7 +197,7 @@ html[lang="ar"] .citymap text { letter-spacing: 0; font-size: 15px; }
 .film-stage { display: grid; gap: 0.8rem; justify-items: center; }
 .film-frame { position: relative; height: min(80svh, 52rem); aspect-ratio: 9 / 16; background: var(--ink-2); overflow: clip; }
 .film-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.film-bar { position: absolute; inset: auto 0 0; height: 2px; background: rgb(251 248 242 / 0.2); }
+.film-bar { position: absolute; inset: auto 0 0; height: 2px; background: rgb(244 236 222 / 0.2); }
 .film-bar i { position: absolute; inset: 0; background: var(--paper); transform-origin: left; transform: scaleX(0); }
 [dir="rtl"] .film-bar i { transform-origin: right; }
 .film-credit { font-size: 0.72rem; letter-spacing: 0.04em; }
@@ -216,7 +216,7 @@ html[lang="ar"] .citymap text { letter-spacing: 0; font-size: 15px; }
 .vloop { position: absolute; inset: 0; }
 .vloop video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; }
 .vloop.is-playing video { opacity: 1; }
-.vloop-toggle { position: absolute; z-index: 2; inset-inline-end: 1rem; bottom: 1rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; font-size: 0.7rem; letter-spacing: -0.1em; color: var(--paper); background: rgb(34 28 20 / 0.45); backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1px rgb(251 248 242 / 0.35); transition: background 0.3s; }
+.vloop-toggle { position: absolute; z-index: 2; inset-inline-end: 1rem; bottom: 1rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; font-size: 0.7rem; letter-spacing: -0.1em; color: var(--paper); background: rgb(34 28 20 / 0.45); backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1px rgb(244 236 222 / 0.35); transition: background 0.3s; }
 .vloop-toggle:hover { background: rgb(34 28 20 / 0.75); }
 .vloop-toggle:focus-visible { outline-color: var(--paper); }
 .ah-title em { padding-inline-end: 0.14em; }

@@ -1,15 +1,15 @@
 /* ==========================================================================
    Jawhara — design tokens
-   Palette taken from the Jawhara logo: its gold (#D0AC6D) on white.
+   Palette taken from the Jawhara logo: its gold (#D0AC6D) on warm beige.
    --cobalt is kept as the token name for the accent, now a deep gold that
-   stays readable as text (4.7:1 on paper); --gold is the logo colour itself.
+   stays readable as text (5:1 on the beige paper); --gold is the logo colour itself.
    ========================================================================== */
 :root {
-  --paper: #fbf8f2;
-  --paper-2: #f3ecdf;
+  --paper: #f4ecde;
+  --paper-2: #ebe0cc;
   --ink: #221c14;
   --ink-2: #2f271c;
-  --cobalt: #8a6a2e;
+  --cobalt: #7d5f27;
   --cobalt-deep: #6e5422;
   --sky: #e6cf9d;
   --brass: #d0ac6d;
