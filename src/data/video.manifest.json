@@ -172,6 +172,7 @@
     ]
   },
   "hero": {
+    "hd": true,
     "base": "/media/video/hero",
     "duration": 11.63,
     "chapters": [

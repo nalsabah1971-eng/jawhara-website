@@ -14,9 +14,10 @@ Jawhara media pipeline — Instagram footage (media/instagram/edl.json).
 Outputs (public/media/video/): <name>-720.mp4 (H.264), <name>-720.webm (VP9),
 <name>-540.mp4 (mobile), <name>-poster.webp, and src/data/video.manifest.json.
 
-AI video super-resolution was not applied: running Real-ESRGAN on every frame of
-~4 minutes of 720p footage is impractical on the CPU-only build machine and the
-720p sources already match their on-screen size (portrait frames shown <= 720 CSS px wide).
+AI video super-resolution (--models <dir>): after stabilisation and before the grade, every
+frame of every segment goes through Real-ESRGAN (tools/video_sr.py) and becomes a 1080x1920
+master. Those segments are cached in media/enhanced/video/ (not committed). Clips built that
+way also get <name>-1080.mp4 / -1080.webm, and "hd": true in the manifest.
 """
 import argparse, json, shutil, subprocess, sys, tempfile
 from pathlib import Path
@@ -26,6 +27,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "media/originals/instagram"
 EDL = json.loads((ROOT / "media/instagram/edl.json").read_text())
 OUT = ROOT / "public/media/video"
+GRADE_SR = "hqdn3d=0.8:0.8:3:3,eq=contrast=1.04:saturation=1.06:gamma=1.01"  # SR output is already sharp: no unsharp
+MODELS = None
 GRADE = "hqdn3d=1.2:1.2:3.5:3.5,eq=contrast=1.04:saturation=1.06:gamma=1.01,unsharp=5:5:0.35:5:5:0.0"
 
 def run(*a):
@@ -47,11 +50,19 @@ def stills():
         print("still", s["id"])
 
 def segment(tmp: Path, i: int, src: str, a: float, b: float) -> Path:
-    raw, trf, out = tmp / f"s{i}.mp4", tmp / f"s{i}.trf", tmp / f"s{i}-g.mp4"
+    raw, trf, stab, out = tmp / f"s{i}.mp4", tmp / f"s{i}.trf", tmp / f"s{i}-s.mp4", tmp / f"s{i}-g.mp4"
+    cache = ROOT / "media/enhanced/video" / f"{src}_{a}_{b}.mp4"
+    if MODELS and cache.exists():
+        run("-i", cache, "-vf", f"{GRADE_SR},fps=30,format=yuv420p", "-an", "-c:v", "libx264", "-crf", "12", "-preset", "fast", out); return out
     run("-ss", a, "-i", SRC / f"{src}.mp4", "-t", round(b - a, 3), "-an", "-c:v", "libx264", "-crf", "12", "-preset", "fast", raw)
     run("-i", raw, "-vf", f"vidstabdetect=shakiness=4:accuracy=12:result={trf}", "-f", "null", "-")
-    run("-i", raw, "-vf", f"vidstabtransform=input={trf}:smoothing=14:zoom=2:optzoom=0:interpol=bicubic,{GRADE},fps=30,format=yuv420p",
-        "-an", "-c:v", "libx264", "-crf", "12", "-preset", "fast", out)
+    stabilise = f"vidstabtransform=input={trf}:smoothing=14:zoom=2:optzoom=0:interpol=bicubic"
+    if MODELS:
+        from video_sr import sr_clip
+        run("-i", raw, "-vf", f"{stabilise},format=yuv420p", "-an", "-c:v", "libx264", "-crf", "10", "-preset", "fast", stab)
+        sr_clip(stab, cache, MODELS)
+        run("-i", cache, "-vf", f"{GRADE_SR},fps=30,format=yuv420p", "-an", "-c:v", "libx264", "-crf", "12", "-preset", "fast", out); return out
+    run("-i", raw, "-vf", f"{stabilise},{GRADE},fps=30,format=yuv420p", "-an", "-c:v", "libx264", "-crf", "12", "-preset", "fast", out)
     return out
 
 def durations(paths):
@@ -68,11 +79,19 @@ def join(parts, dst, dissolve=0.0):
     run(*inputs, "-filter_complex", ";".join(chain), "-map", last, "-an", "-c:v", "libx264", "-crf", "12", "-preset", "fast", dst)
 
 def encode(master: Path, name: str):
+    """Returns True when the master is an AI-enhanced 1080p one (and the -1080 files were written)."""
     OUT.mkdir(parents=True, exist_ok=True)
+    hd = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width", "-of", "csv=p=0", str(master)], capture_output=True, text=True).stdout) >= 1080
+    if hd:
+        run("-i", master, "-an", "-vf", "scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-profile:v", "high", "-crf", "24", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT / f"{name}-1080.mp4")
+        run("-i", master, "-an", "-vf", "scale=1080:1920:flags=lanczos", "-c:v", "libvpx-vp9", "-crf", "37", "-b:v", "0", "-row-mt", "1", "-deadline", "good", "-cpu-used", "2", OUT / f"{name}-1080.webm")
+    else:
+        for f in (f"{name}-1080.mp4", f"{name}-1080.webm"): (OUT / f).unlink(missing_ok=True)
     run("-i", master, "-an", "-vf", "scale=720:1280:flags=lanczos", "-c:v", "libx264", "-profile:v", "high", "-crf", "23", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT / f"{name}-720.mp4")
     run("-i", master, "-an", "-vf", "scale=720:1280:flags=lanczos", "-c:v", "libvpx-vp9", "-crf", "36", "-b:v", "0", "-row-mt", "1", "-deadline", "good", "-cpu-used", "2", OUT / f"{name}-720.webm")
     run("-i", master, "-an", "-vf", "scale=540:960:flags=lanczos", "-c:v", "libx264", "-profile:v", "main", "-crf", "25", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT / f"{name}-540.mp4")
-    run("-i", master, "-frames:v", "1", "-vf", "scale=720:1280", "-c:v", "libwebp", "-quality", "78", OUT / f"{name}-poster.webp")
+    run("-i", master, "-frames:v", "1", "-vf", "scale=1080:1920:flags=lanczos" if hd else "scale=720:1280", "-c:v", "libwebp", "-quality", "78", OUT / f"{name}-poster.webp")
+    return hd
 
 def videos(only=None):
     manifest = {"loops": {}, "film": None, "intro": None, "hero": None}
@@ -87,16 +106,16 @@ def videos(only=None):
                 master = tmp / f"{slug}.mp4"; join([parts[0], rev], master)
             else:
                 master = tmp / f"{slug}.mp4"; join(parts, master, dissolve=0.35)
-            encode(master, slug)
-            manifest["loops"][slug] = {"base": f"/media/video/{slug}", "duration": round(durations([master])[0], 2), "sources": sorted({EDL["posts"][s[0]]["url"] for s in segs})}
+            hd = encode(master, slug)
+            manifest["loops"][slug] = {"hd": hd, "base": f"/media/video/{slug}", "duration": round(durations([master])[0], 2), "sources": sorted({EDL["posts"][s[0]]["url"] for s in segs})}
             print("loop", slug, manifest["loops"][slug]["duration"])
         if not only or only == "film":
             parts = [segment(tmp, f"film{i}", s[0], s[1], s[2]) for i, s in enumerate(EDL["film"])]
-            master = tmp / "film.mp4"; join(parts, master); encode(master, "film")
+            master = tmp / "film.mp4"; join(parts, master); hd = encode(master, "film")
             d, at, chapters = durations(parts), 0.0, []
             for s, dur in zip(EDL["film"], d):
                 chapters.append({"slug": s[3], "start": round(at, 2), "end": round(at + dur, 2)}); at += dur
-            manifest["film"] = {"base": "/media/video/film", "duration": round(at, 2), "chapters": chapters, "sources": sorted({EDL["posts"][s[0]]["url"] for s in EDL["film"]})}
+            manifest["film"] = {"hd": hd, "base": "/media/video/film", "duration": round(at, 2), "chapters": chapters, "sources": sorted({EDL["posts"][s[0]]["url"] for s in EDL["film"]})}
             print("film", round(at, 2))
         for key in ("intro", "hero"):
             # Montages of aerial shots joined with short dissolves: "intro" is the opening sequence, "hero" the
@@ -105,12 +124,12 @@ def videos(only=None):
             if (only and only != key) or key not in EDL: continue
             X = 0.3
             parts = [segment(tmp, f"{key}{i}", s[0], s[1], s[2]) for i, s in enumerate(EDL[key])]
-            master = tmp / f"{key}.mp4"; join(parts, master, dissolve=X); encode(master, key)
+            master = tmp / f"{key}.mp4"; join(parts, master, dissolve=X); hd = encode(master, key)
             d, at, chapters = durations(parts), 0.0, []
             for i, (s, dur) in enumerate(zip(EDL[key], d)):
                 end = at + dur - (X if i < len(d) - 1 else 0)
                 chapters.append({"slug": s[3], "start": round(at, 2), "end": round(end, 2)}); at = end
-            manifest[key] = {"base": f"/media/video/{key}", "duration": round(durations([master])[0], 2), "chapters": chapters, "sources": sorted({EDL["posts"][s[0]]["url"] for s in EDL[key]})}
+            manifest[key] = {"hd": hd, "base": f"/media/video/{key}", "duration": round(durations([master])[0], 2), "chapters": chapters, "sources": sorted({EDL["posts"][s[0]]["url"] for s in EDL[key]})}
             print(key, manifest[key]["duration"])
     p = ROOT / "src/data/video.manifest.json"
     if only and p.exists():
@@ -118,7 +137,9 @@ def videos(only=None):
     p.write_text(json.dumps(manifest, indent=2))
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--stills-only", action="store_true"); ap.add_argument("--only"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--stills-only", action="store_true"); ap.add_argument("--only")
+    ap.add_argument("--models", help="dir with the Real-ESRGAN weights: enables AI super-resolution of every video frame"); a = ap.parse_args()
     if not shutil.which("ffmpeg"): sys.exit("ffmpeg is required")
+    MODELS = Path(a.models) if a.models else None
     stills()
     if not a.stills_only: videos(a.only)

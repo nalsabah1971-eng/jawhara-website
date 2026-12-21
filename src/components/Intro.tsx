@@ -3,7 +3,7 @@ import { gsap, lockScroll, prefersReducedMotion } from "../lib/motion";
 import { finishIntro } from "../lib/intro";
 import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
-import { intro as introClip, isSmall, videoAllowed } from "../lib/video";
+import { intro as introClip, isSmall, videoAllowed, videoSources } from "../lib/video";
 import { properties } from "../data/properties";
 import { districts } from "../data/site";
 import { Mark } from "./Bits";
@@ -146,7 +146,6 @@ export default function Intro() {
   const slug = film?.chapters?.[chapter]?.slug;
   const idx = properties.findIndex((p) => p.slug === slug);
   const tower = idx >= 0 ? properties[idx] : null;
-  const small = typeof window !== "undefined" && isSmall();
 
   return (
     <div className={`intro intro--${mode}`} ref={root} role="presentation">
@@ -161,12 +160,7 @@ export default function Intro() {
       {film && (
         <div className="intro-frame" aria-hidden="true">
           <video ref={video} muted playsInline preload="auto" poster={`${pub(film.base)}-poster.webp`} disablePictureInPicture>
-            {small
-              ? <source src={`${pub(film.base)}-540.mp4`} type="video/mp4" />
-              : <>
-                  <source src={`${pub(film.base)}-720.webm`} type="video/webm" />
-                  <source src={`${pub(film.base)}-720.mp4`} type="video/mp4" />
-                </>}
+            {videoSources(film, true).map(([src, type]) => <source key={src} src={src} type={type} />)}
           </video>
         </div>
       )}

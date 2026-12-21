@@ -2,7 +2,7 @@ import { pub } from "./media";
 import manifest from "../data/video.manifest.json";
 
 export interface Chapter { slug: string; start: number; end: number }
-export interface Clip { base: string; duration: number; sources: string[]; chapters?: Chapter[] }
+export interface Clip { hd?: boolean; base: string; duration: number; sources: string[]; chapters?: Chapter[] }
 
 const m = manifest as unknown as { loops: Record<string, Clip>; film: Clip | null; intro?: Clip | null };
 export const loopFor = (name: string): Clip | null => m.loops[name] ?? null;
@@ -20,15 +20,25 @@ export function videoAllowed() {
 export const isSmall = () => window.matchMedia("(max-width: 899.98px)").matches;
 
 /** Attach sources only once the element is near the viewport; play while visible, pause when not. */
-export function lazyVideo(video: HTMLVideoElement, clip: Clip, onState?: (playing: boolean) => void) {
+/**
+ * Sources for a clip, best first. AI-enhanced clips (hd) have 1080x1920 files for wide screens; full-screen
+ * phone video (hero, intro) gets the 720 file, smaller phone tiles the 540 one.
+ */
+export function videoSources(clip: Clip, fullScreen = false): Array<[string, string]> {
+  const b = pub(clip.base);
+  if (isSmall()) return [[`${b}-${fullScreen && clip.hd ? 720 : 540}.mp4`, "video/mp4"]];
+  const r = clip.hd ? 1080 : 720;
+  return [[`${b}-${r}.webm`, "video/webm"], [`${b}-${r}.mp4`, "video/mp4"]];
+}
+
+export function lazyVideo(video: HTMLVideoElement, clip: Clip, onState?: (playing: boolean) => void, fullScreen = false) {
   let attached = false;
   let userPaused = false;
   const attach = () => {
     if (attached) return;
     attached = true;
     const add = (src: string, type: string) => { const s = document.createElement("source"); s.src = src; s.type = type; video.appendChild(s); };
-    if (isSmall()) add(`${pub(clip.base)}-540.mp4`, "video/mp4");
-    else { add(`${pub(clip.base)}-720.webm`, "video/webm"); add(`${pub(clip.base)}-720.mp4`, "video/mp4"); }
+    videoSources(clip, fullScreen).forEach(([src, type]) => add(src, type));
     video.load();
   };
   const io = new IntersectionObserver(([e]) => {

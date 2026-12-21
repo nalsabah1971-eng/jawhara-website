@@ -42,7 +42,7 @@ export default function Hero() {
     };
     // Start the film only once the opening sequence has gone, so the two never decode at once.
     const off = onIntroDone(() => {
-      ctl.current = lazyVideo(v, clip, setPlaying);
+      ctl.current = lazyVideo(v, clip, setPlaying, true);
       setLive(true);
       const cv = ambient.current, g = cv?.getContext("2d");
       if (cv && g && !isSmall()) {

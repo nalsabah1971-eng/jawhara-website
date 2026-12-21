@@ -99,14 +99,18 @@ video tracks (silent) live in `media/originals/instagram/`.
 
 * `python3 tools/ig_media.py --stills-only` — extracts the stills listed in the EDL into `media/originals/<tower>/ig-*.png`
   (then run `enhance.py` and `npm run media` as above; `enhance.py` only re-processes new or changed files).
-* `python3 tools/ig_media.py [--only <slug|film>]` — needs `ffmpeg` built with `vidstab`, `libx264`, `libvpx`, `libwebp`.
-  Each segment is trimmed, stabilised (two-pass vidstab), lightly denoised, graded and sharpened, then joined
-  (0.35 s dissolves for loops, hard cuts for the film) and encoded to `public/media/video/<name>-720.mp4`,
-  `-720.webm`, `-540.mp4` (phones) and `-poster.webp`. No audio. Writes `src/data/video.manifest.json`
-  (loops per tower + film chapters, with source post URLs).
-* The source reels are 720×1280. **No AI video super-resolution was applied** (no GPU was available); the
-  videos are published at their native 720p. Replace a reel's file in `media/originals/instagram/` with the
-  original camera file and re-run the script to get a sharper result with the same edit.
+* `python3 tools/ig_media.py [--only <slug|film|intro|hero>] [--models <dir>]` — needs `ffmpeg` built with `vidstab`,
+  `libx264`, `libvpx`, `libwebp`. Each segment is trimmed, stabilised (two-pass vidstab), lightly denoised and graded,
+  then joined (0.35 s dissolves for loops, 0.3 s for the intro and the homepage `hero` montage, hard cuts for the film)
+  and encoded to `public/media/video/<name>-720.mp4`, `-720.webm`, `-540.mp4` (phones) and `-poster.webp`. No audio.
+  Writes `src/data/video.manifest.json` (loops per tower, film/intro/hero chapters, source post URLs).
+* **AI video enhancement** (`--models` with the two Real-ESRGAN weight files, `tools/video_sr.py`): after
+  stabilisation, every frame of every segment goes through the same Real-ESRGAN network as the photographs (4×, then
+  anti-aliased down to a 1080×1920 master), and is then graded without extra sharpening. Such clips are marked `"hd": true`
+  and also get `-1080.mp4` / `-1080.webm`, which wide screens load; full-screen phone video (hero, intro) loads the
+  720 file made from the enhanced master. It is a restoration network, not a generative one: it sharpens what was filmed
+  and adds nothing. CPU only, bfloat16: about 2.4 s per frame on 4 cores. Enhanced segments are cached in
+  `media/enhanced/video/` (git-ignored), keyed by source and in/out points.
 * The opening sequence (`src/components/Intro.tsx`) plays `intro` from the EDL: six aerial shots of the real towers,
   each captioned with its tower. Returning visitors see only the last shot; Save-Data, a slow start or blocked
   autoplay fall back to the abstract version. Re-cut it by editing `intro` in `edl.json` and running
