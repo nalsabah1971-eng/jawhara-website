@@ -154,3 +154,13 @@ main.is-full { pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 @media print { .stage, .nav, .dock, .floors { display: none; } }
 @media (max-aspect-ratio: 17/20) { .ex-flat { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); inset-inline: var(--pad); max-width: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 6px 14px; gap: 4px 12px; } .is-flat .ex-real { bottom: 122px; } }
+/* Labels over the coloured city sit on their own plate. */
+.tag.is-tower > * { background: var(--over); text-shadow: none; padding: 5px 10px !important; border: 0 !important; border-radius: 3px; bottom: 26px; }
+.tag.is-tower::before { content: ""; position: absolute; left: -1px; bottom: 0; width: 2px; height: 26px; background: var(--ink); }
+.tag[data-id="shaikha-tower"] > *, .tag[data-id="pearl-tower-2"] > * { bottom: 60px; } .tag[data-id="shaikha-tower"]::before, .tag[data-id="pearl-tower-2"]::before { height: 60px; }
+.tag.is-tower.is-on > * { background: var(--lamp); }
+.ex-real:not(:has(p)), .model-note, .map-credit { background: var(--over); padding: 4px 10px; border-radius: 3px; }
+.map-credit { inset-inline-start: auto; }
+.ex:not(.is-flat) .ruler { background: linear-gradient(to left, rgb(223 219 210 / .92) 45%, transparent); } [dir="rtl"] .ex:not(.is-flat) .ruler { background: linear-gradient(to right, rgb(223 219 210 / .92) 45%, transparent); }
+@media (min-aspect-ratio: 17/20) { .stage:not(.is-night)::after { background: linear-gradient(to right, rgb(223 219 210 / .94), rgb(223 219 210 / .84) 26%, rgb(223 219 210 / .4) 44%, transparent 58%); } }
+@media (max-aspect-ratio: 17/20) { .tag[data-id="shaikha-tower"] > * { bottom: 84px; } .tag[data-id="shaikha-tower"]::before { height: 84px; } .ex-intro::before { content: ""; position: absolute; z-index: -1; inset-block: calc(var(--nav) * -1.4) -34px; inset-inline-start: calc(var(--pad) * -1); width: 100vw; background: linear-gradient(rgb(223 219 210 / .92) 72%, transparent); pointer-events: none; } }

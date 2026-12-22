@@ -9,23 +9,25 @@ export interface City { group: Group; tops: Record<string, Vector3>; radius: num
 
 /** The company's towers whose footprint is on the open map stand in glass; the heights are the map's own and only approximate. */
 const TOWERS: Record<string, { kind: number; glass: string; panel: string }> = {
-  "shaikha-tower": { kind: 3, glass: "#54707e", panel: "#dcdbd6" }, "downtown-tower": { kind: 0, glass: "#8fa3aa", panel: "#c9bca6" }, "salwa-tower": { kind: 1, glass: "#4b6876", panel: "#e2e0d8" },
+  "shaikha-tower": { kind: 3, glass: "#2459a6", panel: "#f1efea" }, "downtown-tower": { kind: 0, glass: "#2d64a4", panel: "#eceae4" }, "salwa-tower": { kind: 0, glass: "#2a62b0", panel: "#f1efea" },
 };
 /** For the others only the street is known: a marker, never an invented building. */
 const PINS = ["pearl-tower-1", "pearl-tower-2", "silk-tower"], PIN = 190;
+/** Kuwait City's own range: sandstone, cream and white render, some brick, blue and green glass. Which block wears which is chosen here, not surveyed. */
+const WALLS = ["#dcc29a", "#efe6d6", "#f4f2ec", "#cfb48f", "#e6d8bd", "#dcd8d0", "#bd9c7c", "#f0e2c6", "#cfc3ae"], GLASS = ["#5b93b8", "#7fa9bd", "#46759c", "#8fb2c4", "#5f9aa3"], ROOFS = ["#d8d0c0", "#c4bfb5", "#e5dfd2", "#b9ad9b"];
 const ccw = (p: P[]) => (p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0) < 0 ? p.slice().reverse() : p);
 
 export async function buildCity(base: string): Promise<City> {
   const [data, mask] = await Promise.all([fetch(`${base}model/city.json`).then((r) => r.json() as Promise<CityData>), new TextureLoader().loadAsync(`${base}model/ground.webp`)]);
   mask.colorSpace = NoColorSpace; mask.minFilter = LinearFilter; mask.generateMipmaps = false;
   const group = new Group(), pos: number[] = [], nor: number[] = [], col: number[] = [], wal: number[] = [];
-  const spots = Object.values(data.at), low = new Color("#978f80"), tone = new Color(), roof = new Color();
+  const spots = Object.values(data.at), low = new Color(), tone = new Color(), roof = new Color();
   data.b.forEach((r, n) => {
     const h = r[0], p: P[] = []; let x = r[1] / 2, z = r[2] / 2; p.push([x, z]); for (let i = 3; i < r.length; i += 2) { x += r[i] / 2; z += r[i + 1] / 2; p.push([x, z]); }
     const q = ccw(p), cx = q.reduce((s, a) => s + a[0], 0) / q.length, cz = q.reduce((s, a) => s + a[1], 0) / q.length;
     if (q.length < 3 || spots.some(([a, b], i) => Math.hypot(a - cx, b - cz) < (i === 0 ? 42 : 24))) return; // room for the company's own towers
-    tone.setHSL(0.1, 0.13, 0.8 + ((n * 37) % 17) / 17 * 0.07); roof.copy(tone).multiplyScalar(1.05);
-    for (const e of edgesOf(q)) { const A = [e.a[0], 0, e.a[1]], B = [e.b[0], 0, e.b[1]], C = [e.b[0], h, e.b[1]], D = [e.a[0], h, e.a[1]], l = Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1]); pos.push(...A, ...D, ...B, ...B, ...D, ...C); for (let i = 0; i < 6; i++) nor.push(e.na[0], 0, e.na[1]); const u = e.u, k = n + 1; wal.push(u, 0, k, u, h, k, u + l, 0, k, u + l, 0, k, u, h, k, u + l, h, k); const g = [low.r, low.g, low.b], t = [tone.r, tone.g, tone.b]; col.push(...g, ...t, ...g, ...g, ...t, ...t); }
+    const pick = ((n * 7919) % 101) / 101, glass = h > 45 ? pick < 0.42 : pick < 0.07, hues = glass ? GLASS : WALLS; tone.set(h > 350 ? "#d5d6d2" : hues[(n * 31) % hues.length]); low.copy(tone).multiplyScalar(0.72); roof.set(ROOFS[(n * 13) % ROOFS.length]);
+    for (const e of edgesOf(q)) { const A = [e.a[0], 0, e.a[1]], B = [e.b[0], 0, e.b[1]], C = [e.b[0], h, e.b[1]], D = [e.a[0], h, e.a[1]], l = Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1]); pos.push(...A, ...D, ...B, ...B, ...D, ...C); for (let i = 0; i < 6; i++) nor.push(e.na[0], 0, e.na[1]); const u = e.u, k = h > 350 ? 0 : n + 1 + (glass ? 0.5 : 0); /* the two landmarks stay plain */ wal.push(u, 0, k, u, h, k, u + l, 0, k, u + l, 0, k, u, h, k, u + l, h, k); const g = [low.r, low.g, low.b], t = [tone.r, tone.g, tone.b]; col.push(...g, ...t, ...g, ...g, ...t, ...t); }
     const flat = q.map(([a, b]) => new Vector2(a, -b)); for (const tri of ShapeUtils.triangulateShape(flat, [])) { const a = tri.map((i) => q[i]), up = (a[1][0] - a[0][0]) * -(a[2][1] - a[0][1]) + (a[1][1] - a[0][1]) * (a[2][0] - a[0][0]) > 0 ? a : [a[0], a[2], a[1]]; for (const [px, pz] of up) { pos.push(px, h, pz); nor.push(0, 1, 0); col.push(roof.r, roof.g, roof.b); wal.push(0, 0, 0); } }
   });
   const g = new BufferGeometry(); for (const [k, a] of [["position", pos], ["normal", nor], ["color", col], ["aWall", wal]] as const) g.setAttribute(k, new BufferAttribute(new Float32Array(a), 3));

@@ -44,7 +44,7 @@ export function buildJawhara(): TowerModel {
   const tint = (g: BufferGeometry, c: string) => { const n = g.getAttribute("position").count, a = new Float32Array(n * 3), q = new Color(c); for (let i = 0; i < n; i++) q.toArray(a, i * 3); g.setAttribute("color", new BufferAttribute(a, 3)); return keep(g); };
 
   /* ---------- the office levels: two shapes, shared by all ---------- */
-  const shape = [false, true].map((wide) => ({ skin: keep(wallGeometry(outline(wide), 0, FLOOR)), slab: tint(plate(ring(wide, 0.06), 0.32), "#c9ced0"), lid: tint(plate(ring(wide, -0.25), 0.12), "#d9d6cd"), hit: keep(plate(ring(wide, 0.6), FLOOR)) }));
+  const shape = [false, true].map((wide) => ({ skin: keep(wallGeometry(outline(wide), 0, FLOOR)), slab: tint(plate(ring(wide, -0.04), 0.32), "#8fb0c2"), lid: tint(plate(ring(wide, -0.25), 0.12), "#d9d6cd"), hit: keep(plate(ring(wide, 0.6), FLOOR)) }));
   const lat = [keep(lattice(false)), keep(lattice(true)), keep(posts())], ghost = keep(new MeshBasicMaterial());
   const floors: Floor[] = Array.from({ length: LEVELS }, (_, i) => {
     const s = shape[i < STEP ? 1 : 0], y = BASE + i * FLOOR, root = new Group(), shell = part(i), body = part(), lid = part();
@@ -58,22 +58,22 @@ export function buildJawhara(): TowerModel {
   /* ---------- what stands below and above them ---------- */
   const lower = new Group(), upper = new Group(), low = part(), high = part(40), lowS = part(), highS = part(); group.add(lower, upper);
   const pod: P[] = [[-27, -14.5], [27, -15.5], [33.5, -7], [31.5, 9], [23, 17.5], [-5, 17.5], [-25, 14.5]], pedges = edgesOf([...pod], 4);
-  const shops = mesh(keep(wallGeometry(pedges, 0, 13.2)), keep(facade(low, { floor: 4.4, panel: "#6d9fb8", glass: "#3f6a7c" })));
+  const shops = mesh(keep(wallGeometry(pedges, 0, 13.2)), keep(facade(low, { floor: 4.4, panel: "#a3a9ae", glass: "#7f94a3" })));
   const deck = mesh(tint(plate(pod, 0.4), "#bfc3bf"), keep(solid(lowS)), false); deck.position.y = 13;
   const pk = new Kit();
-  pedges.forEach(({ a, b }) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / 5.6)), r = -Math.atan2(b[1] - a[1], b[0] - a[0]); for (let i = 0; i < n; i++) { const t = i / n, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t; pk.box(1.05, 15, 0.95, "#7cabc2", x, 0, z, r).box(0.3, 9.4, 1.15, WHITE, x, 5, z, r); } });
-  for (const [x, z] of [...ring(true, -1.6).filter((_, i) => i % 6 === 0), [20, -9.5], [20, 7.5], [12, 7.5], [4, 7.5], [12, -9.5], [4, -9.5], [-4, -9.5]] as P[]) pk.tube(0.55, 5.2, "#8fb0bc", x, 13, z, 12);
+  pedges.forEach(({ a, b }) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / 5.6)), r = -Math.atan2(b[1] - a[1], b[0] - a[0]); for (let i = 0; i < n; i++) { const t = i / n, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t; pk.box(1.05, 15, 0.95, "#7ba4bd", x, 0, z, r).box(0.3, 9.4, 1.15, WHITE, x, 5, z, r); } });
+  for (const [x, z] of [...ring(true, -1.6).filter((_, i) => i % 6 === 0), [20, -9.5], [20, 7.5], [12, 7.5], [4, 7.5], [12, -9.5], [4, -9.5], [-4, -9.5]] as P[]) pk.tube(0.55, 5.2, "#8fb3c7", x, 13, z, 12);
   pk.box(20, 5.2, 7, "#40525a", 8, 13, -2.5);
   lower.add(shops, deck, mesh(keep(pk.done()), keep(solid(lowS, { rough: 0.5, metal: 0.15 }))));
 
   const top = BASE + LEVELS * FLOOR; upper.position.y = top;
-  const band = mesh(keep(wallGeometry(outline(true, 0.5), 0, 6.4, 5)), keep(facade(high, { panel: "#5f9ab8" }))); // the overhanging crown
-  const under = mesh(tint(plate(ring(true, 0.5), 0.5), "#6c8a96"), keep(solid(highS)), true); under.position.y = 0.45;
+  const band = mesh(keep(wallGeometry(outline(true, 0.5), 0, 6.4, 5)), keep(facade(high, { panel: "#7ba6c0" }))); // the overhanging crown
+  const under = mesh(tint(plate(ring(true, 0.5), 0.5), "#5f7c8e"), keep(solid(highS)), true); under.position.y = 0.45;
   const roof = mesh(tint(plate(ring(true, 0.3), 0.4), "#b7bcb9"), keep(solid(highS)), false); roof.position.y = 5.6;
   const uk = new Kit(); // leaning sheet over the lattice, its two fins, the plant and the mast
   const sheet = new BufferGeometry(), q = [LX - 0.1, -1, LZ0 - 0.4, LX - 0.1, -1, LZ1 + 0.4, 25.4, 11.5, LZ1 + 0.4, 25.4, 11.5, LZ0 - 0.4];
-  sheet.setAttribute("position", new BufferAttribute(new Float32Array([0, 3, 1, 1, 3, 2, 0, 1, 3, 1, 2, 3].flatMap((i) => [q[i * 3] - (i < 0 ? 1 : 0), q[i * 3 + 1], q[i * 3 + 2]])), 3)); sheet.computeVertexNormals(); uk.add(sheet, "#5f9ab8");
-  for (const z of [LZ0 - 0.4, LZ1 + 0.4]) { const f = new Shape(); f.moveTo(19.6, -1); f.lineTo(LX, -1); f.lineTo(25.5, 15); f.quadraticCurveTo(23.2, 9.5, 19.6, 6.6); f.closePath(); const g = new ExtrudeGeometry(f, { depth: 0.35, bevelEnabled: false }); uk.add(g, "#76abc5", 0, 0, z - 0.17); }
+  sheet.setAttribute("position", new BufferAttribute(new Float32Array([0, 3, 1, 1, 3, 2, 0, 1, 3, 1, 2, 3].flatMap((i) => [q[i * 3] - (i < 0 ? 1 : 0), q[i * 3 + 1], q[i * 3 + 2]])), 3)); sheet.computeVertexNormals(); uk.add(sheet, "#7ba6c0");
+  for (const z of [LZ0 - 0.4, LZ1 + 0.4]) { const f = new Shape(); f.moveTo(19.6, -1); f.lineTo(LX, -1); f.lineTo(25.5, 15); f.quadraticCurveTo(23.2, 9.5, 19.6, 6.6); f.closePath(); const g = new ExtrudeGeometry(f, { depth: 0.35, bevelEnabled: false }); uk.add(g, "#83acc4", 0, 0, z - 0.17); }
   uk.box(9, 2.6, 6, "#8e9a9c", 4, 5.6, -3).box(5, 1.8, 4, "#7d898b", -5, 5.6, 1).box(3, 1.4, 3, "#99a4a5", 12, 5.6, -5);
   for (const [x, z] of [[16.6, -0.6], [17.8, -0.6], [16.6, 0.6], [17.8, 0.6]]) uk.box(0.13, 13, 0.13, "#d8dcda", x, 5.6, z);
   for (let i = 0; i < 9; i++) uk.box(1.3, 0.09, 0.09, "#d8dcda", 17.2, 6 + i * 1.45, 0.6).box(0.09, 0.09, 1.3, "#d8dcda", 16.6, 6.7 + i * 1.45, 0);

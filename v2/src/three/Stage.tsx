@@ -1,6 +1,6 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { ACESFilmicToneMapping, Color, DirectionalLight, FogExp2, HemisphereLight, Mesh, Object3D, PCFShadowMap, PMREMGenerator, Raycaster, Scene, SphereGeometry, Vector2, Vector3, type PerspectiveCamera, type WebGLRenderTarget } from "three";
+import { NeutralToneMapping, Color, DirectionalLight, FogExp2, HemisphereLight, Mesh, Object3D, PCFShadowMap, PMREMGenerator, Raycaster, Scene, SphereGeometry, Vector2, Vector3, type PerspectiveCamera, type WebGLRenderTarget } from "three";
 import { gsap } from "gsap";
 import { live, onStage, setStage, stage, tags } from "../lib/stage";
 import { emptyLook, lookAt } from "./look";
@@ -12,7 +12,7 @@ import { sourceOf, sources } from "./registry";
 
 /** Where the camera stands: around a target, in compass-like angles; sx, sy push the picture aside to make room for text. */
 interface View { x: number; y: number; z: number; az: number; pol: number; d: number; sx: number; sy: number; fog: number; haze: number; reach: number }
-const D = Math.PI / 180, TURN = -1.736, J = { x: 839, z: 1189 };
+const D = Math.PI / 180, TURN = -1.736, DAWN = 8.4 /* when the opening flight begins */, J = { x: 839, z: 1189 };
 const view = (o: Partial<View>): View => ({ x: J.x, y: 74, z: J.z, az: -34 * D, pol: 80 * D, d: 400, sx: 0, sy: 0, fog: 0.00042, haze: 0, reach: 260, ...o });
 const lerp = (a: View, b: View, t: number) => Object.fromEntries((Object.keys(a) as (keyof View)[]).map((k) => [k, a[k] + (b[k] - a[k]) * t])) as unknown as View;
 const smooth = (t: number) => t * t * (3 - 2 * t), clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -51,7 +51,7 @@ function Director({ rtl, still }: { rtl: boolean; still: boolean }) {
       gl.shadowMap.needsUpdate = true; const m = stage().mode;
       if (m !== "home") { arrive.current(); free.current = true; } else Object.assign(cam.current, live.scroll > 0.05 || still ? vr.current.hero : vr.current.start);
       live.intro = m === "home" && live.scroll < 0.05 && !still ? 0 : 1;
-      rig.target = live.intro < 1 ? 6 : stage().hour; light(rig.target); await gl.compileAsync(scene, camera).catch(() => {}); if (gone) return;
+      rig.target = live.intro < 1 ? DAWN : stage().hour; light(rig.target); await gl.compileAsync(scene, camera).catch(() => {}); if (gone) return;
       gl.render(scene, camera); requestAnimationFrame(() => { setStage({ ready: true }); if (live.intro < 1 && location.search !== "?start") gsap.to(live, { intro: 1, duration: 5.2, ease: "power3.inOut", onUpdate: invalidate }); invalidate(); });
     })().catch((e) => { console.warn("3D model unavailable", e); setStage({ failed: true }); });
     return () => { gone = true; tower.current?.dispose(); if (tower.current) scene.remove(tower.current.group); if (city.current) scene.remove(city.current.group); pm.dispose(); rig.env?.dispose(); };
@@ -166,7 +166,7 @@ function Director({ rtl, still }: { rtl: boolean; still: boolean }) {
     city.current.pins.visible = s.mode === "map" || (s.mode === "home" && scroll.current > 0.62);
     if (G.uHaze.value !== c.haze) G.uHaze.value = c.haze;
 
-    const want = live.intro < 1 && s.mode === "home" ? 6 + (s.hour - 6) * smooth(live.intro) : s.hour;
+    const want = live.intro < 1 && s.mode === "home" ? DAWN + (s.hour - DAWN) * smooth(live.intro) : s.hour;
     if (rig.target !== want) { rig.target = still || live.intro < 1 ? want : rig.target + (want - rig.target) * (1 - Math.exp(-3.2 * dt)); if (Math.abs(rig.target - want) < 0.01) rig.target = want; busy = true; }
     if (Math.abs(rig.hour - rig.target) > 0.02 && (performance.now() - rig.last > 45 || rig.target === want)) { rig.last = performance.now(); light(rig.target); } else if (rig.hour !== rig.target) busy = true;
 
@@ -196,7 +196,7 @@ function Director({ rtl, still }: { rtl: boolean; still: boolean }) {
 export default function Stage({ rtl, still }: { rtl: boolean; still: boolean }) {
   return (
     <Canvas frameloop="demand" shadows={{ type: PCFShadowMap }} dpr={[1, 2]} camera={{ fov: 24, near: 5, far: 14000 }} events={undefined}
-      gl={{ antialias: true, powerPreference: "high-performance", toneMapping: ACESFilmicToneMapping, toneMappingExposure: 1.02 }}
+      gl={{ antialias: true, powerPreference: "high-performance", toneMapping: NeutralToneMapping, toneMappingExposure: 1.02 }}
       onCreated={({ gl }) => { gl.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); setStage({ failed: true }); }); }} style={{ touchAction: "none" }}>
       <Director rtl={rtl} still={still} />
     </Canvas>
