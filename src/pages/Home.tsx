@@ -5,15 +5,15 @@ import type { District, SpaceType } from "../data/types";
 import { useI18n } from "../lib/i18n";
 import { asset, pub, src } from "../lib/media";
 import { gsap, MQ, useGsap } from "../lib/motion";
-import { lines, linesOnScroll, rise, riseOnScroll, unveil } from "../lib/reveal";
+import { lines, rise, settle } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
 import BriefLine from "../components/BriefLine";
 import CityMap from "../components/CityMap";
 import Colonnade from "../components/Colonnade";
 import Film from "../components/Film";
 import Go from "../components/Go";
-import Picture from "../components/Picture";
 import TowerStage, { TwinStage } from "../components/TowerStage";
+import Why from "../components/Why";
 import { Arrow, Line, Ltr } from "../components/Bits";
 
 export default function Home() {
@@ -47,19 +47,13 @@ export default function Home() {
       gsap.fromTo(".home-hero .bay-label", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, stagger: 0.07, delay: 1.1 });
       lines(".home-h1 .ln-i", { delay: 0.15 });
       rise(".home-hero-side > *", { delay: 0.45 });
-      riseOnScroll(".home-intro > *, .why li, .map-list, .home-map-head > *");
-      linesOnScroll(".why-head .ln-i, .home-lease h2 .ln-i");
-      unveil(".why-pics .shot");
+      settle(".home-intro > *, .why-head, .home-map-head > *, .home-lease-in > *");
 
-      // Chapters: each sky slides over the last (sticky, native scroll); the tower keeps climbing behind it.
-      gsap.utils.toArray<HTMLElement>(".stage").forEach((st) => {
-        const tall = st.classList.contains("comp-tall");
-        st.querySelectorAll<HTMLElement>(".stage-tower").forEach((tw, i) => {
-          gsap.fromTo(tw, { yPercent: tall ? 26 : 22 + i * 8 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: st, start: "top bottom", end: "top top", scrub: true } });
-          gsap.fromTo(tw.firstElementChild, { yPercent: 0 }, { yPercent: tall ? -14 : -5, ease: "none", scrollTrigger: { trigger: st, start: "top top", end: "+=120%", scrub: true } });
-        });
-        gsap.fromTo(st.querySelectorAll(".stage-name .ln-i"), { yPercent: 112 }, { yPercent: 0, duration: 1.1, ease: "power4.out", stagger: 0.12, scrollTrigger: { trigger: st, start: "top 45%", toggleActions: "play none none reverse" } });
-        gsap.fromTo(st.querySelectorAll(".stage-info > *"), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.07, scrollTrigger: { trigger: st, start: "top 30%", toggleActions: "play none none reverse" } });
+      // Chapters: each sky slides over the last (sticky, native scroll). Towers and names are always in place;
+      // the scrub only gives them depth: the arriving tower is a little behind its sky, the leaving one sinks back.
+      gsap.utils.toArray<HTMLElement>(".stages > .stage").forEach((st) => {
+        gsap.fromTo(st.querySelectorAll(".stage-tower"), { yPercent: 7 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: st, start: "top bottom", end: "top top", scrub: true } });
+        gsap.to(st.querySelectorAll(".stage-tower .cut"), { yPercent: st.classList.contains("comp-tall") ? -12 : -5, ease: "none", scrollTrigger: { trigger: st, start: "top top", end: "+=110%", scrub: true } });
       });
     });
   }, [lang]);
@@ -92,25 +86,18 @@ export default function Home() {
         <TowerStage slug="salwa-tower" />
       </div>
 
-      <section className="why section wrap" aria-labelledby="why-h">
-        <h2 id="why-h" className="display why-head"><Line>{t.home.whyTitle}</Line></h2>
-        <div className="why-pics">
-          <div className="shot"><Picture id="salwa-tower/ig-lobby" fill sizes="(min-width: 900px) 34vw, 60vw" /></div>
-          <div className="shot"><Picture id="pearl-towers/ig-boardroom" fill sizes="(min-width: 900px) 20vw, 40vw" /></div>
-        </div>
-        <ul className="why-list">{t.why.map(([title, body]) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}</ul>
-      </section>
+      <Why />
 
       <Film />
 
-      <section className="home-map section wrap" aria-labelledby="map-h">
+      <section className="home-map section" aria-labelledby="map-h">
         <header className="home-map-head"><h2 id="map-h" className="display">{t.home.mapTitle}</h2><p>{t.home.mapBody}</p></header>
         <CityMap />
       </section>
 
       <section className="home-lease on-ink section" aria-labelledby="lease-h">
         <div className="wrap home-lease-in">
-          <h2 id="lease-h"><Line>{t.home.leaseTitle}</Line></h2>
+          <h2 id="lease-h">{t.home.leaseTitle}</h2>
           <BriefLine space={space} district={district} onSpace={setSpace} onDistrict={setDistrict} />
           <div className="home-lease-act">
             <Go className="btn light" to={href("/leasing") + (q ? `?${q}` : "")}>{t.home.leaseCta}<Arrow /></Go>

@@ -1,10 +1,11 @@
+import type { ReactNode } from "react";
 import { useParams } from "react-router-dom";
 import { bySlug, properties } from "../data/properties";
 import { skyVars, stages } from "../data/stages";
 import { districts, site, spaceTypeLabels } from "../data/site";
 import { useI18n } from "../lib/i18n";
 import { gsap, MQ, scrollToEl, useGsap } from "../lib/motion";
-import { lines, linesOnScroll, rise, riseOnScroll, unveil } from "../lib/reveal";
+import { lines, rise, settle, unveil } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
 import { asset, pub, src } from "../lib/media";
 import CityMap from "../components/CityMap";
@@ -13,7 +14,7 @@ import EnquiryForm from "../components/EnquiryForm";
 import Gallery from "../components/Gallery";
 import Go from "../components/Go";
 import TowerStage from "../components/TowerStage";
-import { Arrow, Line, Ltr } from "../components/Bits";
+import { Arrow, Ltr } from "../components/Bits";
 import NotFound from "./NotFound";
 
 export default function Tower() {
@@ -38,8 +39,8 @@ function TowerView({ slug }: { slug: string }) {
           "@type": ["Place", "LocalBusiness"], "@id": `${url}#place`, name: pick(p.name), description: p.seo[lang].description, url, telephone: "+96522433335",
           address: { "@type": "PostalAddress", streetAddress: pick(p.address), addressLocality: "Kuwait City", addressCountry: "KW" },
           image: site.url + src(asset(p.media.hero), 1200), hasMap: maps,
-          ...(p.coordinates.precision === "verified" ? { geo: { "@type": "GeoCoordinates", latitude: p.coordinates.lat, longitude: p.coordinates.lng } } : {}),
-          amenityFeature: pick(p.amenities).map((a) => ({ "@type": "LocationFeatureSpecification", name: a, value: true })),
+          ...(p.coordinates.precision === "building" ? { geo: { "@type": "GeoCoordinates", latitude: p.coordinates.lat, longitude: p.coordinates.lng } } : {}),
+          amenityFeature: [...pick(p.spec.building), ...pick(p.spec.services)].map((a) => ({ "@type": "LocationFeatureSpecification", name: a, value: true })),
         },
         { "@type": "BreadcrumbList", itemListElement: [[pick(site.shortName), "/"], [t.nav.portfolio, "/portfolio"], [pick(p.name), `/towers/${slug}`]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: site.url + href(path) })) },
       ],
@@ -52,10 +53,9 @@ function TowerView({ slug }: { slug: string }) {
       lines(".is-page .stage-name .ln-i", { delay: 0.35, duration: 1.2 });
       rise(".is-page .stage-info > *", { delay: 0.7 });
       gsap.to(".is-page .cut", { yPercent: s.comp === "tall" ? -16 : 6, ease: "none", scrollTrigger: { trigger: ".is-page", start: "top top", end: "bottom top", scrub: true } });
-      riseOnScroll(".tw-over > *, .spec > *, .tw-loc-head > *, .tw-lease-head > *, .gal figcaption, .gal-film-cap > *");
-      linesOnScroll(".tw-h .ln-i");
+      settle(".tw-over > *, .spec > *, .tw-loc-head > *, .gal-film-cap > *");
       unveil(".gal .shot");
-      gsap.fromTo(".next .cut", { yPercent: 45 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".next", start: "top bottom", end: "bottom bottom", scrub: true } });
+      gsap.fromTo(".next .cut", { yPercent: 14 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".next", start: "top bottom", end: "bottom bottom", scrub: true } });
     });
   }, [slug, lang]);
 
@@ -69,30 +69,26 @@ function TowerView({ slug }: { slug: string }) {
         </div>
       </TowerStage>
 
-      <section className="tw-over section wrap" aria-label={t.tower.overview}>
-        <p className="tw-lead display">{pick(p.description)[0]}</p>
-        <p className="tw-more">{pick(p.description)[1]}</p>
-        <ul className="tw-feat">{p.features.map((f) => <li key={f.title.en}><h3>{pick(f.title)}</h3><p>{pick(f.body)}</p></li>)}</ul>
-      </section>
+      <section className="tw-over section wrap" aria-label={t.tower.overview}><p className="tw-lead display">{pick(p.lead)}</p></section>
 
-      <section aria-label={t.tower.gallery}>
-        <Gallery rows={s.rows} />
-        <p className="tw-note wrap">{t.tower.photoNote} {s.rows.some((r) => r.kind !== "film" && r.ids.some((id) => asset(id).origin)) && t.tower.igNote}</p>
-      </section>
-
-      <section className="tw-spec section wrap" aria-labelledby="spec-h">
-        <h2 id="spec-h" className="display tw-h"><Line>{t.tower.inside}</Line></h2>
+      <section className="tw-spec wrap" aria-labelledby="spec-h">
+        <h2 id="spec-h">{t.tower.spec}</h2>
         <dl className="spec">
-          <div><dt>{t.tower.type}</dt><dd>{pick(p.propertyType)}</dd></div>
-          <div><dt>{t.tower.spaces}</dt><dd>{p.spaceTypes.map((x) => pick(spaceTypeLabels[x])).join(lang === "ar" ? "، " : ", ")}</dd></div>
-          <div><dt>{t.tower.amenities}</dt><dd><ul>{pick(p.amenities).map((a) => <li key={a}>{a}</li>)}</ul></dd></div>
-          {twin && <div><dt>{t.tower.twin}</dt><dd>{t.tower.twinBody} <Go className="ulink" to={href(`/towers/${twin.slug}`)}>{pick(twin.name)}</Go></dd></div>}
+          <Row label={t.tower.type} items={[pick(p.propertyType)]} />
+          <Row label={t.tower.location} items={[pick(p.address), ...pick(p.spec.location)]} />
+          <Row label={t.tower.spaces} items={p.spaceTypes.map((x) => pick(spaceTypeLabels[x]))} />
+          <Row label={t.tower.building} items={pick(p.spec.building)} />
+          <Row label={t.tower.services} items={pick(p.spec.services)} />
+          {twin && <Row label={t.tower.twin} items={[<Go className="ulink" to={href(`/towers/${twin.slug}`)}>{pick(twin.name)}</Go>]} />}
+          <Row label={t.tower.terms} items={[<button className="ulink" onClick={() => scrollToEl("#enquire")}>{t.tower.onRequest}</button>]} />
         </dl>
       </section>
 
-      <section className="tw-loc wrap" aria-labelledby="loc-h">
+      <section aria-label={t.tower.gallery}><Gallery rows={s.rows} /></section>
+
+      <section className="tw-loc" aria-labelledby="loc-h">
         <div className="tw-loc-head">
-          <h2 id="loc-h" className="display tw-h"><Line>{pick(districts[p.district])}</Line></h2>
+          <h2 id="loc-h" className="display tw-h">{pick(districts[p.district])}</h2>
           <p>{pick(p.address)}</p>
           <a className="more" href={maps} target="_blank" rel="noopener noreferrer">{t.tower.openMaps}<Arrow /></a>
         </div>
@@ -123,3 +119,8 @@ function TowerView({ slug }: { slug: string }) {
     </article>
   );
 }
+
+/** One line of the specification sheet. */
+const Row = ({ label, items }: { label: string; items: ReactNode[] }) => (
+  <div><dt>{label}</dt><dd>{items.length > 1 ? <ul>{items.map((x, i) => <li key={i}>{x}</li>)}</ul> : items[0]}</dd></div>
+);

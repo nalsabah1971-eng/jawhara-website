@@ -1,15 +1,15 @@
 {
   "al-jawhara-tower": {
-    "source": "al-jawhara-tower/exterior-aerial-sea",
-    "ratio": 0.3169,
+    "source": "al-jawhara-tower/photo-avenue",
+    "ratio": 0.559,
     "heights": [
       900,
       1500,
       2300
     ],
     "sky": [
-      "#99d9f4",
-      "#eaf6fa"
+      "#549dec",
+      "#75b7f2"
     ]
   },
   "shaikha-tower": {

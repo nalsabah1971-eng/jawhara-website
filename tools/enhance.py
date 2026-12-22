@@ -123,7 +123,9 @@ def main():
             report.append(dict(id=name, source=str(path.relative_to(ROOT)), sourceSize=list(im.size), enhancedSize=list(sr.size),
                                process=["real-esrgan general-x4v3 (dni 0.5) 4x", f"lanczos supersample x{k:.2f}", "global grade", "unsharp"]))
             print(f"{name}: {im.size} -> {sr.size} in {time.time()-t:.0f}s", flush=True)
-    (DST / "enhance-report.json").write_text(json.dumps(report, indent=2))
+    dst = DST / "enhance-report.json"  # --only keeps the entries of every other picture
+    kept = {r["id"]: r for r in json.loads(dst.read_text())} if dst.exists() else {}
+    dst.write_text(json.dumps(list({**kept, **{r["id"]: r for r in report}}.values()), indent=2))
 
 if __name__ == "__main__":
     sys.exit(main())

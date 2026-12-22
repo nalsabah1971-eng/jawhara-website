@@ -18,25 +18,28 @@ export const stages: Record<string, Stage> = {
   "al-jawhara-tower": {
     name: { en: "Al Jawhara", ar: "الجوهرة" }, sky: ["#99d9f4", "#dff1f8"], tone: "ink", comp: "edge", bay: 84,
     rows: [
-      { kind: "bleed", ids: [P + "ig-beside-al-jawhara"], focus: "50% 40%" },
-      { kind: "pair", ids: [J + "exterior-aerial-sea", J + "ig-lattice-sea"] },
-      { kind: "film", ids: ["al-jawhara-tower"] },
+      { kind: "bleed", ids: [J + "photo-street"], focus: "50% 60%" },
+      { kind: "pair", ids: [J + "photo-corner", J + "photo-avenue"] },
+      { kind: "film", ids: ["al-jawhara-aerial"] },
+      { kind: "pair", ids: [J + "photo-terrace", J + "photo-palm"] },
     ],
   },
   "shaikha-tower": {
     name: { en: "Shaikha", ar: "شيخة" }, sky: ["#1c6cb6", "#2679c2"], tone: "white", comp: "vertical", bay: 86,
     rows: [
       { kind: "bleed", ids: [S + "ig-crown"], focus: "50% 14%" },
-      { kind: "pair", ids: [S + "ig-facade-up", S + "exterior-aerial-coast"] },
+      { kind: "pair", ids: [S + "photo-skyline", S + "photo-white-face"] },
       { kind: "film", ids: ["shaikha-tower"] },
+      { kind: "pair", ids: [S + "ig-facade-up", S + "photo-crowns"] },
     ],
   },
   "downtown-tower": {
     name: { en: "Downtown", ar: "داون تاون" }, sky: ["#6da2d9", "#7fabdc"], tone: "ink", comp: "centre", bay: 100,
     rows: [
       { kind: "bleed", ids: [D + "exterior-terrace-signage"], focus: "50% 38%" },
-      { kind: "pair", ids: [D + "ig-aerial", D + "ig-entrance"] },
+      { kind: "pair", ids: [D + "photo-front", D + "photo-gulf"] },
       { kind: "film", ids: ["downtown-tower"] },
+      { kind: "pair", ids: [D + "photo-arrival", D + "ig-rooftop"] },
     ],
   },
   "pearl-tower-1": {
@@ -45,32 +48,33 @@ export const stages: Record<string, Stage> = {
       { kind: "bleed", ids: [P + "ig-lobby"], focus: "50% 42%" },
       { kind: "trio", ids: [P + "ig-boardroom", P + "ig-office", P + "ig-lobby-wide"] },
       { kind: "film", ids: ["pearl-tower-1"] },
-      { kind: "solo", ids: [P + "ig-office-interior"] },
+      { kind: "pair", ids: [P + "photo-avenue", P + "ig-office-interior"] },
     ],
   },
   "pearl-tower-2": {
     name: { en: "Pearl 2", ar: "اللؤلؤة ٢" }, sky: ["#95d8f1", "#cdeef5"], tone: "ink", comp: "centre", bay: 80,
     rows: [
-      { kind: "pair", ids: [P + "ig-twin-podium", P + "ig-pearls-coast"] },
-      { kind: "bleed", ids: [P + "exterior-twin-facade"], focus: "50% 60%" },
+      { kind: "bleed", ids: [P + "photo-dusk"], focus: "50% 24%" },
+      { kind: "pair", ids: [P + "ig-twin-podium", P + "ig-beside-al-jawhara"] },
       { kind: "film", ids: ["pearl-tower-2"] },
-      { kind: "solo", ids: [P + "ig-twin-aerial"] },
     ],
   },
   "silk-tower": {
     name: { en: "Silk", ar: "الحرير" }, sky: ["#9eb1cc", "#c3d2e2"], tone: "ink", comp: "macro", bay: 100,
     rows: [
-      { kind: "bleed", ids: [K + "exterior-street-b"], focus: "50% 27%" },
-      { kind: "pair", ids: [K + "exterior-street-a", K + "collage-crown-signage"] },
+      { kind: "bleed", ids: [K + "photo-curves"], focus: "50% 30%" },
+      { kind: "pair", ids: [K + "photo-front", K + "exterior-street-a"] },
+      { kind: "solo", ids: [K + "collage-crown-signage"] },
     ],
   },
   "salwa-tower": {
     name: { en: "Salwa", ar: "سلوى" }, sky: ["#2c5b90", "#3b6da3"], tone: "white", comp: "tall", bay: 96,
     rows: [
       { kind: "bleed", ids: [W + "ig-lobby"], focus: "50% 50%" },
-      { kind: "pair", ids: [W + "ig-liberation", W + "ig-aerial-stadium"] },
+      { kind: "pair", ids: [W + "photo-facade", W + "photo-up"] },
       { kind: "film", ids: ["salwa-tower"] },
-      { kind: "trio", ids: [W + "ig-lift-lobby", W + "exterior-dusk", W + "ig-podium"] },
+      { kind: "trio", ids: [W + "ig-lift-lobby", W + "photo-palms", W + "ig-liberation"] },
+      { kind: "solo", ids: [W + "photo-entrance"] },
     ],
   },
 };

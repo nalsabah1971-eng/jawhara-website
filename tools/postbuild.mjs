@@ -43,11 +43,11 @@ for (const lang of ["en", "ar"]) {
   page("/", t.seo.home, `<h1>${esc(`${t.home.h1a} ${t.home.h1b}`)}</h1><p>${esc(t.home.lede)}</p><p>${esc(t.home.intro)}</p>${towerList}<h2>${esc(t.home.whyTitle)}</h2><ul>${t.why.map(([a, b]) => `<li>${esc(a)}: ${esc(b)}</li>`).join("")}</ul>`);
   page("/portfolio", t.seo.portfolio, `<h1>${esc(t.portfolio.title)}</h1><p>${esc(t.portfolio.lede)}</p>${towerList}`);
   page("/leasing", t.seo.leasing, `<h1>${esc(t.leasing.title)}</h1><p>${esc(t.leasing.lede)}</p>${towerList}`);
-  page("/about", t.seo.about, `<h1>${esc(t.about.h1)}</h1><p>${esc(t.about.lede)}</p>${t.about.chapters.map(([, h, b]) => `<h2>${esc(h)}</h2><p>${esc(b)}</p>`).join("")}`);
+  page("/about", t.seo.about, `<h1>${esc(t.about.h1)}</h1><p>${esc(t.about.lede)}</p>${t.about.chapters.map(([h, b]) => `<h2>${esc(h)}</h2><p>${esc(b)}</p>`).join("")}`);
   page("/contact", t.seo.contact, `<h1>${esc(t.contact.h1)}</h1><p>${esc(t.contact.lede)}</p>`);
   for (const p of properties) {
     page(`/towers/${p.slug}`, p.seo[lang],
-      `<h1>${esc(p.name[lang])}</h1><p>${esc(p.tagline[lang])}</p><p>${esc(p.address[lang])}</p><p>${esc(p.propertyType[lang])}</p>${p.description[lang].map((d) => `<p>${esc(d)}</p>`).join("")}<ul>${p.amenities[lang].map((a) => `<li>${esc(a)}</li>`).join("")}</ul>`,
+      `<h1>${esc(p.name[lang])}</h1><p>${esc(p.tagline[lang])}</p><p>${esc(p.address[lang])}</p><p>${esc(p.propertyType[lang])}</p><p>${esc(p.lead[lang])}</p><ul>${Object.values(p.spec).flatMap((g) => g[lang]).map((a) => `<li>${esc(a)}</li>`).join("")}</ul>`,
       `/og/${p.slug}.jpg`);
   }
 }

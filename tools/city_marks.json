@@ -1,0 +1,18 @@
+{
+ "landmarks": [
+  {"name": {"en": "Liberation Tower", "ar": "برج التحرير"}, "at": [29.36824, 47.97501], "left": true},
+  {"name": {"en": "Al Hamra Tower", "ar": "برج الحمراء"}, "at": [29.37905, 47.99310]},
+  {"name": {"en": "Boursa Kuwait", "ar": "بورصة الكويت"}, "at": [29.37781, 47.97595]},
+  {"name": {"en": "Grand Mosque", "ar": "المسجد الكبير"}, "at": [29.37935, 47.97515]},
+  {"name": {"en": "Central Bank", "ar": "البنك المركزي"}, "at": [29.38170, 47.97690]},
+  {"name": {"en": "Souq Al-Mubarakiya", "ar": "سوق المباركية"}, "at": [29.37430, 47.97370]}
+ ],
+ "streets": [
+  {"name": {"en": "Ali Al-Salem Street", "ar": "شارع علي السالم"}, "road": "شارع علي السالم", "near": [29.3692, 47.9695]},
+  {"name": {"en": "Fahad Al-Salem Street", "ar": "شارع فهد السالم"}, "road": "شارع فهد السالم", "near": [29.3683, 47.9738]},
+  {"name": {"en": "Abdulaziz Hamad Al-Saqr Street", "ar": "شارع عبدالعزيز حمد الصقر"}, "road": "شارع عبدالعزيز حمد الصقر", "near": [29.3651, 47.9700]},
+  {"name": {"en": "Jaber Al-Mubarak Street", "ar": "شارع جابر المبارك"}, "road": "شارع جابر المبارك", "near": [29.3824, 47.9896]},
+  {"name": {"en": "Al-Shuhada Street", "ar": "شارع الشهداء"}, "road": "شارع الشهداء", "near": [29.3800, 47.9925]},
+  {"name": {"en": "Arabian Gulf Street", "ar": "شارع الخليج العربي"}, "road": "شارع الخليج العربي", "near": [29.3860, 47.9790]}
+ ]
+}

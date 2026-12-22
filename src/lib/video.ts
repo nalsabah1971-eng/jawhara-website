@@ -1,7 +1,7 @@
 import { pub } from "./media";
 import manifest from "../data/video.manifest.json";
 
-export interface Chapter { slug: string; start: number; end: number }
+export interface Chapter { slug: string; start: number; end: number; edge?: string[] }
 export interface Clip { hd?: boolean; base: string; duration: number; sources: string[]; chapters?: Chapter[] }
 
 const m = manifest as unknown as { loops: Record<string, Clip>; film: Clip | null };

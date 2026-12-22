@@ -8,10 +8,8 @@
 .bay-name { font-family: var(--display); font-stretch: 115%; font-weight: 600; font-size: clamp(0.95rem, 1.35vw, 1.5rem); letter-spacing: -0.02em; } html[lang="ar"] .bay-name { letter-spacing: 0; }
 .bay-district { font-size: 0.95rem; }
 .bay-tower { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: calc(100% - 5rem); max-width: 26rem; }
-.bay-edge .bay-tower { left: auto; right: 0; translate: none; max-width: 20rem; }
 .bay-tower .cut { height: 100%; transform-origin: 50% 100%; transition: transform 1s var(--out); }
-.bay-tower .cut img { height: 100%; object-fit: contain; object-position: 50% 100%; } .bay-edge .cut img { object-position: 100% 100%; }
-.bay-edge .bay-tower .cut { transform-origin: 100% 100%; }
+.bay-tower .cut img { height: 100%; object-fit: contain; object-position: 50% 100%; }
 @media (hover: hover) { .bay-hit:hover .cut { transform: scale(1.07); } .bay-hit:hover .bay-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.28em; } }
 .bay-check { position: absolute; z-index: 3; inset: auto 0 0; height: 3.2rem; display: grid; place-items: center; font-size: 1.4rem; line-height: 1; background: rgb(249 244 234 / 0.92); color: var(--ink); transition: background 0.3s, color 0.3s; }
 .bay.is-on .bay-check { background: var(--ink); color: #fff; }
@@ -25,9 +23,8 @@
 }
 
 /* ================= STAGE: one tower, full screen ================= */
-/* native sticky: each sky slides over the one before, and rests for a moment before the next */
-.stages { padding-bottom: 0; }
-.stages > .stage { position: sticky; top: 0; } .stages > .stage + .stage { margin-top: 40svh; }
+/* native sticky: each sky slides straight over the one before; there is never an empty screen between two towers */
+.stages > .stage { position: sticky; top: 0; } .stages > .stage + .stage { margin-top: 10svh; }
 .stage { position: relative; height: 100vh; height: 100svh; min-height: 34rem; overflow: clip; background: linear-gradient(var(--sky0), var(--sky1)); color: var(--tone); --h: 120svh; }
 .stage-name { position: absolute; z-index: 1; font-size: var(--ns, 15vw); line-height: 0.82; letter-spacing: -0.05em; white-space: nowrap; font-weight: 560; }
 html[lang="ar"] .stage-name { letter-spacing: 0; line-height: 1.3; }
@@ -37,9 +34,8 @@ html[lang="ar"] .stage-name { letter-spacing: 0; line-height: 1.3; }
 .stage-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.8rem; margin-top: 0.8rem; font-weight: 550; } .stage-act .btn { min-width: 15rem; }
 
 @media (min-width: 900px) {
-  /* the photograph ends at the tower's right face, so the tower stands on the right edge in both languages */
-  .comp-edge { --h: max(165svh, 78vw); --vis: 92svh; --ns: 12.6vw; } .comp-edge .stage-tower { right: 0; }
-  .comp-edge .stage-name { left: calc(var(--gutter) * 0.8); bottom: 5svh; } .comp-edge .stage-info { left: var(--gutter); top: 17svh; }
+  .comp-edge { --h: 100svh; --vis: 91svh; --ns: 11.6vw; } .comp-edge .stage-tower { inset-inline-end: 3vw; }
+  .comp-edge .stage-name { inset-inline-start: calc(var(--gutter) * 0.8); bottom: 6svh; } .comp-edge .stage-info { inset-inline-start: var(--gutter); top: 17svh; }
   /* the name runs down the page as it runs down the building */
   .comp-vertical { --h: 142svh; --vis: 92svh; --ns: min(20.5svh, 15vw); } .comp-vertical .stage-tower { inset-inline-start: 41%; }
   .comp-vertical .stage-name { inset-inline-start: var(--gutter); bottom: 4svh; }
@@ -54,7 +50,7 @@ html[lang="ar"] .stage-name { letter-spacing: 0; line-height: 1.3; }
   .comp-macro { --h: max(200svh, 92vw); --vis: 100svh; --ns: 25vw; } .comp-macro .stage-tower { inset-inline-start: 3vw; }
   .comp-macro .stage-name { inset-inline-end: calc(var(--gutter) * 0.8); bottom: 6svh; } .comp-macro .stage-info { inset-inline-end: var(--gutter); top: 17svh; width: min(20rem, 24vw); }
   /* a slender tower, climbed */
-  .comp-tall { --h: 165svh; --vis: 90svh; --ns: 19vw; } .comp-tall .stage-tower { inset-inline-end: 4vw; }
+  .comp-tall { --h: 165svh; --vis: 90svh; --ns: 17.4vw; } .comp-tall .stage-tower { inset-inline-end: 4vw; }
   .comp-tall .stage-name { inset-inline-start: calc(var(--gutter) * 0.7); bottom: 6svh; } .comp-tall .stage-info { inset-inline-start: var(--gutter); top: 17svh; }
 
   .twins { display: grid; grid-template-columns: 1fr 1fr; }
@@ -63,13 +59,15 @@ html[lang="ar"] .stage-name { letter-spacing: 0; line-height: 1.3; }
   .twin .stage-tower { --h: 98svh; --r: 0.45; --vis: 76svh; inset-inline-end: 2.5vw; } .twin .stage-info { inset-inline-start: var(--gutter); bottom: 8svh; width: 14vw; }
 }
 @media (max-width: 899.98px) {
-  .stages > .stage + .stage { margin-top: 18svh; }
-  .stage { --h: 92svh; --vis: 60svh; --ns: 19vw; }
+  /* iOS Safari: the screen grows when its toolbar folds away. Chapters are as tall as the largest screen, so nothing jumps
+     and the next sky never shows under a tower; sizes inside use svh, which does not change while scrolling. */
+  .stages > .stage { height: 100vh; height: 100lvh; } .stages > .stage + .stage { margin-top: 0; }
+  .stage { --h: 92svh; --vis: calc(60svh + 100lvh - 100svh); --ns: 19vw; }
   .stage-name { inset-inline-start: var(--gutter); top: calc(var(--nav-h) + 0.6rem); line-height: 0.95; }
   .stage-info { inset-inline: var(--gutter); top: calc(var(--nav-h) + 0.6rem + var(--ns) * 1.12); width: auto; gap: 0.5rem; } html[lang="ar"] .stage-info { top: calc(var(--nav-h) + 0.4rem + var(--ns) * 1.4); }
   .stage-tag { max-width: 17em; }
   .stage-tower { top: auto; bottom: 0; height: var(--vis); inset-inline-end: 6vw; max-width: 88vw; } .stage-tower .cut img { max-width: none; }
-  .comp-edge { --h: 118svh; } .comp-edge .stage-tower { right: 0; left: auto; } .comp-edge .stage-name { --ns: 15.2vw; }
+  .comp-edge { --h: 68svh; } .comp-edge .stage-tower { inset-inline-end: 4vw; } .comp-edge .stage-name { --ns: 15.2vw; }
   .comp-vertical { --h: 104svh; } .comp-vertical .stage-tower { inset-inline-end: 24vw; }
   .comp-centre { --h: 84svh; } .comp-centre .stage-name { --ns: 16vw; } .comp-left { --h: 82svh; } .comp-left .stage-tower { inset-inline-end: 14vw; }
   .comp-macro { --h: 112svh; --vis: 56svh; --ns: 24vw; } .comp-macro .stage-tower { inset-inline-end: -14vw; max-width: none; }

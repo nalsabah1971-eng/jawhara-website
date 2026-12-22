@@ -5,7 +5,7 @@ import type { District, SpaceType } from "../data/types";
 import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
 import { gsap, MQ, useGsap } from "../lib/motion";
-import { lines, rise, riseOnScroll } from "../lib/reveal";
+import { lines, rise, settle } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
 import BriefLine from "../components/BriefLine";
 import Colonnade from "../components/Colonnade";
@@ -23,7 +23,7 @@ export default function Portfolio() {
     mm.add(MQ.motion, () => {
       lines(".page-h1 .ln-i", { delay: 0.1 }); rise(".pf-head > :not(h1)", { delay: 0.3 });
       gsap.fromTo(".bay-tower", { yPercent: 60 }, { yPercent: 0, duration: 1.3, ease: "power4.out", stagger: 0.06, delay: 0.2, clearProps: "transform" });
-      riseOnScroll(".glance > *");
+      settle(".glance > *");
     });
   }, [lang]);
 

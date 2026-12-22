@@ -1,8 +1,11 @@
 /**
  * One motion vocabulary: things are BUILT upwards.
- *  lines   a line of type rises from behind its own baseline   (<Line>)
- *  rise    a block of text settles into place
- *  unveil  a photograph is uncovered from the ground up while it settles from a slight zoom
+ *  lines   a line of type rises from behind its own baseline   (page openings only, never on scroll)
+ *  rise    a block of text settles into place                  (page openings only)
+ *  settle  text further down the page moves its last few pixels as it enters
+ *  unveil  a photograph opens from a slightly smaller window while it settles from a slight zoom
+ * Rule for everything on scroll: it is fully visible BEFORE its cue. A fast flick, a missed event or a slow
+ * phone can therefore never leave an empty section, only one that did not move.
  * Always called inside useGsap + MQ.motion: reverted on route change, absent with reduced motion.
  */
 import { gsap, ScrollTrigger } from "./motion";
@@ -13,21 +16,25 @@ export function lines(t: T, vars: gsap.TweenVars = {}) {
   const els = all(t); if (!els.length) return;
   gsap.fromTo(els, { yPercent: 112 }, { yPercent: 0, duration: 1.05, ease: "power4.out", stagger: 0.09, ...vars });
 }
-export function linesOnScroll(t: T) { all(t).forEach((el) => lines(el, { scrollTrigger: { trigger: el.parentElement, start: "top 90%" } })); }
 
 export function rise(t: T, vars: gsap.TweenVars = {}) {
   const els = all(t); if (!els.length) return;
   gsap.fromTo(els, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.07, ...vars });
 }
-export function riseOnScroll(t: T) {
-  const els = all(t); if (!els.length) return;
-  gsap.set(els, { autoAlpha: 0, y: 26 });
-  ScrollTrigger.batch(els, { start: "top 90%", once: true, onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.07, overwrite: true }) });
+/** Skip anything already on screen or above it: it must not jump when the page is measured. */
+const below = (els: HTMLElement[]) => els.filter((el) => el.getBoundingClientRect().top > innerHeight);
+export function settle(t: T) {
+  const els = below(all(t)); if (!els.length) return;
+  gsap.set(els, { y: 30 });
+  ScrollTrigger.batch(els, { start: "top bottom", once: true, onEnter: (b) => gsap.to(b, { y: 0, duration: 1, ease: "power3.out", stagger: 0.06, overwrite: true, clearProps: "transform" }) });
 }
 export function unveil(t: T) {
-  all(t).forEach((el) => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 88%" } });
-    tl.fromTo(el, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.25, ease: "power4.inOut", clearProps: "clipPath" });
-    const pic = el.querySelector("img, video"); if (pic) tl.fromTo(pic, { scale: 1.14 }, { scale: 1, duration: 1.7, ease: "power3.out" }, 0.1);
+  below(all(t)).forEach((el) => {
+    const pic = el.querySelector("picture, video");
+    gsap.set(el, { clipPath: "inset(9% 5% 0% 5%)" }); if (pic) gsap.set(pic, { scale: 1.1 });
+    ScrollTrigger.create({ trigger: el, start: "top 94%", once: true, onEnter: () => {
+      gsap.to(el, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "expo.out", clearProps: "clipPath" });
+      if (pic) gsap.to(pic, { scale: 1, duration: 1.6, ease: "expo.out", clearProps: "transform" });
+    } });
   });
 }

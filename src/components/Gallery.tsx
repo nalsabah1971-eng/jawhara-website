@@ -45,11 +45,11 @@ export default function Gallery({ rows }: { rows: Row[] }) {
           return clip && (
             <div className="gal-row gal-film" key={i}>
               <div className="shot gal-film-frame"><img src={`${pub(clip.base)}-poster.webp`} alt="" loading="lazy" /><VideoLoop name={r.ids[0]} /></div>
-              <p className="gal-film-cap"><span className="display">{t.tower.filmed}</span><span>{t.film.source}</span></p>
+              <p className="gal-film-cap"><span className="display">{t.tower.filmed}</span></p>
             </div>
           );
         }
-        return <div className={`gal-row gal-${r.kind}`} key={i}>{r.ids.map((id) => photo(id, r.kind === "trio" ? "(min-width: 900px) 30vw, 60vw" : "(min-width: 900px) 42vw, 92vw", r.kind === "bleed" ? r.focus : undefined))}</div>;
+        return <div className={`gal-row gal-${r.kind} ${r.ids.every((id) => asset(id).ratio > 1) ? "all-land" : ""}`} key={i}>{r.ids.map((id) => photo(id, r.kind === "trio" ? "(min-width: 900px) 30vw, 60vw" : "(min-width: 900px) 42vw, 92vw", r.kind === "bleed" ? r.focus : undefined))}</div>;
       })}
       <dialog ref={dialog} className="lightbox" aria-label={t.tower.gallery} onClose={close} onClick={(e) => { if (e.target === e.currentTarget) close(); }}
         onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}

@@ -32,8 +32,8 @@ export default function Colonnade({ shown, selected, onToggle, eager }: Props) {
         return (
           <li key={p.slug} className={`bay bay-${s.comp} ${off ? "is-off" : ""} ${on ? "is-on" : ""}`} style={skyVars(p.slug)} inert={off}>
             {onToggle
-              ? <button type="button" className="bay-hit" aria-pressed={on} aria-label={`${on ? t.leasing.added : t.leasing.addTower}: ${pick(p.name)}`} onClick={() => onToggle(p.slug)}>{body}</button>
-              : <Go className="bay-hit" to={href(`/towers/${p.slug}`)} aria-label={`${pick(p.name)}, ${pick(districts[p.district])}`}>{body}</Go>}
+              ? <button type="button" className="bay-hit" aria-pressed={on} aria-label={`${on ? t.leasing.added : t.leasing.addTower}: ${pick(stages[p.slug].name)}`} onClick={() => onToggle(p.slug)}>{body}</button>
+              : <Go className="bay-hit" to={href(`/towers/${p.slug}`)} aria-label={`${pick(stages[p.slug].name)}, ${pick(districts[p.district])}`}>{body}</Go>}
           </li>
         );
       })}

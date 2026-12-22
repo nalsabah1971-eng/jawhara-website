@@ -5,6 +5,7 @@ import type { Property } from "./types";
  * Facts are taken from the official company profile; nothing here is invented
  * (no floor counts, heights, rents, tenants or occupancy). Arabic copy is a
  * professional draft intended for final client review — edit it here only.
+ * Coordinates: tools/city_map.py explains how each position was found.
  *
  * To move to a CMS/database later, replace the export with a fetch that returns
  * the same `Property[]` shape (see README > Data architecture).
@@ -16,64 +17,31 @@ export const properties: Property[] = [
     name: { en: "Al Jawhara Tower", ar: "برج الجوهرة" },
     district: "qibla",
     address: { en: "Al-Qibla, Block 11, Ali Al-Salem Street", ar: "القبلة، قطعة ١١، شارع علي السالم" },
-    tagline: {
-      en: "A landmark presence on Ali Al-Salem Street.",
-      ar: "حضورٌ بارز على شارع علي السالم.",
-    },
-    description: {
-      en: [
-        "The flagship of the portfolio and the company's own headquarters. Al Jawhara Tower fronts directly onto Ali Al-Salem Street, one of Kuwait City's primary commercial thoroughfares, giving its occupiers immediate recognition and swift client access.",
-        "Its floors are configured for regional headquarters and financial consultancies, above ground-floor retail and flagship hospitality.",
-      ],
-      ar: [
-        "درّة المحفظة ومقر الشركة الرئيسي. يطل برج الجوهرة مباشرة على شارع علي السالم، أحد أهم الشوارع التجارية في مدينة الكويت، ليمنح شاغليه حضوراً فورياً وسهولة وصول لعملائهم.",
-        "طوابقه مهيأة للمقار الإقليمية ومكاتب الاستشارات المالية، تعلو محلات تجارية ومرافق ضيافة في الطابق الأرضي.",
-      ],
-    },
+    tagline: { en: "The company's own address, on Ali Al-Salem Street.", ar: "عنوان الشركة نفسها على شارع علي السالم." },
+    lead: { en: "Al Jawhara Tower is the headquarters of Jawhara Al-Shuwaikh. Its offices suit regional headquarters and financial consultancies; shops and restaurants open onto the street below.", ar: "برج الجوهرة هو المقر الرئيسي لجوهرة الشويخ. مكاتبه مهيأة للمقار الإقليمية ومكاتب الاستشارات المالية، وتفتح المحلات والمطاعم أسفله على الشارع." },
     propertyType: {
-      en: "Luxury administrative offices, commercial retail & dining",
-      ar: "مكاتب إدارية فاخرة، محلات تجارية ومطاعم",
-    },
-    propertyTypeNote: {
-      en: "Configured for regional headquarters, financial consultancies and flagship ground-floor hospitality.",
-      ar: "مهيأ للمقار الإقليمية ومكاتب الاستشارات المالية ومرافق الضيافة في الطابق الأرضي.",
+      en: "Administrative offices, shops and restaurants",
+      ar: "مكاتب إدارية ومحلات ومطاعم",
     },
     spaceTypes: ["office", "full-floor", "headquarters", "retail", "dining"],
-    amenities: {
-      en: ["Grand reception", "Staffed concierge lobby", "24/7 security", "Around-the-clock surveillance", "Dedicated tenant parking"],
-      ar: ["بهو استقبال فخم", "كونسيرج على مدار الدوام", "أمن ٢٤/٧", "مراقبة على مدار الساعة", "مواقف مخصصة للمستأجرين"],
+    spec: {
+      location: { en: ["Direct frontage on Ali Al-Salem Street"], ar: ["واجهة مباشرة على شارع علي السالم"] },
+      building: { en: ["Grand reception", "Shops and dining at street level"], ar: ["بهو استقبال فخم", "محلات ومطاعم على مستوى الشارع"] },
+      services: { en: ["Staffed concierge lobby", "24/7 security and surveillance", "Dedicated tenant parking"], ar: ["كونسيرج في البهو", "أمن ومراقبة على مدار الساعة", "مواقف مخصصة للمستأجرين"] },
     },
-    features: [
-      {
-        title: { en: "Direct street frontage", ar: "واجهة مباشرة على الشارع" },
-        body: {
-          en: "Frontage onto Kuwait City's primary commercial thoroughfare: immediate recognition, swift client access.",
-          ar: "واجهة على الشريان التجاري الرئيسي لمدينة الكويت: حضور فوري ووصول سريع للعملاء.",
-        },
-      },
-      {
-        title: { en: "The company's address", ar: "عنوان الشركة" },
-        body: {
-          en: "Jawhara Al-Shuwaikh's own headquarters and leasing office are here.",
-          ar: "هنا المقر الرئيسي لجوهرة الشويخ ومكتب التأجير.",
-        },
-      },
-    ],
     media: {
       hero: "al-jawhara-tower/exterior-aerial-sea",
-      gallery: ["al-jawhara-tower/ig-lattice-sea", "pearl-towers/ig-beside-al-jawhara", "al-jawhara-tower/ig-retail-unit", "al-jawhara-tower/poster-profile-cover"],
-      videos: ["al-jawhara-tower"],
     },
-    coordinates: { lat: 29.3712, lng: 47.976, precision: "district" },
+    coordinates: { lat: 29.3682, lng: 47.97014, precision: "building" },
     units: [],
     seo: {
       en: {
         title: "Al Jawhara Tower — Offices for rent in Al-Qibla, Kuwait City",
-        description: "Luxury administrative offices, retail and dining on Ali Al-Salem Street, Al-Qibla. Grand reception, concierge lobby, 24/7 security and dedicated tenant parking.",
+        description: "Administrative offices, retail and dining on Ali Al-Salem Street, Al-Qibla. Grand reception, concierge lobby, 24/7 security and dedicated tenant parking.",
       },
       ar: {
         title: "برج الجوهرة — مكاتب للإيجار في القبلة، مدينة الكويت",
-        description: "مكاتب إدارية فاخرة ومحلات ومطاعم على شارع علي السالم في القبلة. بهو استقبال فخم، كونسيرج، أمن ٢٤/٧ ومواقف مخصصة.",
+        description: "مكاتب إدارية ومحلات ومطاعم على شارع علي السالم في القبلة. بهو استقبال فخم، كونسيرج، أمن ٢٤/٧ ومواقف مخصصة.",
       },
     },
   },
@@ -83,60 +51,31 @@ export const properties: Property[] = [
     name: { en: "Shaikha Tower", ar: "برج شيخة" },
     district: "qibla",
     address: { en: "Al-Qibla District, Kuwait City", ar: "منطقة القبلة، مدينة الكويت" },
-    tagline: {
-      en: "Twin-tower architecture in the heart of Al-Qibla.",
-      ar: "عمارة البرجين التوأم في قلب القبلة.",
-    },
-    description: {
-      en: [
-        "One of the most distinguished commercial towers in the district, Shaikha Tower pairs an elegant twin-tower design with a corporate environment engineered for multinational corporations, financial institutions and advisory firms.",
-        "A sophisticated reception and facility-management service support the building day to day, while its skyline presence gives occupiers exceptional brand visibility.",
-      ],
-      ar: [
-        "من أبرز الأبراج التجارية في المنطقة. يجمع برج شيخة بين تصميم أنيق لبرجين توأم وبيئة عمل مؤسسية مهيأة للشركات متعددة الجنسيات والمؤسسات المالية وبيوت الاستشارات.",
-        "استقبال راقٍ وخدمات إدارة مرافق تدعم المبنى يومياً، وحضور في أفق المدينة يمنح شاغليه ظهوراً استثنائياً لعلاماتهم.",
-      ],
-    },
+    tagline: { en: "A twin-tower design in the heart of Al-Qibla.", ar: "تصميم لبرجين توأم في قلب القبلة." },
+    lead: { en: "Shaikha Tower brings offices, shops and restaurants together at the centre of Al-Qibla. The offices are planned for multinational companies, financial institutions and advisory firms.", ar: "يجمع برج شيخة المكاتب والمحلات والمطاعم في وسط القبلة. ومكاتبه مهيأة للشركات متعددة الجنسيات والمؤسسات المالية وبيوت الاستشارات." },
     propertyType: {
-      en: "Luxury administrative offices, commercial shops & restaurants",
-      ar: "مكاتب إدارية فاخرة، محلات تجارية ومطاعم",
+      en: "Administrative offices, shops and restaurants",
+      ar: "مكاتب إدارية ومحلات ومطاعم",
     },
     spaceTypes: ["office", "full-floor", "headquarters", "retail", "dining"],
-    amenities: {
-      en: ["Heart-of-Al-Qibla location", "Elegant twin-tower design", "Sophisticated reception", "Facility management services"],
-      ar: ["موقع في قلب القبلة", "تصميم أنيق لبرجين توأم", "استقبال راقٍ", "خدمات إدارة المرافق"],
+    spec: {
+      location: { en: ["The heart of Al-Qibla"], ar: ["قلب منطقة القبلة"] },
+      building: { en: ["Twin-tower design", "Prominent on the skyline"], ar: ["تصميم لبرجين توأم", "حضور بارز في أفق المدينة"] },
+      services: { en: ["Reception", "Facility management"], ar: ["استقبال", "إدارة مرافق"] },
     },
-    features: [
-      {
-        title: { en: "Corporate environment", ar: "بيئة مؤسسية" },
-        body: {
-          en: "Engineered specifically for multinational corporations, financial institutions and advisory firms.",
-          ar: "مصممة خصيصاً للشركات متعددة الجنسيات والمؤسسات المالية وبيوت الاستشارات.",
-        },
-      },
-      {
-        title: { en: "Prominent skyline presence", ar: "حضور بارز في الأفق" },
-        body: {
-          en: "One of the most distinguished commercial towers in the region, offering supreme brand visibility.",
-          ar: "أحد أبرز الأبراج التجارية في المنطقة، بظهور استثنائي للعلامات التجارية.",
-        },
-      },
-    ],
     media: {
       hero: "shaikha-tower/exterior-twin-signage",
-      gallery: ["shaikha-tower/ig-crown", "shaikha-tower/ig-aerial", "shaikha-tower/exterior-aerial-coast", "shaikha-tower/ig-facade-up", "shaikha-tower/ig-retail-unit", "shaikha-tower/collage-crown-signage"],
-      videos: ["shaikha-tower"],
     },
-    coordinates: { lat: 29.3735, lng: 47.9705, precision: "district" },
+    coordinates: { lat: 29.36954, lng: 47.97088, precision: "building" },
     units: [],
     seo: {
       en: {
-        title: "Shaikha Tower — Luxury offices in Al-Qibla, Kuwait City",
-        description: "Twin-tower commercial address in Al-Qibla: luxury administrative offices, shops and restaurants with sophisticated reception and facility management.",
+        title: "Shaikha Tower — Offices in Al-Qibla, Kuwait City",
+        description: "Twin-tower commercial address in Al-Qibla: administrative offices, shops and restaurants with reception and facility management.",
       },
       ar: {
-        title: "برج شيخة — مكاتب فاخرة في القبلة، مدينة الكويت",
-        description: "عنوان تجاري ببرجين توأم في القبلة: مكاتب إدارية فاخرة ومحلات ومطاعم مع استقبال راقٍ وإدارة مرافق.",
+        title: "برج شيخة — مكاتب في القبلة، مدينة الكويت",
+        description: "عنوان تجاري ببرجين توأم في القبلة: مكاتب إدارية ومحلات ومطاعم مع استقبال وإدارة مرافق.",
       },
     },
   },
@@ -146,53 +85,31 @@ export const properties: Property[] = [
     name: { en: "Downtown Tower", ar: "برج داون تاون" },
     district: "sharq",
     address: { en: "Sharq District, opposite Al Hamra Tower and Al Raya Tower", ar: "منطقة شرق، مقابل برج الحمراء وبرج الراية" },
-    tagline: {
-      en: "Opposite Al Hamra, at the centre of Sharq's business hub.",
-      ar: "مقابل برج الحمراء، في مركز أعمال شرق.",
-    },
-    description: {
-      en: [
-        "Downtown Tower holds a strategic position in Sharq, directly opposite the Al Hamra and Al Raya towers, in the district's finance and business hub.",
-        "Smart floor layouts make the most of every square metre in a contemporary style, finished to a high standard and served by valet parking and a multi-storey parking facility.",
-      ],
-      ar: [
-        "يحتل برج داون تاون موقعاً استراتيجياً في شرق، مقابل برجي الحمراء والراية مباشرة، في مركز المال والأعمال.",
-        "مخططات طوابق ذكية تستثمر كل متر مربع بأسلوب معاصر، بتشطيبات راقية، وخدمة صف السيارات ومبنى مواقف متعدد الطوابق.",
-      ],
-    },
+    tagline: { en: "Opposite Al Hamra Tower, in the business hub of Sharq.", ar: "مقابل برج الحمراء، في مركز أعمال شرق." },
+    lead: { en: "Downtown Tower faces the Al Hamra and Al Raya towers. Its floors are laid out to use every square metre, in a contemporary style with high-end finishes.", ar: "يقابل برج داون تاون برجي الحمراء والراية. خُططت طوابقه للاستفادة من كل متر مربع، بأسلوب معاصر وتشطيبات راقية." },
     propertyType: {
-      en: "Luxury administrative offices, commercial shops & restaurants",
-      ar: "مكاتب إدارية فاخرة، محلات تجارية ومطاعم",
+      en: "Administrative offices, shops and restaurants",
+      ar: "مكاتب إدارية ومحلات ومطاعم",
     },
     spaceTypes: ["office", "full-floor", "headquarters", "retail", "dining"],
-    amenities: {
-      en: ["Opposite Al Hamra Tower", "High-end finishes", "Valet parking", "Multi-storey parking facility", "Efficient contemporary floor layouts"],
-      ar: ["مقابل برج الحمراء", "تشطيبات راقية", "خدمة صف السيارات", "مبنى مواقف متعدد الطوابق", "مخططات طوابق معاصرة وفعّالة"],
+    spec: {
+      location: { en: ["Opposite Al Hamra Tower and Al Raya Tower"], ar: ["مقابل برج الحمراء وبرج الراية"] },
+      building: { en: ["Efficient, contemporary floor layouts", "High-end finishes"], ar: ["مخططات طوابق معاصرة وفعّالة", "تشطيبات راقية"] },
+      services: { en: ["Valet parking", "Multi-storey car park"], ar: ["خدمة صف السيارات", "مبنى مواقف متعدد الطوابق"] },
     },
-    features: [
-      {
-        title: { en: "Finance & business hub", ar: "مركز المال والأعمال" },
-        body: {
-          en: "Smart floor layouts ensuring maximum spatial utility in a contemporary style.",
-          ar: "مخططات طوابق ذكية تضمن أقصى استفادة من المساحة بأسلوب معاصر.",
-        },
-      },
-    ],
     media: {
       hero: "downtown-tower/exterior-street",
-      gallery: ["downtown-tower/ig-aerial", "downtown-tower/ig-rooftop", "downtown-tower/exterior-terrace-signage", "downtown-tower/ig-entrance", "downtown-tower/collage-terrace-signage"],
-      videos: ["downtown-tower"],
     },
-    coordinates: { lat: 29.3786, lng: 47.9921, precision: "district" },
+    coordinates: { lat: 29.37856, lng: 47.9907, precision: "building" },
     units: [],
     seo: {
       en: {
         title: "Downtown Tower — Offices for rent in Sharq, Kuwait City",
-        description: "Luxury offices, shops and restaurants in Sharq, opposite Al Hamra Tower. Premium finishes, valet parking and a multi-storey parking facility.",
+        description: "Offices, shops and restaurants in Sharq, opposite Al Hamra Tower. Premium finishes, valet parking and a multi-storey parking facility.",
       },
       ar: {
         title: "برج داون تاون — مكاتب للإيجار في شرق، مدينة الكويت",
-        description: "مكاتب فاخرة ومحلات ومطاعم في شرق مقابل برج الحمراء. تشطيبات راقية، خدمة صف السيارات ومواقف متعددة الطوابق.",
+        description: "مكاتب ومحلات ومطاعم في شرق مقابل برج الحمراء. تشطيبات راقية، خدمة صف السيارات ومواقف متعددة الطوابق.",
       },
     },
   },
@@ -202,54 +119,32 @@ export const properties: Property[] = [
     name: { en: "Pearl Tower 1", ar: "برج اللؤلؤة ١" },
     district: "qibla",
     address: { en: "Al-Qibla, Block 11, Ali Al-Salem Street", ar: "القبلة، قطعة ١١، شارع علي السالم" },
-    tagline: {
-      en: "The first of two adjacent towers on Ali Al-Salem Street.",
-      ar: "أول برجين متجاورين على شارع علي السالم.",
-    },
-    description: {
-      en: [
-        "Pearl Tower 1 is one half of an architectural twin landmark: two adjacent high-rise towers of geometric design on vibrant Ali Al-Salem Street.",
-        "Offices enjoy a distinctive panoramic view of the main street, with high-speed elevators, a fiber-optic network and a quiet, professional working environment.",
-      ],
-      ar: [
-        "برج اللؤلؤة ١ هو أحد شطري معلم معماري توأم: برجان شاهقان متجاوران بتصميم هندسي على شارع علي السالم النابض بالحياة.",
-        "تتمتع المكاتب بإطلالة بانورامية مميزة على الشارع الرئيسي، مع مصاعد سريعة وشبكة ألياف ضوئية وبيئة عمل هادئة ومهنية.",
-      ],
-    },
+    tagline: { en: "The first of two towers, side by side on Ali Al-Salem Street.", ar: "أول برجين متجاورين على شارع علي السالم." },
+    lead: { en: "Pearl Tower 1 looks out over Ali Al-Salem Street. Its offices are quiet, served by high-speed elevators and a fiber-optic network, above shops and restaurants.", ar: "يطل برج اللؤلؤة ١ على شارع علي السالم. مكاتبه هادئة، تخدمها مصاعد سريعة وشبكة ألياف ضوئية، وتعلو محلات ومطاعم." },
     propertyType: {
-      en: "Luxury administrative offices, commercial shops & restaurants",
-      ar: "مكاتب إدارية فاخرة، محلات تجارية ومطاعم",
+      en: "Administrative offices, shops and restaurants",
+      ar: "مكاتب إدارية ومحلات ومطاعم",
     },
     spaceTypes: ["office", "full-floor", "headquarters", "retail", "dining"],
-    amenities: {
-      en: ["Panoramic view of the main street", "High-speed elevators", "Fiber-optic network", "Quiet work environment"],
-      ar: ["إطلالة بانورامية على الشارع الرئيسي", "مصاعد سريعة", "شبكة ألياف ضوئية", "بيئة عمل هادئة"],
+    spec: {
+      location: { en: ["Beside Pearl Tower 2"], ar: ["بجوار برج اللؤلؤة ٢"] },
+      building: { en: ["Panoramic view of the main street", "Quiet working environment"], ar: ["إطلالة بانورامية على الشارع الرئيسي", "بيئة عمل هادئة"] },
+      services: { en: ["High-speed elevators", "Fiber-optic network"], ar: ["مصاعد سريعة", "شبكة ألياف ضوئية"] },
     },
-    features: [
-      {
-        title: { en: "Architectural twin landmark", ar: "معلم معماري توأم" },
-        body: {
-          en: "Two adjacent high-rise towers featuring geometric design on vibrant Ali Al-Salem Street.",
-          ar: "برجان شاهقان متجاوران بتصميم هندسي على شارع علي السالم.",
-        },
-      },
-    ],
     media: {
       hero: "pearl-towers/exterior-street",
-      gallery: ["pearl-towers/ig-lobby", "pearl-towers/ig-office-interior", "pearl-towers/ig-boardroom", "pearl-towers/interior-reception", "pearl-towers/ig-lobby-wide", "pearl-towers/ig-office", "pearl-towers/collage-aerial-signage"],
-      videos: ["pearl-tower-1"],
     },
-    coordinates: { lat: 29.3686, lng: 47.9722, precision: "district" },
+    coordinates: { lat: 29.36712, lng: 47.9699, precision: "street" },
     twin: "pearl-tower-2",
     units: [],
     seo: {
       en: {
         title: "Pearl Tower 1 — Offices on Ali Al-Salem Street, Al-Qibla",
-        description: "Luxury administrative offices, shops and restaurants in the Pearl twin-tower development. Panoramic views, high-speed elevators and fiber-optic connectivity.",
+        description: "Administrative offices, shops and restaurants in the Pearl twin-tower development. Panoramic views, high-speed elevators and fiber-optic connectivity.",
       },
       ar: {
         title: "برج اللؤلؤة ١ — مكاتب على شارع علي السالم، القبلة",
-        description: "مكاتب إدارية فاخرة ومحلات ومطاعم ضمن مشروع أبراج اللؤلؤة التوأم. إطلالات بانورامية ومصاعد سريعة وألياف ضوئية.",
+        description: "مكاتب إدارية ومحلات ومطاعم ضمن مشروع أبراج اللؤلؤة التوأم. إطلالات بانورامية ومصاعد سريعة وألياف ضوئية.",
       },
     },
   },
@@ -259,54 +154,32 @@ export const properties: Property[] = [
     name: { en: "Pearl Tower 2", ar: "برج اللؤلؤة ٢" },
     district: "qibla",
     address: { en: "Al-Qibla, Block 11, Ali Al-Salem Street", ar: "القبلة، قطعة ١١، شارع علي السالم" },
-    tagline: {
-      en: "The second tower of the Pearl twin development.",
-      ar: "البرج الثاني في مشروع اللؤلؤة التوأم.",
-    },
-    description: {
-      en: [
-        "Pearl Tower 2 completes the Pearl development: two adjacent high-rise towers of geometric design that share one address on Ali Al-Salem Street.",
-        "It offers the same standard as its twin: panoramic views of the main street, high-speed elevators, a fiber-optic network and a quiet working environment.",
-      ],
-      ar: [
-        "يكتمل مشروع اللؤلؤة ببرج اللؤلؤة ٢: برجان شاهقان متجاوران بتصميم هندسي يتشاركان عنواناً واحداً على شارع علي السالم.",
-        "يقدم المستوى نفسه لتوأمه: إطلالات بانورامية على الشارع الرئيسي، مصاعد سريعة، شبكة ألياف ضوئية وبيئة عمل هادئة.",
-      ],
-    },
+    tagline: { en: "The second of the pair, on the same street.", ar: "ثاني البرجين، على الشارع نفسه." },
+    lead: { en: "Pearl Tower 2 stands beside Pearl Tower 1 and shares its address, its geometric design and its services. Offices, shops and restaurants can be leased in either tower.", ar: "يقف برج اللؤلؤة ٢ بجوار برج اللؤلؤة ١، ويشاركه العنوان والتصميم الهندسي والخدمات. ويمكن استئجار المكاتب والمحلات والمطاعم في أي من البرجين." },
     propertyType: {
-      en: "Luxury administrative offices, commercial shops & restaurants",
-      ar: "مكاتب إدارية فاخرة، محلات تجارية ومطاعم",
+      en: "Administrative offices, shops and restaurants",
+      ar: "مكاتب إدارية ومحلات ومطاعم",
     },
     spaceTypes: ["office", "full-floor", "headquarters", "retail", "dining"],
-    amenities: {
-      en: ["Panoramic view of the main street", "High-speed elevators", "Fiber-optic network", "Quiet work environment"],
-      ar: ["إطلالة بانورامية على الشارع الرئيسي", "مصاعد سريعة", "شبكة ألياف ضوئية", "بيئة عمل هادئة"],
+    spec: {
+      location: { en: ["Beside Pearl Tower 1"], ar: ["بجوار برج اللؤلؤة ١"] },
+      building: { en: ["Panoramic view of the main street", "Quiet working environment"], ar: ["إطلالة بانورامية على الشارع الرئيسي", "بيئة عمل هادئة"] },
+      services: { en: ["High-speed elevators", "Fiber-optic network"], ar: ["مصاعد سريعة", "شبكة ألياف ضوئية"] },
     },
-    features: [
-      {
-        title: { en: "Architectural twin landmark", ar: "معلم معماري توأم" },
-        body: {
-          en: "Two adjacent high-rise towers featuring geometric design on vibrant Ali Al-Salem Street.",
-          ar: "برجان شاهقان متجاوران بتصميم هندسي على شارع علي السالم.",
-        },
-      },
-    ],
     media: {
       hero: "pearl-towers/ig-pearls-coast",
-      gallery: ["pearl-towers/exterior-twin-facade", "pearl-towers/ig-twin-podium", "pearl-towers/ig-twin-aerial", "pearl-towers/ig-pearls-sea", "pearl-towers/exterior-aerial"],
-      videos: ["pearl-tower-2"],
     },
-    coordinates: { lat: 29.3686, lng: 47.9752, precision: "district" },
+    coordinates: { lat: 29.36703, lng: 47.96986, precision: "street" },
     twin: "pearl-tower-1",
     units: [],
     seo: {
       en: {
         title: "Pearl Tower 2 — Offices on Ali Al-Salem Street, Al-Qibla",
-        description: "The second tower of the Pearl twin development: luxury offices, shops and restaurants with panoramic views and fiber-optic connectivity.",
+        description: "The second tower of the Pearl twin development: offices, shops and restaurants with panoramic views and fiber-optic connectivity.",
       },
       ar: {
         title: "برج اللؤلؤة ٢ — مكاتب على شارع علي السالم، القبلة",
-        description: "البرج الثاني في مشروع اللؤلؤة التوأم: مكاتب فاخرة ومحلات ومطاعم بإطلالات بانورامية وألياف ضوئية.",
+        description: "البرج الثاني في مشروع اللؤلؤة التوأم: مكاتب ومحلات ومطاعم بإطلالات بانورامية وألياف ضوئية.",
       },
     },
   },
@@ -316,55 +189,22 @@ export const properties: Property[] = [
     name: { en: "Silk Tower", ar: "برج الحرير" },
     district: "sharq",
     address: { en: "Sharq District, Jaber Al-Mubarak Street", ar: "منطقة شرق، شارع جابر المبارك" },
-    tagline: {
-      en: "Sculpted geometric contours beside the banking quarter.",
-      ar: "خطوط هندسية منحوتة بجوار حي المصارف.",
-    },
-    description: {
-      en: [
-        "Silk Tower is recognised by its signature: geometric, curved-glass curtain walls that step and fold as the building rises above Jaber Al-Mubarak Street.",
-        "Positioned adjacent to regional investment banks, asset managers and sovereign financial institutions, it is curated for prestige brands, private-equity practices and high-visibility ground-floor showrooms.",
-      ],
-      ar: [
-        "يُعرف برج الحرير ببصمته: واجهات زجاجية منحنية بخطوط هندسية تتدرج وتنثني مع ارتفاع المبنى فوق شارع جابر المبارك.",
-        "بجوار بنوك الاستثمار الإقليمية ومديري الأصول والمؤسسات المالية السيادية، وهو مهيأ للعلامات المرموقة ومكاتب الملكية الخاصة ومعارض الطابق الأرضي عالية الظهور.",
-      ],
-    },
+    tagline: { en: "Curved glass beside the banking quarter.", ar: "زجاج منحنٍ بجوار حي المصارف." },
+    lead: { en: "Glass curves fold across the front of Silk Tower, above Jaber Al-Mubarak Street. Investment banks, asset managers and sovereign financial institutions are its neighbours.", ar: "تنثني منحنيات الزجاج على واجهة برج الحرير فوق شارع جابر المبارك. ومن جيرانه بنوك الاستثمار ومديرو الأصول والمؤسسات المالية السيادية." },
     propertyType: {
-      en: "Administrative offices, premium showrooms & retail",
-      ar: "مكاتب إدارية، معارض فاخرة ومحلات تجارية",
-    },
-    propertyTypeNote: {
-      en: "Curated for prestige brands, private equity practices and high-visibility ground-floor showrooms.",
-      ar: "مهيأ للعلامات المرموقة ومكاتب الملكية الخاصة ومعارض الطابق الأرضي عالية الظهور.",
+      en: "Administrative offices, showrooms and shops",
+      ar: "مكاتب إدارية ومعارض ومحلات",
     },
     spaceTypes: ["office", "full-floor", "headquarters", "showroom", "retail"],
-    amenities: {
-      en: ["Curved-glass curtain walls", "Executive boardrooms", "Fully outfitted shared meeting suites", "Rapid transport links", "Adjacent to the financial quarter"],
-      ar: ["واجهات زجاجية منحنية", "قاعات اجتماعات تنفيذية", "أجنحة اجتماعات مشتركة مجهزة بالكامل", "وصلات نقل سريعة", "بجوار الحي المالي"],
+    spec: {
+      location: { en: ["Beside the banking quarter", "Rapid transport links"], ar: ["بجوار حي المصارف", "وصلات نقل سريعة"] },
+      building: { en: ["Curved-glass curtain walls", "Showrooms at street level"], ar: ["واجهات زجاجية منحنية", "معارض على مستوى الشارع"] },
+      services: { en: ["Executive boardrooms", "Fully equipped shared meeting suites"], ar: ["قاعات اجتماعات تنفيذية", "أجنحة اجتماعات مشتركة مجهزة بالكامل"] },
     },
-    features: [
-      {
-        title: { en: "Signature glass curves", ar: "منحنيات زجاجية مميزة" },
-        body: {
-          en: "Unique geometric curved-glass curtain walls give the tower its identity on the street.",
-          ar: "واجهات زجاجية منحنية بهندسة فريدة تمنح البرج هويته في الشارع.",
-        },
-      },
-      {
-        title: { en: "Beside the banking quarter", ar: "بجوار حي المصارف" },
-        body: {
-          en: "Adjacent to regional investment banks, asset managers and sovereign financial institutions.",
-          ar: "بجوار بنوك الاستثمار الإقليمية ومديري الأصول والمؤسسات المالية السيادية.",
-        },
-      },
-    ],
     media: {
       hero: "silk-tower/exterior-street-a",
-      gallery: ["silk-tower/exterior-street-b", "silk-tower/collage-crown-signage"],
-      videos: [], // no footage retrieved yet
     },
-    coordinates: { lat: 29.3815, lng: 47.9885, precision: "district" },
+    coordinates: { lat: 29.38383, lng: 47.98867, precision: "street" },
     units: [],
     seo: {
       en: {
@@ -373,7 +213,7 @@ export const properties: Property[] = [
       },
       ar: {
         title: "برج الحرير — مكاتب ومعارض في شرق، مدينة الكويت",
-        description: "مكاتب إدارية ومعارض فاخرة ومحلات على شارع جابر المبارك في شرق. عمارة زجاجية منحنية وقاعات اجتماعات تنفيذية.",
+        description: "مكاتب إدارية ومعارض ومحلات على شارع جابر المبارك في شرق. عمارة زجاجية منحنية وقاعات اجتماعات تنفيذية.",
       },
     },
   },
@@ -383,51 +223,22 @@ export const properties: Property[] = [
     name: { en: "Salwa Tower", ar: "برج سلوى" },
     district: "qibla",
     address: { en: "Al-Qibla, Abdulaziz Hamad Al-Saqr Street", ar: "القبلة، شارع عبدالعزيز حمد الصقر" },
-    tagline: {
-      en: "Panoramic views and offices partitioned to the tenant's needs.",
-      ar: "إطلالات بانورامية ومكاتب تُقسَّم حسب حاجة المستأجر.",
-    },
-    description: {
-      en: [
-        "Salwa Tower offers easy access from highways and main roads, panoramic views and office space that can be partitioned according to each tenant's requirements.",
-        "The building is integrated with energy-efficient climate control and modern automated building management, and is entered through a grand reception lobby designed to welcome corporate clients in style.",
-      ],
-      ar: [
-        "يوفر برج سلوى وصولاً سهلاً من الطرق السريعة والرئيسية، وإطلالات بانورامية، ومساحات مكتبية قابلة للتقسيم وفق احتياجات كل مستأجر.",
-        "المبنى مزوّد بتكييف موفّر للطاقة ونظام حديث لإدارة المبنى آلياً، ويستقبل زواره ببهو استقبال فخم يليق بعملاء الشركات.",
-      ],
-    },
+    tagline: { en: "Panoramic views, and offices divided to suit the tenant.", ar: "إطلالات بانورامية ومكاتب تُقسَّم حسب حاجة المستأجر." },
+    lead: { en: "Salwa Tower is easily reached from the highways and main roads. Its office floors can be partitioned to each tenant's needs, above showrooms and shops.", ar: "يسهل الوصول إلى برج سلوى من الطرق السريعة والرئيسية. ويمكن تقسيم مساحاته المكتبية وفق حاجة كل مستأجر، فوق معارض ومحلات." },
     propertyType: {
-      en: "Administrative offices, showrooms & retail shops",
-      ar: "مكاتب إدارية، معارض ومحلات تجارية",
+      en: "Administrative offices, showrooms and shops",
+      ar: "مكاتب إدارية ومعارض ومحلات",
     },
     spaceTypes: ["office", "full-floor", "headquarters", "showroom", "retail"],
-    amenities: {
-      en: ["Easy access from highways and main roads", "Panoramic views", "Flexible, partitionable office layouts", "Automated building-management system", "Energy-efficient climate control", "Grand reception lobby"],
-      ar: ["وصول سهل من الطرق السريعة والرئيسية", "إطلالات بانورامية", "مساحات مكتبية مرنة قابلة للتقسيم", "نظام آلي لإدارة المبنى", "تكييف موفّر للطاقة", "بهو استقبال فخم"],
+    spec: {
+      location: { en: ["Easy access from highways and main roads"], ar: ["وصول سهل من الطرق السريعة والرئيسية"] },
+      building: { en: ["Panoramic views", "Offices partitioned to need", "Grand reception lobby"], ar: ["إطلالات بانورامية", "مكاتب قابلة للتقسيم", "بهو استقبال فخم"] },
+      services: { en: ["Automated building management", "Energy-efficient climate control"], ar: ["نظام آلي لإدارة المبنى", "تكييف موفّر للطاقة"] },
     },
-    features: [
-      {
-        title: { en: "Next-generation smart systems", ar: "أنظمة ذكية حديثة" },
-        body: {
-          en: "Integrated with energy-efficient climate control and modern automated building management.",
-          ar: "مزوّد بتكييف موفّر للطاقة ونظام حديث لإدارة المبنى آلياً.",
-        },
-      },
-      {
-        title: { en: "Grand reception lobby", ar: "بهو استقبال فخم" },
-        body: {
-          en: "An entrance designed to welcome high-profile corporate clients in style.",
-          ar: "مدخل مصمم لاستقبال كبار عملاء الشركات بأناقة.",
-        },
-      },
-    ],
     media: {
       hero: "salwa-tower/exterior-street-palms",
-      gallery: ["salwa-tower/ig-aerial-stadium", "salwa-tower/ig-lobby", "salwa-tower/ig-liberation", "salwa-tower/ig-lift-lobby", "salwa-tower/ig-aerial-signage", "salwa-tower/exterior-dusk", "salwa-tower/ig-retail-unit", "salwa-tower/ig-podium"],
-      videos: ["salwa-tower"],
     },
-    coordinates: { lat: 29.366, lng: 47.969, precision: "district" },
+    coordinates: { lat: 29.36754, lng: 47.97651, precision: "building" },
     units: [],
     seo: {
       en: {

@@ -8,7 +8,7 @@ generated, moved or redrawn. What is removed is only what surrounds it (sky, nei
 
   1. BiRefNet (ONNX) predicts the matte at 1024 px.          --masks <dir> caches it
   2. A guided filter snaps the matte to the full-resolution edges (lattice, antennas, lettering).
-  3. `rotate` straightens a leaning photograph; `drop` polygons remove neighbouring buildings, `crop` trims to the clean part of the tower.
+  3. `rotate` straightens a leaning photograph; `drop` polygons remove neighbouring buildings, `keep` draws the outline by hand, `crop` trims to the clean part of the tower.
 Writes public/media/cutouts/<slug>-<h>.(avif|webp) and src/data/cutouts.json
 
 Usage: python3 tools/cutouts.py --model BiRefNet-general-epoch_244.onnx --masks <dir>
@@ -24,7 +24,8 @@ HEIGHTS = [900, 1500, 2300]
 SAT = 0.84  # same calm-down as tools/build-media.mjs
 # crop: left, top, right, bottom as fractions of the photograph. sky: x-range used to sample the sky.
 JOBS = {
-  "al-jawhara-tower": dict(id="al-jawhara-tower/exterior-aerial-sea", crop=(0.36, 0.03, 0.995, 0.955), sky=(0.02, 0.35, 0.02, 0.44)),
+  "al-jawhara-tower": dict(id="al-jawhara-tower/photo-avenue", crop=(0.38, 0.0, 0.775, 0.9555), sky=(0.2, 0.45, 0.02, 0.36), solid=0.41,
+                           keep=[(0.3831, 0.9559), (0.3847, 0.9320), (0.3875, 0.8898), (0.4016, 0.8841), (0.4185, 0.8816), (0.4218, 0.8778), (0.4338, 0.8753), (0.4343, 0.8611), (0.4363, 0.8438), (0.4377, 0.8155), (0.4405, 0.8117), (0.4410, 0.7872), (0.4433, 0.7588), (0.4484, 0.7084), (0.4542, 0.6455), (0.4606, 0.5982), (0.4630, 0.5668), (0.4648, 0.5353), (0.4632, 0.5290), (0.4632, 0.5148), (0.4644, 0.5006), (0.4664, 0.4912), (0.4701, 0.4786), (0.4713, 0.4408), (0.4745, 0.4062), (0.4759, 0.3936), (0.4514, 0.3904), (0.4514, 0.0000), (0.6944, 0.0000), (0.6944, 0.4030), (0.6657, 0.4093), (0.6780, 0.7242), (0.6773, 0.7305), (0.6789, 0.8060), (0.6910, 0.8306), (0.7009, 0.8312), (0.7023, 0.8470), (0.7227, 0.8580), (0.7234, 0.8407), (0.7333, 0.8401), (0.7340, 0.8539), (0.7477, 0.8482), (0.7481, 0.8438), (0.7646, 0.8438), (0.7715, 0.9559)]),
   "shaikha-tower":    dict(id="shaikha-tower/exterior-twin-signage", crop=(0.2, 0.05, 0.84, 0.93), sky=(0.02, 0.2, 0.02, 0.34)),
   "downtown-tower":   dict(id="downtown-tower/exterior-street", crop=(0.0, 0.0, 0.99, 0.93), sky=(0.02, 0.16, 0.03, 0.4),
                            drop=[[(0.83, 0.17), (1, 0.17), (1, 0.80), (0.935, 0.72), (0.79, 0.5), (0.845, 0.44)]]),
@@ -70,6 +71,9 @@ def main():
             k = Image.new("L", im.size, 255); d = ImageDraw.Draw(k)
             for poly in j["drop"]: d.polygon([(x*W, y*H) for x, y in poly], fill=0)
             f = f * cv2.GaussianBlur(np.asarray(k).astype(np.float32) / 255, (0, 0), 1.2)
+        if j.get("keep"):  # hand-drawn outline: nothing outside it, and below `solid` (where no sky shows) everything inside it
+            k = Image.new("L", im.size, 0); ImageDraw.Draw(k).polygon([(x*W, y*H) for x, y in j["keep"]], fill=255)
+            k = cv2.GaussianBlur(np.asarray(k).astype(np.float32) / 255, (0, 0), 1.2); f[int(j["solid"]*H):] = 1; f = f * k
         rgb = desat(rgb)
         x0, x1, y0, y1 = j["sky"]
         def tone(ya, yb):

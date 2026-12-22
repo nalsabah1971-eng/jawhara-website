@@ -7,6 +7,8 @@ interface Props {
   /** CSS `sizes` — be honest, it decides which file the browser downloads. */
   sizes: string;
   eager?: boolean;
+  /** Fetch now, at normal priority, although it is still off screen. */
+  ahead?: boolean;
   fill?: boolean;
   className?: string;
   alt?: string;
@@ -16,7 +18,7 @@ interface Props {
 }
 
 /** Responsive AVIF/WebP picture with blurred placeholder, driven entirely by the media manifest. */
-export default function Picture({ id, sizes, eager, fill, className = "", alt, style, focus }: Props) {
+export default function Picture({ id, sizes, eager, ahead, fill, className = "", alt, style, focus }: Props) {
   const a = asset(id);
   const { lang } = useI18n();
   const img = useRef<HTMLImageElement>(null);
@@ -56,7 +58,7 @@ export default function Picture({ id, sizes, eager, fill, className = "", alt, s
           alt={alt ?? a.alt[lang]}
           width={w}
           height={h}
-          loading={eager ? "eager" : "lazy"}
+          loading={eager || ahead ? "eager" : "lazy"}
           decoding="async"
           fetchPriority={eager ? "high" : undefined}
           style={{ objectPosition: focus ?? focusOf(a) }}

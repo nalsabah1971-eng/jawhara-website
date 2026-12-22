@@ -840,6 +840,272 @@
         "en": "The Liberation Tower above Al-Qibla",
         "ar": "برج التحرير فوق القبلة"
       }
+    },
+    "al-jawhara-tower/photo-avenue": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "identifiedBy": "Lettered artwork برج الجوهرة shows the same lattice tower",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.6,
+        0.4
+      ],
+      "alt": {
+        "en": "Al Jawhara Tower from Ali Al-Salem Street, whole, under a clear sky",
+        "ar": "برج الجوهرة كاملاً من شارع علي السالم تحت سماء صافية"
+      }
+    },
+    "al-jawhara-tower/photo-corner": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "identifiedBy": "Same tower",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.4,
+        0.4
+      ],
+      "alt": {
+        "en": "Al Jawhara Tower and its street-level shops at the corner of Ali Al-Salem Street",
+        "ar": "برج الجوهرة ومحلاته على مستوى الشارع عند زاوية شارع علي السالم"
+      }
+    },
+    "al-jawhara-tower/photo-palm": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "identifiedBy": "Same tower",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.6,
+        0.4
+      ],
+      "alt": {
+        "en": "The curved glass side of Al Jawhara Tower behind a palm",
+        "ar": "الواجهة الزجاجية المنحنية لبرج الجوهرة خلف نخلة"
+      }
+    },
+    "al-jawhara-tower/photo-street": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "identifiedBy": "Same podium",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "Shops at the foot of Al Jawhara Tower on Ali Al-Salem Street",
+        "ar": "المحلات أسفل برج الجوهرة على شارع علي السالم"
+      }
+    },
+    "al-jawhara-tower/photo-terrace": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "identifiedBy": "Same podium and lattice",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "alt": {
+        "en": "Café terrace at the foot of Al Jawhara Tower at dusk",
+        "ar": "جلسة مقهى أسفل برج الجوهرة عند الغروب"
+      }
+    },
+    "shaikha-tower/photo-skyline": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage SHEIKHA",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.35
+      ],
+      "alt": {
+        "en": "Shaikha Tower from the air with Kuwait Bay behind",
+        "ar": "برج شيخة من الجو وخلفه جون الكويت"
+      }
+    },
+    "shaikha-tower/photo-crowns": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "identifiedBy": "Same twin towers",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The two towers seen from the street in warm light",
+        "ar": "البرجان من الشارع في ضوء دافئ"
+      }
+    },
+    "shaikha-tower/photo-white-face": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "identifiedBy": "Same twin towers",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The towers framed by granite against a blue sky",
+        "ar": "البرجان يؤطرهما الغرانيت تحت سماء زرقاء"
+      }
+    },
+    "downtown-tower/photo-front": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "identifiedBy": "Podium signage",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.45,
+        0.4
+      ],
+      "alt": {
+        "en": "Downtown Tower from the street",
+        "ar": "برج داون تاون من الشارع"
+      }
+    },
+    "downtown-tower/photo-gulf": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage DOWNTOWN",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.4,
+        0.3
+      ],
+      "alt": {
+        "en": "Downtown Tower and its roof terrace, with Kuwait Bay beyond",
+        "ar": "برج داون تاون وشرفته العلوية وخلفه جون الكويت"
+      }
+    },
+    "downtown-tower/photo-arrival": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage DOWN TOWN TOWER",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "alt": {
+        "en": "The entrance side of Downtown Tower",
+        "ar": "واجهة مدخل برج داون تاون"
+      }
+    },
+    "pearl-towers/photo-avenue": {
+      "property": "pearl-towers",
+      "kind": "exterior",
+      "identifiedBy": "Signage PEARLS",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.45,
+        0.3
+      ],
+      "alt": {
+        "en": "The Pearl towers above Ali Al-Salem Street",
+        "ar": "برجا اللؤلؤة فوق شارع علي السالم"
+      }
+    },
+    "pearl-towers/photo-dusk": {
+      "property": "pearl-towers",
+      "kind": "exterior",
+      "identifiedBy": "Signage PEARL 1, PEARL 2",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "Pearl Tower 2, left, and Pearl Tower 1 at dusk",
+        "ar": "برج اللؤلؤة ٢ يساراً وبرج اللؤلؤة ١ عند الغروب"
+      }
+    },
+    "silk-tower/photo-curves": {
+      "property": "silk-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage SILK TOWER",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "Glass curves folding across the front of Silk Tower",
+        "ar": "منحنيات الزجاج على واجهة برج الحرير"
+      }
+    },
+    "silk-tower/photo-front": {
+      "property": "silk-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage SILK TOWER",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "Silk Tower seen from its corner",
+        "ar": "برج الحرير من زاويته"
+      }
+    },
+    "salwa-tower/photo-palms": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage برج سلوى",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "Salwa Tower behind the palms of Abdulaziz Hamad Al-Saqr Street",
+        "ar": "برج سلوى خلف نخيل شارع عبدالعزيز حمد الصقر"
+      }
+    },
+    "salwa-tower/photo-facade": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage برج سلوى",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.45,
+        0.4
+      ],
+      "alt": {
+        "en": "The full height of Salwa Tower's glass front",
+        "ar": "الواجهة الزجاجية لبرج سلوى بكامل ارتفاعها"
+      }
+    },
+    "salwa-tower/photo-up": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "identifiedBy": "Same facade",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "Looking up the glass front of Salwa Tower",
+        "ar": "نظرة إلى أعلى واجهة برج سلوى الزجاجية"
+      }
+    },
+    "salwa-tower/photo-entrance": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage برج سلوى",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.4,
+        0.5
+      ],
+      "alt": {
+        "en": "The entrance front of Salwa Tower",
+        "ar": "واجهة مدخل برج سلوى"
+      }
     }
   },
   "unavailable": [

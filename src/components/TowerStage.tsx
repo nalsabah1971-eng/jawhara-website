@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { bySlug } from "../data/properties";
 import { cutOf, skyVars, stages } from "../data/stages";
 import { districts } from "../data/site";
@@ -16,11 +16,12 @@ import { Arrow, Line } from "./Bits";
 export default function TowerStage({ slug, children }: { slug: string; children?: ReactNode }) {
   const { t, pick, href } = useI18n();
   const p = bySlug(slug)!, s = stages[slug], page = !!children;
+  const ahead = useAhead();
   const Name = page ? "h1" : "h2";
   return (
     <section className={`stage comp-${s.comp} ${page ? "is-page" : ""}`} data-slug={slug} style={{ ...skyVars(slug), "--r": cutOf(slug).ratio } as React.CSSProperties} aria-label={pick(p.name)}>
       <Name className="stage-name display" aria-label={pick(p.name)}><Line>{pick(s.name)}</Line></Name>
-      <div className="stage-tower"><Cutout slug={slug} sizes="(min-width: 900px) 45vw, 80vw" eager={page} alt={pick(p.name)} /></div>
+      <div className="stage-tower"><Cutout slug={slug} sizes="(min-width: 900px) 45vw, 80vw" eager={page} ahead={ahead} alt={pick(p.name)} /></div>
       <div className="stage-info">
         <p className="stage-tag">{pick(p.tagline)}</p>
         {children ?? (
@@ -34,9 +35,17 @@ export default function TowerStage({ slug, children }: { slug: string; children?
   );
 }
 
+/** Every tower of the homepage is fetched as soon as the opening has loaded, so a fast scroll never meets an empty sky. */
+export function useAhead() {
+  const [ahead, setAhead] = useState(false);
+  useEffect(() => { const go = () => window.setTimeout(() => setAhead(true), 300); if (document.readyState === "complete") { const id = go(); return () => clearTimeout(id); } addEventListener("load", go, { once: true }); return () => removeEventListener("load", go); }, []);
+  return ahead;
+}
+
 /** The Pearl development: two towers, two skies, one screen. */
 export function TwinStage({ slugs }: { slugs: [string, string] }) {
   const { t, pick, href } = useI18n();
+  const ahead = useAhead();
   return (
     <section className="stage twins" aria-label={slugs.map((s) => pick(bySlug(s)!.name)).join(", ")}>
       {slugs.map((slug) => {
@@ -44,7 +53,7 @@ export function TwinStage({ slugs }: { slugs: [string, string] }) {
         return (
           <div className="twin" key={slug} data-slug={slug} style={skyVars(slug)}>
             <h2 className="stage-name display" aria-label={pick(p.name)}><Line>{pick(stages[slug].name)}</Line></h2>
-            <div className="stage-tower"><Cutout slug={slug} sizes="(min-width: 900px) 32vw, 50vw" alt={pick(p.name)} /></div>
+            <div className="stage-tower"><Cutout slug={slug} sizes="(min-width: 900px) 32vw, 50vw" ahead={ahead} alt={pick(p.name)} /></div>
             <div className="stage-info">
               <p className="stage-tag">{pick(p.tagline)}</p>
               <Go className="more" to={href(`/towers/${slug}`)}>{t.home.enter}<Arrow /></Go>

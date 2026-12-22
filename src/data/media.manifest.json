@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T20:32:16.857Z",
+  "generatedAt": "2026-12-22T04:24:39.049Z",
   "origin": "Company profile (15722298-Jawhara-Al-Shuwaikh-International-Real-Estate_1.pptx)",
   "unavailable": [
     {
@@ -2166,6 +2166,785 @@
       "base": "/media/kuwait-city/ig-liberation-skyline",
       "placeholder": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADQBACdASoQABwAPu1iqU2ppaQiMAgBMB2JaACdMoKAAHo6xjHb1v6ECJlR3KozAAD+wDmSWA032ej30y1ixUMzx76L1qqTf3RMkXmxCaC6el0CG/j/+Ic/SrRR9BXi/xb4gqKH7eg0IgKz/HKd6gm0DV05Ebxccv5qs0dWiPUPEEDefBBbu3JQAQ+fbZt0yID3PSB6ASXsO4AA",
       "color": "rgb(40,120,200)"
+    },
+    "al-jawhara-tower/photo-avenue": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "identifiedBy": "Lettered artwork برج الجوهرة shows the same lattice tower",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.6,
+        0.4
+      ],
+      "alt": {
+        "en": "Al Jawhara Tower from Ali Al-Salem Street, whole, under a clear sky",
+        "ar": "برج الجوهرة كاملاً من شارع علي السالم تحت سماء صافية"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/al-jawhara-tower/photo-avenue.png",
+      "sourceResolution": [
+        1224,
+        900
+      ],
+      "masterResolution": [
+        4320,
+        3176
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.88",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 1.3602,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/al-jawhara-tower/photo-avenue",
+      "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQAAwAA4BaJbACdADDetfCkAD9+2Hnn6vAyxBeJHpzCfMhpbIC5sLKc2F3PfPPof2KOgSEJ/GcZ2/9IwHTLLkbvnxdC/Mrbh1ECGAA",
+      "color": "rgb(72,168,248)"
+    },
+    "al-jawhara-tower/photo-corner": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "identifiedBy": "Same tower",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.4,
+        0.4
+      ],
+      "alt": {
+        "en": "Al Jawhara Tower and its street-level shops at the corner of Ali Al-Salem Street",
+        "ar": "برج الجوهرة ومحلاته على مستوى الشارع عند زاوية شارع علي السالم"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/al-jawhara-tower/photo-corner.png",
+      "sourceResolution": [
+        1116,
+        1600
+      ],
+      "masterResolution": [
+        3013,
+        4320
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.68",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 0.6975,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/al-jawhara-tower/photo-corner",
+      "placeholder": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwAwCdASoQABcAPu1iqU2ppaOiMAgBMB2JYwCdMoADcQKCqXDxDTbYAP7faDCyb/JuGcjjrlmBU8D6q22JVc6Ube2TwOYtcghj7/id9zeNLbVEL6qgUTIIpuanp0JNOH1zkqRqHPZd80z6stuvPi8IR5kMY8TI7zk6aMDx69wvCH02tJlzlEzV7S0lhsgAAAA=",
+      "color": "rgb(184,200,232)"
+    },
+    "al-jawhara-tower/photo-palm": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "identifiedBy": "Same tower",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.6,
+        0.4
+      ],
+      "alt": {
+        "en": "The curved glass side of Al Jawhara Tower behind a palm",
+        "ar": "الواجهة الزجاجية المنحنية لبرج الجوهرة خلف نخلة"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/al-jawhara-tower/photo-palm.png",
+      "sourceResolution": [
+        1032,
+        900
+      ],
+      "masterResolution": [
+        4128,
+        3600
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x1.00",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 1.1467,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/al-jawhara-tower/photo-palm",
+      "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAQCdASoQAA4AA4BaJZgCdAC8sAVSc+gA/rZLfleRW0kKgMCQwADxh24PF7tlmMeKGW3qo9w5P6EreSVbokuqkm5KzOqE/0xuViWockfQmbml4iYNhtsLginoDyuWc2BLfvxv9juaAA==",
+      "color": "rgb(72,152,248)"
+    },
+    "al-jawhara-tower/photo-street": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "identifiedBy": "Same podium",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "Shops at the foot of Al Jawhara Tower on Ali Al-Salem Street",
+        "ar": "المحلات أسفل برج الجوهرة على شارع علي السالم"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/al-jawhara-tower/photo-street.png",
+      "sourceResolution": [
+        2016,
+        1360
+      ],
+      "masterResolution": [
+        4320,
+        2914
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.54",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 1.4825,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/al-jawhara-tower/photo-street",
+      "placeholder": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoQAAsAA4BaJQBOgCPOjsUlK6AAAN+A23WvpwIPsmMeKS/BuwJH7BQ/rwQlbDhmVm+ksGh9EPhzbSGdAH8P6vu47ZAAAA==",
+      "color": "rgb(56,56,72)"
+    },
+    "al-jawhara-tower/photo-terrace": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "identifiedBy": "Same podium and lattice",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "alt": {
+        "en": "Café terrace at the foot of Al Jawhara Tower at dusk",
+        "ar": "جلسة مقهى أسفل برج الجوهرة عند الغروب"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/al-jawhara-tower/photo-terrace.png",
+      "sourceResolution": [
+        1200,
+        1600
+      ],
+      "masterResolution": [
+        3240,
+        4320
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.68",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 0.75,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/al-jawhara-tower/photo-terrace",
+      "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JQBOgBCtDCQ/bcoLDMcqAAP7elvO7rKtlX2KbmG2B285XojmF9XaWx/YZqzatRvm2/paWUAIPFBGlWO/7EZLciYeZZknlIyjgzS05GqwFf1UmN6d9cWO1QZZYKgg36jItMREDxvNiQAAA",
+      "color": "rgb(200,216,232)"
+    },
+    "shaikha-tower/photo-skyline": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage SHEIKHA",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.35
+      ],
+      "alt": {
+        "en": "Shaikha Tower from the air with Kuwait Bay behind",
+        "ar": "برج شيخة من الجو وخلفه جون الكويت"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/shaikha-tower/photo-skyline.png",
+      "sourceResolution": [
+        846,
+        1592
+      ],
+      "masterResolution": [
+        2296,
+        4320
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.68",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 0.5315,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/shaikha-tower/photo-skyline",
+      "placeholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBACdASoQAB4APu1orU6ppiSiMAgBMB2JbACdLoAPTIolI8e1GLitzXAA6bmgq7wq5DgrrdU7j2sK5Dg/r+S+kKPt6D6rF1FFTqQNOr9nm9EUQ1PKXZW//jgcR1Obbf1qJRGbSHEr+Df/6747OD02ZQ20toX/3l3Qbn666RqE4AxzCGOl5/j3jQd3e0hkgOiJjLVLTbrnNknD2w6tAAAA",
+      "color": "rgb(40,152,232)"
+    },
+    "shaikha-tower/photo-crowns": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "identifiedBy": "Same twin towers",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The two towers seen from the street in warm light",
+        "ar": "البرجان من الشارع في ضوء دافئ"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/shaikha-tower/photo-crowns.png",
+      "sourceResolution": [
+        1320,
+        973
+      ],
+      "masterResolution": [
+        4320,
+        3184
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.82",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 1.3568,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/shaikha-tower/photo-crowns",
+      "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAwAA4BaJbACdAEWPO5zh07AAP6McOleuLv/KAK7bxrjk2xTeluy9O+yZ9Ui7dMRL9eq1sVx+Lt1xrrIRn7t+dzLjsh5PQAAAA==",
+      "color": "rgb(72,184,232)"
+    },
+    "shaikha-tower/photo-white-face": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "identifiedBy": "Same twin towers",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The towers framed by granite against a blue sky",
+        "ar": "البرجان يؤطرهما الغرانيت تحت سماء زرقاء"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/shaikha-tower/photo-white-face.png",
+      "sourceResolution": [
+        1267,
+        962
+      ],
+      "masterResolution": [
+        4320,
+        3280
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.85",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 1.3171,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/shaikha-tower/photo-white-face",
+      "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAgCdASoQAAwAA4BaJbACdLoAAtAISplY8AD51uwYymyjpNDTrqdPDnRPH+CohbteXoHbB+4v4zgH8TWCbQp2LAXlD7oWiCd2sZxVcAAAAA==",
+      "color": "rgb(8,136,200)"
+    },
+    "downtown-tower/photo-front": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "identifiedBy": "Podium signage",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.45,
+        0.4
+      ],
+      "alt": {
+        "en": "Downtown Tower from the street",
+        "ar": "برج داون تاون من الشارع"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/downtown-tower/photo-front.png",
+      "sourceResolution": [
+        1295,
+        1600
+      ],
+      "masterResolution": [
+        3497,
+        4320
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.68",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 0.8095,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/downtown-tower/photo-front",
+      "placeholder": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JaACdABuLxlwwCJazCn4AAPzJI9CvhlqwT/0a+5qdlodG4pL5wZLugHZESkiYJKkd68+NnWGqRWwdoi5GcxRaDn6KdN10sHy4u3NKhpvPoFGCzTpZHshSvDHTnPdeRWfg+5fqDqLLApkRg7BhwEHAAAA=",
+      "color": "rgb(104,168,232)"
+    },
+    "downtown-tower/photo-gulf": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage DOWNTOWN",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.4,
+        0.3
+      ],
+      "alt": {
+        "en": "Downtown Tower and its roof terrace, with Kuwait Bay beyond",
+        "ar": "برج داون تاون وشرفته العلوية وخلفه جون الكويت"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/downtown-tower/photo-gulf.png",
+      "sourceResolution": [
+        1299,
+        1600
+      ],
+      "masterResolution": [
+        3507,
+        4320
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.68",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 0.8118,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/downtown-tower/photo-gulf",
+      "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JZgCdH8ADAR+pvxeIzb/6AAD+xVzBSj8OS2ETC98RtxOOFWu6vHDHYH3cHeLoUKwD4+Vtq4Coh3VehkW0weXLcFcHn4rUCWMA0vqumUpnJRdGwZz8Iq5OX6RFWEY7Sjyq5LcAAAA=",
+      "color": "rgb(120,200,248)"
+    },
+    "downtown-tower/photo-arrival": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage DOWN TOWN TOWER",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "alt": {
+        "en": "The entrance side of Downtown Tower",
+        "ar": "واجهة مدخل برج داون تاون"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/downtown-tower/photo-arrival.png",
+      "sourceResolution": [
+        1290,
+        1600
+      ],
+      "masterResolution": [
+        3483,
+        4320
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.68",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 0.8063,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/downtown-tower/photo-arrival",
+      "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBOgBEOV04NtZiaqwDT/1dCAAP3wYzgIarQKaC443oFMaQwmLOl475Tq324/CS3yu37Q/QSbCNzwyH390TF20mmOlAOBvhYaAAgQ38J96gzjONshXHqOgLy0AykrEPswiLOfinoTxVKtWD16K9rrITzPgAAA",
+      "color": "rgb(8,8,8)"
+    },
+    "pearl-towers/photo-avenue": {
+      "property": "pearl-towers",
+      "kind": "exterior",
+      "identifiedBy": "Signage PEARLS",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.45,
+        0.3
+      ],
+      "alt": {
+        "en": "The Pearl towers above Ali Al-Salem Street",
+        "ar": "برجا اللؤلؤة فوق شارع علي السالم"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/pearl-towers/photo-avenue.png",
+      "sourceResolution": [
+        972,
+        1444
+      ],
+      "masterResolution": [
+        2908,
+        4320
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.75",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 0.6731,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/pearl-towers/photo-avenue",
+      "placeholder": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAwBACdASoQABgAPu1iqU2ppaQiMAgBMB2JQBOja/gJAHAAdRdM0xagZ2wA6e8Tofm876TK2rqbRH119BYHvCrKigrYtLfdz/UL8Yfk7/kYiTb55nedFPbhzcavdK8e6gN/zxPYSxjiWRP+CehnSh/mvsFvIVhJzU2YNzHYgOr1et5jdWvcH/wvht1Mvmu1DBrBEAAA",
+      "color": "rgb(248,232,200)"
+    },
+    "pearl-towers/photo-dusk": {
+      "property": "pearl-towers",
+      "kind": "exterior",
+      "identifiedBy": "Signage PEARL 1, PEARL 2",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "Pearl Tower 2, left, and Pearl Tower 1 at dusk",
+        "ar": "برج اللؤلؤة ٢ يساراً وبرج اللؤلؤة ١ عند الغروب"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/pearl-towers/photo-dusk.png",
+      "sourceResolution": [
+        1200,
+        1176
+      ],
+      "masterResolution": [
+        4320,
+        4234
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.90",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 1.0203,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/pearl-towers/photo-dusk",
+      "placeholder": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQABAAA4BaJQBOgBjLl5yFYAD+04OFoCMaI1yBKsxKjcdMCyurHtN4TPKLLDM/3l8c0yVVqCYBiIhxwgE56ODNqmjf1LWrVrw4IcTyxAA=",
+      "color": "rgb(200,216,232)"
+    },
+    "silk-tower/photo-curves": {
+      "property": "silk-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage SILK TOWER",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "Glass curves folding across the front of Silk Tower",
+        "ar": "منحنيات الزجاج على واجهة برج الحرير"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/silk-tower/photo-curves.png",
+      "sourceResolution": [
+        1200,
+        1080
+      ],
+      "masterResolution": [
+        4320,
+        3888
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.90",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 1.1111,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/silk-tower/photo-curves",
+      "placeholder": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAA4AA4BaJbACdAD+lpoKRpIAAPrqLbLH/WE+R+oOffRBVVHpL9vnpu33PzHo+/JeW8+8hdH3+tAGcs9sn9BiMCObzHkURsIdaALKJJYWeIAA",
+      "color": "rgb(104,152,232)"
+    },
+    "silk-tower/photo-front": {
+      "property": "silk-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage SILK TOWER",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "Silk Tower seen from its corner",
+        "ar": "برج الحرير من زاويته"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/silk-tower/photo-front.png",
+      "sourceResolution": [
+        792,
+        960
+      ],
+      "masterResolution": [
+        3168,
+        3840
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x1.00",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 0.825,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/silk-tower/photo-front",
+      "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBACdASoQABMAPu1iqU2ppaQiMAgBMB2JQBOmUGYaMAAGwljdgMdtjPRGAAD9AXoz/7mm423SzVbwuCCbeZso65IAfzD9zZfc9GfEP25inpAk+OqFroqD7QmQn604KXj6/aWexb6ccw0P2+8KMPjSu75MP2Wi5AECqSy2XkqkstgAAAA=",
+      "color": "rgb(8,24,56)"
+    },
+    "salwa-tower/photo-palms": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage برج سلوى",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "Salwa Tower behind the palms of Abdulaziz Hamad Al-Saqr Street",
+        "ar": "برج سلوى خلف نخيل شارع عبدالعزيز حمد الصقر"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/salwa-tower/photo-palms.png",
+      "sourceResolution": [
+        1163,
+        1600
+      ],
+      "masterResolution": [
+        3140,
+        4320
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.68",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 0.7269,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/salwa-tower/photo-palms",
+      "placeholder": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASoQABYAPu1mqk2ppaQiMAgBMB2JbACw7B9lRqcN784ZRZrgAAD+FSKRcohpEvgCKrWy5JRY1tl7FV6RgPurY6s3aK1/YYTBOFPRK6+WfLtxEEWuInqWXaJC0HrHnQ2nBGb/Bx4V5K16OVfSJQ49RyMrNulMO5cCZMAAAA==",
+      "color": "rgb(40,104,168)"
+    },
+    "salwa-tower/photo-facade": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage برج سلوى",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.45,
+        0.4
+      ],
+      "alt": {
+        "en": "The full height of Salwa Tower's glass front",
+        "ar": "الواجهة الزجاجية لبرج سلوى بكامل ارتفاعها"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/salwa-tower/photo-facade.png",
+      "sourceResolution": [
+        1032,
+        1520
+      ],
+      "masterResolution": [
+        2933,
+        4320
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.71",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 0.6789,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/salwa-tower/photo-facade",
+      "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABwBACdASoQABgAPu1krU6ppaSiMAgBMB2JZgCsBAgEEYlsuP3bwdoWmkm+aAD++Y2IS2m5f32nqCOHW+U+xNk/xexinDm8opn92id+PqaFfmg4DRVPROc/OL5NFP5Dt6nX48HjDrg7Z41slPPwKGmAWUC89L72rrD77VEjdpQGyfuJJbNQtZ8Mnq5wgAAA",
+      "color": "rgb(136,168,216)"
+    },
+    "salwa-tower/photo-up": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "identifiedBy": "Same facade",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "Looking up the glass front of Salwa Tower",
+        "ar": "نظرة إلى أعلى واجهة برج سلوى الزجاجية"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/salwa-tower/photo-up.png",
+      "sourceResolution": [
+        1152,
+        1843
+      ],
+      "masterResolution": [
+        2700,
+        4320
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.59",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 0.625,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/salwa-tower/photo-up",
+      "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoQABoAPu1iqU2ppaOiMAgBMB2JYgCdACB+JSEatipkJQI4AP357zU5Xep+XXEeQm2R7cO1OZE1MQ5/HufCLGmafYhbBlJO2I1p7h3QVgOuMMRU80JWC14RuOcGPW0UA4zf5oYNNjX9RPtwKQNbRoG07PkGnl5enBTdfAAA",
+      "color": "rgb(104,152,216)"
+    },
+    "salwa-tower/photo-entrance": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage برج سلوى",
+      "placement": "supplied by the company, December 2026; tower page",
+      "focus": [
+        0.4,
+        0.5
+      ],
+      "alt": {
+        "en": "The entrance front of Salwa Tower",
+        "ar": "واجهة مدخل برج سلوى"
+      },
+      "type": "image",
+      "stage": "ai-enhanced",
+      "source": "media/originals/salwa-tower/photo-entrance.png",
+      "sourceResolution": [
+        1341,
+        1105
+      ],
+      "masterResolution": [
+        4320,
+        3560
+      ],
+      "process": [
+        "real-esrgan general-x4v3 (dni 0.5) 4x",
+        "lanczos supersample x0.81",
+        "global grade",
+        "unsharp"
+      ],
+      "ratio": 1.2135,
+      "widths": [
+        480,
+        800,
+        1200,
+        1800
+      ],
+      "base": "/media/salwa-tower/photo-entrance",
+      "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAQCdASoQAA0AA4BaJZQCdADbL9/1gAD+BACrvHGGJ3XPWLxwrR+JYFPbeKuzMHLxbyRCF1iV1FJZp5y/TJWdJJjXID47R9SbxO4fU7ZL8w+U6C4AAA==",
+      "color": "rgb(136,168,184)"
     }
   }
 }

@@ -19,13 +19,8 @@ export interface Unit {
 export interface Coordinates {
   lat: number;
   lng: number;
-  /** "verified" = surveyed / confirmed by the company. "district" = approximate, district-level placement only. */
-  precision: "verified" | "district";
-}
-
-export interface Feature {
-  title: L10n;
-  body: L10n;
+  /** "building" = the tower's own footprint in open map data. "street" = right street, position on it approximate. */
+  precision: "building" | "street";
 }
 
 export interface Property {
@@ -36,14 +31,14 @@ export interface Property {
   address: L10n;
   /** One-line positioning statement. */
   tagline: L10n;
-  description: L10n<string[]>;
+  /** Two sentences that open the tower page. */
+  lead: L10n;
   propertyType: L10n;
-  propertyTypeNote?: L10n;
   spaceTypes: SpaceType[];
-  amenities: L10n<string[]>;
-  features: Feature[];
-  /** Media ids (see src/data/media.manifest.json). `hero` is also used for shared-element transitions. */
-  media: { hero: string; gallery: string[]; videos: string[] };
+  /** The specification sheet. Company profile and signage only; leave a fact out rather than estimate it. */
+  spec: Record<"location" | "building" | "services", L10n<string[]>>;
+  /** Photograph used in shared links and search results. The page itself is composed in stages.ts. */
+  media: { hero: string };
   coordinates: Coordinates;
   /** Slug of a related property (Pearl Tower 1 ⇄ Pearl Tower 2). */
   twin?: string;

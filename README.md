@@ -55,7 +55,9 @@ tools/
   enhance.py                    Real-ESRGAN super-resolution + conservative grade (Python, PyTorch)
   brand.py                      logo → transparent lock-up, mark, alpha mask, icons
   cutouts.py                    towers cut from their skies → public/media/cutouts + src/data/cutouts.json
-  city_map.py                   real district outlines (OpenStreetMap) → src/data/city.json
+  client_photos.py              the photographs supplied by the company, cropped → media/originals
+  city_data.py, city_map.py     open map data → public/media/map/plan.svg + src/data/city.json (city_marks.json: landmark and street names)
+  film.py                       the homepage film, aerial takes only
   og.mjs                        link-preview images → public/og  (npm run og)
   build-media.mjs               responsive AVIF/WebP + src/data/media.manifest.json  (npm run media)
   postbuild.mjs                 static route documents, sitemap.xml, robots.txt
@@ -69,7 +71,8 @@ src/
   lib/reveal.ts                 the motion vocabulary; lib/transition.ts is the page transition
   components/Colonnade.tsx      seven bays: homepage, towers index (filter) and leasing (select)
   components/TowerStage.tsx     one tower, full screen: homepage chapters and tower-page header
-  components/CityMap.tsx        Al-Qibla and Sharq from their real boundaries
+  components/CityMap.tsx        the plan of the city with the seven towers standing on it
+  components/Why.tsx, Film.tsx  the six reasons; the aerial film
   components/EnquiryForm.tsx    leasing enquiry / viewing request
   pages/                        Home, Portfolio, Tower, Leasing, About, Contact
 ```
@@ -77,15 +80,15 @@ src/
 ## Data architecture
 
 `src/data/properties.ts` exports `Property[]` (type in `src/data/types.ts`): name, slug, district, address,
-description, property type, amenities, media ids, gallery, videos, coordinates, **units**, SEO and
+lead sentence, property type, specification (location, building, services), media ids, coordinates, **units**, SEO and
 English + Arabic content. Components never hard-code property facts.
 
 * **Inventory.** `units: []` is empty for every tower because no verified availability was supplied.
   As soon as a tower has units, the tower page shows a unit table and the Leasing page shows
   floor-area / rent / availability filters automatically. Nothing is fabricated in the meantime.
-* **Coordinates.** Every tower currently has `precision: "district"`: the map therefore lights up the district and never pins a tower,
-  and coordinates are omitted from structured data. Replace `lat`/`lng`
-  with surveyed values and set `precision: "verified"` to publish them.
+* **Coordinates.** `precision: "building"` means the footprint was matched on the map (Al Jawhara, Shaikha, Downtown, Salwa).
+  `precision: "street"` (Pearl 1, Pearl 2, Silk) comes from address records and can be some tens of metres out; the map says so.
+  To correct one: change `lat`/`lng` and the precision, then run `tools/city_map.py`.
 * **CMS / dashboard later.** Replace the static export with a loader returning the same `Property[]` shape
   (e.g. fetch from an API at build time or at runtime); the UI is already decoupled from the data.
 
@@ -97,12 +100,12 @@ English + Arabic content. Components never hard-code property facts.
    The network is a restoration model, not a generative one: it cannot add floors, windows or landmarks.
 2. `python3 tools/cutouts.py --masks <dir>` — needs `onnxruntime` and the BiRefNet model. Separates the tower from its sky
    (Silk Tower is also rotated 9° to stand upright; a neighbouring building and an agent's sign are left out of the crop).
-   The building's own pixels are not redrawn. Then `npm run og`.
+   Al Jawhara uses a hand-drawn outline (`keep`) because a neighbour touches it. The building's own pixels are not redrawn. Then `npm run og`.
 3. `npm run media` — applies the crops in `catalog.json` and one common grade, then AVIF + WebP at 480/800/1200/1800 px, blur placeholder, dominant colour, manifest.
 
 **Replacing photographs:** save the new file as `media/overrides/<asset id>.jpg` (ids are the keys in
 `media/catalog.json`, e.g. `silk-tower/exterior-street-a`) and run `npm run media`. New photographs: add an
-entry to `catalog.json`, reference its id in `properties.ts`.
+entry to `catalog.json`, reference its id in `stages.ts`.
 
 **Instagram (@jawhara.kwt).** `media/instagram/edl.json` is the edit decision list: which public posts were
 used, which tower each shows and how it was identified (signage, caption), which were rejected and why, the
@@ -113,9 +116,11 @@ video tracks (silent) live in `media/originals/instagram/`.
   (then run `enhance.py` and `npm run media` as above; `enhance.py` only re-processes new or changed files).
 * `python3 tools/ig_media.py [--only <slug|film>] [--models <dir>]` — needs `ffmpeg` built with `vidstab`,
   `libx264`, `libvpx`, `libwebp`. Each segment is trimmed, stabilised (two-pass vidstab), lightly denoised and graded,
-  then joined (0.35 s dissolves for loops, hard cuts for the film)
+  then joined with 0.35 s dissolves
   and encoded to `public/media/video/<name>-720.mp4`, `-720.webm`, `-540.mp4` (phones) and `-poster.webp`. No audio.
   Writes `src/data/video.manifest.json` (loops per tower, film chapters, source post URLs).
+* `python3 tools/film.py` makes the homepage film: aerial takes only, shown at 24 fps with 0.6 s dissolves. It replaces the
+  film cut still described in `edl.json`, so run it after `ig_media.py`. It also records the edge colours the page blends into.
 * **AI video enhancement** (`--models` with the two Real-ESRGAN weight files, `tools/video_sr.py`): after
   stabilisation, every frame of every segment goes through the same Real-ESRGAN network as the photographs (4×, then
   anti-aliased down to a 1080×1920 master), and is then graded without extra sharpening. Such clips are marked `"hd": true`
@@ -124,7 +129,7 @@ video tracks (silent) live in `media/originals/instagram/`.
   and adds nothing. CPU only, bfloat16: about 2.4 s per frame on 4 cores. Enhanced segments are cached in
   `media/enhanced/video/` (git-ignored), keyed by source and in/out points.
 * Loops play only when on screen, never with reduced motion or Save-Data, and always have a pause button.
-* `media.videos` in `properties.ts` names the loop for each tower. Silk Tower has none (no footage was published).
+* The gallery rows in `stages.ts` name the loop of each tower. Silk Tower has none (no footage was published).
 
 ## Enquiries
 
@@ -141,7 +146,8 @@ No message is ever reported as sent unless a server confirmed it.
 
 * `site.whatsapp` in `src/data/site.ts` — confirm +965 5190 5666 is registered on WhatsApp, or set `enabled: false`.
 * Arabic tower names (`برج الحرير`, `برج اللؤلؤة`, `برج داون تاون`) and all Arabic copy — professional draft for native review.
-* Tower coordinates (see above).
+* The positions of Pearl 1, Pearl 2 and Silk (see above).
+* Spelling: the site says Shaikha, the sign on the building says SHEIKHA.
 * The official Arabic company name in `site.ts`.
 * **Al Jawhara Tower imagery.** The hero is the lattice-framed tower shown in Jawhara's own reel and cover artwork.
   Two profile photographs previously assumed to be Al Jawhara (a curved striped tower and a domed tower) are kept
