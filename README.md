@@ -1,12 +1,15 @@
 # Jawhara Al-Shuwaikh — flagship website
 
-React 19 · TypeScript · Vite · GSAP (ScrollTrigger, Flip) · Lenis. Bilingual (English / Arabic, full RTL).
+React 19 · TypeScript · Vite · GSAP (ScrollTrigger) · Lenis. Bilingual (English / Arabic, full RTL).
 
-**The design: seven towers, seven skies.** Each tower is cut free of its photograph and stands whole on the colour of
-the sky it was photographed against. That sky is the tower's identity: its bay in the homepage colonnade, its
-full-screen chapter, the header, map, transition and link preview of its page. Everything else is beige stone, blue-black
-ink and one typeface set wide, like the lettering on the buildings (Archivo; Alexandria for Arabic). Gold belongs to the
-feather mark only. Art direction per tower (sky, text tone, composition, photo layout) is in `src/data/stages.ts`.
+**The design: silver and madder.** Every exterior is shown as one body of black-and-white prints (a red-filter grade,
+`tools/silver.py`; tone only, no building is altered), rooms stay in colour, and the lightbox opens every photograph in
+its original colour. Limestone paper, black ink, and one deep red taken from Sadu weaving, which is also the ground of
+the city plan. Gold belongs to the feather mark only. Newsreader for display, Hanken Grotesk for text, IBM Plex Sans Arabic.
+
+**The aperture.** Each tower opens through a window cut to its own footprint on the city plan (`src/lib/aperture.ts`):
+in the opening, in the homepage sequence, on the towers index and between pages. Pearl 1, Pearl 2 (circle) and Silk
+(rectangle) use neutral windows until their footprints are confirmed. Art direction per tower is in `src/data/stages.ts`.
 
 ## Run it
 
@@ -54,7 +57,8 @@ media/
 tools/
   enhance.py                    Real-ESRGAN super-resolution + conservative grade (Python, PyTorch)
   brand.py                      logo → transparent lock-up, mark, alpha mask, icons
-  cutouts.py                    towers cut from their skies → public/media/cutouts + src/data/cutouts.json
+  silver.py                     the black-and-white prints → media/silver
+  fonts.py                      the subset display font → src/fonts
   client_photos.py              the photographs supplied by the company, cropped → media/originals
   city_data.py, city_map.py     open map data → public/media/map/plan.svg + src/data/city.json (city_marks.json: landmark and street names)
   film.py                       the homepage film, aerial takes only
@@ -65,14 +69,16 @@ src/
   data/properties.ts            THE property database (bilingual). Single source of truth.
   data/site.ts                  company contact details, districts, space types, WhatsApp switch
   data/copy.ts                  all interface + editorial copy, English and Arabic
-  data/stages.ts                art direction per tower: sky, composition, photo layout
+  data/stages.ts                art direction per tower: hero, homepage scene, photo rows
   data/media.manifest.json      generated — the only media file the app reads
   lib/motion.tsx                Lenis ⇄ GSAP clock, scoped GSAP hook with cleanup, reduced-motion handling
   lib/reveal.ts                 the motion vocabulary; lib/transition.ts is the page transition
-  components/Colonnade.tsx      seven bays: homepage, towers index (filter) and leasing (select)
-  components/TowerStage.tsx     one tower, full screen: homepage chapters and tower-page header
-  components/CityMap.tsx        the plan of the city with the seven towers standing on it
-  components/Why.tsx, Film.tsx  the six reasons; the aerial film
+  lib/aperture.ts               the footprint windows
+  entry-server.tsx              renders each page to HTML at build time (tools/postbuild.mjs); the browser hydrates it
+  components/Opening.tsx        first screen: six towers in turn, with the leasing sentence
+  components/Seven.tsx          the homepage sequence, seven compositions
+  components/CityMap.tsx        the plan of the city, list and photographs in step
+  components/BriefLine.tsx, LeaseLine.tsx   the leasing filter as a sentence, to the towers or to WhatsApp
   components/EnquiryForm.tsx    leasing enquiry / viewing request
   pages/                        Home, Portfolio, Tower, Leasing, About, Contact
 ```
@@ -98,10 +104,9 @@ English + Arabic content. Components never hard-code property facts.
    `realesr-general-x4v3` weight files from the Real-ESRGAN v0.2.5.0 release. Each photograph is
    upscaled 4× by the network, super-sampled back to a ≤4320 px master and lightly graded.
    The network is a restoration model, not a generative one: it cannot add floors, windows or landmarks.
-2. `python3 tools/cutouts.py --masks <dir>` — needs `onnxruntime` and the BiRefNet model. Separates the tower from its sky
-   (Silk Tower is also rotated 9° to stand upright; a neighbouring building and an agent's sign are left out of the crop).
-   Al Jawhara uses a hand-drawn outline (`keep`) because a neighbour touches it. The building's own pixels are not redrawn. Then `npm run og`.
-3. `npm run media` — applies the crops in `catalog.json` and one common grade, then AVIF + WebP at 480/800/1200/1800 px, blur placeholder, dominant colour, manifest.
+2. `python3 tools/silver.py` — needs `numpy`, `pillow`. One black-and-white print per exterior → `media/silver` (not in git; rebuild it
+   from the masters). Then `npm run og` for the link previews.
+3. `npm run media` — applies the crops in `catalog.json` and one common grade, then AVIF + WebP at 480/800/1200/1800 px (prints also 2600), manifest.
 
 **Replacing photographs:** save the new file as `media/overrides/<asset id>.jpg` (ids are the keys in
 `media/catalog.json`, e.g. `silk-tower/exterior-street-a`) and run `npm run media`. New photographs: add an
@@ -120,7 +125,7 @@ video tracks (silent) live in `media/originals/instagram/`.
   and encoded to `public/media/video/<name>-720.mp4`, `-720.webm`, `-540.mp4` (phones) and `-poster.webp`. No audio.
   Writes `src/data/video.manifest.json` (loops per tower, film chapters, source post URLs).
 * `python3 tools/film.py` makes the homepage film: aerial takes only, shown at 24 fps with 0.6 s dissolves. It replaces the
-  film cut still described in `edl.json`, so run it after `ig_media.py`. It also records the edge colours the page blends into.
+  film cut still described in `edl.json`, so run it after `ig_media.py`. 
 * **AI video enhancement** (`--models` with the two Real-ESRGAN weight files, `tools/video_sr.py`): after
   stabilisation, every frame of every segment goes through the same Real-ESRGAN network as the photographs (4×, then
   anti-aliased down to a 1080×1920 master), and is then graded without extra sharpening. Such clips are marked `"hd": true`
@@ -158,5 +163,6 @@ No message is ever reported as sent unless a server confirmed it.
 ## Accessibility & performance notes
 
 * `prefers-reduced-motion`: no smooth scrolling, no scrubbed or entrance animation.
-* The homepage chapters overlap with CSS `position: sticky`; scrolling is never hijacked.
-* Images are lazy-loaded with honest `sizes`; routes are code-split; the first towers on screen are preloaded.
+* The homepage sequence is held with CSS `position: sticky`; scrolling is never hijacked.
+* Every route is a finished HTML page before any script runs; opening animations are CSS and start with the first paint.
+* Images are lazy-loaded with honest `sizes`; routes are code-split; fonts are preloaded per language.

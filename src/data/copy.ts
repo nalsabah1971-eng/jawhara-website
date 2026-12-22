@@ -2,9 +2,9 @@ import type { Lang } from "./types";
 
 /** All interface + editorial copy. Arabic is written for Arabic, not transliterated; edit freely. */
 const en = {
-  nav: { portfolio: "Towers", leasing: "Leasing", about: "Company", contact: "Contact", menu: "Menu", close: "Close", enquire: "Enquire", lang: "العربية", langLabel: "عرض الموقع بالعربية", skip: "Skip to content" },
+  nav: { portfolio: "Towers", leasing: "Leasing", about: "Company", contact: "Contact", menu: "Menu", close: "Close", enquire: "Enquire", lang: "العربية", langLabel: "عرض الموقع بالعربية", skip: "Skip to content", more: "Also" },
   film: {
-    title: "The towers from the air",
+    title: "From the air", body: "Drone footage from @jawhara.kwt.",
     index: "Jump to a tower", pause: "Pause video", play: "Play video", more: "More on Instagram",
   },
   home: {
@@ -13,7 +13,11 @@ const en = {
     lede: "Offices, corporate headquarters, showrooms and retail in Al-Qibla and Sharq, leased by Jawhara Al-Shuwaikh.",
     cta: "Find a space",
     intro: "Jawhara Al-Shuwaikh develops and leases commercial towers in the business centre of Kuwait City.",
-    facts: [["Seven", "commercial towers"], ["Five", "in Al-Qibla"], ["Two", "in Sharq"]],
+    facts: [["7", "commercial towers"], ["5", "in Al-Qibla"], ["2", "in Sharq"], ["24/7", "security on site"]],
+    pause: "Pause", play: "Play", show: "Show",
+    insideTitle: "Inside", insideBody: "Lobbies, offices, meeting rooms and shop units across the seven towers.",
+    companyTitle: "A Kuwaiti company", companyCta: "About the company",
+    leaseWa: "Ask on WhatsApp",
     enter: "View tower",
     mapTitle: "Two districts, one commercial centre",
     mapBody: "Government institutions and bank headquarters are close by. Choose a tower to see where it stands.",
@@ -52,6 +56,9 @@ const en = {
     enquire: "Enquire about this tower",
     next: "Next tower", prevPhoto: "Previous", nextPhoto: "Next",
     openMaps: "Open in Google Maps",
+    exterior: "Exterior", interior: "Interior", colour: "In colour", open: "Open photograph",
+    nearby: "Nearby", nearbyNote: "Distances in a straight line.", about: "about", metres: "m", km: "km",
+    wa: "Ask on WhatsApp", call: "Call",
   },
   map: {
     bay: "Kuwait Bay", select: "The seven towers", views: "Choose a district", both: "Both districts", near: "Position on the street is approximate",
@@ -65,7 +72,8 @@ const en = {
     any: "Any",
     none: "No tower matches that combination. Clear a filter, or send us your brief.",
     inventoryNote: "Tell us the floor area, budget and timing you have in mind. The leasing team replies with what is available.",
-    brief: "Your brief",
+    brief: "Your brief", areaA: "about", areaB: "m²", areaAny: "any size", areaLabel: "Floor area in square metres",
+    towersTitle: "Towers that match", all: "Select all",
     addTower: "Add to brief", added: "In brief",
     clear: "Clear filters",
   },
@@ -116,6 +124,11 @@ const en = {
     lede: "Speak to the leasing team about an office, a showroom, a shop or a corporate headquarters.",
     call: "Call", tel: "Telephone", mob: "Mobile", email: "Email", hq: "Headquarters", wa: "WhatsApp", waCta: "Message us on WhatsApp",
   },
+  wa: {
+    general: "Hello, I would like to ask about leasing space with Jawhara Al-Shuwaikh.",
+    tower: (n: string) => `Hello, I would like to ask about leasing space in ${n}.`,
+    need: (space: string, where: string, area: string) => `Hello, I am looking for ${space} in ${where}${area ? `, about ${area} m²` : ""}. What is available?`,
+  },
   footer: { rights: "All rights reserved.", top: "Back to top" },
   notFound: { title: "This floor does not exist.", back: "Return to the lobby" },
   seo: {
@@ -130,9 +143,9 @@ const en = {
 export type Copy = typeof en;
 
 const ar: Copy = {
-  nav: { portfolio: "الأبراج", leasing: "التأجير", about: "الشركة", contact: "اتصل بنا", menu: "القائمة", close: "إغلاق", enquire: "استفسار", lang: "English", langLabel: "View this site in English", skip: "انتقل إلى المحتوى" },
+  nav: { portfolio: "الأبراج", leasing: "التأجير", about: "الشركة", contact: "اتصل بنا", menu: "القائمة", close: "إغلاق", enquire: "استفسار", lang: "English", langLabel: "View this site in English", skip: "انتقل إلى المحتوى", more: "أيضاً" },
   film: {
-    title: "الأبراج من الجو",
+    title: "من الجو", body: "لقطات جوية من حساب ‎@jawhara.kwt.",
     index: "انتقل إلى برج", pause: "إيقاف الفيديو", play: "تشغيل الفيديو", more: "المزيد على إنستغرام",
   },
   home: {
@@ -141,7 +154,11 @@ const ar: Copy = {
     lede: "مكاتب ومقار رئيسية ومعارض ومحلات في القبلة وشرق، تؤجرها جوهرة الشويخ.",
     cta: "ابحث عن مساحة",
     intro: "تطوّر جوهرة الشويخ أبراجاً تجارية وتؤجرها في مركز أعمال مدينة الكويت.",
-    facts: [["سبعة", "أبراج تجارية"], ["خمسة", "في القبلة"], ["اثنان", "في شرق"]],
+    facts: [["٧", "أبراج تجارية"], ["٥", "في القبلة"], ["٢", "في شرق"], ["٢٤/٧", "أمن في الموقع"]],
+    pause: "إيقاف", play: "تشغيل", show: "اعرض",
+    insideTitle: "من الداخل", insideBody: "ردهات ومكاتب وقاعات اجتماعات ومحلات من الأبراج السبعة.",
+    companyTitle: "شركة كويتية", companyCta: "عن الشركة",
+    leaseWa: "اسأل عبر واتساب",
     enter: "استعرض البرج",
     mapTitle: "منطقتان في قلب الأعمال",
     mapBody: "على مقربة من المؤسسات الحكومية ومقار البنوك. اختر برجاً لترى موقعه.",
@@ -180,6 +197,9 @@ const ar: Copy = {
     enquire: "استفسر عن هذا البرج",
     next: "البرج التالي", prevPhoto: "السابق", nextPhoto: "التالي",
     openMaps: "افتح في خرائط Google",
+    exterior: "من الخارج", interior: "من الداخل", colour: "بالألوان", open: "افتح الصورة",
+    nearby: "على مقربة", nearbyNote: "المسافات بخط مستقيم.", about: "نحو", metres: "م", km: "كم",
+    wa: "اسأل عبر واتساب", call: "اتصل",
   },
   map: {
     bay: "جون الكويت", select: "الأبراج السبعة", views: "اختر المنطقة", both: "المنطقتان", near: "الموقع على الشارع تقريبي",
@@ -193,7 +213,8 @@ const ar: Copy = {
     any: "الكل",
     none: "لا يوجد برج يطابق هذا الاختيار. ألغِ أحد الفلاتر أو أرسل لنا طلبك.",
     inventoryNote: "اذكر المساحة والميزانية والتوقيت المناسب لك، ويرد فريق التأجير بما هو متاح.",
-    brief: "طلبك",
+    brief: "طلبك", areaA: "بمساحة نحو", areaB: "م²", areaAny: "أي مساحة", areaLabel: "المساحة بالمتر المربع",
+    towersTitle: "الأبراج المطابقة", all: "اختر الكل",
     addTower: "أضف إلى الطلب", added: "ضمن الطلب",
     clear: "إلغاء الفلاتر",
   },
@@ -243,6 +264,11 @@ const ar: Copy = {
     h1: "لنجد معاً عقارك القادم.",
     lede: "تحدث إلى فريق التأجير عن مكتب أو معرض أو محل أو مقر رئيسي.",
     call: "اتصل", tel: "الهاتف", mob: "الجوال", email: "البريد الإلكتروني", hq: "المقر الرئيسي", wa: "واتساب", waCta: "راسلنا عبر واتساب",
+  },
+  wa: {
+    general: "مرحباً، أود الاستفسار عن استئجار مساحة لدى جوهرة الشويخ.",
+    tower: (n: string) => `مرحباً، أود الاستفسار عن استئجار مساحة في ${n}.`,
+    need: (space: string, where: string, area: string) => `مرحباً، أبحث عن ${space} في ${where}${area ? `، بمساحة نحو ${area} م²` : ""}. ما المتاح لديكم؟`,
   },
   footer: { rights: "جميع الحقوق محفوظة.", top: "إلى الأعلى" },
   notFound: { title: "هذا الطابق غير موجود.", back: "العودة إلى البهو" },

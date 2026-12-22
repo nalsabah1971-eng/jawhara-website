@@ -1,14 +1,13 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type DependencyList, type ReactNode, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Flip } from "gsap/Flip";
 import Lenis from "lenis";
 
-gsap.registerPlugin(ScrollTrigger, Flip);
+gsap.registerPlugin(ScrollTrigger);
 gsap.defaults({ ease: "power3.out", duration: 0.9 });
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-export { gsap, ScrollTrigger, Flip };
+export { gsap, ScrollTrigger };
 
 export const EASE = { arch: "expo.inOut", out: "expo.out", soft: "power2.out" } as const;
 
@@ -29,6 +28,10 @@ export function scrollToEl(target: string | HTMLElement, offset = 0) {
   if (!el) return;
   if (lenis) lenis.scrollTo(el, { offset, duration: 1.2 });
   else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+}
+export function scrollToY(y: number, smooth = true) {
+  if (lenis) lenis.scrollTo(y, smooth ? { duration: 1.4 } : { immediate: true, force: true });
+  else window.scrollTo({ top: y, behavior: smooth && !prefersReducedMotion() ? "smooth" : "auto" });
 }
 export function lockScroll(locked: boolean) {
   if (lenis) locked ? lenis.stop() : lenis.start();

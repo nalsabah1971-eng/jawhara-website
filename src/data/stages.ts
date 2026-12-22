@@ -1,87 +1,77 @@
-import cut from "./cutouts.json";
 import type { L10n } from "./types";
 
 /**
- * Art direction, one entry per tower. Colours are the sky of the tower's own photograph (see
- * src/data/cutouts.json), deepened only where white text has to stay readable on it.
- *  comp  how the tower stands in its full-screen stage (styles/stage.css .comp-*)
- *  bay   width of the tower inside its bay of the colonnade, % of the bay
- *  rows  the composition of the photographs on its page
+ * Art direction, one entry per tower. Exteriors are shown as black-and-white prints, interiors in colour.
+ *  hero   the opening of its own page. "full": landscape photograph edge to edge. "split": portrait photograph beside the name.
+ *  scene  its chapter in the homepage sequence (components/Seven.tsx, styles .sc-*); every tower has its own composition
+ *  out/in the photographs on its page, row by row. Rows keep every photograph whole: nothing is cropped.
+ * A shot can name another photograph (m) and focal point (mf) for tall screens.
  */
-export type Comp = "edge" | "vertical" | "centre" | "left" | "macro" | "tall";
-export interface Row { kind: "bleed" | "pair" | "trio" | "solo" | "film"; ids: string[]; focus?: string }
-export interface Stage { name: L10n; sky: [string, string]; tone: "ink" | "white"; comp: Comp; bay: number; rows: Row[] }
+export interface Shot { id: string; focus?: string; m?: string; mf?: string }
+export interface Row { ids: string[]; fit: "full" | "wide" | "start" | "end" }
+export interface Stage {
+  name: L10n;
+  hero: Shot & { kind: "full" | "split" };
+  scene: { kind: "avenue" | "ledge" | "gulf" | "night" | "dusk" | "curve" | "climb"; main: Shot; side?: string; from: [number, number] };
+  film?: string; out: Row[]; in: Row[];
+}
 
 const S = "shaikha-tower/", D = "downtown-tower/", P = "pearl-towers/", W = "salwa-tower/", J = "al-jawhara-tower/", K = "silk-tower/";
 
 export const stages: Record<string, Stage> = {
   "al-jawhara-tower": {
-    name: { en: "Al Jawhara", ar: "الجوهرة" }, sky: ["#99d9f4", "#dff1f8"], tone: "ink", comp: "edge", bay: 84,
-    rows: [
-      { kind: "bleed", ids: [J + "photo-street"], focus: "50% 60%" },
-      { kind: "pair", ids: [J + "photo-corner", J + "photo-avenue"] },
-      { kind: "film", ids: ["al-jawhara-aerial"] },
-      { kind: "pair", ids: [J + "photo-terrace", J + "photo-palm"] },
-    ],
+    name: { en: "Al Jawhara", ar: "الجوهرة" },
+    hero: { kind: "full", id: J + "photo-avenue", focus: "50% 22%", m: J + "photo-corner", mf: "50% 30%" },
+    scene: { kind: "avenue", main: { id: J + "photo-avenue", focus: "50% 14%", m: J + "photo-corner", mf: "50% 20%" }, from: [0.6, 0.45] },
+    film: "al-jawhara-aerial",
+    out: [{ fit: "wide", ids: [J + "photo-street"] }, { fit: "full", ids: [J + "photo-corner", J + "photo-palm"] }, { fit: "end", ids: [J + "photo-terrace"] }],
+    in: [{ fit: "start", ids: [J + "ig-retail-unit"] }],
   },
   "shaikha-tower": {
-    name: { en: "Shaikha", ar: "شيخة" }, sky: ["#1c6cb6", "#2679c2"], tone: "white", comp: "vertical", bay: 86,
-    rows: [
-      { kind: "bleed", ids: [S + "ig-crown"], focus: "50% 14%" },
-      { kind: "pair", ids: [S + "photo-skyline", S + "photo-white-face"] },
-      { kind: "film", ids: ["shaikha-tower"] },
-      { kind: "pair", ids: [S + "ig-facade-up", S + "photo-crowns"] },
-    ],
+    name: { en: "Shaikha", ar: "شيخة" },
+    hero: { kind: "split", id: S + "photo-skyline", focus: "50% 30%" },
+    scene: { kind: "ledge", main: { id: S + "photo-skyline", focus: "50% 34%" }, side: S + "ig-facade-up", from: [0.72, 0.42] },
+    film: "shaikha-tower",
+    out: [{ fit: "full", ids: [S + "photo-crowns"] }, { fit: "wide", ids: [S + "ig-crown", S + "ig-facade-up"] }, { fit: "end", ids: [S + "photo-white-face"] }],
+    in: [{ fit: "start", ids: [S + "ig-retail-unit"] }],
   },
   "downtown-tower": {
-    name: { en: "Downtown", ar: "داون تاون" }, sky: ["#6da2d9", "#7fabdc"], tone: "ink", comp: "centre", bay: 100,
-    rows: [
-      { kind: "bleed", ids: [D + "exterior-terrace-signage"], focus: "50% 38%" },
-      { kind: "pair", ids: [D + "photo-front", D + "photo-gulf"] },
-      { kind: "film", ids: ["downtown-tower"] },
-      { kind: "pair", ids: [D + "photo-arrival", D + "ig-rooftop"] },
-    ],
+    name: { en: "Downtown", ar: "داون تاون" },
+    hero: { kind: "full", id: D + "photo-gulf", focus: "50% 27%", mf: "50% 40%" },
+    scene: { kind: "gulf", main: { id: D + "photo-gulf", focus: "50% 25%", mf: "50% 30%" }, from: [0.5, 0.4] },
+    film: "downtown-tower",
+    out: [{ fit: "wide", ids: [D + "photo-front", D + "exterior-terrace-signage"] }, { fit: "full", ids: [D + "photo-arrival", D + "ig-entrance"] }],
+    in: [{ fit: "end", ids: [D + "ig-rooftop"] }],
   },
   "pearl-tower-1": {
-    name: { en: "Pearl 1", ar: "اللؤلؤة ١" }, sky: ["#8d97ae", "#b0b6c4"], tone: "ink", comp: "left", bay: 97,
-    rows: [
-      { kind: "bleed", ids: [P + "ig-lobby"], focus: "50% 42%" },
-      { kind: "trio", ids: [P + "ig-boardroom", P + "ig-office", P + "ig-lobby-wide"] },
-      { kind: "film", ids: ["pearl-tower-1"] },
-      { kind: "pair", ids: [P + "photo-avenue", P + "ig-office-interior"] },
-    ],
+    name: { en: "Pearl 1", ar: "اللؤلؤة ١" },
+    hero: { kind: "split", id: P + "photo-avenue", focus: "50% 30%" },
+    scene: { kind: "night", main: { id: P + "photo-avenue", focus: "50% 40%" }, side: P + "ig-lobby", from: [0.3, 0.45] },
+    film: "pearl-tower-1",
+    out: [{ fit: "end", ids: [P + "ig-beside-al-jawhara"] }],
+    in: [{ fit: "wide", ids: [P + "ig-lobby", P + "interior-reception"] }, { fit: "full", ids: [P + "ig-office", P + "ig-boardroom", P + "ig-office-interior"] }],
   },
   "pearl-tower-2": {
-    name: { en: "Pearl 2", ar: "اللؤلؤة ٢" }, sky: ["#95d8f1", "#cdeef5"], tone: "ink", comp: "centre", bay: 80,
-    rows: [
-      { kind: "bleed", ids: [P + "photo-dusk"], focus: "50% 24%" },
-      { kind: "pair", ids: [P + "ig-twin-podium", P + "ig-beside-al-jawhara"] },
-      { kind: "film", ids: ["pearl-tower-2"] },
-    ],
+    name: { en: "Pearl 2", ar: "اللؤلؤة ٢" },
+    hero: { kind: "full", id: P + "photo-dusk", focus: "50% 12%", mf: "46% 40%" },
+    scene: { kind: "dusk", main: { id: P + "photo-dusk", focus: "50% 10%", mf: "46% 40%" }, from: [0.5, 0.5] },
+    film: "pearl-tower-2",
+    out: [{ fit: "wide", ids: [P + "ig-twin-podium", P + "ig-twin-aerial"] }, { fit: "start", ids: [P + "ig-pearls-sea"] }],
+    in: [{ fit: "end", ids: [P + "ig-lobby-wide"] }],
   },
   "silk-tower": {
-    name: { en: "Silk", ar: "الحرير" }, sky: ["#9eb1cc", "#c3d2e2"], tone: "ink", comp: "macro", bay: 100,
-    rows: [
-      { kind: "bleed", ids: [K + "photo-curves"], focus: "50% 30%" },
-      { kind: "pair", ids: [K + "photo-front", K + "exterior-street-a"] },
-      { kind: "solo", ids: [K + "collage-crown-signage"] },
-    ],
+    name: { en: "Silk", ar: "الحرير" },
+    hero: { kind: "full", id: K + "photo-curves", focus: "50% 38%", m: K + "photo-front", mf: "50% 40%" },
+    scene: { kind: "curve", main: { id: K + "photo-curves", focus: "50% 38%", m: K + "photo-front", mf: "50% 40%" }, from: [0.45, 0.4] },
+    out: [{ fit: "wide", ids: [K + "photo-front", K + "exterior-street-a"] }, { fit: "start", ids: [K + "collage-crown-signage"] }],
+    in: [],
   },
   "salwa-tower": {
-    name: { en: "Salwa", ar: "سلوى" }, sky: ["#2c5b90", "#3b6da3"], tone: "white", comp: "tall", bay: 96,
-    rows: [
-      { kind: "bleed", ids: [W + "ig-lobby"], focus: "50% 50%" },
-      { kind: "pair", ids: [W + "photo-facade", W + "photo-up"] },
-      { kind: "film", ids: ["salwa-tower"] },
-      { kind: "trio", ids: [W + "ig-lift-lobby", W + "photo-palms", W + "ig-liberation"] },
-      { kind: "solo", ids: [W + "photo-entrance"] },
-    ],
+    name: { en: "Salwa", ar: "سلوى" },
+    hero: { kind: "full", id: W + "ig-aerial-signage", focus: "50% 30%", m: W + "photo-palms", mf: "40% 50%" },
+    scene: { kind: "climb", main: { id: W + "photo-up", focus: "50% 60%" }, side: W + "ig-aerial-signage", from: [0.25, 0.4] },
+    film: "salwa-tower",
+    out: [{ fit: "full", ids: [W + "photo-palms", W + "photo-up", W + "ig-liberation"] }, { fit: "wide", ids: [W + "photo-entrance"] }, { fit: "end", ids: [W + "photo-facade"] }],
+    in: [{ fit: "full", ids: [W + "ig-lobby", W + "ig-lift-lobby", W + "ig-retail-unit"] }],
   },
-};
-
-export interface Cut { source: string; ratio: number; heights: number[]; sky: string[] }
-export const cutOf = (slug: string) => (cut as Record<string, Cut>)[slug];
-export const skyVars = (slug: string) => {
-  const s = stages[slug];
-  return { "--sky0": s.sky[0], "--sky1": s.sky[1], "--tone": s.tone === "ink" ? "var(--ink)" : "#fff" } as React.CSSProperties;
 };

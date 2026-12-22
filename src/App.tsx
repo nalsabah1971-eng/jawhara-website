@@ -35,6 +35,7 @@ function RouteEffects() {
   const ratio = useRef(0);
 
   useLayoutEffect(() => {
+    document.documentElement.dataset.at = key; // scroll events of the new page belong to the new page
     if (prev.current === null || prev.current === pathname) return;
     const sameInOtherLanguage = stripLang(prev.current) === stripLang(pathname) && langOf(prev.current) !== langOf(pathname);
     if (sameInOtherLanguage) { const r = ratio.current; requestAnimationFrame(() => { ScrollTrigger.refresh(); jump(r * (document.documentElement.scrollHeight - innerHeight)); }); }
@@ -43,7 +44,7 @@ function RouteEffects() {
   }, [pathname, hash, key, type]);
 
   useEffect(() => {
-    const on = () => { saved.current.set(key, scrollY); ratio.current = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight); };
+    const on = () => { if (document.documentElement.dataset.at !== key) return; saved.current.set(key, scrollY); ratio.current = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight); };
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, [key]);

@@ -30,6 +30,16 @@ export const districts = {
   sharq: { en: "Sharq", ar: "شرق" },
 } as const;
 
+/** The same kinds of space inside a sentence: "We are looking for a showroom in Sharq". */
+export const spacePhrases = {
+  office: { en: "office space", ar: "مكاتب" },
+  "full-floor": { en: "a full floor", ar: "طابق كامل" },
+  headquarters: { en: "a corporate headquarters", ar: "مقر رئيسي" },
+  retail: { en: "retail space", ar: "محل تجاري" },
+  showroom: { en: "a showroom", ar: "معرض" },
+  dining: { en: "restaurant space", ar: "مساحة لمطعم" },
+} as const;
+
 export const spaceTypeLabels = {
   office: { en: "Office space", ar: "مكاتب" },
   "full-floor": { en: "Full floor", ar: "طابق كامل" },

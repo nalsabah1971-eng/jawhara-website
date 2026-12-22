@@ -1,12 +1,14 @@
-import { useId, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useId, useMemo, useState, type FormEvent } from "react";
 import { properties } from "../data/properties";
 import { site, spaceTypeLabels } from "../data/site";
 import type { SpaceType } from "../data/types";
 import { useI18n } from "../lib/i18n";
+import { plain } from "../lib/text";
+import { waLink } from "../lib/wa";
 import { Arrow } from "./Bits";
 
 type Kind = "enquiry" | "viewing";
-interface Props { towers?: string[]; onTowersChange?: (slugs: string[]) => void; kind?: Kind; space?: SpaceType | ""; lockTower?: boolean }
+interface Props { towers?: string[]; onTowersChange?: (slugs: string[]) => void; kind?: Kind; space?: SpaceType | ""; area?: string; lockTower?: boolean }
 
 /**
  * Leasing enquiry / viewing request.
@@ -14,7 +16,7 @@ interface Props { towers?: string[]; onTowersChange?: (slugs: string[]) => void;
  *  1. VITE_ENQUIRY_ENDPOINT set → JSON POST, real success / failure reported.
  *  2. Otherwise → the composed message is handed to the visitor's own e-mail app or WhatsApp.
  */
-export default function EnquiryForm({ towers: towersProp, onTowersChange, kind: kindProp = "enquiry", space: spaceProp = "", lockTower }: Props) {
+export default function EnquiryForm({ towers: towersProp, onTowersChange, kind: kindProp = "enquiry", space: spaceProp = "", area: areaProp = "", lockTower }: Props) {
   const { t, pick, lang } = useI18n();
   const f = t.form;
   const uid = useId();
@@ -23,13 +25,17 @@ export default function EnquiryForm({ towers: towersProp, onTowersChange, kind: 
   const towers = onTowersChange ? towersProp ?? [] : own;
   const setTowers = onTowersChange ?? setOwn;
   const [space, setSpace] = useState<string>(spaceProp);
-  const [v, setV] = useState({ name: "", company: "", phone: "", email: "", area: "", budget: "", timing: "", date: "", message: "" });
+  const [v, setV] = useState({ name: "", company: "", phone: "", email: "", area: areaProp, budget: "", timing: "", date: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed" | "email" | "wa">("idle");
   const [copied, setCopied] = useState(false);
+  const [today, setToday] = useState<string>(); // after mount: the page itself is rendered at build time
+  useEffect(() => setToday(new Date().toISOString().slice(0, 10)), []);
+  useEffect(() => setSpace(spaceProp), [spaceProp]);
+  useEffect(() => setV((x) => ({ ...x, area: areaProp })), [areaProp]);
   const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV((s) => ({ ...s, [k]: e.target.value }));
 
   const names = towers.map((s) => properties.find((p) => p.slug === s)).filter(Boolean).map((p) => pick(p!.name));
-  const subject = `${kind === "viewing" ? f.subjectViewing : f.subjectEnquiry}${names.length ? ` — ${names.join(", ")}` : ""}`;
+  const subject = plain(`${kind === "viewing" ? f.subjectViewing : f.subjectEnquiry}${names.length ? ` — ${names.join(", ")}` : ""}`);
   const message = useMemo(() => {
     const rows: Array<[string, string]> = [
       [f.towers, names.join(lang === "ar" ? "، " : ", ")],
@@ -38,13 +44,13 @@ export default function EnquiryForm({ towers: towersProp, onTowersChange, kind: 
       [kind === "viewing" ? f.date : f.timing, kind === "viewing" ? v.date : v.timing],
       [f.name, v.name], [f.company, v.company], [f.phone, v.phone], [f.email, v.email],
     ];
-    return [f.msgHello, "", kind === "viewing" ? f.msgViewing : f.msgEnquiry, "", ...rows.filter(([, val]) => val).map(([k, val]) => `${k}: ${val}`), ...(v.message ? ["", v.message] : [])].join("\n");
+    return plain([f.msgHello, "", kind === "viewing" ? f.msgViewing : f.msgEnquiry, "", ...rows.filter(([, val]) => val).map(([k, val]) => `${k}: ${val}`), ...(v.message ? ["", v.message] : [])].join("\n"));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [v, kind, space, towers.join(), lang]);
 
   const valid = (form: HTMLFormElement | null) => !!form && form.reportValidity();
   const mailto = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-  const wa = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(message)}`;
+  const wa = waLink(message);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -105,7 +111,7 @@ export default function EnquiryForm({ towers: towersProp, onTowersChange, kind: 
         {kind === "viewing" ? (
           <div className="field">
             <label htmlFor={id("date")}>{f.date} <small>{f.optional}</small></label>
-            <input id={id("date")} type="date" value={v.date} onChange={set("date")} min={new Date().toISOString().slice(0, 10)} />
+            <input id={id("date")} type="date" value={v.date} onChange={set("date")} min={today} />
           </div>
         ) : (
           <div className="field">
@@ -145,15 +151,15 @@ export default function EnquiryForm({ towers: towersProp, onTowersChange, kind: 
       {status === "failed" && <p className="form-status is-bad" role="alert">{f.failed}</p>}
 
       <div className="form-actions">
+        {site.whatsapp.enabled && (
+          <a className={`btn ${site.enquiryEndpoint ? "ghost" : ""}`} href={wa} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (!valid(e.currentTarget.closest("form"))) e.preventDefault(); else setStatus("wa"); }}>{f.sendWhatsApp}<Arrow /></a>
+        )}
         {site.enquiryEndpoint ? (
           <button className="btn" type="submit" disabled={status === "sending"}>{status === "sending" ? f.sending : f.submit}<Arrow /></button>
         ) : (
-          <button className="btn" type="submit">{f.sendEmail}<Arrow /></button>
+          <button className={`btn ${site.whatsapp.enabled ? "ghost" : ""}`} type="submit">{f.sendEmail}<Arrow /></button>
         )}
         {site.enquiryEndpoint && <a className="btn ghost" href={mailto} onClick={(e) => { if (!valid(e.currentTarget.closest("form"))) e.preventDefault(); }}>{f.sendEmail}<Arrow /></a>}
-        {site.whatsapp.enabled && (
-          <a className="btn ghost" href={wa} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (!valid(e.currentTarget.closest("form"))) e.preventDefault(); else setStatus("wa"); }}>{f.sendWhatsApp}<Arrow /></a>
-        )}
         <button type="button" className="btn ghost" onClick={async () => { try { await navigator.clipboard.writeText(message); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* clipboard unavailable */ } }}>
           <span aria-live="polite">{copied ? f.copied : f.copy}</span>
         </button>

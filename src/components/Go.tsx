@@ -1,10 +1,9 @@
 import type { ComponentProps, MouseEvent } from "react";
 import { Link, useLocation, useNavigate, useResolvedPath } from "react-router-dom";
-import { stages } from "../data/stages";
 import { cover } from "../lib/transition";
 import { prefersReducedMotion } from "../lib/motion";
 
-/** Internal link. The next page's colour rises over the current one: a tower's own sky, or the site's stone. */
+/** Internal link. The next page opens over the current one through its aperture (lib/transition.ts). */
 export default function Go({ onClick, ...props }: ComponentProps<typeof Link>) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -15,8 +14,8 @@ export default function Go({ onClick, ...props }: ComponentProps<typeof Link>) {
     if (to.pathname.replace(/\/$/, "") === pathname.replace(/\/$/, "")) return; // same page: plain hash / query change
     e.preventDefault();
     const slug = /\/towers\/([^/]+)/.exec(to.pathname)?.[1];
-    const s = slug ? stages[slug] : undefined;
-    cover(s ? `linear-gradient(${s.sky[0]}, ${s.sky[1]})` : "var(--stone)", () => navigate(props.to));
+    const r = e.currentTarget.getBoundingClientRect(), key = e.detail === 0; // a keyboard "click" has no position
+    cover(slug, key ? { x: r.left + r.width / 2, y: Math.min(Math.max(r.top + r.height / 2, 0), innerHeight) } : { x: e.clientX, y: e.clientY }, () => navigate(props.to));
   };
   return <Link {...props} onClick={go} />;
 }

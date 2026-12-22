@@ -1,7 +1,7 @@
 /**
  * One motion vocabulary: things are BUILT upwards.
- *  lines   a line of type rises from behind its own baseline   (page openings only, never on scroll)
- *  rise    a block of text settles into place                  (page openings only)
+ * Page openings are CSS animations (styles/base.css): they start with the first paint, before any script has run.
+ *  lines / rise   the same two movements for the menu
  *  settle  text further down the page moves its last few pixels as it enters
  *  unveil  a photograph opens from a slightly smaller window while it settles from a slight zoom
  * Rule for everything on scroll: it is fully visible BEFORE its cue. A fast flick, a missed event or a slow
@@ -37,4 +37,8 @@ export function unveil(t: T) {
       if (pic) gsap.to(pic, { scale: 1, duration: 1.6, ease: "expo.out", clearProps: "transform" });
     } });
   });
+}
+/** A photograph moves a little slower than the page. Its box must clip. */
+export function drift(t: T, by = 6) {
+  all(t).forEach((el) => gsap.fromTo(el, { yPercent: -by, scale: 1 + by / 50 }, { yPercent: by, ease: "none", scrollTrigger: { trigger: el.closest("section, a, .ph")!, start: "top bottom", end: "bottom top", scrub: true } }));
 }

@@ -1,46 +1,48 @@
 import { useI18n } from "../lib/i18n";
-import { pub } from "../lib/media";
-import { MQ, useGsap } from "../lib/motion";
-import { lines, rise, settle, unveil } from "../lib/reveal";
+import { asset, pub } from "../lib/media";
+import { gsap, MQ, useGsap } from "../lib/motion";
+import { drift, settle, unveil } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
-import { asset } from "../lib/media";
-import Go from "../components/Go";
-import Picture from "../components/Picture";
-import { Arrow, Line } from "../components/Bits";
+import Closing from "../components/Closing";
+import Photo from "../components/Photo";
+import { Line } from "../components/Bits";
 
-/** Real photographs of the portfolio, captioned; one per chapter, each cropped by hand. */
-const IMG: Array<[string, string]> = [["pearl-towers/ig-beside-al-jawhara", "50% 40%"], ["silk-tower/exterior-street-b", "50% 20%"], ["salwa-tower/ig-lift-lobby", "50% 45%"]];
+/** One photograph per chapter; the caption says which building it is. */
+const CHAPTERS = ["al-jawhara-tower/photo-street", "silk-tower/photo-front", "salwa-tower/ig-lift-lobby"];
 
 export default function About() {
-  const { t, href, lang } = useI18n(), a = t.about;
+  const { t, lang } = useI18n(), a = t.about;
   useSeo({ ...t.seo.about, image: pub("/og/home.jpg") });
   const [h1a, h1b] = a.h1.split(/(?<=\.)\s/);
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
-      lines(".page-h1 .ln-i", { delay: 0.1 }); rise(".ab-head > p", { delay: 0.35 });
-      unveil(".ab .shot"); settle(".ab-ch-text > *, .ab-quote p, .ab-values li");
+      gsap.to(".ab-hero .ph", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".ab-hero", start: "top top", end: "bottom top", scrub: true } });
+      settle(".ab-lede > *, .ab-ch-text > *, .ab-values > *, .ab-values dl > *, .closing-in > *"); unveil(".ab-ch figure > div"); drift(".ab-quote .ph img", 6);
     });
   }, [lang]);
   return (
-    <div ref={scope} className="page ab">
-      <header className="ab-head wrap">
+    <div ref={scope}>
+      <header className="ab-hero on-ink">
+        <Photo shot={{ id: "pearl-towers/photo-dusk", focus: "50% 12%", m: "pearl-towers/ig-beside-al-jawhara", mf: "50% 40%" }} fill={{ w: 100, h: 100 }} eager />
+        <div className="ab-hero-shade" />
         <h1 className="display page-h1"><Line>{h1a}</Line> <Line>{h1b}</Line></h1>
-        <p>{a.lede}</p>
       </header>
+      <section className="ab-lede wrap">
+        <p className="display">{a.lede}</p>
+        <dl className="figures">{t.home.facts.slice(0, 3).map(([n, l]) => <div key={l}><dt>{l}</dt><dd className="display">{n}</dd></div>)}</dl>
+      </section>
       {a.chapters.map(([title, body], i) => (
-        <section className={`ab-ch ab-ch-${i} wrap`} key={title}>
-          <figure><div className="shot"><Picture id={IMG[i][0]} fill focus={IMG[i][1]} sizes="(min-width: 900px) 60vw, 100vw" /></div><figcaption>{asset(IMG[i][0]).alt[lang]}</figcaption></figure>
-          <div className="ab-ch-text"><h2 className="display">{title}</h2><p>{body}</p></div>
+        <section className={`ab-ch ab-ch-${i}`} key={title}>
+          <figure><div><Photo shot={CHAPTERS[i]} sizes="(min-width: 900px) 50vw, 100vw" /></div><figcaption>{asset(CHAPTERS[i]).alt[lang]}</figcaption></figure>
+          <div className="ab-ch-text"><h2 className="display h2">{title}</h2><p>{body}</p></div>
         </section>
       ))}
-      <section className="ab-quote section wrap"><p className="display">{a.quote}</p></section>
-      <section className="ab-values on-ink section" aria-labelledby="val-h">
-        <div className="wrap ab-values-in">
-          <h2 id="val-h" className="display">{a.valuesLabel}</h2>
-          <ul>{a.values.map(([k, v]) => <li key={k}><h3>{k}</h3><p>{v}</p></li>)}</ul>
-          <Go className="btn light" to={href("/portfolio")}>{t.home.allTowers}<Arrow /></Go>
-        </div>
+      <section className="ab-quote on-ink"><Photo shot={{ id: "shaikha-tower/photo-crowns", focus: "50% 60%" }} fill={{ w: 100, h: 110 }} alt="" /><p className="display">{a.quote}</p></section>
+      <section className="ab-values wrap" aria-labelledby="val-h">
+        <h2 id="val-h" className="display h2">{a.valuesLabel}</h2>
+        <dl>{a.values.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </section>
+      <Closing />
     </div>
   );
 }

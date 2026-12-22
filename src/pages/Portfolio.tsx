@@ -1,59 +1,67 @@
-import { useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { properties } from "../data/properties";
 import { districts, spaceTypeLabels } from "../data/site";
-import type { District, SpaceType } from "../data/types";
+import { stages } from "../data/stages";
+import { aperture } from "../lib/aperture";
 import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
-import { gsap, MQ, useGsap } from "../lib/motion";
-import { lines, rise, settle } from "../lib/reveal";
+import { gsap, MQ, prefersReducedMotion, useGsap } from "../lib/motion";
+import { useNeed } from "../lib/need";
+import { settle } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
 import BriefLine from "../components/BriefLine";
-import Colonnade from "../components/Colonnade";
+import Closing from "../components/Closing";
 import Go from "../components/Go";
-import { Line } from "../components/Bits";
+import Photo from "../components/Photo";
 
+/** The index of the towers: seven names, and one window beside them that opens on whichever is under the pointer. */
 export default function Portfolio() {
   const { t, pick, href, lang } = useI18n();
-  const [space, setSpace] = useState<SpaceType | "">("");
-  const [district, setDistrict] = useState<District | "">("");
+  const { need, setNeed, matches } = useNeed();
+  const [on, setOn] = useState(0);
+  const [ready, setReady] = useState(false);
+  const win = useRef<HTMLDivElement>(null), z = useRef(1), shown = useRef(0);
   useSeo({ ...t.seo.portfolio, image: pub("/og/home.jpg") });
-  const shown = useMemo(() => properties.filter((p) => (!space || p.spaceTypes.includes(space)) && (!district || p.district === district)).map((p) => p.slug), [space, district]);
+  useEffect(() => { const id = setTimeout(() => setReady(true), 700); return () => clearTimeout(id); }, []);
 
-  const scope = useGsap<HTMLDivElement>(({ mm }) => {
-    mm.add(MQ.motion, () => {
-      lines(".page-h1 .ln-i", { delay: 0.1 }); rise(".pf-head > :not(h1)", { delay: 0.3 });
-      gsap.fromTo(".bay-tower", { yPercent: 60 }, { yPercent: 0, duration: 1.3, ease: "power4.out", stagger: 0.06, delay: 0.2, clearProps: "transform" });
-      settle(".glance > *");
-    });
-  }, [lang]);
+  useEffect(() => {
+    if (shown.current === on) return; shown.current = on;
+    const box = win.current, el = box?.children[on] as HTMLElement | undefined; if (!box || !el || !box.clientWidth) return;
+    el.style.zIndex = String(++z.current); el.style.visibility = "visible";
+    if (prefersReducedMotion()) return;
+    const o = { p: 0.04 }, [cx, cy] = [0.5, 0.45], slug = properties[on].slug;
+    const tw = gsap.to(o, { p: 1, duration: 0.95, ease: "expo.inOut", onUpdate: () => { el.style.clipPath = aperture(slug, o.p, box.clientWidth, box.clientHeight, cx, cy); }, onComplete: () => { el.style.clipPath = "none"; } });
+    return () => { tw.progress(1); };
+  }, [on]);
 
+  const scope = useGsap<HTMLDivElement>(({ mm }) => { mm.add(MQ.motion, () => settle(".closing-in > *")); }, [lang]);
   return (
-    <div ref={scope} className="page">
-      <section className="pf">
-        <header className="pf-head wrap">
-          <h1 className="display page-h1"><Line>{t.portfolio.title}</Line></h1>
-          <BriefLine space={space} district={district} onSpace={setSpace} onDistrict={setDistrict} />
-          <p className="pf-count" aria-live="polite">{shown.length ? t.portfolio.count(shown.length) : t.portfolio.noMatch}</p>
-        </header>
-        <Colonnade shown={shown} eager />
-      </section>
-      <section className="glance section wrap" aria-labelledby="gl-h">
-        <h2 id="gl-h" className="display tw-h">{t.portfolio.glance}</h2>
-        <div className="table-wrap">
-          <table className="table">
-            <thead><tr><th scope="col">{t.portfolio.tower}</th><th scope="col">{t.portfolio.street}</th><th scope="col">{t.tower.spaces}</th></tr></thead>
-            <tbody>
-              {properties.map((p) => (
-                <tr key={p.slug} className={shown.includes(p.slug) ? "" : "is-off"}>
-                  <th scope="row"><Go className="ulink" to={href(`/towers/${p.slug}`)}>{pick(p.name)}</Go><span>{pick(districts[p.district])}</span></th>
-                  <td>{pick(p.address)}</td>
-                  <td>{p.spaceTypes.map((x) => pick(spaceTypeLabels[x])).join(lang === "ar" ? "، " : ", ")}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+    <div ref={scope}>
+      <section className="idx">
+        <div className="idx-win" aria-hidden="true"><div ref={win}>{properties.map((p, i) => <div key={p.slug} style={i === 0 ? { visibility: "visible" } : undefined}>{(i === 0 || ready) && <Photo shot={{ ...stages[p.slug].scene.main, m: undefined, mf: undefined, id: stages[p.slug].scene.main.m ?? stages[p.slug].scene.main.id, focus: stages[p.slug].scene.main.mf ?? stages[p.slug].scene.main.focus }} fill={{ w: 40, h: 100, mw: 1, mh: 1 }} eager={i === 0} alt="" />}</div>)}</div></div>
+        <div className="idx-main">
+          <header className="idx-head">
+            <h1>{t.portfolio.title}</h1>
+            <BriefLine need={need} onNeed={setNeed} />
+            <p aria-live="polite">{matches.length ? t.portfolio.count(matches.length) : t.portfolio.noMatch}</p>
+          </header>
+          <ul className="idx-list">
+            {properties.map((p, i) => {
+              const s = stages[p.slug], off = !matches.includes(p), m = s.scene.main;
+              return (
+                <li key={p.slug} className={`${off ? "is-off" : ""} ${i === on ? "is-on" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") setOn(i); }}>
+                  <Go to={href(`/towers/${p.slug}`)} onFocus={() => setOn(i)}>
+                    <span className="idx-pic"><Photo shot={{ id: m.m ?? m.id, focus: "50% 35%" }} fill={{ w: 1, h: 1, mw: 100, mh: 60 }} alt="" /></span>
+                    <span className="display idx-name"><span className="ln"><span className="ln-i">{pick(s.name)}</span></span></span>
+                    <span className="idx-info"><span>{pick(districts[p.district])}</span><span>{p.spaceTypes.filter((x) => x !== "full-floor" && x !== "headquarters").map((x) => pick(spaceTypeLabels[x])).join(lang === "ar" ? "، " : ", ")}</span></span>
+                  </Go>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
+      <Closing />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { copy, type Copy } from "../data/copy";
+import { joined } from "./text";
 import type { L10n, Lang } from "../data/types";
 
 interface I18n {
@@ -14,6 +15,7 @@ interface I18n {
   pick: <T>(v: L10n<T>) => T;
 }
 
+const words: Record<Lang, Copy> = { en: joined(copy.en), ar: copy.ar };
 const Ctx = createContext<I18n | null>(null);
 
 export const langOf = (pathname: string): Lang => (/^\/ar(\/|$)/.test(pathname) ? "ar" : "en");
@@ -28,10 +30,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     return {
       lang,
       dir: lang === "ar" ? "rtl" : "ltr",
-      t: copy[lang],
+      t: words[lang],
       href: (p) => withLang(lang, p),
       switchTo: withLang(other, stripLang(pathname)) + search + hash,
-      pick: (v) => v[lang],
+      pick: (v) => joined(v[lang]),
     };
   }, [lang, pathname, search, hash]);
 

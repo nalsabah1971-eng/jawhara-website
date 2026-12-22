@@ -3,6 +3,7 @@ import { useI18n } from "../lib/i18n";
 import { site } from "../data/site";
 import { properties } from "../data/properties";
 import { scrollToTop } from "../lib/motion";
+import { waLink } from "../lib/wa";
 import Go from "./Go";
 import { Ltr, Mark } from "./Bits";
 
@@ -16,7 +17,7 @@ export default function Footer() {
           <a className="footer-phone display" href={site.phone.href}><Ltr>{site.phone.display}</Ltr></a>
           <div className="footer-direct">
             <a className="ulink" href={site.mobile.href}><Ltr>{site.mobile.display}</Ltr></a>
-            {site.whatsapp.enabled && <a className="ulink" href={`https://wa.me/${site.whatsapp.number}`} target="_blank" rel="noopener noreferrer">{t.contact.wa}</a>}
+            {site.whatsapp.enabled && <a className="ulink" href={waLink(t.wa.general)} target="_blank" rel="noopener noreferrer">{t.contact.wa}</a>}
             <a className="ulink" href={`mailto:${site.email}`}>{site.email}</a>
           </div>
         </div>
@@ -35,7 +36,7 @@ export default function Footer() {
       </div>
       <div className="wrap footer-base">
         <span className="footer-brand"><Mark />{pick(site.name)}</span>
-        <span>© {new Date().getFullYear()}. {t.footer.rights}</span>
+        <span>© <span suppressHydrationWarning>{new Date().getFullYear()}</span>. {t.footer.rights}</span>
         <button className="ulink" onClick={() => scrollToTop(false)}>{t.footer.top}</button>
       </div>
     </footer>

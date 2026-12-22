@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { site } from "../data/site";
+import { plain } from "./text";
 import { langOf, stripLang, withLang } from "./i18n";
 
 function setMeta(selector: string, create: () => HTMLElement, attr: string, value: string) {
@@ -18,7 +19,8 @@ export interface Seo { title: string; description: string; image?: string; jsonL
 /** Per-route <head>: title, description, canonical, hreflang, Open Graph, JSON-LD. Mirrored at build time by tools/postbuild.mjs. */
 export function useSeo({ title, description, image, jsonLd }: Seo) {
   const { pathname } = useLocation();
-  const json = jsonLd ? JSON.stringify(jsonLd) : "";
+  const json = jsonLd ? plain(JSON.stringify(jsonLd)) : "";
+  title = plain(title); description = plain(description);
   useEffect(() => {
     const lang = langOf(pathname);
     const bare = stripLang(pathname);
