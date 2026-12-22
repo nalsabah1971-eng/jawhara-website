@@ -37,7 +37,7 @@ html[lang="ar"] .nav-word { letter-spacing: 0; font-size: 1.25rem; }
 .menu-foot { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; padding: 0 var(--gutter) max(1.4rem, env(safe-area-inset-bottom)); font-weight: 500; }
 
 /* ---------- phones: leasing one tap away ---------- */
-.cbar { position: fixed; z-index: 50; inset: auto 0 0; display: none; grid-template-columns: 1fr 1fr 1.3fr; background: #fff; color: var(--ink); font-weight: 600; transform: translateY(110%); transition: transform 0.5s var(--out); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -1px 0 rgb(11 28 44 / 0.14); }
+.cbar { position: fixed; z-index: 50; inset: auto 0 0; display: none; grid-template-columns: 1fr 1fr 1.3fr; background: var(--cream); color: var(--ink); font-weight: 600; transform: translateY(110%); transition: transform 0.5s var(--out); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -1px 0 rgb(11 28 44 / 0.14); }
 .cbar.is-on { transform: none; }
 .cbar a { display: grid; place-items: center; min-height: 3.5rem; } .cbar a + a { border-inline-start: 1px solid rgb(11 28 44 / 0.14); } .cbar .is-main { background: var(--ink); color: #fff; }
 @media (max-width: 899.98px) { .cbar { display: grid; } }

@@ -4,8 +4,8 @@
   "description": "Seven commercial towers in Kuwait City: offices, headquarters, showrooms and retail for lease.",
   "start_url": "./",
   "display": "browser",
-  "background_color": "#eff1f0",
-  "theme_color": "#eff1f0",
+  "background_color": "#f1e8d9",
+  "theme_color": "#f1e8d9",
   "icons": [
     { "src": "brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "brand/icon-512.png", "sizes": "512x512", "type": "image/png" }

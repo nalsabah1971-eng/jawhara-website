@@ -4,7 +4,7 @@ React 19 · TypeScript · Vite · GSAP (ScrollTrigger, Flip) · Lenis. Bilingual
 
 **The design: seven towers, seven skies.** Each tower is cut free of its photograph and stands whole on the colour of
 the sky it was photographed against. That sky is the tower's identity: its bay in the homepage colonnade, its
-full-screen chapter, the header, map, transition and link preview of its page. Everything else is white stone, blue-black
+full-screen chapter, the header, map, transition and link preview of its page. Everything else is beige stone, blue-black
 ink and one typeface set wide, like the lettering on the buildings (Archivo; Alexandria for Arabic). Gold belongs to the
 feather mark only. Art direction per tower (sky, text tone, composition, photo layout) is in `src/data/stages.ts`.
 

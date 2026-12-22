@@ -1,7 +1,7 @@
 /* ---------- opening: a stone wall, a line of type, seven skies ---------- */
 .home-hero { height: 100vh; height: 100svh; min-height: 38rem; display: flex; flex-direction: column; padding-top: var(--nav-h); }
 .home-hero-head { display: grid; grid-template-columns: 1fr minmax(17rem, 24vw); gap: 3rem; align-items: end; padding-block: clamp(0.6rem, 2.4svh, 2rem) clamp(1.4rem, 3.4svh, 2.4rem); }
-.home-h1 { font-size: min(4.6vw, 11svh, 7rem); } html[lang="ar"] .home-h1 { font-size: min(5vw, 10svh, 6rem); }
+.home-h1 { font-size: min(5.4vw, 11svh, 7rem); } html[lang="ar"] .home-h1 { font-size: min(5vw, 10svh, 6rem); }
 .home-hero-side { display: grid; gap: 1.1rem; justify-items: start; line-height: 1.4; }
 html[lang="ar"] .home-hero-side { line-height: 1.7; }
 @media (max-width: 899.98px) {
@@ -36,15 +36,15 @@ html[lang="ar"] .home-hero-side { line-height: 1.7; }
 .film-now { display: grid; gap: 0.7rem; justify-items: start; } .film-name { font-size: var(--fs-2); }
 @media (max-width: 1000px) { .film-grid { grid-template-columns: 1fr; } .film-stage { justify-self: center; width: min(100%, 26rem); } .film-frame { height: auto; width: 100%; } .film-index { display: none; } }
 .vloop { position: absolute; inset: 0; } .vloop video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s; } .vloop.is-playing video { opacity: 1; }
-.vloop-toggle { position: absolute; z-index: 2; inset-inline-end: 0; bottom: 0; width: 3rem; height: 3rem; display: grid; place-items: center; font-size: 0.7rem; letter-spacing: -0.1em; background: #fff; color: var(--ink); } .vloop-toggle:hover { background: var(--ink); color: #fff; }
+.vloop-toggle { position: absolute; z-index: 2; inset-inline-end: 0; bottom: 0; width: 3rem; height: 3rem; display: grid; place-items: center; font-size: 0.7rem; letter-spacing: -0.1em; background: var(--cream); color: var(--ink); } .vloop-toggle:hover { background: var(--ink); color: #fff; }
 
 /* ---------- map ---------- */
 .home-map-head { display: grid; grid-template-columns: 7fr 5fr; gap: 1.5rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 5rem); } .home-map-head h2 { font-size: var(--fs-2); } .home-map-head p { max-width: 28em; font-size: var(--fs-l); }
 .map { display: grid; grid-template-columns: 7fr 5fr; gap: 1.5rem clamp(1.5rem, 4vw, 5rem); align-items: center; } .map.is-single { display: block; }
 .map-canvas { margin-inline-start: calc(var(--gutter) * -1); }
 .map svg { width: 100%; height: auto; }
-.map-land path { fill: #dce2e1; stroke: var(--stone); stroke-width: 2; }
-.map-district path { fill: #c2ccd0; stroke: var(--stone); stroke-width: 3; transition: fill 0.5s; } .map:not(.is-single) .map-district { cursor: pointer; }
+.map-land path { fill: #e2d5bf; stroke: var(--stone); stroke-width: 2; }
+.map-district path { fill: #cdbb9c; stroke: var(--stone); stroke-width: 3; transition: fill 0.5s; } .map:not(.is-single) .map-district { cursor: pointer; }
 .map-label { font-family: var(--display); font-stretch: 122%; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; fill: var(--ink); transition: fill 0.4s; pointer-events: none; } html[lang="ar"] .map text { letter-spacing: 0; }
 .map-water { font-size: 17px; fill: var(--ink-2); font-family: var(--body); }
 .map-note { font-size: 0.94rem; color: var(--ink-2); padding-inline-start: var(--gutter); max-width: 40em; }

@@ -9,8 +9,8 @@ const en = {
     index: "Jump to a tower", pause: "Pause video", play: "Play video", source: "Footage: Instagram @jawhara.kwt", enter: "Enter the tower",
   },
   home: {
-    h1a: "Seven commercial towers",
-    h1b: "in Kuwait City",
+    h1a: "Where Kuwait City",
+    h1b: "does business",
     lede: "Offices, corporate headquarters, showrooms and retail in Al-Qibla and Sharq, leased by Jawhara Al-Shuwaikh.",
     cta: "Find a space",
     intro: "Jawhara Al-Shuwaikh creates distinguished commercial environments that bring together contemporary design, functionality and long-term value.",
@@ -152,8 +152,8 @@ const ar: Copy = {
     index: "انتقل إلى برج", pause: "إيقاف الفيديو", play: "تشغيل الفيديو", source: "اللقطات: إنستغرام ‎@jawhara.kwt", enter: "ادخل البرج",
   },
   home: {
-    h1a: "سبعة أبراج تجارية",
-    h1b: "في مدينة الكويت",
+    h1a: "حيث تُدار أعمال",
+    h1b: "مدينة الكويت",
     lede: "مكاتب ومقار رئيسية ومعارض ومحلات في القبلة وشرق، تؤجرها جوهرة الشويخ.",
     cta: "ابحث عن مساحة",
     intro: "تبتكر جوهرة الشويخ بيئات تجارية متميزة تجمع بين التصميم المعاصر والكفاءة والقيمة طويلة الأمد.",
