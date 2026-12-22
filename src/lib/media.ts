@@ -15,7 +15,7 @@ export function asset(id: string): Asset {
   return a;
 }
 /** Prefixes a public path ("/media/…") with the deploy base ("/repo/"). */
-export const pub = (p: string) => import.meta.env.BASE_URL.replace(/\/$/, "") + p;
+export const pub = (p: string) => ((import.meta.env.VITE_MEDIA_BASE as string | undefined) || import.meta.env.BASE_URL).replace(/\/$/, "") + p;
 
 export type Tone = "silver" | "colour";
 const files = (a: Asset, tone: Tone) => (tone === "silver" && a.silver ? { base: `${pub(a.base)}-silver`, widths: a.silver } : { base: pub(a.base), widths: a.widths });

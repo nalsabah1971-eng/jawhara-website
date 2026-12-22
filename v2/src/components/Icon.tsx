@@ -1,0 +1,6 @@
+const D: Record<string, string> = {
+  go: "M4 12h15M13 6l6 6-6 6", back: "M20 12H5M11 6l-6 6 6 6", up: "M12 20V5M6 11l6-6 6 6", down: "M12 4v15M6 13l6 6 6-6", plus: "M12 5v14M5 12h14", minus: "M5 12h14", x: "M6 6l12 12M18 6L6 18", check: "M5 13l4.5 4.5L19 7",
+  left: "M5 12a7 7 0 1 0 2.2-5.1M4 4l3 3.2L4 10", right: "M19 12a7 7 0 1 1-2.2-5.1M20 4l-3 3.2L20 10", reset: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", apart: "M4 5l8-2 8 2-8 2zM4 12l8-2 8 2-8 2zM4 19l8-2 8 2-8 2z", sun: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5",
+  wa: "M4 20l1.2-3.9A8 8 0 1 1 8.2 19zM9 8.6c-.6 2.6 3.6 6.6 6.2 6l.5-1.7-2-1-1 .9c-1-.5-1.700-1.200-2.200-2.200l.9-1-1-2z", call: "M6 3.500h3.200l1.500 4-2 1.600a12 12 0 0 0 5.700 5.700l1.600-2 4 1.500v3.200a2 2 0 0 1-2.200 2A17 17 0 0 1 4 5.700a2 2 0 0 1 2-2.200z", mail: "M3.500 6h17v12h-17zM3.500 7l8.500 6 8.500-6", pin: "M12 21s6.500-6 6.500-11a6.500 6.500 0 1 0-13 0c0 5 6.500 11 6.500 11zM12 7.800a2.200 2.200 0 1 0 0 4.400 2.200 2.200 0 0 0 0-4.400z",
+};
+export default function Icon({ n, flip }: { n: keyof typeof D | string; flip?: boolean }) { return <svg className={`ic ${flip ? "is-flip" : ""}`} viewBox="0 0 24 24" aria-hidden="true"><path d={D[n]} /></svg>; }

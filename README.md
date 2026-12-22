@@ -186,3 +186,19 @@ Links for advertisements: `/offices-for-rent-sharq/?utm_source=…`, or any filt
 * The homepage sequence is held with CSS `position: sticky`; scrolling is never hijacked.
 * Every route is a finished HTML page before any script runs; opening animations are CSS and start with the first paint.
 * Images are lazy-loaded with honest `sizes`; routes are code-split; fonts are preloaded per language.
+
+## v2/: the 3D site (preview)
+
+A separate site in `v2/`, built by the same workflow and published at `<site>/preview/` (kept out of search engines). It shares this site's facts
+(`src/data`) and photographs; the design and code are its own. `cd v2 && npm ci && npm run dev`.
+
+| | |
+| --- | --- |
+| `src/three/registry.ts` | every tower the explorer can open; how to add the next one |
+| `src/three/jawhara.ts`, `plan.ts`, `furnish.ts` | Al Jawhara Tower, drawn from photographs and its footprint on the open city map. **Illustrative**: floor count, floor numbers, rooms and furniture are examples |
+| `src/three/glb.ts` | loads a tower exported from CAD/BIM as GLB; the naming of its parts is described there |
+| `src/three/city.ts`, `public/model/` | Kuwait City from OpenStreetMap and Overture Maps (`tools/city3d.py`). Pearl 1, Pearl 2 and Silk are markers: only their street is known |
+| `src/lib/units.ts` | units to let: from `properties.ts`, or live from `VITE_INVENTORY_URL` (JSON). Shown per floor only on a `measured` model |
+| `public/stills/` | pictures of the model for devices without 3D; made with `lab.html` after a change to camera or light |
+
+To make it the main site: build `v2` to `dist` with the main `VITE_BASE`, add the measurement variables, and copy `public/media`, `public/brand` and `public/og` next to it.
