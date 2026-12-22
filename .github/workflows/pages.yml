@@ -5,6 +5,7 @@
 #   VITE_SITE_URL    public URL, e.g. https://www.example.com
 #   VITE_NOINDEX     "1" to keep search engines out, for a staging copy
 #   VITE_ENQUIRY_ENDPOINT  optional form endpoint (see README > Enquiries)
+#   VITE_GTM_ID, VITE_GA4_ID, …  optional measurement (see README > Measurement)
 name: Deploy to GitHub Pages
 on:
   push: { branches: [main] }
@@ -25,6 +26,13 @@ jobs:
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
           VITE_NOINDEX: ${{ vars.VITE_NOINDEX || '0' }}
           VITE_ENQUIRY_ENDPOINT: ${{ vars.VITE_ENQUIRY_ENDPOINT }}
+          VITE_GTM_ID: ${{ vars.VITE_GTM_ID }}
+          VITE_GA4_ID: ${{ vars.VITE_GA4_ID }}
+          VITE_GADS_ID: ${{ vars.VITE_GADS_ID }}
+          VITE_GADS_LABEL_CONTACT: ${{ vars.VITE_GADS_LABEL_CONTACT }}
+          VITE_GADS_LABEL_LEAD: ${{ vars.VITE_GADS_LABEL_LEAD }}
+          VITE_META_PIXEL_ID: ${{ vars.VITE_META_PIXEL_ID }}
+          VITE_CLARITY_ID: ${{ vars.VITE_CLARITY_ID }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }

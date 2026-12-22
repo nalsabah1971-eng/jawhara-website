@@ -86,7 +86,7 @@ export const properties: Property[] = [
     district: "sharq",
     address: { en: "Sharq District, opposite Al Hamra Tower and Al Raya Tower", ar: "منطقة شرق، مقابل برج الحمراء وبرج الراية" },
     tagline: { en: "Opposite Al Hamra Tower, in the business hub of Sharq.", ar: "مقابل برج الحمراء، في مركز أعمال شرق." },
-    lead: { en: "Downtown Tower faces the Al Hamra and Al Raya towers. Its floors are laid out to use every square metre, in a contemporary style with high-end finishes.", ar: "يقابل برج داون تاون برجي الحمراء والراية. خُططت طوابقه للاستفادة من كل متر مربع، بأسلوب معاصر وتشطيبات راقية." },
+    lead: { en: "Downtown Tower faces the Al Hamra and Al Raya towers. Its floors are laid out to use every square metre, in a contemporary style with high-end finishes.", ar: "يقابل برج داون تاون برجي الحمراء والراية. خُططت أدواره للاستفادة من كل متر مربع، بأسلوب معاصر وتشطيبات راقية." },
     propertyType: {
       en: "Administrative offices, shops and restaurants",
       ar: "مكاتب إدارية ومحلات ومطاعم",
@@ -95,7 +95,7 @@ export const properties: Property[] = [
     spec: {
       location: { en: ["Opposite Al Hamra Tower and Al Raya Tower"], ar: ["مقابل برج الحمراء وبرج الراية"] },
       building: { en: ["Efficient, contemporary floor layouts", "High-end finishes"], ar: ["مخططات طوابق معاصرة وفعّالة", "تشطيبات راقية"] },
-      services: { en: ["Valet parking", "Multi-storey car park"], ar: ["خدمة صف السيارات", "مبنى مواقف متعدد الطوابق"] },
+      services: { en: ["Valet parking", "Multi-storey car park"], ar: ["خدمة صف السيارات", "مبنى مواقف متعدد الأدوار"] },
     },
     media: {
       hero: "downtown-tower/exterior-street",
@@ -109,7 +109,7 @@ export const properties: Property[] = [
       },
       ar: {
         title: "برج داون تاون — مكاتب للإيجار في شرق، مدينة الكويت",
-        description: "مكاتب ومحلات ومطاعم في شرق مقابل برج الحمراء. تشطيبات راقية، خدمة صف السيارات ومواقف متعددة الطوابق.",
+        description: "مكاتب ومحلات ومطاعم في شرق مقابل برج الحمراء. تشطيبات راقية، خدمة صف السيارات ومواقف متعددة الأدوار.",
       },
     },
   },

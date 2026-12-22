@@ -1222,5 +1222,131 @@
       "global grade",
       "unsharp"
     ]
+  },
+  {
+    "id": "salwa-tower/ig-reception",
+    "source": "media/originals/salwa-tower/ig-reception.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "salwa-tower/ig-sign",
+    "source": "media/originals/salwa-tower/ig-sign.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "downtown-tower/ig-roof-terrace",
+    "source": "media/originals/downtown-tower/ig-roof-terrace.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/ig-reception-desk",
+    "source": "media/originals/pearl-towers/ig-reception-desk.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/ig-kuwait-relief",
+    "source": "media/originals/pearl-towers/ig-kuwait-relief.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/ig-executive",
+    "source": "media/originals/pearl-towers/ig-executive.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "pearl-towers/ig-office-view",
+    "source": "media/originals/pearl-towers/ig-office-view.png",
+    "sourceSize": [
+      720,
+      1280
+    ],
+    "enhancedSize": [
+      2430,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.84",
+      "global grade",
+      "unsharp"
+    ]
   }
 ]

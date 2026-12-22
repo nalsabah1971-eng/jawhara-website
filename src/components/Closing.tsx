@@ -7,7 +7,7 @@ import { Ltr } from "./Bits";
 export default function Closing() {
   const { t } = useI18n();
   return (
-    <section className="closing" aria-labelledby="closing-h">
+    <section className="closing" data-place="closing" aria-labelledby="closing-h">
       <div className="wrap closing-in">
         <h2 id="closing-h" className="closing-h">{t.home.leaseTitle}</h2>
         <LeaseLine />

@@ -86,11 +86,6 @@
       "t": 3.5
     },
     {
-      "id": "salwa-tower/ig-lobby",
-      "src": "DQreUZmjKNi",
-      "t": 28.8
-    },
-    {
       "id": "salwa-tower/ig-lift-lobby",
       "src": "DQreUZmjKNi",
       "t": 31.2
@@ -146,11 +141,6 @@
       "t": 28.2
     },
     {
-      "id": "downtown-tower/ig-rooftop",
-      "src": "DIwRw_OsGfz",
-      "t": 8.6
-    },
-    {
       "id": "pearl-towers/ig-lobby",
       "src": "DIHOxgBsBV0",
       "t": 2.3
@@ -196,10 +186,6 @@
       "t": 26.0
     },
     {
-      "id": "pearl-towers/ig-office-interior",
-      "src": "DHY3BHds69Y-2.jpg"
-    },
-    {
       "id": "al-jawhara-tower/ig-lattice-sea",
       "src": "DHq-LQjM6j2",
       "t": 3.5
@@ -213,6 +199,41 @@
       "id": "kuwait-city/ig-liberation-skyline",
       "src": "DHq-LQjM6j2",
       "t": 25.8
+    },
+    {
+      "id": "salwa-tower/ig-reception",
+      "src": "DQreUZmjKNi",
+      "t": 28.2
+    },
+    {
+      "id": "salwa-tower/ig-sign",
+      "src": "DQreUZmjKNi",
+      "t": 29.25
+    },
+    {
+      "id": "downtown-tower/ig-roof-terrace",
+      "src": "DIwRw_OsGfz",
+      "t": 7.6
+    },
+    {
+      "id": "pearl-towers/ig-reception-desk",
+      "src": "DIHOxgBsBV0",
+      "t": 5.5
+    },
+    {
+      "id": "pearl-towers/ig-kuwait-relief",
+      "src": "DIHOxgBsBV0",
+      "t": 6.9
+    },
+    {
+      "id": "pearl-towers/ig-executive",
+      "src": "DIHOxgBsBV0",
+      "t": 20.7
+    },
+    {
+      "id": "pearl-towers/ig-office-view",
+      "src": "DIHOxgBsBV0",
+      "t": 28.6
     }
   ],
   "loops": {

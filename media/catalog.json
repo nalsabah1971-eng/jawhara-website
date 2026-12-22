@@ -404,23 +404,6 @@
         "ar": "لوحة برج سلوى وخلفها برج التحرير"
       }
     },
-    "salwa-tower/ig-lobby": {
-      "property": "salwa-tower",
-      "kind": "interior",
-      "origin": "Instagram @jawhara.kwt",
-      "post": "https://www.instagram.com/reel/DQreUZmjKNi/",
-      "frameTime": 28.8,
-      "identifiedBy": "Caption: برج سلوى; SALWA signage visible",
-      "placement": "gallery",
-      "focus": [
-        0.5,
-        0.5
-      ],
-      "alt": {
-        "en": "Salwa Tower reception lobby: marble, warm light and the tower emblem",
-        "ar": "بهو استقبال برج سلوى: رخام وإضاءة دافئة وشعار البرج"
-      }
-    },
     "salwa-tower/ig-lift-lobby": {
       "property": "salwa-tower",
       "kind": "interior",
@@ -597,23 +580,6 @@
         "ar": "مدخل برج داون تاون ومواقف الساحة الأمامية"
       }
     },
-    "downtown-tower/ig-rooftop": {
-      "property": "downtown-tower",
-      "kind": "exterior",
-      "origin": "Instagram @jawhara.kwt",
-      "post": "https://www.instagram.com/reel/DIwRw_OsGfz/",
-      "frameTime": 8.6,
-      "identifiedBy": "Caption: #داونتاون_تاور; DOWNTOWN signage visible",
-      "placement": "gallery",
-      "focus": [
-        0.5,
-        0.5
-      ],
-      "alt": {
-        "en": "The glazed rooftop floors of Downtown Tower",
-        "ar": "طوابق السطح الزجاجية في برج داون تاون"
-      }
-    },
     "pearl-towers/ig-lobby": {
       "property": "pearl-towers",
       "kind": "interior",
@@ -766,29 +732,6 @@
         "en": "Pearl Towers above the coast",
         "ar": "أبراج اللؤلؤة فوق الساحل"
       }
-    },
-    "pearl-towers/ig-office-interior": {
-      "property": "pearl-towers",
-      "kind": "interior",
-      "origin": "Instagram @jawhara.kwt",
-      "post": "https://www.instagram.com/p/DHY3BHds69Y/",
-      "frameTime": null,
-      "identifiedBy": "Caption: برج بيرل ١",
-      "placement": "gallery (Pearl Tower 1)",
-      "focus": [
-        0.5,
-        0.5
-      ],
-      "alt": {
-        "en": "Office space in Pearl Tower 1 with floor-to-ceiling glazing",
-        "ar": "مساحة مكتبية في برج اللؤلؤة ١ بزجاج من الأرض إلى السقف"
-      },
-      "crop": [
-        0.075,
-        0.045,
-        0.085,
-        0.045
-      ]
     },
     "al-jawhara-tower/ig-lattice-sea": {
       "property": "al-jawhara-tower",
@@ -1105,6 +1048,125 @@
       "alt": {
         "en": "The entrance front of Salwa Tower",
         "ar": "واجهة مدخل برج سلوى"
+      }
+    },
+    "salwa-tower/ig-reception": {
+      "property": "salwa-tower",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DQreUZmjKNi/",
+      "frameTime": 28.2,
+      "identifiedBy": "Caption: برج سلوى; SALWA signage visible",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The reception hall of Salwa Tower",
+        "ar": "بهو الاستقبال في برج سلوى"
+      }
+    },
+    "salwa-tower/ig-sign": {
+      "property": "salwa-tower",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DQreUZmjKNi/",
+      "frameTime": 29.25,
+      "identifiedBy": "Caption: برج سلوى; SALWA signage visible",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The tower's name in the marble of the reception hall, Salwa Tower",
+        "ar": "اسم البرج على رخام بهو الاستقبال، برج سلوى"
+      }
+    },
+    "downtown-tower/ig-roof-terrace": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIwRw_OsGfz/",
+      "frameTime": 7.6,
+      "identifiedBy": "Caption: #داونتاون_تاور; DOWNTOWN signage visible",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The glazed roof floors of Downtown Tower",
+        "ar": "طوابق السطح الزجاجية في برج داون تاون"
+      }
+    },
+    "pearl-towers/ig-reception-desk": {
+      "property": "pearl-towers",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIHOxgBsBV0/",
+      "frameTime": 5.5,
+      "identifiedBy": "Caption: برج بيرل; PEARLS signage, PEARL 1 reception",
+      "placement": "gallery (Pearl Tower 1)",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "alt": {
+        "en": "Office reception, Pearl Towers",
+        "ar": "استقبال أحد المكاتب، أبراج اللؤلؤة"
+      }
+    },
+    "pearl-towers/ig-kuwait-relief": {
+      "property": "pearl-towers",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIHOxgBsBV0/",
+      "frameTime": 6.9,
+      "identifiedBy": "Caption: برج بيرل; PEARLS signage, PEARL 1 reception",
+      "placement": "gallery (Pearl Tower 1)",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "alt": {
+        "en": "A map of Kuwait in brass above a waiting area, Pearl Towers",
+        "ar": "خريطة الكويت بالنحاس فوق ركن الانتظار، أبراج اللؤلؤة"
+      }
+    },
+    "pearl-towers/ig-executive": {
+      "property": "pearl-towers",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIHOxgBsBV0/",
+      "frameTime": 20.7,
+      "identifiedBy": "Caption: برج بيرل; PEARLS signage, PEARL 1 reception",
+      "placement": "gallery (Pearl Tower 1)",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "alt": {
+        "en": "An executive office, Pearl Towers",
+        "ar": "مكتب تنفيذي، أبراج اللؤلؤة"
+      }
+    },
+    "pearl-towers/ig-office-view": {
+      "property": "pearl-towers",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIHOxgBsBV0/",
+      "frameTime": 28.6,
+      "identifiedBy": "Caption: برج بيرل; PEARLS signage, PEARL 1 reception",
+      "placement": "gallery (Pearl Tower 1)",
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "alt": {
+        "en": "The Liberation Tower from an office window, Pearl Towers",
+        "ar": "برج التحرير من نافذة أحد المكاتب، أبراج اللؤلؤة"
       }
     }
   },

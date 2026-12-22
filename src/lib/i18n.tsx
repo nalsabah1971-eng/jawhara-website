@@ -20,7 +20,8 @@ const Ctx = createContext<I18n | null>(null);
 
 export const langOf = (pathname: string): Lang => (/^\/ar(\/|$)/.test(pathname) ? "ar" : "en");
 export const stripLang = (pathname: string) => pathname.replace(/^\/ar(?=\/|$)/, "") || "/";
-export const withLang = (lang: Lang, path: string) => (lang === "ar" ? (path === "/" ? "/ar" : `/ar${path}`) : path);
+/** Addresses end in a slash, as the server answers them: one address per page, no redirect on the way. */
+export const withLang = (lang: Lang, path: string) => (lang === "ar" ? "/ar" : "") + path.replace(/\/?$/, "/");
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const { pathname, search, hash } = useLocation();

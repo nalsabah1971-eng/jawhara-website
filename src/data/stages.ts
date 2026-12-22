@@ -25,7 +25,7 @@ export const stages: Record<string, Stage> = {
     scene: { kind: "avenue", main: { id: J + "photo-avenue", focus: "50% 14%", m: J + "photo-corner", mf: "50% 20%" }, from: [0.6, 0.45] },
     film: "al-jawhara-aerial",
     out: [{ fit: "wide", ids: [J + "photo-street"] }, { fit: "full", ids: [J + "photo-corner", J + "photo-palm"] }, { fit: "end", ids: [J + "photo-terrace"] }],
-    in: [{ fit: "start", ids: [J + "ig-retail-unit"] }],
+    in: [],
   },
   "shaikha-tower": {
     name: { en: "Shaikha", ar: "شيخة" },
@@ -41,7 +41,7 @@ export const stages: Record<string, Stage> = {
     scene: { kind: "gulf", main: { id: D + "photo-gulf", focus: "50% 25%", mf: "50% 30%" }, from: [0.5, 0.4] },
     film: "downtown-tower",
     out: [{ fit: "wide", ids: [D + "photo-front", D + "exterior-terrace-signage"] }, { fit: "full", ids: [D + "photo-arrival", D + "ig-entrance"] }],
-    in: [{ fit: "end", ids: [D + "ig-rooftop"] }],
+    in: [{ fit: "end", ids: [D + "ig-roof-terrace"] }],
   },
   "pearl-tower-1": {
     name: { en: "Pearl 1", ar: "اللؤلؤة ١" },
@@ -49,7 +49,7 @@ export const stages: Record<string, Stage> = {
     scene: { kind: "night", main: { id: P + "photo-avenue", focus: "50% 40%" }, side: P + "ig-lobby", from: [0.3, 0.45] },
     film: "pearl-tower-1",
     out: [{ fit: "end", ids: [P + "ig-beside-al-jawhara"] }],
-    in: [{ fit: "wide", ids: [P + "ig-lobby", P + "interior-reception"] }, { fit: "full", ids: [P + "ig-office", P + "ig-boardroom", P + "ig-office-interior"] }],
+    in: [{ fit: "wide", ids: [P + "ig-lobby", P + "interior-reception"] }, { fit: "full", ids: [P + "ig-executive", P + "ig-boardroom", P + "ig-office"] }, { fit: "wide", ids: [P + "ig-reception-desk", P + "ig-kuwait-relief", P + "ig-office-view"] }],
   },
   "pearl-tower-2": {
     name: { en: "Pearl 2", ar: "اللؤلؤة ٢" },
@@ -72,6 +72,6 @@ export const stages: Record<string, Stage> = {
     scene: { kind: "climb", main: { id: W + "photo-up", focus: "50% 60%" }, side: W + "ig-aerial-signage", from: [0.25, 0.4] },
     film: "salwa-tower",
     out: [{ fit: "full", ids: [W + "photo-palms", W + "photo-up", W + "ig-liberation"] }, { fit: "wide", ids: [W + "photo-entrance"] }, { fit: "end", ids: [W + "photo-facade"] }],
-    in: [{ fit: "full", ids: [W + "ig-lobby", W + "ig-lift-lobby", W + "ig-retail-unit"] }],
+    in: [{ fit: "full", ids: [W + "ig-reception", W + "ig-sign", W + "ig-lift-lobby"] }],
   },
 };

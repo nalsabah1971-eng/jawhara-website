@@ -14,19 +14,23 @@ const meta = (key: "name" | "property", id: string, content: string) =>
 const link = (rel: string, href: string, hreflang?: string) =>
   setMeta(`link[rel="${rel}"]${hreflang ? `[hreflang="${hreflang}"]` : ""}`, () => { const l = document.createElement("link"); l.rel = rel; if (hreflang) l.hreflang = hreflang; return l; }, "href", href);
 
+/** While a page is rendered to HTML (tools/postbuild.mjs) its <head> is collected here. */
+export const head: { current: { title: string; description: string; image?: string; json: string } | null } = { current: null };
+
 export interface Seo { title: string; description: string; image?: string; jsonLd?: object }
 
-/** Per-route <head>: title, description, canonical, hreflang, Open Graph, JSON-LD. Mirrored at build time by tools/postbuild.mjs. */
+/** Per-route <head>: title, description, canonical, hreflang, Open Graph, JSON-LD. Written into the HTML at build time by tools/postbuild.mjs. */
 export function useSeo({ title, description, image, jsonLd }: Seo) {
   const { pathname } = useLocation();
   const json = jsonLd ? plain(JSON.stringify(jsonLd)) : "";
   title = plain(title); description = plain(description);
+  if (typeof window === "undefined") head.current = { title, description, image, json };
   useEffect(() => {
     const lang = langOf(pathname);
     const bare = stripLang(pathname);
     const origin = site.url || window.location.origin + import.meta.env.BASE_URL.replace(/\/$/, "");
     const host = site.url ? new URL(site.url).origin : window.location.origin;
-    const abs = (p: string) => origin + (p === "/" ? "/" : p);
+    const abs = (p: string) => origin + p;
     document.title = title;
     meta("name", "description", description);
     link("canonical", abs(withLang(lang, bare)));

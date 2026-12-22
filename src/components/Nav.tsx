@@ -3,15 +3,19 @@ import { Link, useLocation } from "react-router-dom";
 import { bySlug, properties } from "../data/properties";
 import { stages } from "../data/stages";
 import { site } from "../data/site";
+import { landings } from "../data/landings";
 import { stripLang, useI18n } from "../lib/i18n";
 import { gsap, lockScroll, useMotion } from "../lib/motion";
 import { lines, rise } from "../lib/reveal";
+import { useNeed } from "../lib/need";
+import { useNeedMessage } from "../lib/need-message";
 import { waLink } from "../lib/wa";
 import Go from "./Go";
 import { Line, Ltr, Mark } from "./Bits";
 
 export default function Nav() {
   const { t, href, switchTo, lang, pick } = useI18n();
+  const { need, towers } = useNeed(), msg = useNeedMessage(need, towers);
   const { reduced } = useMotion();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
@@ -19,7 +23,7 @@ export default function Nav() {
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   /** Pages that open on a photograph carry the navigation in white. */
-  const at = stripLang(pathname).replace(/\/$/, ""), dark = at === "" || at === "/about" || !!bySlug(/^\/towers\/([^/]+)$/.exec(at)?.[1]);
+  const at = stripLang(pathname).replace(/\/$/, ""), dark = at === "" || at === "/about" || landings.some((l) => at === `/${l.slug}`) || !!bySlug(/^\/towers\/([^/]+)$/.exec(at)?.[1]);
   const links = [["/portfolio", t.nav.portfolio], ["/leasing", t.nav.leasing], ["/about", t.nav.about], ["/contact", t.nav.contact]];
 
   useEffect(() => setOpen(false), [pathname]);
@@ -42,8 +46,8 @@ export default function Nav() {
     document.getElementById("main")?.setAttribute("inert", "");
     const ctx = gsap.context(() => {
       if (reduced) return;
-      gsap.fromTo(el, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.8, ease: "expo.inOut" });
-      lines(".menu-links .ln-i", { delay: 0.35 }); rise(".menu-foot > *", { delay: 0.55 });
+      gsap.fromTo(el, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.6, ease: "power3.inOut" });
+      lines(".menu-links .ln-i", { delay: 0.22 }); rise(".menu-foot > *", { delay: 0.4 });
     }, el);
     el.querySelector<HTMLElement>("a")?.focus();
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); toggle.current?.focus(); } };
@@ -55,12 +59,12 @@ export default function Nav() {
     <>
       <a className="skip-link" href="#main">{t.nav.skip}</a>
       <header className={`nav is-${open ? "open" : bar} ${dark ? "on-photo" : ""}`}>
-        <Go to={href("/")} className="nav-brand" aria-label={pick(site.name)}><Mark /><span className="nav-word display">{lang === "ar" ? "جوهرة الشويخ" : "Jawhara Al-Shuwaikh"}</span></Go>
+        <Go to={href("/")} className="nav-brand"><Mark /><span className="nav-word display">{lang === "ar" ? "جوهرة الشويخ" : "Jawhara Al-Shuwaikh"}<small>{t.nav.brand}</small></span></Go>
         <nav className="nav-links" aria-label={t.nav.menu}>
           {links.map(([to, label]) => <NavItem key={to} to={href(to)} label={label} />)}
         </nav>
         <div className="nav-tools">
-          <Link className="nav-lang" to={switchTo} lang={lang === "ar" ? "en" : "ar"} aria-label={t.nav.langLabel}>{t.nav.lang}</Link>
+          <Link className="nav-lang" data-lang to={switchTo} lang={lang === "ar" ? "en" : "ar"} aria-label={t.nav.langLabel}>{t.nav.lang}</Link>
           <Go className="nav-cta" to={href("/leasing") + "#brief"}>{t.nav.enquire}</Go>
           <button ref={toggle} className="nav-toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>{open ? t.nav.close : t.nav.menu}</button>
         </div>
@@ -70,9 +74,9 @@ export default function Nav() {
           {links.map(([to, label]) => <Go key={to} to={href(to)}><Line>{label}</Line></Go>)}
         </nav>
         <ul className="menu-towers">{properties.map((p) => <li key={p.slug}><Go to={href(`/towers/${p.slug}`)}>{pick(stages[p.slug].name)}</Go></li>)}</ul>
-        <div className="menu-foot">
+        <div className="menu-foot" data-place="menu">
           <a href={site.phone.href}><Ltr>{site.phone.display}</Ltr></a>
-          {site.whatsapp.enabled && <a href={waLink(t.wa.general)} target="_blank" rel="noopener noreferrer">{t.contact.wa}</a>}
+          {site.whatsapp.enabled && <a href={waLink(msg)} target="_blank" rel="noopener noreferrer">{t.contact.wa}</a>}
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </div>
       </div>
@@ -82,6 +86,6 @@ export default function Nav() {
 
 function NavItem({ to, label }: { to: string; label: string }) {
   const { pathname } = useLocation();
-  const on = pathname.replace(/\/$/, "") === to || (/portfolio$/.test(to) && /\/towers\//.test(pathname));
+  const on = pathname.replace(/\/$/, "") === to.replace(/\/$/, "") || (/portfolio\/?$/.test(to) && /\/towers\//.test(pathname));
   return <Go to={to} className={`nav-link ${on ? "is-on" : ""}`} aria-current={on ? "page" : undefined}>{label}</Go>;
 }

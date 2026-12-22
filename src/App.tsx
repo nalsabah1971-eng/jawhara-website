@@ -6,13 +6,18 @@ import { uncover } from "./lib/transition";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import ContactBar from "./components/ContactBar";
+import Consent from "./components/Consent";
 import Home from "./pages/Home";
+import { landings } from "./data/landings";
+import { listen, pageView, start } from "./lib/track";
 
 const Portfolio = lazy(() => import("./pages/Portfolio"));
 const Tower = lazy(() => import("./pages/Tower"));
 const Leasing = lazy(() => import("./pages/Leasing"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Landing = lazy(() => import("./pages/Landing"));
+const Privacy = lazy(() => import("./pages/Privacy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const pages = [
@@ -22,6 +27,8 @@ const pages = [
   { path: "leasing", el: <Leasing /> },
   { path: "about", el: <About /> },
   { path: "contact", el: <Contact /> },
+  { path: "privacy", el: <Privacy /> },
+  ...landings.map((l) => ({ path: l.slug, el: <Landing key={l.slug} landing={l} /> })),
 ];
 
 const jump = (y: number) => { const l = getLenis(); if (l) { l.resize(); l.scrollTo(y, { immediate: true, force: true }); } else window.scrollTo(0, y); };
@@ -36,6 +43,7 @@ function RouteEffects() {
 
   useLayoutEffect(() => {
     document.documentElement.dataset.at = key; // scroll events of the new page belong to the new page
+    if (prev.current === pathname) saved.current.set(key, scrollY); // same page under a new address
     if (prev.current === null || prev.current === pathname) return;
     const sameInOtherLanguage = stripLang(prev.current) === stripLang(pathname) && langOf(prev.current) !== langOf(pathname);
     if (sameInOtherLanguage) { const r = ratio.current; requestAnimationFrame(() => { ScrollTrigger.refresh(); jump(r * (document.documentElement.scrollHeight - innerHeight)); }); }
@@ -56,13 +64,28 @@ function RouteEffects() {
     }
     prev.current = pathname;
     uncover();
+    pageView();
     const id = window.setTimeout(() => ScrollTrigger.refresh(), 200);
     return () => window.clearTimeout(id);
   }, [pathname]);
   return null;
 }
 
+/** The other pages are fetched while the visitor reads, so that opening one never waits for the network. */
+function prefetch() {
+  const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  if (c?.saveData) return;
+  void import("./pages/Tower"); void import("./pages/Leasing"); void import("./pages/Portfolio"); void import("./pages/About"); void import("./pages/Contact");
+}
+
 export default function App() {
+  useEffect(() => {
+    start();
+    const off = listen(); let id = 0;
+    const later = () => { id = window.setTimeout(prefetch, 3500); };
+    if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
+    return () => { off(); clearTimeout(id); window.removeEventListener("load", later); };
+  }, []);
   return (
     <I18nProvider>
       <MotionProvider>
@@ -82,6 +105,7 @@ export default function App() {
         </main>
         <Footer />
         <ContactBar />
+        <Consent />
       </MotionProvider>
     </I18nProvider>
   );

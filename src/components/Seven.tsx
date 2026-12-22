@@ -20,11 +20,11 @@ const HOLD = 0.3;  // share of each step during which the tower simply stands th
  */
 export default function Seven() {
   const { t, pick, href, lang } = useI18n();
-  const n = properties.length;
+  const n = properties.length, num = (x: number) => x.toLocaleString(lang === "ar" ? "ar-KW-u-nu-arab" : "en");
 
   const scope = useGsap<HTMLElement>(({ scope: el, mm }) => {
     mm.add(MQ.motion, () => {
-      const frame = el.querySelector<HTMLElement>(".seven-frame")!, scenes = [...el.querySelectorAll<HTMLElement>(".sc")], main = scenes.map((s) => s.querySelector<HTMLElement>(".sc-main img")!), dots = [...el.querySelectorAll<HTMLElement>(".seven-index button")];
+      const frame = el.querySelector<HTMLElement>(".seven-frame")!, scenes = [...el.querySelectorAll<HTMLElement>(".sc")], main = scenes.map((s) => s.querySelector<HTMLElement>(".sc-main img")!), dots = [...el.querySelectorAll<HTMLElement>(".seven-index button")], count = el.querySelector<HTMLElement>(".seven-count b")!;
       // A tower opens only once its photograph is decoded. Until then the one before it stays in the frame.
       const ready = main.map((_, i) => i === 0);
       let now = -1, live = true;
@@ -41,7 +41,7 @@ export default function Seven() {
           const out = Math.max(0, Math.min(1, pos - i));
           main[i].style.transform = `scale(${(1.14 - 0.14 * p + 0.05 * out).toFixed(4)})`;
         });
-        const k = Math.round(pos + 0.12); if (k !== now) { now = k; dots.forEach((d, i) => d.setAttribute("aria-current", String(i === k))); }
+        const k = Math.round(pos + 0.12); if (k !== now) { now = k; dots.forEach((d, i) => d.setAttribute("aria-current", String(i === k))); count.textContent = num(k + 1); }
       };
       const st = ScrollTrigger.create({ trigger: el, start: "top bottom", end: "bottom top", onUpdate: draw, onRefresh: draw });
       draw();
@@ -77,7 +77,8 @@ export default function Seven() {
             </article>
           );
         })}
-        <ol className="seven-index">{properties.map((p, i) => <li key={p.slug}><button type="button" onClick={() => goTo(i)}>{pick(stages[bySlug(p.slug)!.slug].name)}</button></li>)}</ol>
+        <ol className="seven-index">{properties.map((p, i) => <li key={p.slug}><button type="button" aria-label={pick(p.name)} onClick={() => goTo(i)}><span>{pick(stages[bySlug(p.slug)!.slug].name)}</span></button></li>)}</ol>
+        <p className="seven-count"><bdi><b>{num(1)}</b> / {num(n)}</bdi><Go to={href("/portfolio")}>{t.home.allTowers}</Go></p>
       </div>
     </section>
   );

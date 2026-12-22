@@ -6,6 +6,9 @@ import { districts, site, spaceTypeLabels } from "../data/site";
 import city from "../data/city.json";
 import { useI18n } from "../lib/i18n";
 import { gsap, MQ, scrollToEl, useGsap } from "../lib/motion";
+import { useNeed } from "../lib/need";
+import { useNeedMessage } from "../lib/need-message";
+import { track } from "../lib/track";
 import { drift, settle, unveil } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
 import { asset, pub, src } from "../lib/media";
@@ -38,7 +41,7 @@ function TowerView({ slug }: { slug: string }) {
   const next = properties[(i + 1) % properties.length], prev = properties[(i + properties.length - 1) % properties.length];
   const twin = bySlug(p.twin), clip = s.film ? loopFor(s.film) : null;
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name.en}, ${p.address.en}, Kuwait City`)}`;
-  const url = site.url + href(`/towers/${slug}`), wa = waLink(t.wa.tower(pick(p.name)));
+  const url = site.url + href(`/towers/${slug}`), { need } = useNeed(), wa = waLink(useNeedMessage(need, [slug]));
   const num = (n: number) => n.toLocaleString(lang === "ar" ? "ar-KW-u-nu-arab" : "en", { maximumFractionDigits: 1 });
   const dist = (m: number) => `${w.about} ${m >= 1000 ? `${num(m / 1000)} ${w.km}` : `${num(m)} ${w.metres}`}`;
 
@@ -58,6 +61,7 @@ function TowerView({ slug }: { slug: string }) {
       ],
     },
   });
+  useEffect(() => track("property_view", { tower: slug }), [slug]);
   useEffect(() => { if (hash === "#enquire") { const id = setTimeout(() => scrollToEl("#enquire"), 450); return () => clearTimeout(id); } }, [hash]);
 
   const scope = useGsap<HTMLElement>(({ mm }) => {
@@ -73,7 +77,7 @@ function TowerView({ slug }: { slug: string }) {
         <div className="tw-hero-pic"><Photo shot={s.hero} fill={s.hero.kind === "split" ? { w: 48, h: 100, mw: 100, mh: 100 } : { w: 100, h: 100 }} eager alt={pick(p.name)} /></div>
         <div className="tw-hero-shade" />
         <div className="tw-hero-in">
-          <h1 className="display tw-name" aria-label={pick(p.name)}><span className="ln"><span className="ln-i">{pick(s.name)}</span></span></h1>
+          <h1 className="display tw-name"><span className="sr">{pick(p.name)}</span><span className="ln" aria-hidden="true"><span className="ln-i">{pick(s.name)}</span></span></h1>
           <div className="tw-hero-info">
             <p className="tw-tag">{pick(p.tagline)}</p>
             <div className="tw-act">
@@ -136,7 +140,7 @@ function TowerView({ slug }: { slug: string }) {
               </table>
             )}
           </div>
-          <EnquiryForm towers={[slug]} lockTower kind="viewing" />
+          <EnquiryForm tower={slug} kind="viewing" />
         </div>
       </section>
 

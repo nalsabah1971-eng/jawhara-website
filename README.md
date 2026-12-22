@@ -28,6 +28,7 @@ Node 20+ is required.
 | --- | --- |
 | `VITE_SITE_URL` | Public origin, e.g. `https://www.jawhara.com.kw`. Used for canonical URLs, Open Graph and the sitemap. **Set before deploying.** |
 | `VITE_ENQUIRY_ENDPOINT` | Optional. URL that accepts a JSON `POST` for enquiries (see below). |
+| `VITE_GTM_ID`, `VITE_GA4_ID`, `VITE_GADS_*`, `VITE_META_PIXEL_ID`, `VITE_CLARITY_ID` | Optional measurement (see Measurement). On GitHub: Settings → Secrets and variables → Actions → **Variables**. |
 
 ## Deploy
 
@@ -74,6 +75,9 @@ src/
   lib/motion.tsx                Lenis ⇄ GSAP clock, scoped GSAP hook with cleanup, reduced-motion handling
   lib/reveal.ts                 the motion vocabulary; lib/transition.ts is the page transition
   lib/aperture.ts               the footprint windows
+  lib/need.ts                   what the visitor is looking for; one store shared by every page, the address bar and the messages
+  lib/track.ts                  consent, campaign source and events (see Measurement)
+  data/landings.ts              the search landing pages: address, texts and preselected filter, English and Arabic
   entry-server.tsx              renders each page to HTML at build time (tools/postbuild.mjs); the browser hydrates it
   components/Opening.tsx        first screen: six towers in turn, with the leasing sentence
   components/Seven.tsx          the homepage sequence, seven compositions
@@ -143,9 +147,25 @@ No message is ever reported as sent unless a server confirmed it.
 * **Default (no backend):** the form composes the message and hands it to the visitor's e-mail app
   (`mailto:`) or WhatsApp, or copies it.
 * **With a backend:** set `VITE_ENQUIRY_ENDPOINT`. The form sends
-  `POST application/json { kind, towers[], space, name, company, phone, email, area, budget, timing, date, message, lang, subject, page }`
+  `POST application/json { kind, towers[], space, name, company, phone, email, area, budget, timing, date, message, lang, subject, page, source }`
   and shows success only on a 2xx response. Any form service or serverless function that accepts JSON works.
-  Add spam protection (honeypot / Turnstile) on the endpoint.
+  `source` is the campaign the visitor came from (`utm_*`, `gclid`, landing page). A hidden honeypot field is checked in the
+  browser; add rate limiting or Turnstile on the endpoint.
+
+## Measurement
+
+Nothing is loaded, and no banner is shown, until an ID is set. With an ID, nothing is loaded until the visitor agrees; the choice can be
+changed on the Privacy page. Set `VITE_GTM_ID` alone (tags are then managed in Tag Manager, from `dataLayer`), or the direct IDs without it.
+
+| Event | Means |
+| --- | --- |
+| `whatsapp_click`, `phone_click` | a button was pressed. **Not a lead**: nobody knows whether a message or call followed |
+| `property_search`, `property_select`, `property_view`, `language_change` | use of the site |
+| `viewing_request` | `status: handoff` when passed to WhatsApp or e-mail (also sent as `enquiry_handoff`), `confirmed` when the server accepted it |
+| `enquiry_submitted` | the enquiry endpoint answered 2xx. The only event that counts as a lead (`VITE_GADS_LABEL_LEAD`, Meta `Lead`) |
+
+Names, telephone numbers, e-mail addresses and message texts are never passed to an event.
+Links for advertisements: `/offices-for-rent-sharq/?utm_source=…`, or any filter, e.g. `/leasing/?space=office&district=sharq&area=400`.
 
 ## To confirm before launch
 

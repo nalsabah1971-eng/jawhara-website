@@ -18,6 +18,7 @@ export const site = {
    */
   whatsapp: { enabled: true, number: "96551905666" },
   email: "Waleed.Elgohary@outlook.com",
+  maps: "https://www.google.com/maps/search/?api=1&query=Al%20Jawhara%20Tower%2C%20Ali%20Al-Salem%20Street%2C%20Kuwait%20City",
   instagram: "https://www.instagram.com/jawhara.kwt/",
   headquarters: {
     en: "Al Jawhara Tower, Ali Al-Salem Street, Al-Qibla, Kuwait City",
@@ -33,7 +34,7 @@ export const districts = {
 /** The same kinds of space inside a sentence: "We are looking for a showroom in Sharq". */
 export const spacePhrases = {
   office: { en: "office space", ar: "مكاتب" },
-  "full-floor": { en: "a full floor", ar: "طابق كامل" },
+  "full-floor": { en: "a full floor", ar: "دور كامل" },
   headquarters: { en: "a corporate headquarters", ar: "مقر رئيسي" },
   retail: { en: "retail space", ar: "محل تجاري" },
   showroom: { en: "a showroom", ar: "معرض" },
@@ -42,7 +43,7 @@ export const spacePhrases = {
 
 export const spaceTypeLabels = {
   office: { en: "Office space", ar: "مكاتب" },
-  "full-floor": { en: "Full floor", ar: "طابق كامل" },
+  "full-floor": { en: "Full floor", ar: "دور كامل" },
   headquarters: { en: "Corporate headquarters", ar: "مقر رئيسي" },
   retail: { en: "Retail", ar: "محلات تجارية" },
   showroom: { en: "Showroom", ar: "معارض" },
