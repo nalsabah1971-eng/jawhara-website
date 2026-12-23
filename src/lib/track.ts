@@ -15,7 +15,7 @@ const env = import.meta.env as Record<string, string | undefined>;
 const ids = { gtm: env.VITE_GTM_ID, ga4: env.VITE_GA4_ID, ads: env.VITE_GADS_ID, contact: env.VITE_GADS_LABEL_CONTACT, lead: env.VITE_GADS_LABEL_LEAD, meta: env.VITE_META_PIXEL_ID, clarity: env.VITE_CLARITY_ID };
 export const measured = !!(ids.gtm || ids.ga4 || ids.ads || ids.meta || ids.clarity);
 
-export type Event = "whatsapp_click" | "phone_click" | "email_click" | "enquiry_handoff" | "viewing_request" | "enquiry_submitted" | "property_search" | "property_view" | "property_select" | "language_change" | "model_open" | "floor_select" | "suite_select";
+export type Event = "whatsapp_click" | "phone_click" | "email_click" | "enquiry_handoff" | "viewing_request" | "enquiry_submitted" | "property_search" | "property_view" | "tower_view" | "property_select" | "language_change" | "model_open" | "floor_select" | "suite_select";
 type Params = Record<string, string | number | undefined>;
 export interface Consent { analytics: boolean; marketing: boolean }
 type Fbq = ((...a: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue: unknown[]; loaded: boolean; version: string; push: unknown; disablePushState: boolean };

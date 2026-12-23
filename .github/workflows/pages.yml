@@ -5,6 +5,7 @@
 #   VITE_SITE_URL    public URL, e.g. https://www.example.com
 #   VITE_NOINDEX     "1" to keep search engines out, for a staging copy
 #   VITE_ENQUIRY_ENDPOINT  optional form endpoint (see README > Enquiries)
+#   VITE_INVENTORY_URL     optional list of available units (see docs/AVAILABILITY.md)
 #   VITE_GTM_ID, VITE_GA4_ID, …  optional measurement (see README > Measurement)
 name: Deploy to GitHub Pages
 on:
@@ -26,6 +27,7 @@ jobs:
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
           VITE_NOINDEX: ${{ vars.VITE_NOINDEX || '0' }}
           VITE_ENQUIRY_ENDPOINT: ${{ vars.VITE_ENQUIRY_ENDPOINT }}
+          VITE_INVENTORY_URL: ${{ vars.VITE_INVENTORY_URL }}
           VITE_GTM_ID: ${{ vars.VITE_GTM_ID }}
           VITE_GA4_ID: ${{ vars.VITE_GA4_ID }}
           VITE_GADS_ID: ${{ vars.VITE_GADS_ID }}

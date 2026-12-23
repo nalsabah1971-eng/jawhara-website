@@ -68,7 +68,7 @@ export default function Opening() {
       onTouchEnd={(e) => { if (!touch.current) return; const dx = e.changedTouches[0].clientX - touch.current[0], dy = e.changedTouches[0].clientY - touch.current[1]; if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) choose(on + (dx < 0 ? 1 : -1) * (lang === "ar" ? -1 : 1)); }}>
       <div className="op-text">
         <h1 className="display op-h1"><span className="ln"><span className="ln-i">{t.home.h1a}</span></span> <span className="ln"><span className="ln-i">{t.home.h1b}</span></span></h1>
-        <LeaseLine />
+        <div className="op-foot"><p className="op-lede">{t.home.lede}</p><LeaseLine /></div>
       </div>
       <div className="op-pics" ref={pics}>
         {OPENING.map(({ slug, shot }, i) => (

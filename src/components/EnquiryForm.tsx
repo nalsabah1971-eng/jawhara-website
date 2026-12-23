@@ -9,7 +9,7 @@ import { attribution, track } from "../lib/track";
 import { waLink } from "../lib/wa";
 import { Arrow } from "./Bits";
 
-type Kind = "enquiry" | "viewing";
+type Kind = "enquiry" | "viewing" | "plans";
 
 /**
  * Leasing enquiry / viewing request. The towers, the kind of space and the area are the ones already chosen elsewhere on the site.
@@ -20,22 +20,25 @@ type Kind = "enquiry" | "viewing";
  */
 export default function EnquiryForm({ tower, kind: first = "enquiry" }: { tower?: string; kind?: Kind }) {
   const { t, pick, lang } = useI18n(), f = t.form, uid = useId();
-  const { need, towers: chosen } = useNeed(), towers = tower ? [tower] : chosen;
+  const { need, towers: chosen, unit: asked } = useNeed(), towers = tower ? [tower] : chosen;
+  const [unitTower, unit = ""] = asked && towers.includes(asked.split("/")[0]) ? [asked.slice(0, asked.indexOf("/")), asked.slice(asked.indexOf("/") + 1)] : [];
   const [kind, setKind] = useState<Kind>(first);
   const [v, setV] = useState({ name: "", company: "", phone: "", email: "", budget: "", timing: "", date: "", message: "", website: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed" | "email" | "wa">("idle");
   const [copied, setCopied] = useState(false);
   const [today, setToday] = useState<string>(); // after mount: the page itself is rendered at build time
+  useEffect(() => { if (asked) setKind("viewing"); }, [asked]);
+  useEffect(() => { const on = (e: Event) => setKind((e as CustomEvent<Kind>).detail); addEventListener("jawhara:kind", on); return () => removeEventListener("jawhara:kind", on); }, []);
   useEffect(() => setToday(new Date().toISOString().slice(0, 10)), []);
 
   const names = towers.flatMap((s) => properties.filter((p) => p.slug === s)).map((p) => pick(p.name));
-  const subject = plain(`${kind === "viewing" ? f.subjectViewing : f.subjectEnquiry}${names.length ? ` — ${names.join(lang === "ar" ? "، " : ", ")}` : ""}`);
+  const subject = plain(`${kind === "viewing" ? f.subjectViewing : kind === "plans" ? f.subjectPlans : f.subjectEnquiry}${names.length ? ` — ${names.join(lang === "ar" ? "، " : ", ")}` : ""}`);
   const rows: Array<[string, string]> = [
-    [f.towers, names.join(lang === "ar" ? "، " : ", ")], [f.space, need.space ? pick(spaceTypeLabels[need.space]) : ""], [f.area, need.area],
+    [f.towers, names.join(lang === "ar" ? "، " : ", ")], [t.units.asked, unit && unitTower ? `${unit}${towers.length > 1 ? ` (${pick(properties.find((p) => p.slug === unitTower)!.name)})` : ""}` : ""], [f.space, need.space ? pick(spaceTypeLabels[need.space]) : ""], [f.area, need.area],
     [f.budget, v.budget], [kind === "viewing" ? f.date : f.timing, kind === "viewing" ? v.date : v.timing],
     [f.name, v.name], [f.company, v.company], [f.phone, v.phone], [f.email, v.email],
   ];
-  const message = plain([f.msgHello, "", kind === "viewing" ? f.msgViewing : f.msgEnquiry, "", ...rows.filter(([, x]) => x).map(([k, x]) => `${k}: ${x}`), ...(v.message ? ["", v.message] : [])].join("\n"));
+  const message = plain([f.msgHello, "", kind === "viewing" ? f.msgViewing : kind === "plans" ? f.msgPlans : f.msgEnquiry, "", ...rows.filter(([, x]) => x).map(([k, x]) => `${k}: ${x}`), ...(v.message ? ["", v.message] : [])].join("\n"));
   const mailto = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
   const valid = (el: Element) => !!el.closest("form")?.reportValidity();
 
@@ -52,9 +55,15 @@ export default function EnquiryForm({ tower, kind: first = "enquiry" }: { tower?
     setStatus("sending");
     try {
       const { website: _, ...fields } = v;
-      const res = await fetch(site.enquiryEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ kind, towers, space: need.space, area: need.area, ...fields, lang, subject, message, page: window.location.pathname, source: attribution() }) });
-      setStatus(res.ok ? "sent" : "failed");
-      if (res.ok) { track("enquiry_submitted", { kind, tower: towers.join(",") }); if (kind === "viewing") track("viewing_request", { status: "confirmed", tower: towers.join(",") }); }
+      // A Google sheet cannot answer the browser's advance question about JSON, so it is sent the same JSON as plain text.
+      const sheet = /^https:\/\/script\.google\.com\//.test(site.enquiryEndpoint);
+      const stop = new AbortController(), id = window.setTimeout(() => stop.abort(), 30000);
+      const res = await fetch(site.enquiryEndpoint, { method: "POST", signal: stop.signal, headers: { "Content-Type": sheet ? "text/plain;charset=utf-8" : "application/json", ...(sheet ? {} : { Accept: "application/json" }) }, body: JSON.stringify({ kind, towers, unit: unit && `${unitTower}/${unit}`, space: need.space, area: need.area, ...fields, lang, subject, summary: message, page: window.location.pathname, source: attribution() }) });
+      const answer = await res.json().catch(() => null) as { ok?: boolean } | null; clearTimeout(id);
+      // "Received" is said only when the other side has said so. A sheet answers 200 even when it fails, so there the word "ok" is required.
+      const ok = res.ok && (sheet ? answer?.ok === true : answer?.ok !== false);
+      setStatus(ok ? "sent" : "failed");
+      if (ok) { track("enquiry_submitted", { kind, tower: towers.join(",") }); if (kind === "viewing") track("viewing_request", { status: "confirmed", tower: towers.join(",") }); }
     } catch { setStatus("failed"); }
   }
 
@@ -68,7 +77,7 @@ export default function EnquiryForm({ tower, kind: first = "enquiry" }: { tower?
     <form className="form" onSubmit={submit} data-place="form">
       <fieldset className="form-seg">
         <legend>{f.kind}</legend>
-        {(["enquiry", "viewing"] as const).map((k) => <label key={k} className={`chip ${kind === k ? "is-on" : ""}`}><input type="radio" name={id("kind")} checked={kind === k} onChange={() => setKind(k)} />{k === "enquiry" ? f.kindEnquiry : f.kindViewing}</label>)}
+        {(["enquiry", "viewing", "plans"] as const).map((k) => <label key={k} className={`chip ${kind === k ? "is-on" : ""}`}><input type="radio" name={id("kind")} checked={kind === k} onChange={() => setKind(k)} />{k === "enquiry" ? f.kindEnquiry : k === "viewing" ? f.kindViewing : f.kindPlans}</label>)}
       </fieldset>
       {!tower && (
         <fieldset className="form-seg">

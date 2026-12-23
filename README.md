@@ -26,6 +26,7 @@ Node 20+ is required.
 | Variable | Purpose |
 | --- | --- |
 | `VITE_SITE_URL` | Public origin, e.g. `https://www.jawhara.com.kw`. Used for canonical URLs, Open Graph and the sitemap. **Set before deploying.** |
+| `VITE_INVENTORY_URL` | Optional. Address of the available units, JSON or CSV (`docs/AVAILABILITY.md`). |
 | `VITE_ENQUIRY_ENDPOINT` | Optional. URL that accepts a JSON `POST` for enquiries (see below). |
 | `VITE_GTM_ID`, `VITE_GA4_ID`, `VITE_GADS_*`, `VITE_META_PIXEL_ID`, `VITE_CLARITY_ID` | Optional measurement (see Measurement). On GitHub: Settings → Secrets and variables → Actions → **Variables**. |
 
@@ -92,9 +93,8 @@ src/
 lead sentence, property type, specification (location, building, services), media ids, coordinates, **units**, SEO and
 English + Arabic content. Components never hard-code property facts.
 
-* **Inventory.** `units: []` is empty for every tower because no verified availability was supplied.
-  As soon as a tower has units, the tower page shows a unit table and the Leasing page shows
-  floor-area / rent / availability filters automatically. Nothing is fabricated in the meantime.
+* **Inventory.** No availability is published until the leasing team writes it in a table: the office sheet or `public/data/availability.csv`
+  (`docs/AVAILABILITY.md`, `src/lib/units.ts`). Until then every page says that the team confirms what is free.
 * **Coordinates.** `precision: "building"` means the footprint was matched on the map (Al Jawhara, Shaikha, Downtown, Salwa).
   `precision: "street"` (Pearl 1, Pearl 2, Silk) comes from address records and can be some tens of metres out; the map says so.
   To correct one: change `lat`/`lng` and the precision, then run `tools/city_map.py`.
@@ -143,6 +143,9 @@ video tracks (silent) live in `media/originals/instagram/`.
 * The gallery rows in `stages.ts` name the loop of each tower. Silk has none (no footage was published), nor Downtown (its footage shows the open rooftop).
 
 ## Enquiries
+
+The ready-made backend is `backend/google-apps-script/Code.gs`: it stores each enquiry in the company's own Google Sheet, e-mails the team and
+serves the available units. `docs/AVAILABILITY.md` sets it up. Any other endpoint works as described here.
 
 No message is ever reported as sent unless a server confirmed it.
 

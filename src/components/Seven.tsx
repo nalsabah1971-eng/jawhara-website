@@ -8,10 +8,10 @@ import Go from "./Go";
 import Photo from "./Photo";
 import { Arrow } from "./Bits";
 
-const STEP = 1.15; // screens of scrolling per tower
+const STEP = 0.42; // screens of scrolling per tower
 /** Pixels of scrolling per tower, measured rather than assumed: browser bars change the height of a phone screen. */
 const step = (el: HTMLElement) => (el.offsetHeight - (el.firstElementChild as HTMLElement).offsetHeight) / (properties.length - 1);
-const HOLD = 0.3;  // share of each step during which the tower simply stands there
+const HOLD = 0.26;  // share of each step during which the tower simply stands there
 
 /**
  * The seven, one after another in a frame that stays still. Scrolling opens each tower inside the one before it, through a

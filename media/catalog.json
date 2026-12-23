@@ -65,7 +65,7 @@
       ],
       "alt": {
         "en": "Shaikha Tower above Al-Qibla with the coastline beyond",
-        "ar": "برج شيخة مطلاً على القبلة والساحل"
+        "ar": "برج شيخة مطلا على القبلة والساحل"
       }
     },
     "shaikha-tower/collage-crown-signage": {
@@ -344,7 +344,7 @@
       ],
       "alt": {
         "en": "Curved blue glass tower beside the Liberation Tower, Al-Qibla",
-        "ar": "برج زجاجي أزرق منحنٍ بجوار برج التحرير، القبلة"
+        "ar": "برج زجاجي أزرق منحني بجوار برج التحرير، القبلة"
       },
       "published": false,
       "crop": [
@@ -778,7 +778,10 @@
       ],
       "alt": {
         "en": "Al Jawhara Tower from Ali Al-Salem Street, whole, under a clear sky",
-        "ar": "برج الجوهرة كاملاً من شارع علي السالم تحت سماء صافية"
+        "ar": "برج الجوهرة بالكامل من شارع علي السالم تحت سماء صافية"
+      },
+      "level": {
+        "pitch": 6
       }
     },
     "al-jawhara-tower/photo-corner": {
@@ -793,6 +796,9 @@
       "alt": {
         "en": "Al Jawhara Tower and its street-level shops at the corner of Ali Al-Salem Street",
         "ar": "برج الجوهرة ومحلاته على مستوى الشارع عند زاوية شارع علي السالم"
+      },
+      "level": {
+        "pitch": 6
       }
     },
     "al-jawhara-tower/photo-palm": {
@@ -807,6 +813,9 @@
       "alt": {
         "en": "The curved glass side of Al Jawhara Tower behind a palm",
         "ar": "الواجهة الزجاجية المنحنية لبرج الجوهرة خلف نخلة"
+      },
+      "level": {
+        "pitch": 8
       }
     },
     "al-jawhara-tower/photo-street": {
@@ -821,6 +830,9 @@
       "alt": {
         "en": "Shops at the foot of Al Jawhara Tower on Ali Al-Salem Street",
         "ar": "المحلات أسفل برج الجوهرة على شارع علي السالم"
+      },
+      "level": {
+        "pitch": 5
       }
     },
     "al-jawhara-tower/photo-terrace": {
@@ -835,6 +847,9 @@
       "alt": {
         "en": "Café terrace at the foot of Al Jawhara Tower at dusk",
         "ar": "جلسة مقهى أسفل برج الجوهرة عند الغروب"
+      },
+      "level": {
+        "pitch": 4
       }
     },
     "shaikha-tower/photo-skyline": {
@@ -863,6 +878,9 @@
       "alt": {
         "en": "The two towers seen from the street in warm light",
         "ar": "البرجان من الشارع في ضوء دافئ"
+      },
+      "level": {
+        "pitch": 5
       }
     },
     "shaikha-tower/photo-white-face": {
@@ -877,6 +895,9 @@
       "alt": {
         "en": "The towers framed by granite against a blue sky",
         "ar": "البرجان يؤطرهما الغرانيت تحت سماء زرقاء"
+      },
+      "level": {
+        "pitch": 8
       }
     },
     "downtown-tower/photo-front": {
@@ -891,6 +912,9 @@
       "alt": {
         "en": "Downtown Tower from the street",
         "ar": "برج داون تاون من الشارع"
+      },
+      "level": {
+        "pitch": 7
       }
     },
     "downtown-tower/photo-arrival": {
@@ -905,6 +929,9 @@
       "alt": {
         "en": "The entrance side of Downtown Tower",
         "ar": "واجهة مدخل برج داون تاون"
+      },
+      "level": {
+        "pitch": 8
       }
     },
     "pearl-towers/photo-avenue": {
@@ -919,6 +946,9 @@
       "alt": {
         "en": "The Pearl towers above Ali Al-Salem Street",
         "ar": "برجا اللؤلؤة فوق شارع علي السالم"
+      },
+      "level": {
+        "pitch": 6
       }
     },
     "pearl-towers/photo-dusk": {
@@ -932,7 +962,10 @@
       ],
       "alt": {
         "en": "Pearl Tower 2, left, and Pearl Tower 1 at dusk",
-        "ar": "برج اللؤلؤة ٢ يساراً وبرج اللؤلؤة ١ عند الغروب"
+        "ar": "برج اللؤلؤة ٢ يسارًا وبرج اللؤلؤة ١ عند الغروب"
+      },
+      "level": {
+        "pitch": 10
       }
     },
     "silk-tower/photo-curves": {
@@ -947,6 +980,9 @@
       "alt": {
         "en": "Glass curves folding across the front of Silk Tower",
         "ar": "منحنيات الزجاج على واجهة برج الحرير"
+      },
+      "level": {
+        "pitch": 8
       }
     },
     "silk-tower/photo-front": {
@@ -961,6 +997,9 @@
       "alt": {
         "en": "Silk Tower seen from its corner",
         "ar": "برج الحرير من زاويته"
+      },
+      "level": {
+        "pitch": 8
       }
     },
     "salwa-tower/photo-palms": {
@@ -975,6 +1014,9 @@
       "alt": {
         "en": "Salwa Tower behind the palms of Abdulaziz Hamad Al-Saqr Street",
         "ar": "برج سلوى خلف نخيل شارع عبدالعزيز حمد الصقر"
+      },
+      "level": {
+        "pitch": 4
       }
     },
     "salwa-tower/photo-facade": {
@@ -989,6 +1031,9 @@
       "alt": {
         "en": "The full height of Salwa Tower's glass front",
         "ar": "الواجهة الزجاجية لبرج سلوى بكامل ارتفاعها"
+      },
+      "level": {
+        "pitch": 6
       }
     },
     "salwa-tower/photo-up": {
@@ -1003,6 +1048,9 @@
       "alt": {
         "en": "Looking up the glass front of Salwa Tower",
         "ar": "نظرة إلى أعلى واجهة برج سلوى الزجاجية"
+      },
+      "level": {
+        "pitch": 5
       }
     },
     "salwa-tower/photo-entrance": {
@@ -1132,7 +1180,7 @@
       ],
       "alt": {
         "en": "Downtown Tower: the glazed rooftop floors lit in the evening, beside the tower sign",
-        "ar": "برج داون تاون: طوابق السطح الزجاجية مضاءة مساءً بجانب لوحة البرج"
+        "ar": "برج داون تاون: طوابق السطح الزجاجية مضاءة في المساء بجانب لوحة البرج"
       }
     },
     "shaikha-tower/photo-evening": {
@@ -1146,7 +1194,7 @@
       ],
       "alt": {
         "en": "Shaikha Tower with its sign lit in the evening",
-        "ar": "برج شيخة ولوحته مضاءة مساءً"
+        "ar": "برج شيخة ولوحته مضاءة في المساء"
       }
     },
     "shaikha-tower/photo-twins": {
@@ -1175,6 +1223,10 @@
       "alt": {
         "en": "Silk Tower from the street, its curved line against the sky",
         "ar": "برج الحرير من الشارع وخطه المنحني أمام السماء"
+      },
+      "level": {
+        "roll": 6,
+        "pitch": 8
       }
     }
   },

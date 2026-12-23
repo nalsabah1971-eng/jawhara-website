@@ -189,7 +189,7 @@ export const properties: Property[] = [
     name: { en: "Silk Tower", ar: "برج الحرير" },
     district: "sharq",
     address: { en: "Sharq District, Jaber Al-Mubarak Street", ar: "منطقة شرق، شارع جابر المبارك" },
-    tagline: { en: "Curved glass beside the banking quarter.", ar: "زجاج منحنٍ بجوار حي المصارف." },
+    tagline: { en: "Curved glass beside the banking quarter.", ar: "زجاج منحني بجوار حي المصارف." },
     lead: { en: "Glass curves fold across the front of Silk Tower, above Jaber Al-Mubarak Street. Investment banks, asset managers and sovereign financial institutions are its neighbours.", ar: "تنثني منحنيات الزجاج على واجهة برج الحرير فوق شارع جابر المبارك. ومن جيرانه بنوك الاستثمار ومديرو الأصول والمؤسسات المالية السيادية." },
     propertyType: {
       en: "Administrative offices, showrooms and shops",

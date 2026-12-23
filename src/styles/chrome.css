@@ -115,3 +115,8 @@ summary { list-style: none; cursor: pointer; } summary::-webkit-details-marker {
 
 /* ---------- consent ---------- */
 .consent { position: fixed; z-index: 85; inset-inline-end: var(--gut); bottom: calc(1.25rem + env(safe-area-inset-bottom)); width: min(27rem, calc(100vw - 2 * var(--gut))); padding: 1.4rem 1.5rem 1.5rem; animation: rise 0.8s var(--out); } .consent p { font-size: 0.98rem; line-height: 1.5; margin-bottom: 0.75rem; } .consent .chip { display: flex; } .consent > div { display: flex; flex-wrap: wrap; gap: 0.6rem 0.75rem; align-items: center; margin-top: 0.5rem; } .consent .btn { min-height: 2.9rem; padding-inline: 1.3rem; } .consent .ulink { padding-block: 0.6rem; } .consent p .ulink { padding: 0; }
+
+/* ---------- units the leasing team has confirmed ---------- */
+.un li { display: grid; grid-template-columns: 1.1fr 2fr auto; align-items: center; gap: 1rem 2.5rem; padding-block: 1.4rem; border-top: 1px solid var(--rule); } .un li:last-child { border-bottom: 1px solid var(--rule); } .un h3 { font-size: clamp(1.6rem, 2.2vw, 2.2rem); line-height: 1.15; margin-bottom: 0.3rem; } [dir="rtl"] .un h3 { line-height: 1.5; } .un dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem 1.25rem; } .un dt { font-size: 0.9rem; color: var(--soft); } .un-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; } .un-act .btn { min-height: 2.9rem; padding-inline: 1.25rem; } .un-act .ulink { padding-block: 0.6rem; }
+@media (max-width: 1099.98px) { .un li { grid-template-columns: 1fr; } } @media (max-width: 639.98px) { .un dl { grid-template-columns: 1fr 1fr; } }
+.bkeep { white-space: nowrap; }

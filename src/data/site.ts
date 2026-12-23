@@ -3,7 +3,13 @@ import type { L10n } from "./types";
 /** Company-level facts. Everything here comes from the official company profile. */
 export const site = {
   url: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") || "",
-  enquiryEndpoint: (import.meta.env.VITE_ENQUIRY_ENDPOINT as string | undefined) || "",
+  /**
+   * The office sheet (backend/google-apps-script): one address that takes enquiries and answers with the units that are free.
+   * Paste it here, or set the two repository variables instead. Empty: enquiries are handed to WhatsApp or e-mail, and no availability is shown.
+   */
+  office: "",
+  get enquiryEndpoint() { return (import.meta.env.VITE_ENQUIRY_ENDPOINT as string | undefined) || this.office; },
+  get inventoryUrl() { return (import.meta.env.VITE_INVENTORY_URL as string | undefined) || this.office; },
   name: {
     en: "Jawhara Al-Shuwaikh International Real Estate",
     ar: "جوهرة الشويخ العالمية العقارية",

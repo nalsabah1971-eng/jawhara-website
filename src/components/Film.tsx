@@ -5,12 +5,10 @@ import { stages } from "../data/stages";
 import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
 import { film, lazyVideo, videoAllowed } from "../lib/video";
-import Go from "./Go";
-import { Arrow } from "./Bits";
 
 /** The company, and its towers from the air. The footage is shown at the size it was filmed for, printed like the photographs. */
 export default function Film() {
-  const { t, pick, href, lang } = useI18n(), h = t.home;
+  const { t, pick, lang } = useI18n();
   const clip = film();
   const video = useRef<HTMLVideoElement>(null), ctl = useRef<ReturnType<typeof lazyVideo> | null>(null);
   const [allowed, setAllowed] = useState(false), [playing, setPlaying] = useState(false), [chapter, setChapter] = useState(0);
@@ -34,11 +32,9 @@ export default function Film() {
         {allowed && <video ref={video} muted loop playsInline preload="none" disablePictureInPicture aria-label={t.film.title} />}
       </div>
       <div className="air-text">
-        <h2 id="air-h" className="display h2">{h.companyTitle}</h2>
-        <p className="lead">{t.about.lede}</p>
-        <Go className="more" to={href("/about")}>{h.companyCta}<Arrow /></Go>
+        <h2 id="air-h" className="display h2">{t.film.title}</h2>
+        <p className="lead">{t.film.body}</p>
         <div className="air-index" role="group" aria-label={t.film.index}>
-          <p>{t.film.title}</p>
           {chapters.map((c, i) => <button key={c.slug} type="button" disabled={!allowed} aria-pressed={i === chapter} onClick={() => jump(i)}>{pick(stages[bySlug(c.slug)!.slug].name)}</button>)}
           <p className="air-ctl">{allowed && <button type="button" onClick={() => ctl.current?.toggle()}>{playing ? t.film.pause : t.film.play}</button>}<a href={site.instagram} target="_blank" rel="noopener noreferrer" lang={lang}>{t.film.more}</a></p>
         </div>

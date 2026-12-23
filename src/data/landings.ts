@@ -28,7 +28,7 @@ export const landings: Landing[] = [
     lead: { en: "Downtown Tower faces Al Hamra Tower. Silk Tower stands beside the banking quarter, on Jaber Al-Mubarak Street.", ar: "داون تاون مقابل برج الحمراء، والحرير بجوار حي المصارف على شارع جابر المبارك." },
     body: {
       en: [["Downtown Tower", "Efficient, contemporary floor layouts with high-end finishes, valet parking and a multi-storey car park."], ["Silk Tower", "Curved glass above street-level showrooms, with executive boardrooms and fully equipped shared meeting suites."], ["Visiting", "The leasing team can show both towers in one visit."]],
-      ar: [["برج داون تاون", "مخططات معاصرة وفعّالة وتشطيبات راقية، مع خدمة صف السيارات ومواقف متعددة الأدوار."], ["برج الحرير", "زجاج منحنٍ فوق معارض على مستوى الشارع، مع قاعات اجتماعات تنفيذية وأجنحة اجتماعات مشتركة مجهزة بالكامل."], ["المعاينة", "يمكن لفريق التأجير أن يعرض عليك البرجين في زيارة واحدة."]],
+      ar: [["برج داون تاون", "مخططات معاصرة وفعّالة وتشطيبات راقية، مع خدمة صف السيارات ومواقف متعددة الأدوار."], ["برج الحرير", "زجاج منحني فوق معارض على مستوى الشارع، مع قاعات اجتماعات تنفيذية وأجنحة اجتماعات مشتركة مجهزة بالكامل."], ["المعاينة", "يمكن لفريق التأجير أن يعرض عليك البرجين في زيارة واحدة."]],
     },
     picture: { id: "downtown-tower/photo-front", focus: "50% 10%", m: "downtown-tower/photo-rooftop", mf: "50% 12%" },
     seo: { en: { title: "Offices for rent in Sharq, Kuwait City | Jawhara Al-Shuwaikh", description: "Office space for rent in Sharq: Downtown Tower opposite Al Hamra Tower, and Silk Tower on Jaber Al-Mubarak Street. Ask the leasing team what is available." }, ar: { title: "مكاتب للإيجار في شرق، مدينة الكويت | جوهرة الشويخ", description: "مكاتب للإيجار في شرق: برج داون تاون مقابل برج الحمراء، وبرج الحرير على شارع جابر المبارك. اسأل فريق التأجير عن المتاح." } },
@@ -50,7 +50,7 @@ export const landings: Landing[] = [
     lead: { en: "Shops, showrooms, restaurants and offices in seven towers in the centre of Kuwait City.", ar: "محلات ومعارض ومطاعم ومكاتب في سبعة أبراج وسط مدينة الكويت." },
     body: {
       en: [["Shops and restaurants", "Al Jawhara, Shaikha, Downtown and the two Pearl towers have shops and restaurants below their offices. Al Jawhara fronts directly onto Ali Al-Salem Street."], ["Showrooms", "Silk Tower in Sharq and Salwa Tower in Al-Qibla have showrooms and shops at the foot of the building."], ["Offices above", "A business can ask for a street-level unit and office space in the same tower."]],
-      ar: [["محلات ومطاعم", "تحت مكاتب أبراج الجوهرة وشيخة وداون تاون وبرجي اللؤلؤة محلات ومطاعم. ولبرج الجوهرة واجهة مباشرة على شارع علي السالم."], ["معارض", "في برج الحرير بشرق وبرج سلوى بالقبلة معارض ومحلات أسفل المبنى."], ["مكاتب في الأعلى", "يمكنك أن تطلب محلاً على مستوى الشارع ومكتباً في البرج نفسه."]],
+      ar: [["محلات ومطاعم", "تحت مكاتب أبراج الجوهرة وشيخة وداون تاون وبرجي اللؤلؤة محلات ومطاعم. ولبرج الجوهرة واجهة مباشرة على شارع علي السالم."], ["معارض", "في برج الحرير بشرق وبرج سلوى بالقبلة معارض ومحلات أسفل المبنى."], ["مكاتب في الأعلى", "يمكنك أن تطلب محلا على مستوى الشارع ومكتبًا في البرج نفسه."]],
     },
     picture: { id: "al-jawhara-tower/photo-street", focus: "50% 55%", m: "al-jawhara-tower/photo-terrace", mf: "50% 50%" },
     seo: { en: { title: "Commercial space for rent in Kuwait: shops, showrooms, offices | Jawhara Al-Shuwaikh", description: "Shops, showrooms, restaurant space and offices for rent in seven commercial towers in Al-Qibla and Sharq, Kuwait City." }, ar: { title: "محلات ومعارض ومساحات تجارية للإيجار في الكويت | جوهرة الشويخ", description: "محلات ومعارض ومطاعم ومكاتب للإيجار في سبعة أبراج تجارية في القبلة وشرق بمدينة الكويت." } },
@@ -64,6 +64,6 @@ export const landings: Landing[] = [
       ar: [["دور واحد لمستأجر واحد", "يمكن طلب دور كامل في أي من الأبراج السبعة، ويؤكد فريق التأجير الأدوار المتاحة ومساحاتها الدقيقة."], ["المقار الرئيسية", "في برج الجوهرة المقر الرئيسي لجوهرة الشويخ نفسها. وبرج شيخة مهيأ للشركات متعددة الجنسيات والمؤسسات المالية."], ["قبل أن تسأل", "يفيدنا أن تذكر عدد الموظفين والمساحة التي تتصورها وموعد الانتقال."]],
     },
     picture: { id: "shaikha-tower/photo-crowns", focus: "50% 55%", m: "shaikha-tower/photo-skyline", mf: "50% 35%" },
-    seo: { en: { title: "Full-floor offices for rent in Kuwait City | Jawhara Al-Shuwaikh", description: "Request a full office floor or a corporate headquarters over several floors in seven commercial towers in Al-Qibla and Sharq, Kuwait City." }, ar: { title: "دور كامل للإيجار — أدوار مكتبية في مدينة الكويت | جوهرة الشويخ", description: "اطلب دوراً مكتبياً كاملاً أو مقراً رئيسياً على عدة أدوار في سبعة أبراج تجارية في القبلة وشرق بمدينة الكويت." } },
+    seo: { en: { title: "Full-floor offices for rent in Kuwait City | Jawhara Al-Shuwaikh", description: "Request a full office floor or a corporate headquarters over several floors in seven commercial towers in Al-Qibla and Sharq, Kuwait City." }, ar: { title: "دور كامل للإيجار — أدوار مكتبية في مدينة الكويت | جوهرة الشويخ", description: "اطلب دورًا مكتبيًا بالكامل أو مقرًا رئيسيًا على عدة أدوار في سبعة أبراج تجارية في القبلة وشرق بمدينة الكويت." } },
   },
 ];

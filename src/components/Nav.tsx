@@ -23,7 +23,7 @@ export default function Nav() {
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   /** Pages that open on a photograph carry the navigation in white. */
-  const at = stripLang(pathname).replace(/\/$/, ""), dark = at === "/about" || landings.some((l) => at === `/${l.slug}`) || !!bySlug(/^\/towers\/([^/]+)$/.exec(at)?.[1]);
+  const at = stripLang(pathname).replace(/\/$/, ""), dark = landings.some((l) => at === `/${l.slug}`) || !!bySlug(/^\/towers\/([^/]+)$/.exec(at)?.[1]);
   const links = [["/portfolio", t.nav.portfolio], ["/leasing", t.nav.leasing], ["/about", t.nav.about], ["/contact", t.nav.contact]];
 
   useEffect(() => setOpen(false), [pathname]);

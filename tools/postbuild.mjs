@@ -67,6 +67,9 @@ for (const r of routes) {
   const html = template
     .replace(/<html lang="en" dir="ltr">/, `<html lang="${r.lang}" dir="${r.lang === "ar" ? "rtl" : "ltr"}">`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(seo.title)}</title>`)
+    // The page is complete without its script, so the first picture and the words go first and the script starts right after they are painted.
+    // A tab opened in the background paints nothing: there the short timer starts it.
+    .replace(/<script type="module" crossorigin src="([^"]+)"><\/script>/, (_, src) => `<link rel="modulepreload" crossorigin fetchpriority="low" href="${src}" />\n    <script type="module">let on=0;const go=()=>{if(!on){on=1;import("${src}")}};requestAnimationFrame(()=>setTimeout(go));setTimeout(go,400)</script>`)
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(seo.description)}" />`)
     .replace("<!--seo-->", () => head)
     .replace("<!--prerender-->", () => body);
