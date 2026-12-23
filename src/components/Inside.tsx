@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useI18n } from "../lib/i18n";
 import { asset } from "../lib/media";
 import { prefersReducedMotion } from "../lib/motion";
@@ -6,7 +6,7 @@ import Lightbox from "./Lightbox";
 import Photo from "./Photo";
 import { Arrow } from "./Bits";
 
-const ROOMS = ["salwa-tower/ig-reception", "pearl-towers/ig-executive", "salwa-tower/ig-lift-lobby", "pearl-towers/ig-office-view", "pearl-towers/interior-reception", "pearl-towers/ig-boardroom", "pearl-towers/ig-kuwait-relief", "downtown-tower/photo-rooftop", "pearl-towers/ig-reception-desk"];
+const ROOMS = ["salwa-tower/ig-reception", "pearl-towers/ig-executive", "salwa-tower/ig-lift-lobby", "pearl-towers/ig-office-view", "pearl-towers/interior-reception", "pearl-towers/ig-boardroom", "pearl-towers/ig-kuwait-relief", "pearl-towers/ig-reception-desk"];
 
 /** Where the page turns to colour: the rooms. A strip that moves with a finger, a trackpad, the keyboard, the arrows or by dragging; a photograph opens full size. */
 export default function Inside() {
@@ -27,7 +27,7 @@ export default function Inside() {
         onPointerMove={(e) => { const d = drag.current; if (!d) return; const dx = e.clientX - d.x; if (!d.far && Math.abs(dx) > 6) { d.far = dragged.current = true; strip.current!.classList.add("is-drag"); strip.current!.setPointerCapture(e.pointerId); } if (d.far) strip.current!.scrollLeft = d.l - dx * 1.15; }}
         onPointerUp={drop} onPointerCancel={drop}>
         {ROOMS.map((id, i) => (
-          <figure key={id}>
+          <figure key={id} style={{ "--r": asset(id).ratio } as CSSProperties}>
             <button type="button" className="shot" aria-label={`${t.tower.open}: ${asset(id).alt[lang]}`} onClick={(e) => { if (dragged.current) return; opener.current = e.currentTarget; setOpen(i); }}><Photo shot={id} alt="" sizes="(min-width: 900px) 40vh, 68vw" /></button>
             <figcaption>{pick(asset(id).alt)}</figcaption>
           </figure>
