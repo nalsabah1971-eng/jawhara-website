@@ -55,9 +55,6 @@ p { text-wrap: pretty; }
 /* ---------- photographs ---------- */
 .ph { overflow: hidden; position: relative; } .ph img { width: 100%; height: 100%; object-fit: cover; }
 .ph.is-fill { position: absolute; inset: 0; } .ph.is-fill img { position: absolute; inset: 0; object-position: var(--f); }
-/* A fine, even grain over the large prints, as on photographic paper. */
-.op::after, .sc-main::after, .tw-hero-pic::after, .ab-hero > .ph::after, .lp-hero > .ph::after, .ab-quote > .ph::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url("../assets/grain.png") 0 0 / 128px; }
-.op::after { z-index: 3999; }
 @media (max-width: 899.98px) { .ph.is-fill img { object-position: var(--mf); } }
 
 /* ---------- actions ---------- */

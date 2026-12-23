@@ -1,35 +1,32 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { bySlug } from "../data/properties";
 import { districts } from "../data/site";
-import { stages, type Shot } from "../data/stages";
-import { aperture } from "../lib/aperture";
+import type { Shot } from "../data/stages";
 import { useI18n } from "../lib/i18n";
 import { gsap, prefersReducedMotion } from "../lib/motion";
 import Go from "./Go";
 import Photo from "./Photo";
 import LeaseLine from "./LeaseLine";
 
-/**
- * The order of the opening: contrast between neighbours, not the order of the portfolio.
- * `near` enlarges a photograph a little from the side of the text, which moves the building (and its sign) clear of the headline on wide screens.
- */
-export const OPENING: Array<{ slug: string; shot: Shot; near: number }> = [
-  { slug: "silk-tower", shot: stages["silk-tower"].scene.main, near: 1.12 },
-  { slug: "al-jawhara-tower", shot: stages["al-jawhara-tower"].scene.main, near: 1.14 },
-  { slug: "salwa-tower", shot: { id: "salwa-tower/photo-palms", focus: "50% 22%", mf: "40% 50%" }, near: 1.1 },
-  { slug: "pearl-tower-2", shot: stages["pearl-tower-2"].scene.main, near: 1.1 },
-  { slug: "downtown-tower", shot: { id: "downtown-tower/photo-front", focus: "50% 12%", m: "downtown-tower/photo-rooftop", mf: "50% 12%" }, near: 1.08 },
-  { slug: "shaikha-tower", shot: { id: "shaikha-tower/photo-crowns", focus: "50% 60%", m: "shaikha-tower/photo-skyline", mf: "50% 40%" }, near: 1.16 },
+/** The order of the opening. Every photograph shows its tower with the top in view and nothing written across it. */
+export const OPENING: Array<{ slug: string; shot: Shot }> = [
+  { slug: "al-jawhara-tower", shot: { id: "al-jawhara-tower/photo-avenue", focus: "58% 0%", mf: "58% 0%" } },
+  { slug: "salwa-tower", shot: { id: "salwa-tower/photo-palms", focus: "50% 17%", mf: "50% 22%" } },
+  { slug: "downtown-tower", shot: { id: "downtown-tower/photo-rooftop", focus: "50% 10%", mf: "50% 12%" } },
+  { slug: "pearl-tower-1", shot: { id: "pearl-towers/photo-avenue", focus: "50% 0%", mf: "50% 0%" } },
+  { slug: "shaikha-tower", shot: { id: "shaikha-tower/photo-crowns", focus: "42% 50%", mf: "41% 50%" } },
+  { slug: "silk-tower", shot: { id: "silk-tower/photo-front", focus: "50% 0%", mf: "50% 0%" } },
+  { slug: "pearl-tower-2", shot: { id: "pearl-towers/photo-dusk", focus: "50% 0%", mf: "50% 0%" } },
 ];
 const HOLD = 6600;
 
-/** The first screen. Six towers, one after another, each opening through its own aperture. No loading screen, nothing to wait for. */
+/** The first screen: the words on paper, and beside them the seven towers, one after another, each rising over the one before it. No loading screen, nothing to wait for. */
 export default function Opening() {
   const { t, pick, href, lang } = useI18n();
   const [on, setOn] = useState(0);
   const [ready, setReady] = useState(false); // the other photographs are fetched only after the page has loaded
   const [run, setRun] = useState(true);
-  const root = useRef<HTMLElement>(null), opening = useRef<gsap.core.Tween | null>(null), camera = useRef<Animation | null>(null), z = useRef(1), wanted = useRef(0), touch = useRef<[number, number] | null>(null);
+  const root = useRef<HTMLElement>(null), pics = useRef<HTMLDivElement>(null), opening = useRef<gsap.core.Tween | null>(null), camera = useRef<Animation | null>(null), z = useRef(1), wanted = useRef(0), touch = useRef<[number, number] | null>(null);
 
   useEffect(() => {
     if (prefersReducedMotion()) setRun(false);
@@ -40,7 +37,7 @@ export default function Opening() {
   useEffect(() => () => { opening.current?.kill(); }, []);
 
   const show = useCallback((i: number) => {
-    const box = root.current; if (!box || wanted.current === i) return;
+    const box = pics.current; if (!box || wanted.current === i) return;
     const el = box.querySelectorAll<HTMLElement>(".op-slide")[i], img = el?.querySelector("img"); if (!el || !img) return;
     wanted.current = i;
     const open = () => {
@@ -48,11 +45,11 @@ export default function Opening() {
       opening.current?.progress(1);
       setOn(i); el.style.zIndex = String(++z.current); el.style.visibility = "visible";
       if (prefersReducedMotion()) return;
-      const o = { p: 0 }, w = box.clientWidth, h = box.clientHeight, [cx, cy] = stages[OPENING[i].slug].scene.from;
+      const o = { p: 0 };
       // One slow movement of the camera, run by the browser itself so that nothing else on the page can make it stutter. It begins with the opening and is still settling when the next tower arrives.
       camera.current?.cancel();
       camera.current = img.animate([{ transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: 9500, easing: "cubic-bezier(0.25, 0.46, 0.45, 0.94)", fill: "backwards" });
-      opening.current = gsap.to(o, { p: 1, duration: 2, ease: "power3.inOut", onUpdate: () => { el.style.clipPath = aperture(OPENING[i].slug, o.p, w, h, cx, cy); }, onComplete: () => { el.style.clipPath = "none"; } });
+      opening.current = gsap.to(o, { p: 1, duration: 1.5, ease: "power3.inOut", onUpdate: () => { el.style.clipPath = `inset(${((1 - o.p) * 100).toFixed(2)}% 0 0 0)`; }, onComplete: () => { el.style.clipPath = "none"; } });
     };
     img.decode().then(open, open);
   }, []);
@@ -69,22 +66,23 @@ export default function Opening() {
     <section className="op" ref={root}
       onTouchStart={(e) => { touch.current = (e.target as Element).closest("select, input") ? null : [e.touches[0].clientX, e.touches[0].clientY]; }}
       onTouchEnd={(e) => { if (!touch.current) return; const dx = e.changedTouches[0].clientX - touch.current[0], dy = e.changedTouches[0].clientY - touch.current[1]; if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) choose(on + (dx < 0 ? 1 : -1) * (lang === "ar" ? -1 : 1)); }}>
-      {OPENING.map(({ slug, shot, near }, i) => (
-        <div className="op-slide" key={slug} aria-hidden={i !== on} style={{ "--near": near, ...(i === 0 ? { visibility: "visible" } : {}) } as React.CSSProperties}>
-          <div className="op-cam">{(i === 0 || ready) && <Photo shot={shot} fill={{ w: 100, h: 100 }} eager={i === 0} />}</div>
-        </div>
-      ))}
-      <div className="op-shade" />
-      <div className="op-in">
+      <div className="op-text">
         <h1 className="display op-h1"><span className="ln"><span className="ln-i">{t.home.h1a}</span></span> <span className="ln"><span className="ln-i">{t.home.h1b}</span></span></h1>
-        <div className="op-now">
-          <Go to={href(`/towers/${p.slug}`)} className="op-name"><span key={p.slug} className="swap">{pick(p.name)}<span className="op-where">{lang === "ar" ? "، " : ", "}{pick(districts[p.district])}</span></span></Go>
-          <div className="op-ticks" role="group" aria-label={t.map.select}>
-            {OPENING.map(({ slug }, i) => <button key={slug} type="button" aria-label={`${t.home.show}: ${pick(bySlug(slug)!.name)}`} aria-pressed={i === on} onClick={() => choose(i)} />)}
-            <button type="button" className="op-run" aria-label={run ? t.home.pause : t.home.play} onClick={() => setRun((r) => !r)}><svg viewBox="0 0 12 12" aria-hidden="true">{run ? <path d="M3.5 1.5v9M8.5 1.5v9" stroke="currentColor" strokeWidth="1.3" /> : <path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor" />}</svg></button>
-          </div>
-        </div>
         <LeaseLine />
+      </div>
+      <div className="op-pics" ref={pics}>
+        {OPENING.map(({ slug, shot }, i) => (
+          <div className="op-slide" key={slug} aria-hidden={i !== on} style={i === 0 ? { visibility: "visible" } : undefined}>
+            {(i === 0 || ready) && <Photo shot={shot} fill={{ w: 57, h: 86, mw: 100, mh: 52 }} eager={i === 0} />}
+          </div>
+        ))}
+      </div>
+      <div className="op-now">
+        <Go to={href(`/towers/${p.slug}`)} className="op-name"><span key={p.slug} className="swap">{pick(p.name)}<span className="op-where">{lang === "ar" ? "، " : ", "}{pick(districts[p.district])}</span></span></Go>
+        <div className="op-ticks" role="group" aria-label={t.map.select}>
+          {OPENING.map(({ slug }, i) => <button key={slug} type="button" aria-label={`${t.home.show}: ${pick(bySlug(slug)!.name)}`} aria-pressed={i === on} onClick={() => choose(i)} />)}
+          <button type="button" className="op-run" aria-label={run ? t.home.pause : t.home.play} onClick={() => setRun((r) => !r)}><svg viewBox="0 0 12 12" aria-hidden="true">{run ? <path d="M3.5 1.5v9M8.5 1.5v9" stroke="currentColor" strokeWidth="1.3" /> : <path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor" />}</svg></button>
+        </div>
       </div>
     </section>
   );

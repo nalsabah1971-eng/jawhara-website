@@ -7,7 +7,7 @@ Sadu weaving, which is also the ground of the city plan. Gold belongs to the fea
 Hanken Grotesk for text, IBM Plex Sans Arabic.
 
 **The aperture.** Each tower opens through a window cut to its own footprint on the city plan (`src/lib/aperture.ts`):
-in the opening, in the homepage sequence, on the towers index and between pages. Pearl 1, Pearl 2 (circle) and Silk
+in the homepage sequence, on the towers index and between pages. Pearl 1, Pearl 2 (circle) and Silk
 (rectangle) use neutral windows until their footprints are confirmed. Art direction per tower is in `src/data/stages.ts`.
 
 ## Run it

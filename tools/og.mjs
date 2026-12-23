@@ -7,7 +7,7 @@ const W = 1200, H = 630;
 // photograph, and how far down the crop starts (0 top … 1 bottom)
 const PICS = {
   home: ["al-jawhara-tower/photo-avenue", 0.02], "al-jawhara-tower": ["al-jawhara-tower/photo-avenue", 0.02], "shaikha-tower": ["shaikha-tower/photo-evening", 0.3], "downtown-tower": ["downtown-tower/photo-rooftop", 0.09],
-  "pearl-tower-1": ["pearl-towers/photo-avenue", 0.12], "pearl-tower-2": ["pearl-towers/photo-dusk", 0.05], "silk-tower": ["silk-tower/photo-curves", 0.4], "salwa-tower": ["salwa-tower/photo-palms", 0.12],
+  "pearl-tower-1": ["pearl-towers/photo-avenue", 0.12], "pearl-tower-2": ["pearl-towers/photo-dusk", 0.05], "silk-tower": ["silk-tower/photo-front", 0], "salwa-tower": ["salwa-tower/photo-palms", 0.12],
 };
 const mark = await sharp("public/brand/mark.png").resize({ height: 96 }).png().toBuffer();
 const shade = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#0c0c0a" stop-opacity=".7"/><stop offset=".45" stop-color="#0c0c0a" stop-opacity="0"/></linearGradient><rect width="${W}" height="${H}" fill="url(#g)"/></svg>`);

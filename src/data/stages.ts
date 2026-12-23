@@ -12,7 +12,7 @@ export interface Row { ids: string[]; fit: "full" | "wide" | "start" | "end" }
 export interface Stage {
   name: L10n;
   hero: Shot & { kind: "full" | "split" };
-  scene: { kind: "avenue" | "ledge" | "night" | "dusk" | "curve" | "climb"; main: Shot; side?: string; from: [number, number] };
+  scene: { kind: "avenue" | "ledge" | "night" | "dusk" | "climb"; main: Shot; side?: string; from: [number, number] };
   /** The photograph of the "next tower" link, when the opening one is too narrow for it. */
   next?: Shot; film?: string; out: Row[]; in: Row[];
 }
@@ -62,9 +62,9 @@ export const stages: Record<string, Stage> = {
   },
   "silk-tower": {
     name: { en: "Silk", ar: "الحرير" },
-    hero: { kind: "full", id: K + "photo-curves", focus: "50% 38%", m: K + "photo-front", mf: "50% 40%" },
-    scene: { kind: "curve", main: { id: K + "photo-curves", focus: "50% 38%", m: K + "photo-front", mf: "50% 40%" }, from: [0.45, 0.4] },
-    out: [{ fit: "wide", ids: [K + "photo-front", K + "photo-corner"] }, { fit: "start", ids: [K + "collage-crown-signage"] }],
+    hero: { kind: "split", id: K + "photo-front", focus: "50% 0%" },
+    scene: { kind: "ledge", main: { id: K + "photo-front", focus: "50% 0%" }, side: K + "collage-crown-signage", from: [0.72, 0.42] },
+    out: [{ fit: "wide", ids: [K + "photo-curves", K + "photo-corner"] }, { fit: "start", ids: [K + "collage-crown-signage"] }],
     in: [],
   },
   "salwa-tower": {

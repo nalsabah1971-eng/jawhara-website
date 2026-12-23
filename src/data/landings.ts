@@ -30,7 +30,7 @@ export const landings: Landing[] = [
       en: [["Downtown Tower", "Efficient, contemporary floor layouts with high-end finishes, valet parking and a multi-storey car park."], ["Silk Tower", "Curved glass above street-level showrooms, with executive boardrooms and fully equipped shared meeting suites."], ["Visiting", "The leasing team can show both towers in one visit."]],
       ar: [["برج داون تاون", "مخططات معاصرة وفعّالة وتشطيبات راقية، مع خدمة صف السيارات ومواقف متعددة الأدوار."], ["برج الحرير", "زجاج منحنٍ فوق معارض على مستوى الشارع، مع قاعات اجتماعات تنفيذية وأجنحة اجتماعات مشتركة مجهزة بالكامل."], ["المعاينة", "يمكن لفريق التأجير أن يعرض عليك البرجين في زيارة واحدة."]],
     },
-    picture: { id: "silk-tower/photo-curves", focus: "50% 38%", m: "silk-tower/photo-front", mf: "50% 40%" },
+    picture: { id: "downtown-tower/photo-front", focus: "50% 10%", m: "downtown-tower/photo-rooftop", mf: "50% 12%" },
     seo: { en: { title: "Offices for rent in Sharq, Kuwait City | Jawhara Al-Shuwaikh", description: "Office space for rent in Sharq: Downtown Tower opposite Al Hamra Tower, and Silk Tower on Jaber Al-Mubarak Street. Ask the leasing team what is available." }, ar: { title: "مكاتب للإيجار في شرق، مدينة الكويت | جوهرة الشويخ", description: "مكاتب للإيجار في شرق: برج داون تاون مقابل برج الحمراء، وبرج الحرير على شارع جابر المبارك. اسأل فريق التأجير عن المتاح." } },
   },
   {
