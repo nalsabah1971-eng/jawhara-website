@@ -2,7 +2,7 @@
 /**
  * Jawhara media pipeline — stage 2: web derivatives + manifest.
  * For every id in media/catalog.json it picks the best available master
- *   media/overrides/<id>.*  >  media/level/<id>.jpg (tools/level.py)  >  media/natural/<id>.jpg  >  media/enhanced/<id>.png  >  media/originals/<id>.*
+ *   media/overrides/<id>.*  >  media/graded/<id>.jpg (tools/riwaq.py)  >  media/level/<id>.jpg (tools/level.py)  >  media/natural/<id>.jpg  >  media/enhanced/<id>.png  >  media/originals/<id>.*
  * and writes responsive AVIF + WebP files to public/media plus
  * src/data/media.manifest.json (the only thing the app reads).
  */
@@ -19,7 +19,7 @@ const FORCE = process.argv.includes("--force");
 const fresh = async (out, master) => !FORCE && (await exists(out)) && (await stat(out)).mtimeMs >= (await stat(master)).mtimeMs && (await stat(out)).size > 0;
 
 async function findMaster(id) {
-  for (const [dir, stage] of [["overrides", "override"], ["level", "level"], ["natural", "natural"], ["enhanced", "ai-enhanced"], ["originals", "original"]]) {
+  for (const [dir, stage] of [["overrides", "override"], ["graded", "graded"], ["level", "level"], ["natural", "natural"], ["enhanced", "ai-enhanced"], ["originals", "original"]]) {
     const folder = path.join(ROOT, "media", dir, path.dirname(id));
     if (!(await exists(folder))) continue;
     const hit = (await readdir(folder)).find((f) => path.parse(f).name === path.basename(id));
@@ -61,7 +61,7 @@ const build = async ([id, meta]) => {
     source: r ? r.source : path.relative(ROOT, master.file),
     sourceResolution: r ? r.sourceSize : [width, height],
     masterResolution: [width, height],
-    process: !r ? [] : master.stage === "ai-enhanced" ? r.process : ["natural", "level"].includes(master.stage) ? [...(master.stage === "level" ? ["camera tilt partly corrected (tools/level.py)"] : []), "original colour and tone", "fine detail 40% from super-resolution"] : [],
+    process: !r ? [] : master.stage === "ai-enhanced" ? r.process : ["natural", "level", "graded"].includes(master.stage) ? [...(master.stage === "graded" ? ["sky graded to one common blue (tools/riwaq.py)"] : []), ...(master.stage === "level" ? ["camera tilt partly corrected (tools/level.py)"] : []), "original colour and tone", "fine detail 40% from super-resolution"] : [],
     ratio: +(width / height).toFixed(4),
     widths,
     base: `/media/${id}`,

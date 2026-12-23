@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { View } from "../data/stages";
 import { views as names } from "../data/views";
-import { aperture } from "../lib/aperture";
 import { useI18n } from "../lib/i18n";
 import { asset, pub, srcset } from "../lib/media";
 import { gsap, prefersReducedMotion } from "../lib/motion";
@@ -11,8 +10,8 @@ import Photo from "./Photo";
 import { Arrow } from "./Bits";
 
 /**
- * Walk around a tower, and into it. Every step is a photograph taken from that place, shown whole. Outside, the next view opens
- * through the footprint of the building; going in, a doorway opens and the street moves past. Buttons, arrow keys on them, or a swipe.
+ * Walk around a tower, and into it. Every step is a photograph taken from that place, shown whole. Outside, the next view
+ * slides open over the last one; going in, a doorway opens and the street moves past. Buttons, arrow keys on them, or a swipe.
  */
 export default function Explore({ slug, views }: { slug: string; views: View[] }) {
   const { t, pick, lang } = useI18n(), x = t.tower;
@@ -23,19 +22,19 @@ export default function Explore({ slug, views }: { slug: string; views: View[] }
 
   const open = useCallback((i: number) => {
     const b = box.current; if (!b || wanted.current !== i || shown.current === i) return;
-    const el = b.children[i] as HTMLElement, from = b.children[shown.current] as HTMLElement, enter = !!views[i].inside && !views[shown.current].inside;
+    const side = (i > shown.current ? 1 : -1) * (document.documentElement.dir === "rtl" ? -1 : 1), el = b.children[i] as HTMLElement, from = b.children[shown.current] as HTMLElement, enter = !!views[i].inside && !views[shown.current].inside;
     tween.current?.progress(1); shown.current = i; setOn(i);
     el.style.zIndex = String(++z.current); el.style.visibility = "visible";
     const done = () => { el.style.clipPath = "none"; gsap.set([el.firstElementChild, from.firstElementChild], { clearProps: "transform" }); [...b.children].forEach((c, k) => { if (k !== i) (c as HTMLElement).style.visibility = "hidden"; }); };
     if (prefersReducedMotion()) { done(); return; }
-    const o = { p: 0 }, w = b.clientWidth, h = b.clientHeight;
-    tween.current = gsap.to(o, { p: 1, duration: enter ? 1.15 : 0.85, ease: enter ? "power3.inOut" : "power2.inOut", onComplete: done, onUpdate: () => {
+    const o = { p: 0 };
+    tween.current = gsap.to(o, { p: 1, duration: enter ? 1.15 : 0.85, ease: enter ? "power3.inOut" : "power3.inOut", onComplete: done, onUpdate: () => {
       const p = o.p, q = ((1 - p) * 50).toFixed(2);
-      el.style.clipPath = enter ? `inset(${((1 - p) * 38).toFixed(2)}% ${q}% ${((1 - p) * 8).toFixed(2)}% ${q}%)` : aperture(slug, p, w, h, 0.5, 0.5);
-      (el.firstElementChild as HTMLElement).style.transform = `scale(${(enter ? 0.86 + 0.14 * p : 1.08 - 0.08 * p).toFixed(4)})`;
+      el.style.clipPath = enter ? `inset(${((1 - p) * 38).toFixed(2)}% ${q}% ${((1 - p) * 8).toFixed(2)}% ${q}%)` : side > 0 ? `inset(0 0 0 ${((1 - p) * 100).toFixed(2)}%)` : `inset(0 ${((1 - p) * 100).toFixed(2)}% 0 0)`;
+      (el.firstElementChild as HTMLElement).style.transform = `scale(${(enter ? 0.86 + 0.14 * p : 1.04 - 0.04 * p).toFixed(4)})`;
       if (enter) (from.firstElementChild as HTMLElement).style.transform = `scale(${(1 + 0.5 * p).toFixed(4)})`;
     } });
-  }, [slug, views]);
+  }, [views]);
 
   const go = (i: number) => { const k = (i + views.length) % views.length; if (k === wanted.current) return; wanted.current = k; setSeen((s) => (s.includes(k) ? s : [...s, k])); track("tower_view", { tower: slug, view: views[k].at }); };
   useEffect(() => { // the photograph is in the page now: open it as soon as it is decoded

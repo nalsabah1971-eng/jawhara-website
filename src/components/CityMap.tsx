@@ -8,7 +8,8 @@ import { pub } from "../lib/media";
 import { gsap, prefersReducedMotion } from "../lib/motion";
 import city from "../data/city.json";
 import Go from "./Go";
-import Photo from "./Photo";
+import Bay from "./Bay";
+import { riwaq, riwaqPhoto } from "../data/riwaq";
 import { Arrow } from "./Bits";
 
 type View = "both" | District | "tower";
@@ -91,7 +92,7 @@ export default function CityMap({ tower }: { tower?: string }) {
                 <button type="button" aria-pressed={on} aria-label={pick(stages[q.slug].name)} tabIndex={tower ? -1 : undefined}
                   onPointerEnter={(e) => { if (e.pointerType === "mouse" && !tower) setActive(q.slug); }} onClick={() => { if (!tower) choose(q.slug); }}>
                   <span className="mk-stone" />
-                  {!tower && <span className="mk-photo"><Photo shot={{ id: stages[q.slug].scene.main.m ?? stages[q.slug].scene.main.id, focus: "50% 30%" }} sizes="180px" alt="" /></span>}
+                  {!tower && <span className="mk-photo"><Bay id={riwaqPhoto(q.slug)} axis={riwaq.find((r) => r.slug === q.slug)!.axis} h="11rem" /></span>}
                   <span className="mk-name" dir={lang === "ar" ? "rtl" : "ltr"}>{pick(stages[q.slug].name)}</span>
                 </button>
               </li>

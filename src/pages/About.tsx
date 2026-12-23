@@ -5,12 +5,12 @@ import { asset, pub } from "../lib/media";
 import { MQ, useGsap } from "../lib/motion";
 import { settle, unveil } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
+import Bay from "../components/Bay";
 import Closing from "../components/Closing";
 import Figures from "../components/Figures";
 import Go from "../components/Go";
 import Photo from "../components/Photo";
 import { Line } from "../components/Bits";
-import { useStage } from "../stage/useStage";
 
 /** One photograph per chapter; the caption says which building it is. */
 const CHAPTERS = ["al-jawhara-tower/photo-street", "al-jawhara-tower/photo-palm"];
@@ -19,18 +19,17 @@ const CHAPTERS = ["al-jawhara-tower/photo-street", "al-jawhara-tower/photo-palm"
 export default function About() {
   const { t, lang, pick, href } = useI18n(), a = t.about;
   useSeo({ ...t.seo.about, image: pub("/og/home.jpg"), jsonLd: { "@context": "https://schema.org", "@type": "Organization", name: site.name.en, alternateName: site.name.ar, url: site.url + href("/"), telephone: "+96522433335", address: { "@type": "PostalAddress", streetAddress: pick(site.headquarters), addressLocality: "Kuwait City", addressCountry: "KW" }, sameAs: [site.instagram] } });
-  useStage({ from: { shot: "sky", hour: "dusk" }, pace: "slow" }, []);
   const [h1a, h1b] = a.h1.split(/(?<=\.)\s/);
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => { settle(".ab-work li, .ab-ch-text > *, .ab-quote > *, .ab-reg li, .closing-in > *"); unveil(".ab-ch figure > div"); });
   }, [lang]);
   return (
     <div ref={scope}>
-      <header className="ab-hero sees"><div>
+      <header className="ab-hero"><div>
         <h1 className="display page-h1"><Line>{h1a}</Line> <Line>{h1b}</Line></h1>
         <p className="lead">{a.lede}</p>
-      </div></header>
-      <div className="ground">
+      </div><div className="ab-pic"><Bay id="pearl-towers/ig-beside-al-jawhara" axis={0.52} h="100vh" alt={asset("pearl-towers/ig-beside-al-jawhara").alt[lang]} eager /></div></header>
+      <div>
       <Figures />
       <section className="ab-work wrap" aria-labelledby="work-h">
         <h2 id="work-h" className="display h2">{a.workTitle}</h2>

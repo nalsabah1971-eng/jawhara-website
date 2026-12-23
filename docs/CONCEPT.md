@@ -1,34 +1,23 @@
-# The opening: three concepts, and the one that was built
+# The direction: Riwaq
 
-What the photographs can carry decided it. Seven of them show a tower whole, sharp, in sunlight, from the street looking up. That is one
-shared viewpoint, and it is the monumental one. The footage is soft, and there are no accurate building models.
+A *riwaq* is an arcade: one wall, a row of equal openings. The company has seven towers. They stand side by side in seven tall windows,
+each a whole photograph of one real building, all under one sky. Touch a window and it widens until the photograph is seen; the words under it change to that tower.
 
-## A. The Survey
-A black room. One gold line draws Kuwait City as a single unbroken stroke, and the seven towers are the places where it leaves the ground.
-Scrolling follows the line; each drawing fills with its photograph.
-**For:** graphic, light, precise. **Against:** the first five seconds are a drawing, not a place. No scale, no light, no Kuwait. It is admired, not felt.
-
-## B. The Fall
-The visitor starts above the clouds and drops down the face of a tower, floor after floor, into its lobby.
-**For:** the strongest physical sensation of the three. **Against:** it needs an accurate model or a clean, continuous descent on film. Neither exists.
-It would have to be invented, and this company's buildings may not be.
-
-## C. The Pearl  (built)
-*Jawhara* means jewel, and this coast lived from pearls. Before dawn, seven towers stand in still water, only drawn in fine lines. A pearl
-rises behind them. Where its light reaches, the drawing becomes the building: the real photograph, its real colour, mirrored in the bay. The camera draws back
-and the skyline is complete.
-From there the pearl is the visitor's. It crosses the sky as they scroll, one day over seven towers, from dawn at Al Jawhara to night at
-Pearl 1, whose lit windows are really in the photograph. It follows the hand, and light moves over the glass. In leasing it answers:
-towers that suit the brief stand in daylight, the others go back to being drawings.
-**For:** scale, light and place in the first second; it belongs to this name and this country and to no other company; it is made only of authentic
-photographs; the same idea serves the finder. **Against:** everything rests on the cut-outs and the light. That is where the work went.
+## Why this one
+What the photographs can carry decided it. Seven of them show a tower whole, sharp, in sunlight, from the street looking up. Side by side
+they become one picture, and it can belong to no other company. It needs no 3D, no cut-outs and no scrolling: the seven towers, their names and the way to leasing are there in the first second.
 
 ## The rules of the picture
-* The towers are photographs (`tools/cutout.py`). Nothing on them is painted, extended or added.
-* The water, the sky, the pearl and the arrangement are the artist's. The site says so where the skyline is shown: not a map, not to scale.
-* The depth is a fold along the real corners of each building (`src/stage/towers.ts`), a relief for light and parallax. It is not a model and is never called one.
-* Motion shows something or it goes. Scrolling is never held.
+* The towers are photographs. Nothing on a building is painted, extended or added.
+* The sky is graded to one common blue (`tools/riwaq.py`), and where a photograph is too short plain sky is added above the roof. Never building.
+* No text over buildings. Words stand on the limestone.
+* A tower is centred in its window by its own axis (`src/data/riwaq.ts`), so a narrow window still shows it whole.
+* Silk touches the top of every photograph we have. It stays so until the company supplies one with the whole crown.
+* Motion shows something or it goes. Scrolling is never held. Reduced motion shows the same picture at rest.
 
 ## Where it is used
-Home: the opening and the seven. Towers: the camera stands before one building; the last screen already shows the next one as a drawing. Portfolio: the camera goes to the name under the pointer. Leasing and the search pages: towers that suit the brief stand in daylight, the others are drawings. Company: dusk. Contact: headquarters at night. Page not found: nothing built yet.
-A browser without a graphics chip gets still pictures of the same shots; reduced motion gets the picture without movement.
+Home: the opening is the explorer. Portfolio: the windows as a table, with a shortlist. Leasing and the search pages: towers that suit the brief stay, the others fade.
+Towers: seven different arrangements of the same windows (`hero.kind` in `src/data/stages.ts`). Brochures and link previews use the same pictures.
+
+## Before this
+The skyline in the bay ("The Pearl") is kept on the branch `backup/pearl`.

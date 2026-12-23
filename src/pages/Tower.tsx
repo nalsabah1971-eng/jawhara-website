@@ -1,11 +1,12 @@
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import { bySlug, properties } from "../data/properties";
+import { riwaq, riwaqPhoto } from "../data/riwaq";
 import { stages } from "../data/stages";
 import { districts, site, spaceTypeLabels } from "../data/site";
 import { useI18n } from "../lib/i18n";
 import { MQ, scrollToEl, useGsap } from "../lib/motion";
-import { useNeed } from "../lib/need";
+import { setTowers, useNeed } from "../lib/need";
 import { useNeedMessage } from "../lib/need-message";
 import { track } from "../lib/track";
 import { drift, settle, unveil } from "../lib/reveal";
@@ -13,6 +14,7 @@ import { useSeo } from "../lib/seo";
 import { asset, pub, src } from "../lib/media";
 import { waLink } from "../lib/wa";
 import CityMap, { spots } from "../components/CityMap";
+import Bay from "../components/Bay";
 import Explore from "../components/Explore";
 import Sign from "../components/Sign";
 import Units from "../components/Units";
@@ -21,8 +23,6 @@ import { free, useInventory } from "../lib/units";
 import EnquiryForm from "../components/EnquiryForm";
 import Go from "../components/Go";
 import { Arrow, Ltr } from "../components/Bits";
-import { ask } from "../stage/bus";
-import { useStage } from "../stage/useStage";
 import NotFound from "./NotFound";
 
 export default function Tower() {
@@ -38,7 +38,7 @@ function TowerView({ slug }: { slug: string }) {
   const twin = bySlug(p.twin);
   const units = free(useInventory().units).filter((u) => u.tower === slug);
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name.en}, ${p.address.en}, Kuwait City`)}`;
-  const url = site.url + href(`/towers/${slug}`), { need } = useNeed(), wa = waLink(useNeedMessage(need, [slug]));
+  const url = site.url + href(`/towers/${slug}`), { need, towers } = useNeed(), kept = towers.includes(slug), wa = waLink(useNeedMessage(need, [slug]));
   const num = (n: number) => n.toLocaleString(lang === "ar" ? "ar-KW-u-nu-arab" : "en", { maximumFractionDigits: 1 });
   const dist = (m: number) => `${w.about} ${m >= 1000 ? `${num(m / 1000)} ${w.km}` : `${num(m)} ${w.metres}`}`;
 
@@ -61,14 +61,6 @@ function TowerView({ slug }: { slug: string }) {
   useEffect(() => track("property_view", { tower: slug }), [slug]);
   useEffect(() => { if (hash === "#enquire") { const id = setTimeout(() => scrollToEl("#enquire"), 450); return () => clearTimeout(id); } }, [hash]);
 
-  // Under the last screen the picture already shows the next tower: first its drawing, and the building once it is reached.
-  const end = useRef<HTMLElement>(null);
-  useStage({ from: { shot: `near:${slug}` }, pace: "slow" }, [slug]);
-  useEffect(() => {
-    let at = 0;
-    const look = () => { const r = end.current!.getBoundingClientRect(), n = r.top < innerHeight ? (r.top < innerHeight * 0.45 ? 2 : 1) : 0; if (n !== at) { at = n; ask({ from: n ? { shot: `near:${next.slug}`, build: n - 1 } : { shot: `near:${slug}` }, pace: "slow" }); } };
-    addEventListener("scroll", look, { passive: true }); return () => removeEventListener("scroll", look);
-  }, [slug, next.slug]);
   const scope = useGsap<HTMLElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
       settle(".tw-lead, .spec > *, .near > *, .sg-text > *, .ex-side > *"); unveil(".sg:not(.is-curve) figure > div"); drift(".sg.is-tall img", 4);
@@ -77,18 +69,21 @@ function TowerView({ slug }: { slug: string }) {
 
   return (
     <article ref={scope} className={`tw tw-${slug}`} style={{ "--tone": s.tone } as CSSProperties}>
-      <header className="tw-hero sees">
-        <div className="tw-hero-in">
-          <h1 className={`display tw-name ${pick(s.name).length > 7 ? "is-long" : ""}`}><span className="sr">{pick(p.name)}</span><span className="ln" aria-hidden="true"><span className="ln-i">{pick(s.name)}</span></span></h1>
+      <header className={`hero hero-${s.hero.kind} ${s.hero.dark ? "is-dark" : ""}`}>
+        <div className="hero-text">
+          <h1 className="display tw-name" style={{ "--len": pick(s.name).length } as CSSProperties}><span className="sr">{pick(p.name)}</span><span className="ln" aria-hidden="true"><span className="ln-i">{pick(s.name)}</span></span></h1>
           <p className="tw-tag">{pick(p.tagline)}</p>
+          <p className="hero-where">{pick(p.address)}</p>
           <div className="tw-act">
             <button className="btn" type="button" onClick={() => scrollToEl("#enquire")}>{w.viewing}<Arrow /></button>
             {site.whatsapp.enabled && <a className="btn ghost" href={wa} target="_blank" rel="noopener noreferrer">{t.contact.wa}</a>}
+            <button type="button" className="keep" aria-pressed={kept} onClick={() => setTowers(kept ? towers.filter((x) => x !== slug) : [...towers, slug])}>{kept ? t.short.kept : t.short.keep}</button>
           </div>
         </div>
+        {s.hero.shots.map(([id, axis], k) => <div key={id} className={`hero-w is-${k + 1}`}><Bay id={id} axis={axis} h="100vh" alt={asset(id).alt[lang]} eager /></div>)}
       </header>
 
-      <div className="ground">
+      <div>
       <section className="tw-over wrap" aria-labelledby="spec-h">
         <p className="tw-lead display">{pick(p.lead)}</p>
         <div>
@@ -100,6 +95,7 @@ function TowerView({ slug }: { slug: string }) {
             <Row label={w.services} items={pick(p.spec.services)} />
             {twin && <Row label={w.twin} items={[<Go className="ulink" to={href(`/towers/${twin.slug}`)}>{pick(twin.name)}</Go>]} />}
             <Row label={w.plans} items={[<button type="button" className="ulink" onClick={() => { dispatchEvent(new CustomEvent("jawhara:kind", { detail: "plans" })); scrollToEl("#enquire"); }}>{w.askPlans}</button>]} />
+            <Row label={w.brochure} items={[<a className="ulink" href={pub(`/brochures/${slug}-${lang}.pdf`)} target="_blank" rel="noopener" onClick={() => track("brochure_download", { tower: slug })}>{w.getBrochure}</a>]} />
             <Row label={w.terms} items={[<button type="button" className="ulink" onClick={() => scrollToEl(units.length ? "#units" : "#enquire")}>{units.length ? t.units.count(units.length) : w.onRequest}</button>]} />
           </dl>
         </div>
@@ -133,9 +129,12 @@ function TowerView({ slug }: { slug: string }) {
       </section>
 
       </div>
-      <nav className="next sees" aria-label={t.map.select} ref={end}>
-        <Go className="next-main" to={href(`/towers/${next.slug}`)}><span>{w.next}</span><span className="display next-name">{pick(stages[next.slug].name)}</span><span className="next-tag">{pick(next.tagline)}</span></Go>
-        <div className="next-row"><Go className="ulink" to={href(`/towers/${prev.slug}`)}>{pick(prev.name)}</Go><Go className="ulink" to={href("/portfolio")}>{t.home.allTowers}</Go></div>
+      <nav className="next" aria-label={t.map.select} style={{ "--tone": stages[next.slug].tone } as CSSProperties}>
+        <Go className="next-main" to={href(`/towers/${next.slug}`)}>
+          <span className="next-pic"><Bay id={riwaqPhoto(next.slug)} axis={riwaq.find((r) => r.slug === next.slug)!.axis} h="70vh" /></span>
+          <span className="next-text"><span>{w.next}</span><span className="display next-name">{pick(stages[next.slug].name)}</span><span>{pick(next.tagline)}</span><Arrow /></span>
+        </Go>
+        <div className="next-row wrap"><Go className="ulink" to={href(`/towers/${prev.slug}`)}>{pick(prev.name)}</Go><Go className="ulink" to={href("/portfolio")}>{t.home.allTowers}</Go></div>
       </nav>
     </article>
   );

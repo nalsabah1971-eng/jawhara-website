@@ -160,8 +160,10 @@ def cut(slug, o):
     res = np.dstack([rgb, (alpha * 255).round().astype(np.uint8)])[Y0:Y1, X0:X1]
     os.makedirs(os.path.join(ROOT, "cut"), exist_ok=True)
     cv2.imwrite(os.path.join(ROOT, "cut", slug + ".png"), res)
-    print(json.dumps({"slug": slug, "w": int(res.shape[1]), "h": int(res.shape[0]), "x": int(x0 + X0), "y": int(y0 + Y0)}))
+    box = {"photo": o["photo"], "of": [int(photo(o["photo"]).shape[1]), int(photo(o["photo"]).shape[0])], "x": int(x0 + X0), "y": int(y0 + Y0), "w": int(res.shape[1]), "h": int(res.shape[0])}
+    json.dump(box, open(os.path.join(ROOT, "cut", slug + ".json"), "w")); print(slug, box)
 
 
-for slug in sys.argv[1:] or OUTLINE:
+if __name__ == "__main__":
+  for slug in sys.argv[1:] or OUTLINE:
     cut(slug, OUTLINE[slug])

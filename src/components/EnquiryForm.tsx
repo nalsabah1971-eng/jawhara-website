@@ -35,7 +35,7 @@ export default function EnquiryForm({ tower, kind: first = "enquiry" }: { tower?
   const subject = plain(`${kind === "viewing" ? f.subjectViewing : kind === "plans" ? f.subjectPlans : f.subjectEnquiry}${names.length ? ` — ${names.join(lang === "ar" ? "، " : ", ")}` : ""}`);
   const rows: Array<[string, string]> = [
     [f.towers, names.join(lang === "ar" ? "، " : ", ")], [t.units.asked, unit && unitTower ? `${unit}${towers.length > 1 ? ` (${pick(properties.find((p) => p.slug === unitTower)!.name)})` : ""}` : ""], [f.space, need.space ? pick(spaceTypeLabels[need.space]) : ""], [f.area, need.area],
-    [f.budget, v.budget], [kind === "viewing" ? f.date : f.timing, kind === "viewing" ? v.date : v.timing],
+    [f.budget, v.budget], [f.date, kind === "viewing" ? v.date : ""], [f.timing, v.timing],
     [f.name, v.name], [f.company, v.company], [f.phone, v.phone], [f.email, v.email],
   ];
   const message = plain([f.msgHello, "", kind === "viewing" ? f.msgViewing : kind === "plans" ? f.msgPlans : f.msgEnquiry, "", ...rows.filter(([, x]) => x).map(([k, x]) => `${k}: ${x}`), ...(v.message ? ["", v.message] : [])].join("\n"));
@@ -97,14 +97,15 @@ export default function EnquiryForm({ tower, kind: first = "enquiry" }: { tower?
           <label htmlFor={id("area")}>{f.area}<small> {f.optional}</small></label>
           <input id={id("area")} inputMode="numeric" maxLength={5} value={need.area} onChange={(e) => setNeed({ ...need, area: e.target.value.replace(/[^0-9٠-٩]/g, "") })} autoComplete="off" />
         </div>
+        {input("budget", f.budget, { inputMode: "numeric" })}
+        {kind === "viewing" ? input("date", f.date, { type: "date", min: today }) : input("timing", f.timing)}
         {input("name", f.name, { required: true, autoComplete: "name" })}
         {input("phone", f.phone, { required: true, type: "tel", dir: "ltr", autoComplete: "tel", pattern: "[+0-9٠-٩ \\-\\(\\)]{8,20}", title: f.phoneHint })}
       </div>
       <details className="form-more">
         <summary>{f.more}</summary>
         <div className="form-grid">
-          {kind === "viewing" ? input("date", f.date, { type: "date", min: today }) : input("timing", f.timing)}
-          {input("budget", f.budget, { inputMode: "numeric" })}
+          {kind === "viewing" && input("timing", f.timing)}
           {input("company", f.company, { autoComplete: "organization" })}
           {input("email", f.email, { type: "email", dir: "ltr", autoComplete: "email" })}
           <div className="field is-wide"><label htmlFor={id("message")}>{f.message}<small> {f.optional}</small></label><textarea id={id("message")} rows={3} value={v.message} onChange={(e) => setV((s) => ({ ...s, message: e.target.value }))} /></div>

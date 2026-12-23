@@ -1,59 +1,48 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { bySlug } from "../data/properties";
 import { site, spaceTypeLabels } from "../data/site";
 import { stages } from "../data/stages";
 import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
 import { MQ, scrollToEl, useGsap } from "../lib/motion";
 import { setNeed, setTowers, useNeedInAddress } from "../lib/need";
-import { useNeedMessage } from "../lib/need-message";
 import { settle } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
 import { track } from "../lib/track";
 import { free, unitsFor, useInventory } from "../lib/units";
-import { waLink } from "../lib/wa";
 import BriefLine from "../components/BriefLine";
 import Compare from "../components/Compare";
 import EnquiryForm from "../components/EnquiryForm";
 import Go from "../components/Go";
-import Hits from "../components/Hits";
 import Units from "../components/Units";
-import { Arrow, Ltr } from "../components/Bits";
-import { figures } from "../stage/towers";
-import { useStage } from "../stage/useStage";
+import { Line, Ltr } from "../components/Bits";
+import Row from "../components/Row";
+import Tray from "../components/Tray";
 
 /** Say what is needed, keep the towers that fit, send it. */
 export default function Leasing() {
   const { t, pick, lang, href } = useI18n(), l = t.leasing;
   const { need, towers, matches } = useNeedInAddress();
   const { hash } = useLocation();
-  const msg = useNeedMessage(need, towers);
   useSeo({ ...t.seo.leasing, image: pub("/og/home.jpg") });
   useEffect(() => { if (hash === "#brief") { const id = setTimeout(() => scrollToEl("#brief"), 450); return () => clearTimeout(id); } }, [hash]);
   const { units, updated } = useInventory(), live = free(units).length > 0;
   const fit = unitsFor(units, need).filter((u) => matches.some((p) => p.slug === u.tower)), perTower = (slug: string) => fit.filter((u) => u.tower === slug).length;
-  const fits = matches.map((p) => p.slug).join();
-  useStage({ from: { shot: "band", match: fits.split(",") }, pace: "slow" }, [fits]);
   const scope = useGsap<HTMLDivElement>(({ mm }) => { mm.add(MQ.motion, () => { settle(".enq-head > *"); }); }, [lang]);
   const toggle = (slug: string) => { if (!towers.includes(slug)) track("property_select", { tower: slug }); setTowers(towers.includes(slug) ? towers.filter((s) => s !== slug) : [...towers, slug]); };
 
   return (
     <div ref={scope}>
-      <header className="band sees">
-        <div className="band-in">
-          <h1 className="ls-h1"><span className="ln"><span className="ln-i">{l.title}</span></span></h1>
-          <BriefLine need={need} onNeed={setNeed} onEnter={() => scrollToEl(".ls-pick", -90)} />
-          <p className="band-n" aria-live="polite">{matches.length ? l.towersTitle(matches.length) : l.none}</p>
-        </div>
-        <Hits className="is-named">
-          {figures.map(({ slug }) => { const p = bySlug(slug)!, on = towers.includes(slug), fits = matches.includes(p); return <button key={slug} type="button" tabIndex={-1} aria-pressed={on} disabled={!fits} aria-label={`${l.addTower}: ${pick(p.name)}`} onClick={() => toggle(slug)}><span><i className="tick" />{pick(stages[slug].name)}</span></button>; })}
-        </Hits>
+      <header className="band wrap">
+        <h1 className="display page-h1"><Line>{l.title}</Line></h1>
+        <BriefLine need={need} onNeed={setNeed} onEnter={() => scrollToEl(".ls-pick", -90)} />
+        <p className="band-n" aria-live="polite">{matches.length ? l.towersTitle(matches.length) : l.none}</p>
+        <Row match={matches.map((p) => p.slug)} chosen={towers} onToggle={toggle} />
       </header>
-      <div className="ground">
+      <div>
       <section className="ls wrap">
         <fieldset className="ls-pick">
-          <legend><span className="display">{matches.length ? l.choose : l.none}</span>{matches.length > 0 && <span className="ls-match">{live ? l.matchLive : l.match}</span>}</legend>
+          <legend><span className="display">{matches.length ? l.choose : l.none}</span>{matches.length > 0 && <span className="ls-match">{live ? l.matchLive : l.match} {l.confirm}</span>}</legend>
           <ul>
             {matches.map((p) => {
               const on = towers.includes(p.slug);
@@ -71,12 +60,7 @@ export default function Leasing() {
               );
             })}
           </ul>
-          <div className={`ls-next ${towers.length ? "is-on" : ""}`}>
-            <p aria-live="polite">{l.selected(towers.length)}<br /><span className="muted">{l.confirm}</span></p>
-            <div>{towers.length > 1 && <button type="button" className="btn ghost" onClick={() => scrollToEl("#compare", -90)}>{t.compare.go}</button>}
-              <button type="button" className="btn" onClick={() => scrollToEl("#brief")}>{l.cont}<Arrow /></button>
-              {site.whatsapp.enabled && <a className="btn ghost" href={waLink(msg)} target="_blank" rel="noopener noreferrer">{t.home.leaseWa}</a>}</div>
-          </div>
+          <dl className="levels">{l.levels.map(([a, b], i) => <div key={a} data-n={i}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
         </fieldset>
       </section>
 
@@ -109,6 +93,7 @@ export default function Leasing() {
         </div>
       </section>
       </div>
+      <Tray ask="#brief" />
     </div>
   );
 }

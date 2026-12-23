@@ -23,7 +23,7 @@
 .menu-foot { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-top: 1rem; border-top: 1px solid rgb(241 235 224 / 0.25); } .menu-foot a { padding-block: 0.6rem; }
 
 /* ---------- page transition ---------- */
-.cover { position: fixed; inset: 0; z-index: 95; background: var(--madder); visibility: hidden; will-change: clip-path, transform; }
+.cover { position: fixed; inset: 0; z-index: 95; background: var(--madder); visibility: hidden; will-change: transform; }
 .route-fallback { height: 100vh; }
 
 /* ---------- phone bar ---------- */

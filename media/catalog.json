@@ -1228,6 +1228,76 @@
         "roll": 6,
         "pitch": 8
       }
+    },
+    "riwaq/al-jawhara-tower": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "placement": "the seven windows (Riwaq, Row, portfolio)",
+      "identifiedBy": "same photograph as al-jawhara-tower/photo-avenue",
+      "alt": {
+        "en": "Al Jawhara Tower from Ali Al-Salem Street, whole, under a clear sky",
+        "ar": "برج الجوهرة بالكامل من شارع علي السالم تحت سماء صافية"
+      }
+    },
+    "riwaq/shaikha-tower": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "placement": "the seven windows (Riwaq, Row, portfolio)",
+      "identifiedBy": "same photograph as shaikha-tower/photo-skyline",
+      "alt": {
+        "en": "Shaikha Tower from the air with Kuwait Bay behind",
+        "ar": "برج شيخة من الجو وخلفه جون الكويت"
+      }
+    },
+    "riwaq/downtown-tower": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "placement": "the seven windows (Riwaq, Row, portfolio)",
+      "identifiedBy": "same photograph as downtown-tower/photo-front",
+      "alt": {
+        "en": "Downtown Tower from the street",
+        "ar": "برج داون تاون من الشارع"
+      }
+    },
+    "riwaq/pearl-tower-1": {
+      "property": "pearl-tower-1",
+      "kind": "exterior",
+      "placement": "the seven windows (Riwaq, Row, portfolio)",
+      "identifiedBy": "same photograph as pearl-towers/photo-dusk",
+      "alt": {
+        "en": "Pearl Tower 2, left, and Pearl Tower 1 at dusk",
+        "ar": "برج اللؤلؤة ٢ يسارًا وبرج اللؤلؤة ١ عند الغروب"
+      }
+    },
+    "riwaq/pearl-tower-2": {
+      "property": "pearl-tower-2",
+      "kind": "exterior",
+      "placement": "the seven windows (Riwaq, Row, portfolio)",
+      "identifiedBy": "same photograph as pearl-towers/photo-avenue",
+      "alt": {
+        "en": "The Pearl towers above Ali Al-Salem Street",
+        "ar": "برجا اللؤلؤة فوق شارع علي السالم"
+      }
+    },
+    "riwaq/silk-tower": {
+      "property": "silk-tower",
+      "kind": "exterior",
+      "placement": "the seven windows (Riwaq, Row, portfolio)",
+      "identifiedBy": "same photograph as silk-tower/photo-front",
+      "alt": {
+        "en": "Silk Tower seen from its corner",
+        "ar": "برج الحرير من زاويته"
+      }
+    },
+    "riwaq/salwa-tower": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "placement": "the seven windows (Riwaq, Row, portfolio)",
+      "identifiedBy": "same photograph as salwa-tower/photo-palms",
+      "alt": {
+        "en": "Salwa Tower behind the palms of Abdulaziz Hamad Al-Saqr Street",
+        "ar": "برج سلوى خلف نخيل شارع عبدالعزيز حمد الصقر"
+      }
     }
   },
   "unavailable": [

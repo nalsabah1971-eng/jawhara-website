@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { properties } from "../data/properties";
 import { stages } from "../data/stages";
 import { site } from "../data/site";
-import { toneOf } from "../stage/useStage";
+import { toneOf } from "../lib/tone";
 import { useI18n } from "../lib/i18n";
 import { gsap, lockScroll, useMotion } from "../lib/motion";
 import { lines, rise } from "../lib/reveal";
@@ -22,8 +22,8 @@ export default function Nav() {
   const [bar, setBar] = useState<"top" | "shown" | "hidden">("top");
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  /** Over the picture the navigation takes the colour of its hour (stage.css). */
-  const over = toneOf(pathname) !== "" ;
+  /** Light over a dark ground, ink on paper. */
+  const over = toneOf(pathname);
   const links = [["/portfolio", t.nav.portfolio], ["/leasing", t.nav.leasing], ["/about", t.nav.about], ["/contact", t.nav.contact]];
 
   useEffect(() => setOpen(false), [pathname]);
@@ -58,7 +58,7 @@ export default function Nav() {
   return (
     <>
       <a className="skip-link" href="#main">{t.nav.skip}</a>
-      <header className={`nav is-${open ? "open" : bar} `} data-over={over || undefined}>
+      <header className={`nav is-${open ? "open" : bar} `} data-over={over}>
         <Go to={href("/")} className="nav-brand"><Mark /><span className="nav-word display">{lang === "ar" ? "جوهرة الشويخ" : "Jawhara Al-Shuwaikh"}<small>{t.nav.brand}</small></span></Go>
         <nav className="nav-links" aria-label={t.nav.menu}>
           {links.map(([to, label]) => <NavItem key={to} to={href(to)} label={label} />)}

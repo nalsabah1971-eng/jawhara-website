@@ -6,9 +6,7 @@ React 19 · TypeScript · Vite · GSAP (ScrollTrigger) · Lenis. Bilingual (Engl
 Sadu weaving, which is also the ground of the city plan. Gold belongs to the feather mark only. Newsreader for display,
 Hanken Grotesk for text, IBM Plex Sans Arabic.
 
-**The aperture.** Each tower opens through a window cut to its own footprint on the city plan (`src/lib/aperture.ts`):
-in the homepage sequence, on the towers index and between pages. Pearl 1, Pearl 2 (circle) and Silk
-(rectangle) use neutral windows until their footprints are confirmed. Art direction per tower is in `src/data/stages.ts`.
+**The riwaq.** Seven towers in seven tall windows, side by side (`docs/CONCEPT.md`). Art direction per tower is in `src/data/stages.ts`.
 
 ## Run it
 
@@ -62,28 +60,25 @@ tools/
   fonts.py                      the subset display font → src/fonts
   client_photos.py              the photographs supplied by the company, cropped → media/originals
   city_data.py, city_map.py     open map data → public/media/map/plan.svg + src/data/city.json (city_marks.json: landmark and street names)
-  cutout.py, stage-assets.mjs   the seven towers cut out of their photographs → public/stage  (npm run stage)
-  stills.mjs                    still pictures of the skyline, for browsers without WebGL  (npm run stills, with the dev server running)
+  cutout.py, riwaq.py           finds each building in its photograph and grades the sky to one common blue → media/graded  (npm run graded)
   og.mjs                        link-preview images → public/og  (npm run og)
+  brochure.mjs                  a two-page PDF per tower and language → public/brochures  (npm run brochures; run again after changing facts or photographs)
   build-media.mjs               responsive AVIF/WebP + src/data/media.manifest.json  (npm run media)
   postbuild.mjs                 static route documents, sitemap.xml, robots.txt
 src/
   data/properties.ts            THE property database (bilingual). Single source of truth.
   data/site.ts                  company contact details, districts, space types, WhatsApp switch
   data/copy.ts                  all interface + editorial copy, English and Arabic
-  data/stages.ts                art direction per tower: hero, homepage scene, photo rows
+  data/stages.ts                art direction per tower: the hero, its photographs, the views
   data/media.manifest.json      generated — the only media file the app reads
   lib/motion.tsx                Lenis ⇄ GSAP clock, scoped GSAP hook with cleanup, reduced-motion handling
   lib/reveal.ts                 the motion vocabulary; lib/transition.ts is the page transition
-  lib/aperture.ts               the footprint windows
+  data/riwaq.ts                 the seven windows: their order and the axis of each tower
   lib/need.ts                   what the visitor is looking for; one store shared by every page, the address bar and the messages
   lib/track.ts                  consent, campaign source and events (see Measurement)
   data/landings.ts              the search landing pages: address, texts and preselected filter, English and Arabic
   entry-server.tsx              renders each page to HTML at build time (tools/postbuild.mjs); the browser hydrates it
-  stage/                        the skyline behind the pages, one three.js canvas for the whole site (see docs/CONCEPT.md)
-    shots.ts                    every camera position, hour and colour; towers.ts where each tower stands; shaders.ts sky, water, drawing → photograph
-    useStage.ts                 what a page asks for: `useStage({ from: { shot: "near:silk-tower" }, pace: "slow" }, [])`; its open sections carry the class `sees`
-  components/Skyline.tsx        the opening and the way through the seven; Hits.tsx lays links exactly over the towers
+  components/Riwaq.tsx          the opening; Row.tsx the seven windows small; Bay.tsx one window; Tray.tsx the shortlist
   components/CityMap.tsx        the plan of the city, list and photographs in step
   components/BriefLine.tsx, LeaseLine.tsx   the leasing filter as a sentence, to the towers or to WhatsApp
   components/EnquiryForm.tsx    leasing enquiry / viewing request
@@ -111,8 +106,9 @@ English + Arabic content. Components never hard-code property facts.
    upscaled 4× by the network, super-sampled back to a ≤4320 px master and lightly graded.
    The network is a restoration model, not a generative one: it cannot add floors, windows or landmarks.
 2. `python3 tools/natural.py` — needs `numpy`, `pillow`. Colour, light and contrast of the original file, with 40% of the finest
-   detail from step 1 → `media/natural` (not in git). This is what the site shows. Then `npm run og` for the link previews.
-3. `npm run media` — applies the crops in `catalog.json`, then AVIF + WebP at 480 to 2400 px, manifest.
+   detail from step 1 → `media/natural` (not in git). 
+   Then `npm run graded` for the common sky.
+3. `npm run media` — applies the crops in `catalog.json`, then AVIF + WebP at 480 to 2400 px, manifest. Then `npm run og` and `npm run brochures`.
 
 **Downtown Tower.** Only photographs with the rooftop glazed, or without the rooftop in view, are shown. The files with the open steel
 frame (`photo-gulf`, `ig-aerial`, `ig-roof-terrace`, the reel) stay in `media/originals` and are not published.

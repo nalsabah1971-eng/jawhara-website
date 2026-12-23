@@ -1,8 +1,6 @@
 import { useEffect } from "react";
 import type { Landing as L } from "../data/landings";
-import { bySlug } from "../data/properties";
 import { site } from "../data/site";
-import { stages } from "../data/stages";
 import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
 import { MQ, scrollToEl, useGsap } from "../lib/motion";
@@ -11,12 +9,11 @@ import { settle, unveil } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
 import EnquiryForm from "../components/EnquiryForm";
 import Go from "../components/Go";
-import Hits from "../components/Hits";
 import LeaseLine from "../components/LeaseLine";
-import Photo from "../components/Photo";
 import { Line, Ltr } from "../components/Bits";
-import { figures } from "../stage/towers";
-import { useStage } from "../stage/useStage";
+import Row from "../components/Row";
+import Bay from "../components/Bay";
+import { riwaq, riwaqPhoto } from "../data/riwaq";
 
 const answered = new Set<string>(); // a visitor who has since changed the sentence keeps the change when coming back
 
@@ -35,7 +32,6 @@ export default function Landing({ landing: l }: { landing: L }) {
     const q = new URLSearchParams(window.location.search);
     if (!["space", "district", "area"].some((k) => q.has(k))) setNeed({ ...NONE, area: currentNeed().area, ...l.need });
   }, [l]);
-  useStage({ from: { shot: "band", match: towers.map((p) => p.slug) }, pace: "slow" }, [l.slug]);
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
       settle(".lp-body > div, .enq-head > *"); unveil(".lp-list .lp-pic");
@@ -43,27 +39,21 @@ export default function Landing({ landing: l }: { landing: L }) {
   }, [lang, l.slug]);
   return (
     <div ref={scope}>
-      <header className="band sees" data-place="landing">
-        <div className="band-in">
-          <h1 className="display lp-h1"><Line>{pick(l.h1)}</Line></h1>
-          <p className="lead">{pick(l.lead)}</p>
-          <LeaseLine preset={l.need} />
-        </div>
-        <Hits>{figures.map(({ slug }) => <Go key={slug} tabIndex={-1} to={href(`/towers/${slug}`)} aria-label={`${t.home.enter}: ${pick(bySlug(slug)!.name)}`}><span>{pick(stages[slug].name)}</span></Go>)}</Hits>
+      <header className="band is-lp wrap" data-place="landing">
+        <h1 className="display page-h1"><Line>{pick(l.h1)}</Line></h1>
+        <div className="lp-top"><p className="lead">{pick(l.lead)}</p><LeaseLine preset={l.need} /></div>
+        <Row match={towers.map((p) => p.slug)} />
       </header>
-      <div className="ground">
+      <div>
       <section className="lp wrap" aria-labelledby="lp-h">
         <h2 id="lp-h" className="display h2">{t.landing.towers}</h2>
         <ul className="lp-list" style={{ "--n": towers.length === 7 ? 4 : towers.length } as React.CSSProperties}>
-          {towers.map((p) => {
-            const m = stages[p.slug].scene.main;
-            return (
+          {towers.map((p) => (
               <li key={p.slug}><Go to={href(`/towers/${p.slug}`)}>
-                <span className="lp-pic"><Photo shot={{ id: m.m ?? m.id, focus: m.mf ?? m.focus }} fill={{ w: towers.length > 4 ? 25 : 46, h: 60, mw: 100, mh: 58 }} alt="" /></span>
+                <span className="lp-pic"><Bay id={riwaqPhoto(p.slug)} axis={riwaq.find((r) => r.slug === p.slug)!.axis} h="34rem" /></span>
                 <span className="display lp-name">{pick(p.name)}</span><span>{pick(p.address)}</span><span className="muted">{[...pick(p.spec.building), ...pick(p.spec.services)].slice(0, 3).join(lang === "ar" ? "، " : ", ")}</span>
               </Go></li>
-            );
-          })}
+          ))}
         </ul>
         <div className="lp-body">{pick(l.body).map(([h, b]) => <div key={h}><h3>{h}</h3><p>{b}</p></div>)}</div>
       </section>

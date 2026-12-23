@@ -10,7 +10,7 @@ import Figures from "../components/Figures";
 import Go from "../components/Go";
 import Inside from "../components/Inside";
 import Photo from "../components/Photo";
-import Skyline from "../components/Skyline";
+import Riwaq from "../components/Riwaq";
 import { Arrow } from "../components/Bits";
 
 export default function Home() {
@@ -27,17 +27,17 @@ export default function Home() {
   }, [lang]);
   return (
     <div ref={scope}>
-      <Skyline />
+      <Riwaq />
       <div className="ground">
-        <Inside />
         <section className="claim" aria-label={pick(site.name)}>
           <div>
             <p className="display claim-text">{h.intro}</p>
             <Figures />
             <Go className="more" to={href("/about")}>{h.companyCta}<Arrow /></Go>
           </div>
-          <div className="claim-pic"><Photo shot={{ id: "pearl-towers/ig-beside-al-jawhara", focus: "50% 30%" }} fill={{ w: 42, h: 110, mw: 100, mh: 100 }} /></div>
+          <div className="claim-pic"><Photo shot={{ id: "al-jawhara-tower/photo-terrace", focus: "60% 60%" }} fill={{ w: 42, h: 110, mw: 100, mh: 100 }} /></div>
         </section>
+        <Inside />
         <section className="plan on-madder" aria-labelledby="plan-h">
           <header className="wrap city-head"><h2 id="plan-h" className="display h2">{h.mapTitle}</h2><p>{h.mapBody}</p></header>
           <CityMap />

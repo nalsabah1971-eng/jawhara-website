@@ -8,7 +8,8 @@ import { nearby } from "../lib/nearby";
 import { setTowers } from "../lib/need";
 import { free, type LiveUnit } from "../lib/units";
 import Go from "./Go";
-import Photo from "./Photo";
+import Bay from "./Bay";
+import { riwaq, riwaqPhoto } from "../data/riwaq";
 
 /** The chosen towers side by side. Only what the company has stated about each; a fact missing for one tower is not a "no". */
 export default function Compare({ towers, units }: { towers: string[]; units: LiveUnit[] }) {
@@ -19,9 +20,9 @@ export default function Compare({ towers, units }: { towers: string[]; units: Li
   return (
     <div className="cmp" tabIndex={0} role="region" aria-label={c.title} data-lenis-prevent-horizontal="">
       <table style={{ "--n": all.length } as React.CSSProperties}>
-        <thead><tr><td className="cmp-corner" />{all.map((p) => { const m = stages[p.slug].scene.main; return (
-          <th scope="col" key={p.slug}><span className="cmp-pic"><Photo shot={{ id: m.m ?? m.id, focus: "50% 25%" }} fill={{ w: 26, h: 40, mw: 50, mh: 28 }} alt="" /></span><Go className="display" to={href(`/towers/${p.slug}`)}>{pick(stages[p.slug].name)}</Go><button type="button" className="ulink" aria-label={`${c.remove}: ${pick(p.name)}`} onClick={() => setTowers(towers.filter((s) => s !== p.slug))}>{c.remove}</button></th>
-        ); })}</tr></thead>
+        <thead><tr><td className="cmp-corner" />{all.map((p) => (
+          <th scope="col" key={p.slug}><span className="cmp-pic"><Bay id={riwaqPhoto(p.slug)} axis={riwaq.find((r) => r.slug === p.slug)!.axis} h="20rem" /></span><Go className="display" to={href(`/towers/${p.slug}`)}>{pick(stages[p.slug].name)}</Go><button type="button" className="ulink" aria-label={`${c.remove}: ${pick(p.name)}`} onClick={() => setTowers(towers.filter((s) => s !== p.slug))}>{c.remove}</button></th>
+        ))}</tr></thead>
         <tbody>
           {row(t.portfolio.street, (p) => pick(p.address))}
           {(Object.keys(spaceTypeLabels) as SpaceType[]).map((s) => row(pick(spaceTypeLabels[s]), (p) => (p.spaceTypes.includes(s) ? <span className="cmp-yes"><span className="sr">{c.yes}</span></span> : <span className="muted">{c.ask}</span>)))}
