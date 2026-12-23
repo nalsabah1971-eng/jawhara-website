@@ -132,7 +132,7 @@ export const properties: Property[] = [
       services: { en: ["High-speed elevators", "Fiber-optic network"], ar: ["مصاعد سريعة", "شبكة ألياف ضوئية"] },
     },
     media: {
-      hero: "pearl-towers/exterior-street",
+      hero: "pearl-towers/photo-dusk",
     },
     coordinates: { lat: 29.36712, lng: 47.9699, precision: "street" },
     twin: "pearl-tower-2",
@@ -167,7 +167,7 @@ export const properties: Property[] = [
       services: { en: ["High-speed elevators", "Fiber-optic network"], ar: ["مصاعد سريعة", "شبكة ألياف ضوئية"] },
     },
     media: {
-      hero: "pearl-towers/ig-pearls-coast",
+      hero: "pearl-towers/photo-avenue",
     },
     coordinates: { lat: 29.36703, lng: 47.96986, precision: "street" },
     twin: "pearl-tower-1",

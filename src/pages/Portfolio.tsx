@@ -2,64 +2,55 @@ import { useEffect, useRef, useState } from "react";
 import { properties } from "../data/properties";
 import { districts, spaceTypeLabels } from "../data/site";
 import { stages } from "../data/stages";
-import { aperture } from "../lib/aperture";
 import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
-import { gsap, prefersReducedMotion } from "../lib/motion";
 import { setNeed, useNeedInAddress } from "../lib/need";
 import { useSeo } from "../lib/seo";
 import BriefLine from "../components/BriefLine";
 import Go from "../components/Go";
-import Photo from "../components/Photo";
 import { Arrow } from "../components/Bits";
+import { useStage } from "../stage/useStage";
 
-/** The index of the towers: seven names, and one window beside them that opens on whichever is under the pointer. */
+/** The index of the towers. The camera goes to whichever name is under the pointer, or nearest the middle of the screen; those that do not fit the search fall back to their drawings. */
 export default function Portfolio() {
   const { t, pick, href, lang } = useI18n();
   const { need, matches } = useNeedInAddress();
-  const [on, setOn] = useState(0);
-  const [ready, setReady] = useState(false);
-  const win = useRef<HTMLDivElement>(null), z = useRef(1), shown = useRef(0);
+  const [on, setOn] = useState(0), list = useRef<HTMLUListElement>(null), mouse = useRef(0);
   useSeo({ ...t.seo.portfolio, image: pub("/og/home.jpg") });
-  useEffect(() => { const id = setTimeout(() => setReady(true), 700); return () => clearTimeout(id); }, []);
-
+  const [tall, setTall] = useState(false); // a phone shows the seven together above the list
+  useEffect(() => { const m = matchMedia("(max-aspect-ratio: 82/100)"), f = () => setTall(m.matches); f(); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []);
+  const slug = properties[on].slug, fits = matches.includes(properties[on]);
+  const all = matches.map((p) => p.slug).join();
+  useStage({ from: { shot: `near:${slug}`, tall: "band", build: tall ? undefined : fits ? 1 : 0, match: tall ? all.split(",") : undefined }, pace: "slow" }, [slug, fits, all, tall]);
   useEffect(() => {
-    if (shown.current === on) return; shown.current = on;
-    const box = win.current, el = box?.children[on] as HTMLElement | undefined; if (!box || !el || !box.clientWidth) return;
-    el.style.zIndex = String(++z.current); el.style.visibility = "visible";
-    if (prefersReducedMotion()) return;
-    const o = { p: 0.04 }, [cx, cy] = [0.5, 0.45], slug = properties[on].slug;
-    const tw = gsap.to(o, { p: 1, duration: 0.95, ease: "expo.inOut", onUpdate: () => { el.style.clipPath = aperture(slug, o.p, box.clientWidth, box.clientHeight, cx, cy); }, onComplete: () => { el.style.clipPath = "none"; } });
-    return () => { tw.progress(1); };
-  }, [on]);
-
+    const look = () => {
+      if (Date.now() - mouse.current < 600) return;
+      const mid = innerHeight * 0.52; let best = 0, d = 1e9;
+      [...list.current!.children].forEach((el, i) => { const r = el.getBoundingClientRect(), x = Math.abs((r.top + r.bottom) / 2 - mid); if (x < d) { d = x; best = i; } });
+      setOn(scrollY < 40 ? 0 : best);
+    };
+    addEventListener("scroll", look, { passive: true }); return () => removeEventListener("scroll", look);
+  }, []);
   return (
     <div>
-      <section className="idx">
-        <div className="idx-win" aria-hidden="true"><div ref={win}>{properties.map((p, i) => <div key={p.slug} style={i === 0 ? { visibility: "visible" } : undefined}>{(i === 0 || ready) && <Photo shot={{ ...stages[p.slug].scene.main, m: undefined, mf: undefined, id: stages[p.slug].scene.main.m ?? stages[p.slug].scene.main.id, focus: stages[p.slug].scene.main.mf ?? stages[p.slug].scene.main.focus }} fill={{ w: 40, h: 100, mw: 1, mh: 1 }} eager={i === 0} alt="" />}</div>)}</div></div>
-        <div className="idx-main">
-          <header className="idx-head">
-            <h1>{t.portfolio.title}</h1>
-            <BriefLine need={need} onNeed={setNeed} />
-            <p aria-live="polite">{matches.length ? t.portfolio.count(matches.length) : t.portfolio.noMatch}</p>
-          </header>
-          <ul className="idx-list">
-            {properties.map((p, i) => {
-              const s = stages[p.slug], off = !matches.includes(p), m = s.scene.main;
-              return (
-                <li key={p.slug} className={`${off ? "is-off" : ""} ${i === on ? "is-on" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") setOn(i); }}>
-                  <Go to={href(`/towers/${p.slug}`)} onFocus={() => setOn(i)}>
-                    <span className="idx-pic"><Photo shot={{ id: m.m ?? m.id, focus: "50% 35%" }} fill={{ w: 1, h: 1, mw: 100, mh: 60 }} alt="" eager={i === 0} /></span>
-                    <span className="display idx-name"><span className="ln"><span className="ln-i">{pick(s.name)}</span></span></span>
-                    <span className="idx-info"><span>{pick(districts[p.district])}</span><span>{p.spaceTypes.filter((x) => x !== "full-floor" && x !== "headquarters").map((x) => pick(spaceTypeLabels[x])).join(lang === "ar" ? "، " : ", ")}</span></span>
-                  </Go>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+      <section className="idx sees">
+        <header className="idx-head">
+          <h1>{t.portfolio.title}</h1>
+          <BriefLine need={need} onNeed={setNeed} />
+          <p aria-live="polite">{matches.length ? t.portfolio.count(matches.length) : t.portfolio.noMatch}</p>
+        </header>
+        <ul className="idx-list" ref={list}>
+          {properties.map((p, i) => (
+            <li key={p.slug} className={`${matches.includes(p) ? "" : "is-off"} ${i === on ? "is-on" : ""}`} onPointerMove={(e) => { if (e.pointerType === "mouse") { mouse.current = Date.now(); setOn(i); } }}>
+              <Go to={href(`/towers/${p.slug}`)} onFocus={(e) => { if (e.target.matches(":focus-visible")) setOn(i); }}>
+                <span className="display idx-name">{pick(stages[p.slug].name)}</span>
+                <span className="idx-info"><span>{pick(districts[p.district])}</span><span>{p.spaceTypes.filter((x) => x !== "full-floor" && x !== "headquarters").map((x) => pick(spaceTypeLabels[x])).join(lang === "ar" ? "، " : ", ")}</span></span>
+              </Go>
+            </li>
+          ))}
+        </ul>
+        <Go className="btn" to={href("/leasing")}>{t.home.leaseTitle}<Arrow /></Go>
       </section>
-      <div className="idx-end wrap"><Go className="btn" to={href("/leasing")}>{t.home.leaseTitle}<Arrow /></Go></div>
     </div>
   );
 }

@@ -10,6 +10,7 @@ import Figures from "../components/Figures";
 import Go from "../components/Go";
 import Photo from "../components/Photo";
 import { Line } from "../components/Bits";
+import { useStage } from "../stage/useStage";
 
 /** One photograph per chapter; the caption says which building it is. */
 const CHAPTERS = ["al-jawhara-tower/photo-street", "al-jawhara-tower/photo-palm"];
@@ -18,16 +19,19 @@ const CHAPTERS = ["al-jawhara-tower/photo-street", "al-jawhara-tower/photo-palm"
 export default function About() {
   const { t, lang, pick, href } = useI18n(), a = t.about;
   useSeo({ ...t.seo.about, image: pub("/og/home.jpg"), jsonLd: { "@context": "https://schema.org", "@type": "Organization", name: site.name.en, alternateName: site.name.ar, url: site.url + href("/"), telephone: "+96522433335", address: { "@type": "PostalAddress", streetAddress: pick(site.headquarters), addressLocality: "Kuwait City", addressCountry: "KW" }, sameAs: [site.instagram] } });
+  useStage({ from: { shot: "sky", hour: "dusk" }, pace: "slow" }, []);
   const [h1a, h1b] = a.h1.split(/(?<=\.)\s/);
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => { settle(".ab-work li, .ab-ch-text > *, .ab-quote > *, .ab-reg li, .closing-in > *"); unveil(".ab-ch figure > div"); });
   }, [lang]);
   return (
     <div ref={scope}>
-      <header className="ab-hero">
-        <div className="ab-hero-text"><h1 className="display page-h1"><Line>{h1a}</Line> <Line>{h1b}</Line></h1><div><p className="lead">{a.lede}</p><Figures /></div></div>
-        <div className="ab-hero-pic"><Photo shot={{ id: "pearl-towers/photo-dusk", focus: "50% 0%", mf: "50% 0%" }} fill={{ w: 50, h: 100, mw: 100, mh: 60 }} eager /></div>
-      </header>
+      <header className="ab-hero sees"><div>
+        <h1 className="display page-h1"><Line>{h1a}</Line> <Line>{h1b}</Line></h1>
+        <p className="lead">{a.lede}</p>
+      </div></header>
+      <div className="ground">
+      <Figures />
       <section className="ab-work wrap" aria-labelledby="work-h">
         <h2 id="work-h" className="display h2">{a.workTitle}</h2>
         <ol>{a.work.map(([title, body]) => <li key={title}><h3 className="display">{title}</h3><p>{body}</p></li>)}</ol>
@@ -44,6 +48,7 @@ export default function About() {
         <ul>{properties.map((p) => <li key={p.slug}><Go to={href(`/towers/${p.slug}`)}><span className="display">{pick(p.name)}</span><span>{pick(p.address)}</span><span>{p.spaceTypes.filter((x) => x !== "full-floor" && x !== "headquarters").map((x) => pick(spaceTypeLabels[x])).join(lang === "ar" ? "، " : ", ")}</span></Go></li>)}</ul>
       </section>
       <Closing />
+      </div>
     </div>
   );
 }

@@ -7,6 +7,8 @@ import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import ContactBar from "./components/ContactBar";
 import Consent from "./components/Consent";
+import Stage from "./stage/Stage";
+import { toneOf } from "./stage/useStage";
 import Home from "./pages/Home";
 import { landings } from "./data/landings";
 import { listen, pageView, start } from "./lib/track";
@@ -41,6 +43,7 @@ function RouteEffects() {
   const saved = useRef(new Map<string, number>());
   const ratio = useRef(0);
 
+  useLayoutEffect(() => { if (!document.documentElement.dataset.sky || prev.current === null) document.documentElement.dataset.sky = toneOf(pathname); }, [pathname]);
   useLayoutEffect(() => {
     document.documentElement.dataset.at = key; // scroll events of the new page belong to the new page
     if (prev.current === pathname) saved.current.set(key, scrollY); // same page under a new address
@@ -90,6 +93,7 @@ export default function App() {
     <I18nProvider>
       <MotionProvider>
         <Nav />
+        <Stage />
         <main id="main">
           <Suspense fallback={<div className="route-fallback" aria-hidden="true" />}>
             <Routes>

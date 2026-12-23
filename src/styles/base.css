@@ -88,12 +88,8 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes line { from { transform: translateY(118%); } }
   @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
-  @keyframes near { from { transform: scale(1.12); } }
-  .op-h1 .ln-i, .tw-name .ln-i, .page-h1 .ln-i, .lp-h1 .ln-i, .ls-h1 .ln-i, .ct-h1 .ln-i, .idx-name .ln-i { animation: line 1.25s var(--out) calc(0.12s + var(--i, 0) * 0.07s) both; }
+  :is(.sky-h1, .page-h1, .tw-name, .lp-h1, .ls-h1, .ct-h1) .ln-i { animation: line 1.25s var(--out) calc(0.12s + var(--i, 0) * 0.07s) both; }
   .ln:nth-of-type(2) .ln-i { --i: 1.5; }
-  .op-now, .op-foot, .tw-hero-info > *, .idx-head > :not(.bline), .ls-pick, .ct-main > :not(h1), .nf > :not(h1), .lp-in > :not(h1), .prv > :not(h1) { animation: rise 1.1s var(--out) 0.45s both; }
-  .tw-hero-info > :nth-child(2) { animation-delay: 0.56s; }
-  .op-slide:first-child img { animation: near 9.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
-  .tw-hero-pic img, .ab-hero-pic img, .lp-hero > .ph img, .ct-pic img { animation: near 5s var(--out) both; }
+  .sky-foot, .tw-tag, .tw-act, .band-n, .ct-main > :not(h1), .nf > :not(h1), .prv > :not(h1) { animation: rise 1.1s var(--out) 0.45s both; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

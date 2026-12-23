@@ -16,8 +16,18 @@ export function cover(slug: string | undefined, at: { x: number; y: number }, ch
   gsap.to(o, { p: 1, duration: 0.26, ease: "power1.in", onUpdate: () => { el.style.clipPath = aperture(slug, o.p, w, h, at.x / w, at.y / h); },
     onComplete: () => { el.style.clipPath = "none"; change(); safety = window.setTimeout(uncover, 2500); } });
 }
+/** Between two pages that open on the skyline: no cover. The words go, the camera travels (src/stage). */
+let flying = 0;
+export const onPicture = () => [...document.querySelectorAll(".sees")].some((el) => { const r = el.getBoundingClientRect(); return Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) > innerHeight * 0.55; });
+export function fly(change: () => void) {
+  if (flying || covering) return;
+  document.documentElement.classList.add("flying");
+  flying = window.setTimeout(() => { change(); flying = window.setTimeout(land, 1500); }, 300);
+}
+const land = () => { clearTimeout(flying); flying = 0; document.documentElement.classList.remove("flying"); };
 /** Called once the new route has rendered. */
 export function uncover() {
+  if (flying) land();
   if (!covering || !panel) return;
   covering = false;
   window.clearTimeout(safety);

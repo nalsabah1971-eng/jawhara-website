@@ -1,18 +1,22 @@
 import { useEffect } from "react";
 import type { Landing as L } from "../data/landings";
+import { bySlug } from "../data/properties";
 import { site } from "../data/site";
 import { stages } from "../data/stages";
 import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
-import { gsap, MQ, scrollToEl, useGsap } from "../lib/motion";
+import { MQ, scrollToEl, useGsap } from "../lib/motion";
 import { currentNeed, setNeed, towersFor, NONE } from "../lib/need";
 import { settle, unveil } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
 import EnquiryForm from "../components/EnquiryForm";
 import Go from "../components/Go";
+import Hits from "../components/Hits";
 import LeaseLine from "../components/LeaseLine";
 import Photo from "../components/Photo";
 import { Line, Ltr } from "../components/Bits";
+import { figures } from "../stage/towers";
+import { useStage } from "../stage/useStage";
 
 const answered = new Set<string>(); // a visitor who has since changed the sentence keeps the change when coming back
 
@@ -31,23 +35,23 @@ export default function Landing({ landing: l }: { landing: L }) {
     const q = new URLSearchParams(window.location.search);
     if (!["space", "district", "area"].some((k) => q.has(k))) setNeed({ ...NONE, area: currentNeed().area, ...l.need });
   }, [l]);
+  useStage({ from: { shot: "band", match: towers.map((p) => p.slug) }, pace: "slow" }, [l.slug]);
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
-      gsap.to(".lp-hero > .ph", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".lp-hero", start: "top top", end: "bottom top", scrub: true } });
       settle(".lp-body > div, .enq-head > *"); unveil(".lp-list .lp-pic");
     });
   }, [lang, l.slug]);
   return (
     <div ref={scope}>
-      <header className="lp-hero on-ink" data-place="landing">
-        <Photo shot={l.picture} fill={{ w: 100, h: 100 }} eager alt="" />
-        <div className="ab-hero-shade" />
-        <div className="lp-in">
+      <header className="band sees" data-place="landing">
+        <div className="band-in">
           <h1 className="display lp-h1"><Line>{pick(l.h1)}</Line></h1>
           <p className="lead">{pick(l.lead)}</p>
           <LeaseLine preset={l.need} />
         </div>
+        <Hits>{figures.map(({ slug }) => <Go key={slug} tabIndex={-1} to={href(`/towers/${slug}`)} aria-label={`${t.home.enter}: ${pick(bySlug(slug)!.name)}`}><span>{pick(stages[slug].name)}</span></Go>)}</Hits>
       </header>
+      <div className="ground">
       <section className="lp wrap" aria-labelledby="lp-h">
         <h2 id="lp-h" className="display h2">{t.landing.towers}</h2>
         <ul className="lp-list" style={{ "--n": towers.length === 7 ? 4 : towers.length } as React.CSSProperties}>
@@ -72,6 +76,7 @@ export default function Landing({ landing: l }: { landing: L }) {
           <EnquiryForm />
         </div>
       </section>
+      </div>
     </div>
   );
 }

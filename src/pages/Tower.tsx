@@ -1,10 +1,10 @@
-import { useEffect, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import { bySlug, properties } from "../data/properties";
 import { stages } from "../data/stages";
 import { districts, site, spaceTypeLabels } from "../data/site";
 import { useI18n } from "../lib/i18n";
-import { gsap, MQ, scrollToEl, useGsap } from "../lib/motion";
+import { MQ, scrollToEl, useGsap } from "../lib/motion";
 import { useNeed } from "../lib/need";
 import { useNeedMessage } from "../lib/need-message";
 import { track } from "../lib/track";
@@ -12,7 +12,6 @@ import { drift, settle, unveil } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
 import { asset, pub, src } from "../lib/media";
 import { waLink } from "../lib/wa";
-import { loopFor } from "../lib/video";
 import CityMap, { spots } from "../components/CityMap";
 import Explore from "../components/Explore";
 import Sign from "../components/Sign";
@@ -21,9 +20,9 @@ import { nearby } from "../lib/nearby";
 import { free, useInventory } from "../lib/units";
 import EnquiryForm from "../components/EnquiryForm";
 import Go from "../components/Go";
-import Photo from "../components/Photo";
-import VideoLoop from "../components/VideoLoop";
 import { Arrow, Ltr } from "../components/Bits";
+import { ask } from "../stage/bus";
+import { useStage } from "../stage/useStage";
 import NotFound from "./NotFound";
 
 export default function Tower() {
@@ -36,7 +35,7 @@ function TowerView({ slug }: { slug: string }) {
   const { t, pick, href, lang } = useI18n(), w = t.tower;
   const { hash } = useLocation();
   const next = properties[(i + 1) % properties.length], prev = properties[(i + properties.length - 1) % properties.length];
-  const twin = bySlug(p.twin), clip = s.film ? loopFor(s.film) : null;
+  const twin = bySlug(p.twin);
   const units = free(useInventory().units).filter((u) => u.tower === slug);
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name.en}, ${p.address.en}, Kuwait City`)}`;
   const url = site.url + href(`/towers/${slug}`), { need } = useNeed(), wa = waLink(useNeedMessage(need, [slug]));
@@ -62,30 +61,34 @@ function TowerView({ slug }: { slug: string }) {
   useEffect(() => track("property_view", { tower: slug }), [slug]);
   useEffect(() => { if (hash === "#enquire") { const id = setTimeout(() => scrollToEl("#enquire"), 450); return () => clearTimeout(id); } }, [hash]);
 
+  // Under the last screen the picture already shows the next tower: first its drawing, and the building once it is reached.
+  const end = useRef<HTMLElement>(null);
+  useStage({ from: { shot: `near:${slug}` }, pace: "slow" }, [slug]);
+  useEffect(() => {
+    let at = 0;
+    const look = () => { const r = end.current!.getBoundingClientRect(), n = r.top < innerHeight ? (r.top < innerHeight * 0.45 ? 2 : 1) : 0; if (n !== at) { at = n; ask({ from: n ? { shot: `near:${next.slug}`, build: n - 1 } : { shot: `near:${slug}` }, pace: "slow" }); } };
+    addEventListener("scroll", look, { passive: true }); return () => removeEventListener("scroll", look);
+  }, [slug, next.slug]);
   const scope = useGsap<HTMLElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
-      gsap.to(".tw-hero-pic", { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".tw-hero", start: "top top", end: "bottom top", scrub: true } });
-      settle(".tw-lead, .spec > *, .near > *, .tw-film-text > *, .sg-text > *, .ex-side > *"); unveil(".sg:not(.is-curve) figure > div, .tw-film-frame"); drift(".sg.is-tall img", 4); drift(".next img", 6);
+      settle(".tw-lead, .spec > *, .near > *, .sg-text > *, .ex-side > *"); unveil(".sg:not(.is-curve) figure > div"); drift(".sg.is-tall img", 4);
     });
   }, [slug, lang]);
 
   return (
     <article ref={scope} className={`tw tw-${slug}`} style={{ "--tone": s.tone } as CSSProperties}>
-      <header className={`tw-hero is-${s.hero.kind} on-ink`}>
-        <div className="tw-hero-pic"><Photo shot={s.hero} fill={s.hero.kind === "split" ? { w: 48, h: 100, mw: 100, mh: 100 } : { w: 100, h: 100 }} eager alt={pick(p.name)} /></div>
-        <div className="tw-hero-shade" />
+      <header className="tw-hero sees">
         <div className="tw-hero-in">
           <h1 className={`display tw-name ${pick(s.name).length > 7 ? "is-long" : ""}`}><span className="sr">{pick(p.name)}</span><span className="ln" aria-hidden="true"><span className="ln-i">{pick(s.name)}</span></span></h1>
-          <div className="tw-hero-info">
-            <p className="tw-tag">{pick(p.tagline)}</p>
-            <div className="tw-act">
-              <button className="btn" type="button" onClick={() => scrollToEl("#enquire")}>{w.viewing}<Arrow /></button>
-              {site.whatsapp.enabled && <a className="btn ghost" href={wa} target="_blank" rel="noopener noreferrer">{w.wa}</a>}
-            </div>
+          <p className="tw-tag">{pick(p.tagline)}</p>
+          <div className="tw-act">
+            <button className="btn" type="button" onClick={() => scrollToEl("#enquire")}>{w.viewing}<Arrow /></button>
+            {site.whatsapp.enabled && <a className="btn ghost" href={wa} target="_blank" rel="noopener noreferrer">{t.contact.wa}</a>}
           </div>
         </div>
       </header>
 
+      <div className="ground">
       <section className="tw-over wrap" aria-labelledby="spec-h">
         <p className="tw-lead display">{pick(p.lead)}</p>
         <div>
@@ -102,12 +105,7 @@ function TowerView({ slug }: { slug: string }) {
         </div>
       </section>
 
-      {s.flow.map((part) => part === "sign" ? <Sign key={part} sign={s.sign} /> : part === "explore" ? <Explore key={part} slug={slug} views={s.views} /> : clip && (
-        <section key={part} className="tw-film on-ink" aria-label={w.filmed}>
-          <div className="tw-film-frame"><img src={`${pub(clip.base)}-poster.webp`} alt="" loading="lazy" /><VideoLoop name={s.film!} /></div>
-          <div className="tw-film-text"><h2 className="display h2">{t.film.title}</h2><a className="ulink" href={site.instagram} target="_blank" rel="noopener noreferrer">{t.film.more}</a></div>
-        </section>
-      ))}
+      {s.flow.map((part) => part === "sign" ? <Sign key={part} sign={s.sign} /> : <Explore key={part} slug={slug} views={s.views} />)}
 
       {units.length > 0 && <section className="tw-units wrap" id="units" aria-labelledby="un-h"><h2 id="un-h" className="display h2">{t.units.title}</h2><p>{t.units.lede}</p><Units units={units} form="#enquire" named={false} /></section>}
 
@@ -134,12 +132,10 @@ function TowerView({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <nav className="next on-ink" aria-label={t.map.select}>
-        <Go className="next-main" to={href(`/towers/${next.slug}`)}>
-          <Photo shot={stages[next.slug].next ? stages[next.slug].next! : stages[next.slug].hero.kind === "split" ? { ...stages[next.slug].hero, focus: "50% 22%" } : stages[next.slug].hero} fill={{ w: 100, h: 80, mh: 80 }} alt="" />
-          <span className="next-shade" /><span className="next-text"><span>{w.next}</span><span className="display next-name">{pick(stages[next.slug].name)}</span></span>
-        </Go>
-        <div className="next-row wrap"><Go className="ulink" to={href(`/towers/${prev.slug}`)}>{pick(prev.name)}</Go><Go className="ulink" to={href("/portfolio")}>{t.home.allTowers}</Go></div>
+      </div>
+      <nav className="next sees" aria-label={t.map.select} ref={end}>
+        <Go className="next-main" to={href(`/towers/${next.slug}`)}><span>{w.next}</span><span className="display next-name">{pick(stages[next.slug].name)}</span><span className="next-tag">{pick(next.tagline)}</span></Go>
+        <div className="next-row"><Go className="ulink" to={href(`/towers/${prev.slug}`)}>{pick(prev.name)}</Go><Go className="ulink" to={href("/portfolio")}>{t.home.allTowers}</Go></div>
       </nav>
     </article>
   );

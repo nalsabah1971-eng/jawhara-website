@@ -5,6 +5,7 @@ import "./styles/base.css";
 import "./styles/chrome.css";
 import "./styles/home.css";
 import "./styles/pages.css";
+import "./styles/stage.css";
 import App from "./App";
 
 const root = document.getElementById("root")!;

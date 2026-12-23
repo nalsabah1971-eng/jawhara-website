@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { bySlug, properties } from "../data/properties";
+import { properties } from "../data/properties";
 import { stages } from "../data/stages";
 import { site } from "../data/site";
-import { landings } from "../data/landings";
-import { stripLang, useI18n } from "../lib/i18n";
+import { toneOf } from "../stage/useStage";
+import { useI18n } from "../lib/i18n";
 import { gsap, lockScroll, useMotion } from "../lib/motion";
 import { lines, rise } from "../lib/reveal";
 import { useNeed } from "../lib/need";
@@ -22,8 +22,8 @@ export default function Nav() {
   const [bar, setBar] = useState<"top" | "shown" | "hidden">("top");
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  /** Pages that open on a photograph carry the navigation in white. */
-  const at = stripLang(pathname).replace(/\/$/, ""), dark = landings.some((l) => at === `/${l.slug}`) || !!bySlug(/^\/towers\/([^/]+)$/.exec(at)?.[1]);
+  /** Over the picture the navigation takes the colour of its hour (stage.css). */
+  const over = toneOf(pathname) !== "" ;
   const links = [["/portfolio", t.nav.portfolio], ["/leasing", t.nav.leasing], ["/about", t.nav.about], ["/contact", t.nav.contact]];
 
   useEffect(() => setOpen(false), [pathname]);
@@ -58,7 +58,7 @@ export default function Nav() {
   return (
     <>
       <a className="skip-link" href="#main">{t.nav.skip}</a>
-      <header className={`nav is-${open ? "open" : bar} ${dark ? "on-photo" : ""}`}>
+      <header className={`nav is-${open ? "open" : bar} `} data-over={over || undefined}>
         <Go to={href("/")} className="nav-brand"><Mark /><span className="nav-word display">{lang === "ar" ? "جوهرة الشويخ" : "Jawhara Al-Shuwaikh"}<small>{t.nav.brand}</small></span></Go>
         <nav className="nav-links" aria-label={t.nav.menu}>
           {links.map(([to, label]) => <NavItem key={to} to={href(to)} label={label} />)}

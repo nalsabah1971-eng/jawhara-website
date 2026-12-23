@@ -62,7 +62,8 @@ tools/
   fonts.py                      the subset display font → src/fonts
   client_photos.py              the photographs supplied by the company, cropped → media/originals
   city_data.py, city_map.py     open map data → public/media/map/plan.svg + src/data/city.json (city_marks.json: landmark and street names)
-  film.py                       the homepage film, aerial takes only
+  cutout.py, stage-assets.mjs   the seven towers cut out of their photographs → public/stage  (npm run stage)
+  stills.mjs                    still pictures of the skyline, for browsers without WebGL  (npm run stills, with the dev server running)
   og.mjs                        link-preview images → public/og  (npm run og)
   build-media.mjs               responsive AVIF/WebP + src/data/media.manifest.json  (npm run media)
   postbuild.mjs                 static route documents, sitemap.xml, robots.txt
@@ -79,8 +80,10 @@ src/
   lib/track.ts                  consent, campaign source and events (see Measurement)
   data/landings.ts              the search landing pages: address, texts and preselected filter, English and Arabic
   entry-server.tsx              renders each page to HTML at build time (tools/postbuild.mjs); the browser hydrates it
-  components/Opening.tsx        first screen: six towers in turn, with the leasing sentence
-  components/Seven.tsx          the homepage sequence, seven compositions
+  stage/                        the skyline behind the pages, one three.js canvas for the whole site (see docs/CONCEPT.md)
+    shots.ts                    every camera position, hour and colour; towers.ts where each tower stands; shaders.ts sky, water, drawing → photograph
+    useStage.ts                 what a page asks for: `useStage({ from: { shot: "near:silk-tower" }, pace: "slow" }, [])`; its open sections carry the class `sees`
+  components/Skyline.tsx        the opening and the way through the seven; Hits.tsx lays links exactly over the towers
   components/CityMap.tsx        the plan of the city, list and photographs in step
   components/BriefLine.tsx, LeaseLine.tsx   the leasing filter as a sentence, to the towers or to WhatsApp
   components/EnquiryForm.tsx    leasing enquiry / viewing request
@@ -125,6 +128,8 @@ video tracks (silent) live in `media/originals/instagram/`.
 
 * `python3 tools/ig_media.py --stills-only` — extracts the stills listed in the EDL into `media/originals/<tower>/ig-*.png`
   (then run `enhance.py` and `npm run media` as above; `enhance.py` only re-processes new or changed files).
+**Video is not shown on the site any more** (the reel is too soft for a full screen). The steps below remain for the day better footage arrives.
+
 * `python3 tools/ig_media.py [--only <slug|film>] [--models <dir>]` — needs `ffmpeg` built with `vidstab`,
   `libx264`, `libvpx`, `libwebp`. Each segment is trimmed, stabilised (two-pass vidstab), lightly denoised and graded,
   then joined with 0.35 s dissolves
