@@ -11,7 +11,7 @@ const J = ["al-jawhara-tower"], S = ["shaikha-tower"], D = ["downtown-tower"], P
 export const shots: Shot[] = [
   o("al-jawhara-tower/photo-avenue", J), o("al-jawhara-tower/photo-corner", J), o("al-jawhara-tower/exterior-aerial-sea", J), o("al-jawhara-tower/photo-palm", J), o("al-jawhara-tower/photo-terrace", J), o("al-jawhara-tower/photo-street", J),
   o("shaikha-tower/photo-skyline", S), o("shaikha-tower/photo-crowns", S), o("shaikha-tower/photo-white-face", S), o("shaikha-tower/ig-crown", S), o("shaikha-tower/ig-facade-up", S),
-  o("downtown-tower/photo-front", D), o("downtown-tower/photo-gulf", D), o("downtown-tower/photo-arrival", D), o("downtown-tower/ig-aerial", D), i("downtown-tower/ig-roof-terrace", D),
+  o("downtown-tower/photo-front", D), o("downtown-tower/photo-rooftop", D), o("downtown-tower/photo-arrival", D),
   o("pearl-towers/photo-avenue", PP), o("pearl-towers/photo-dusk", PP), o("pearl-towers/ig-pearls-coast", PP), o("pearl-towers/ig-twin-podium", PP), o("pearl-towers/ig-beside-al-jawhara", [...PP, ...J]), i("pearl-towers/interior-reception", P1), i("pearl-towers/ig-lobby-wide", PP), i("pearl-towers/ig-executive", PP), i("pearl-towers/ig-boardroom", PP), i("pearl-towers/ig-office-view", PP), i("pearl-towers/ig-reception-desk", PP), i("pearl-towers/ig-kuwait-relief", PP),
   o("silk-tower/photo-front", K), o("silk-tower/photo-curves", K), o("silk-tower/collage-crown-signage", K), o("silk-tower/exterior-street-a", K),
   o("salwa-tower/photo-facade", W), o("salwa-tower/photo-palms", W), o("salwa-tower/ig-aerial-signage", W), o("salwa-tower/photo-entrance", W), i("salwa-tower/ig-reception", W), i("salwa-tower/ig-lift-lobby", W), i("salwa-tower/ig-sign", W),

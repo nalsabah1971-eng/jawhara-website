@@ -3,8 +3,6 @@ import type { Lang } from "../data/types";
 
 export interface Asset {
   alt: Record<Lang, string>; ratio: number; widths: number[]; base: string; color: string;
-  /** Widths of the black-and-white print, where there is one (tools/silver.py). */
-  silver?: number[];
 }
 
 const assets = manifest.assets as unknown as Record<string, Asset>;
@@ -17,7 +15,5 @@ export function asset(id: string): Asset {
 /** Prefixes a public path ("/media/…") with the deploy base ("/repo/"). */
 export const pub = (p: string) => ((import.meta.env.VITE_MEDIA_BASE as string | undefined) || import.meta.env.BASE_URL).replace(/\/$/, "") + p;
 
-export type Tone = "silver" | "colour";
-const files = (a: Asset, tone: Tone) => (tone === "silver" && a.silver ? { base: `${pub(a.base)}-silver`, widths: a.silver } : { base: pub(a.base), widths: a.widths });
-export const srcset = (a: Asset, ext: "avif" | "webp", tone: Tone = "colour") => { const f = files(a, tone); return f.widths.map((w) => `${f.base}-${w}.${ext} ${w}w`).join(", "); };
-export const src = (a: Asset, want = 1200, tone: Tone = "colour") => { const f = files(a, tone); return `${f.base}-${f.widths.find((x) => x >= want) ?? f.widths[f.widths.length - 1]}.webp`; };
+export const srcset = (a: Asset, ext: "avif" | "webp") => a.widths.map((w) => `${pub(a.base)}-${w}.${ext} ${w}w`).join(", ");
+export const src = (a: Asset, want = 1200) => `${pub(a.base)}-${a.widths.find((x) => x >= want) ?? a.widths[a.widths.length - 1]}.webp`;

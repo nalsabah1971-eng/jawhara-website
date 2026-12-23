@@ -5,8 +5,8 @@ import { asset } from "../lib/media";
 import Lightbox from "./Lightbox";
 import Photo from "./Photo";
 
-/** Photographs set in rows of equal height, each one whole. Prints open full size in colour. */
-export default function Gallery({ rows, tone }: { rows: Row[]; tone: "silver" | "colour" }) {
+/** Photographs set in rows of equal height, each one whole. They open full size. */
+export default function Gallery({ rows }: { rows: Row[] }) {
   const { t, lang, pick } = useI18n();
   const ids = rows.flatMap((r) => r.ids);
   const [open, setOpen] = useState<number | null>(null), opener = useRef<HTMLElement | null>(null);
@@ -21,7 +21,7 @@ export default function Gallery({ rows, tone }: { rows: Row[]; tone: "silver" | 
               return (
                 <figure key={id} style={{ "--ratio": a.ratio } as CSSProperties} className={a.ratio > 1 ? "is-land" : ""}>
                   <button className="shot" type="button" aria-label={`${t.tower.open}: ${a.alt[lang]}`} onClick={(e) => { opener.current = e.currentTarget; setOpen(ids.indexOf(id)); }}>
-                    <Photo shot={id} tone={tone} alt="" sizes={`(min-width: 900px) ${Math.round((share * a.ratio) / sum)}vw, ${r.ids.length > 1 && a.ratio < 1 ? 50 : 100}vw`} />
+                    <Photo shot={id} alt="" sizes={`(min-width: 900px) ${Math.round((share * a.ratio) / sum)}vw, ${r.ids.length > 1 && a.ratio < 1 ? 50 : 100}vw`} />
                   </button>
                   <figcaption>{pick(a.alt)}</figcaption>
                 </figure>

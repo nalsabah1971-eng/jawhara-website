@@ -77,7 +77,7 @@ function TowerView({ slug }: { slug: string }) {
         <div className="tw-hero-pic"><Photo shot={s.hero} fill={s.hero.kind === "split" ? { w: 48, h: 100, mw: 100, mh: 100 } : { w: 100, h: 100 }} eager alt={pick(p.name)} /></div>
         <div className="tw-hero-shade" />
         <div className="tw-hero-in">
-          <h1 className="display tw-name"><span className="sr">{pick(p.name)}</span><span className="ln" aria-hidden="true"><span className="ln-i">{pick(s.name)}</span></span></h1>
+          <h1 className={`display tw-name ${pick(s.name).length > 7 ? "is-long" : ""}`}><span className="sr">{pick(p.name)}</span><span className="ln" aria-hidden="true"><span className="ln-i">{pick(s.name)}</span></span></h1>
           <div className="tw-hero-info">
             <p className="tw-tag">{pick(p.tagline)}</p>
             <div className="tw-act">
@@ -103,7 +103,7 @@ function TowerView({ slug }: { slug: string }) {
         </dl>
       </section>
 
-      <section className="tw-gal" aria-labelledby="ext-h"><h2 id="ext-h" className="gal-h wrap">{w.exterior}</h2><Gallery rows={s.out} tone="silver" /></section>
+      <section className="tw-gal" aria-labelledby="ext-h"><h2 id="ext-h" className="gal-h wrap">{w.exterior}</h2><Gallery rows={s.out} /></section>
 
       {clip && (
         <section className="tw-film on-ink" aria-label={w.filmed}>
@@ -112,7 +112,7 @@ function TowerView({ slug }: { slug: string }) {
         </section>
       )}
 
-      {s.in.length > 0 && <section className={`tw-gal is-in on-ink ${s.in.flatMap((r) => r.ids).length === 1 ? "is-one" : ""}`} aria-labelledby="int-h"><h2 id="int-h" className="gal-h wrap">{w.interior}</h2><Gallery rows={s.in} tone="colour" /></section>}
+      {s.in.length > 0 && <section className={`tw-gal is-in on-ink ${s.in.flatMap((r) => r.ids).length === 1 ? "is-one" : ""}`} aria-labelledby="int-h"><h2 id="int-h" className="gal-h wrap">{w.interior}</h2><Gallery rows={s.in} /></section>}
 
       <section className="tw-loc on-madder" aria-labelledby="loc-h">
         <div className="near">
@@ -146,7 +146,7 @@ function TowerView({ slug }: { slug: string }) {
 
       <nav className="next on-ink" aria-label={t.map.select}>
         <Go className="next-main" to={href(`/towers/${next.slug}`)}>
-          <Photo shot={stages[next.slug].hero.kind === "split" ? { ...stages[next.slug].hero, focus: "50% 22%" } : stages[next.slug].hero} fill={{ w: 100, h: 80, mh: 80 }} alt="" />
+          <Photo shot={stages[next.slug].next ? stages[next.slug].next! : stages[next.slug].hero.kind === "split" ? { ...stages[next.slug].hero, focus: "50% 22%" } : stages[next.slug].hero} fill={{ w: 100, h: 80, mh: 80 }} alt="" />
           <span className="next-shade" /><span className="next-text"><span>{w.next}</span><span className="display next-name">{pick(stages[next.slug].name)}</span></span>
         </Go>
         <div className="next-row wrap"><Go className="ulink" to={href(`/towers/${prev.slug}`)}>{pick(prev.name)}</Go><Go className="ulink" to={href("/portfolio")}>{t.home.allTowers}</Go></div>

@@ -1348,5 +1348,77 @@
       "global grade",
       "unsharp"
     ]
+  },
+  {
+    "id": "downtown-tower/photo-rooftop",
+    "source": "media/originals/downtown-tower/photo-rooftop.jpg",
+    "sourceSize": [
+      752,
+      1255
+    ],
+    "enhancedSize": [
+      2589,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.86",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "shaikha-tower/photo-evening",
+    "source": "media/originals/shaikha-tower/photo-evening.jpg",
+    "sourceSize": [
+      1320,
+      841
+    ],
+    "enhancedSize": [
+      4320,
+      2752
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.82",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "shaikha-tower/photo-twins",
+    "source": "media/originals/shaikha-tower/photo-twins.jpg",
+    "sourceSize": [
+      1200,
+      1576
+    ],
+    "enhancedSize": [
+      3289,
+      4320
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.69",
+      "global grade",
+      "unsharp"
+    ]
+  },
+  {
+    "id": "silk-tower/photo-corner",
+    "source": "media/originals/silk-tower/photo-corner.jpg",
+    "sourceSize": [
+      1200,
+      919
+    ],
+    "enhancedSize": [
+      4320,
+      3308
+    ],
+    "process": [
+      "real-esrgan general-x4v3 (dni 0.5) 4x",
+      "lanczos supersample x0.90",
+      "global grade",
+      "unsharp"
+    ]
   }
 ]

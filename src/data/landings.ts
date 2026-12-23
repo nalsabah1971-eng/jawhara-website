@@ -41,7 +41,7 @@ export const landings: Landing[] = [
       en: [["On Ali Al-Salem Street", "Al Jawhara Tower, Pearl Tower 1 and Pearl Tower 2 share the street. The Pearl towers have high-speed elevators and a fiber-optic network."], ["In the heart of the district", "Shaikha Tower is a twin-tower design with reception and facility management."], ["Close to the highways", "Salwa Tower is on Abdulaziz Hamad Al-Saqr Street. Its office floors can be partitioned to need."]],
       ar: [["على شارع علي السالم", "تتجاور أبراج الجوهرة واللؤلؤة ١ واللؤلؤة ٢ على الشارع نفسه. وفي برجي اللؤلؤة مصاعد سريعة وشبكة ألياف ضوئية."], ["في قلب المنطقة", "برج شيخة بتصميم لبرجين توأم، مع استقبال وإدارة مرافق."], ["قرب الطرق السريعة", "برج سلوى على شارع عبدالعزيز حمد الصقر، ويمكن تقسيم أدواره المكتبية حسب الحاجة."]],
     },
-    picture: { id: "salwa-tower/ig-aerial-signage", focus: "50% 30%", m: "salwa-tower/photo-palms", mf: "40% 50%" },
+    picture: { id: "salwa-tower/photo-entrance", focus: "50% 40%", m: "salwa-tower/photo-palms", mf: "40% 50%" },
     seo: { en: { title: "Offices for rent in Al-Qibla (Qibla), Kuwait City | Jawhara Al-Shuwaikh", description: "Office space for rent in five towers in Al-Qibla: Al Jawhara, Shaikha, Pearl 1, Pearl 2 and Salwa. Contact the leasing team on WhatsApp or by phone." }, ar: { title: "مكاتب للإيجار في القبلة، مدينة الكويت | جوهرة الشويخ", description: "مكاتب للإيجار في خمسة أبراج في القبلة: الجوهرة وشيخة واللؤلؤة ١ و٢ وسلوى. تواصل مع فريق التأجير عبر واتساب أو الهاتف." } },
   },
   {

@@ -16,9 +16,9 @@ import LeaseLine from "./LeaseLine";
 export const OPENING: Array<{ slug: string; shot: Shot; near: number }> = [
   { slug: "silk-tower", shot: stages["silk-tower"].scene.main, near: 1.12 },
   { slug: "al-jawhara-tower", shot: stages["al-jawhara-tower"].scene.main, near: 1.14 },
-  { slug: "salwa-tower", shot: stages["salwa-tower"].hero, near: 1.42 },
+  { slug: "salwa-tower", shot: { id: "salwa-tower/photo-palms", focus: "50% 22%", mf: "40% 50%" }, near: 1.1 },
   { slug: "pearl-tower-2", shot: stages["pearl-tower-2"].scene.main, near: 1.1 },
-  { slug: "downtown-tower", shot: stages["downtown-tower"].scene.main, near: 1.22 },
+  { slug: "downtown-tower", shot: { id: "downtown-tower/photo-front", focus: "50% 12%", m: "downtown-tower/photo-rooftop", mf: "50% 12%" }, near: 1.08 },
   { slug: "shaikha-tower", shot: { id: "shaikha-tower/photo-crowns", focus: "50% 60%", m: "shaikha-tower/photo-skyline", mf: "50% 40%" }, near: 1.16 },
 ];
 const HOLD = 6600;

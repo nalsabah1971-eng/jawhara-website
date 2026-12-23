@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parent.parent; V = ROOT / "public/media/video"
 TAKES = [("al-jawhara-aerial", "al-jawhara-tower", 0, 3.75), ("pearl-tower-2", "pearl-tower-2", 1.1, 4.45), ("shaikha-tower", "shaikha-tower", 1.65, 5.3),
-         ("salwa-tower", "salwa-tower", 0, 1.8), ("downtown-tower", "downtown-tower", 0, 1.35), ("pearl-tower-2", "pearl-tower-1", 5.05, 6.5)]
+         ("salwa-tower", "salwa-tower", 0, 1.8), ("pearl-tower-2", "pearl-tower-1", 5.05, 6.5)]
 X, K = 0.6, 30 / 24
 run = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, a)], check=True)
 ins, f, chapters, t = [], [], [], 0.0

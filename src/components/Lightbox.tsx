@@ -40,7 +40,7 @@ export default function Lightbox({ ids, open, onClose }: { ids: string[]; open: 
       <div className="lb-track" ref={track} data-at={at} onScroll={(e) => { const el = e.currentTarget; setAt(Math.max(0, Math.min(ids.length - 1, Math.round(Math.abs(el.scrollLeft) / Math.max(1, el.clientWidth))))); }} onClick={(e) => { if (!(e.target as Element).closest("picture")) dialog.current?.close(); }}>
         {ids.map((id, i) => (
           <div className="lb-item" key={id} aria-hidden={i !== at}>
-            {open !== null && Math.abs(i - at) < 3 && <Photo shot={id} tone="colour" sizes={`min(100vw, ${Math.round(84 * asset(id).ratio)}vh)`} eager={i === at} style={{ "--ratio": asset(id).ratio } as CSSProperties} />}
+            {open !== null && Math.abs(i - at) < 3 && <Photo shot={id} sizes={`min(100vw, ${Math.round(84 * asset(id).ratio)}vh)`} eager={i === at} style={{ "--ratio": asset(id).ratio } as CSSProperties} />}
           </div>
         ))}
       </div>

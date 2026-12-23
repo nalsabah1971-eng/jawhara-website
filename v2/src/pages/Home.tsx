@@ -16,7 +16,7 @@ import { ScrollTrigger } from "../lib/scroll";
 import { live, setStage, useStage } from "../lib/stage";
 import { num, useWords, wa } from "../lib/use";
 
-const INSIDE = ["salwa-tower/ig-reception", "pearl-towers/ig-executive", "salwa-tower/ig-lift-lobby", "pearl-towers/ig-boardroom", "downtown-tower/ig-roof-terrace"];
+const INSIDE = ["salwa-tower/ig-reception", "pearl-towers/ig-executive", "salwa-tower/ig-lift-lobby", "pearl-towers/ig-boardroom", "downtown-tower/photo-rooftop"];
 export default function Home() {
   const { w, t, pick, href, lang } = useWords(), h = w.home, { can, chapter } = useStage(), nav = useNavigate(), top = useRef<HTMLDivElement>(null), end = useRef<HTMLElement>(null), rail = useRef<HTMLUListElement>(null);
   useSeo({ ...t.seo.home, image: share("al-jawhara-tower/photo-avenue"), jsonLd: org(lang) });

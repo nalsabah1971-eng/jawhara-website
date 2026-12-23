@@ -6,7 +6,7 @@ import Lightbox from "./Lightbox";
 import Photo from "./Photo";
 import { Arrow } from "./Bits";
 
-const ROOMS = ["salwa-tower/ig-reception", "pearl-towers/ig-executive", "salwa-tower/ig-lift-lobby", "pearl-towers/ig-office-view", "pearl-towers/interior-reception", "pearl-towers/ig-boardroom", "pearl-towers/ig-kuwait-relief", "downtown-tower/exterior-terrace-signage", "pearl-towers/ig-reception-desk"];
+const ROOMS = ["salwa-tower/ig-reception", "pearl-towers/ig-executive", "salwa-tower/ig-lift-lobby", "pearl-towers/ig-office-view", "pearl-towers/interior-reception", "pearl-towers/ig-boardroom", "pearl-towers/ig-kuwait-relief", "downtown-tower/photo-rooftop", "pearl-towers/ig-reception-desk"];
 
 /** Where the page turns to colour: the rooms. A strip that moves with a finger, a trackpad, the keyboard, the arrows or by dragging; a photograph opens full size. */
 export default function Inside() {
@@ -28,7 +28,7 @@ export default function Inside() {
         onPointerUp={drop} onPointerCancel={drop}>
         {ROOMS.map((id, i) => (
           <figure key={id}>
-            <button type="button" className="shot" aria-label={`${t.tower.open}: ${asset(id).alt[lang]}`} onClick={(e) => { if (dragged.current) return; opener.current = e.currentTarget; setOpen(i); }}><Photo shot={id} tone="colour" alt="" sizes="(min-width: 900px) 40vh, 68vw" /></button>
+            <button type="button" className="shot" aria-label={`${t.tower.open}: ${asset(id).alt[lang]}`} onClick={(e) => { if (dragged.current) return; opener.current = e.currentTarget; setOpen(i); }}><Photo shot={id} alt="" sizes="(min-width: 900px) 40vh, 68vw" /></button>
             <figcaption>{pick(asset(id).alt)}</figcaption>
           </figure>
         ))}

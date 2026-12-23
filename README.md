@@ -2,10 +2,9 @@
 
 React 19 · TypeScript · Vite · GSAP (ScrollTrigger) · Lenis. Bilingual (English / Arabic, full RTL).
 
-**The design: silver and madder.** Every exterior is shown as one body of black-and-white prints (a red-filter grade,
-`tools/silver.py`; tone only, no building is altered), rooms stay in colour, and the lightbox opens every photograph in
-its original colour. Limestone paper, black ink, and one deep red taken from Sadu weaving, which is also the ground of
-the city plan. Gold belongs to the feather mark only. Newsreader for display, Hanken Grotesk for text, IBM Plex Sans Arabic.
+**The design.** The photographs in the colours they were taken in, limestone paper, black ink, and one deep red taken from
+Sadu weaving, which is also the ground of the city plan. Gold belongs to the feather mark only. Newsreader for display,
+Hanken Grotesk for text, IBM Plex Sans Arabic.
 
 **The aperture.** Each tower opens through a window cut to its own footprint on the city plan (`src/lib/aperture.ts`):
 in the opening, in the homepage sequence, on the towers index and between pages. Pearl 1, Pearl 2 (circle) and Silk
@@ -58,7 +57,7 @@ media/
 tools/
   enhance.py                    Real-ESRGAN super-resolution + conservative grade (Python, PyTorch)
   brand.py                      logo → transparent lock-up, mark, alpha mask, icons
-  silver.py                     the black-and-white prints → media/silver
+  natural.py                    the photographs at twice their size, in their own colours → media/natural
   fonts.py                      the subset display font → src/fonts
   client_photos.py              the photographs supplied by the company, cropped → media/originals
   city_data.py, city_map.py     open map data → public/media/map/plan.svg + src/data/city.json (city_marks.json: landmark and street names)
@@ -108,9 +107,12 @@ English + Arabic content. Components never hard-code property facts.
    `realesr-general-x4v3` weight files from the Real-ESRGAN v0.2.5.0 release. Each photograph is
    upscaled 4× by the network, super-sampled back to a ≤4320 px master and lightly graded.
    The network is a restoration model, not a generative one: it cannot add floors, windows or landmarks.
-2. `python3 tools/silver.py` — needs `numpy`, `pillow`. One black-and-white print per exterior → `media/silver` (not in git; rebuild it
-   from the masters). Then `npm run og` for the link previews.
-3. `npm run media` — applies the crops in `catalog.json` and one common grade, then AVIF + WebP at 480/800/1200/1800 px (prints also 2600), manifest.
+2. `python3 tools/natural.py` — needs `numpy`, `pillow`. Colour, light and contrast of the original file, with 40% of the finest
+   detail from step 1 → `media/natural` (not in git). This is what the site shows. Then `npm run og` for the link previews.
+3. `npm run media` — applies the crops in `catalog.json`, then AVIF + WebP at 480 to 2400 px, manifest.
+
+**Downtown Tower.** Only photographs with the rooftop glazed, or without the rooftop in view, are shown. The files with the open steel
+frame (`photo-gulf`, `ig-aerial`, `ig-roof-terrace`, the reel) stay in `media/originals` and are not published.
 
 **Replacing photographs:** save the new file as `media/overrides/<asset id>.jpg` (ids are the keys in
 `media/catalog.json`, e.g. `silk-tower/exterior-street-a`) and run `npm run media`. New photographs: add an
@@ -138,7 +140,7 @@ video tracks (silent) live in `media/originals/instagram/`.
   and adds nothing. CPU only, bfloat16: about 2.4 s per frame on 4 cores. Enhanced segments are cached in
   `media/enhanced/video/` (git-ignored), keyed by source and in/out points.
 * Loops play only when on screen, never with reduced motion or Save-Data, and always have a pause button.
-* The gallery rows in `stages.ts` name the loop of each tower. Silk Tower has none (no footage was published).
+* The gallery rows in `stages.ts` name the loop of each tower. Silk has none (no footage was published), nor Downtown (its footage shows the open rooftop).
 
 ## Enquiries
 

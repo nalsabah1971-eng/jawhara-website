@@ -16,14 +16,6 @@
     "https://www.instagram.com/reel/DJFNbcAMwtB/"
    ]
   },
-  "downtown-tower": {
-   "hd": true,
-   "base": "/media/video/downtown-tower",
-   "duration": 7.27,
-   "sources": [
-    "https://www.instagram.com/reel/DIwRw_OsGfz/"
-   ]
-  },
   "pearl-tower-1": {
    "hd": true,
    "base": "/media/video/pearl-tower-1",
@@ -63,7 +55,7 @@
  "film": {
   "hd": true,
   "base": "/media/video/film",
-  "duration": 16.19,
+  "duration": 15.1,
   "chapters": [
    {
     "slug": "al-jawhara-tower",
@@ -100,29 +92,19 @@
     "start": 11.94,
     "end": 13.59,
     "edge": [
-     "#634c31",
+     "#644c31",
      "#3b3d3a",
      "#6a675d"
     ]
    },
    {
-    "slug": "downtown-tower",
-    "start": 13.59,
-    "end": 14.68,
-    "edge": [
-     "#8ab4d0",
-     "#718685",
-     "#666258"
-    ]
-   },
-   {
     "slug": "pearl-tower-1",
-    "start": 14.68,
-    "end": 16.19,
+    "start": 13.59,
+    "end": 15.1,
     "edge": [
      "#e9f2ea",
-     "#313433",
-     "#3a2924"
+     "#333432",
+     "#392924"
     ]
    }
   ],
@@ -130,7 +112,6 @@
    "https://www.instagram.com/reel/DHTt4wMsi2A/",
    "https://www.instagram.com/reel/DHq-LQjM6j2/",
    "https://www.instagram.com/reel/DIHOxgBsBV0/",
-   "https://www.instagram.com/reel/DIwRw_OsGfz/",
    "https://www.instagram.com/reel/DJFNbcAMwtB/",
    "https://www.instagram.com/reel/DQreUZmjKNi/"
   ]

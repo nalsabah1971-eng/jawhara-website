@@ -546,23 +546,6 @@
         "ar": "محل على الهيكل في برج شيخة"
       }
     },
-    "downtown-tower/ig-aerial": {
-      "property": "downtown-tower",
-      "kind": "exterior",
-      "origin": "Instagram @jawhara.kwt",
-      "post": "https://www.instagram.com/reel/DIwRw_OsGfz/",
-      "frameTime": 15.8,
-      "identifiedBy": "Caption: #داونتاون_تاور; DOWNTOWN signage visible",
-      "placement": "gallery, film",
-      "focus": [
-        0.4,
-        0.35
-      ],
-      "alt": {
-        "en": "Downtown Tower: blue curtain wall and rooftop floors in Sharq",
-        "ar": "برج داون تاون: واجهة زجاجية زرقاء وطوابق السطح في شرق"
-      }
-    },
     "downtown-tower/ig-entrance": {
       "property": "downtown-tower",
       "kind": "exterior",
@@ -910,20 +893,6 @@
         "ar": "برج داون تاون من الشارع"
       }
     },
-    "downtown-tower/photo-gulf": {
-      "property": "downtown-tower",
-      "kind": "exterior",
-      "identifiedBy": "Signage DOWNTOWN",
-      "placement": "supplied by the company, December 2026; tower page",
-      "focus": [
-        0.4,
-        0.3
-      ],
-      "alt": {
-        "en": "Downtown Tower and its roof terrace, with Kuwait Bay beyond",
-        "ar": "برج داون تاون وشرفته العلوية وخلفه جون الكويت"
-      }
-    },
     "downtown-tower/photo-arrival": {
       "property": "downtown-tower",
       "kind": "exterior",
@@ -1084,23 +1053,6 @@
         "ar": "اسم البرج على رخام بهو الاستقبال، برج سلوى"
       }
     },
-    "downtown-tower/ig-roof-terrace": {
-      "property": "downtown-tower",
-      "kind": "exterior",
-      "origin": "Instagram @jawhara.kwt",
-      "post": "https://www.instagram.com/reel/DIwRw_OsGfz/",
-      "frameTime": 7.6,
-      "identifiedBy": "Caption: #داونتاون_تاور; DOWNTOWN signage visible",
-      "placement": "gallery",
-      "focus": [
-        0.5,
-        0.5
-      ],
-      "alt": {
-        "en": "The glazed roof floors of Downtown Tower",
-        "ar": "طوابق السطح الزجاجية في برج داون تاون"
-      }
-    },
     "pearl-towers/ig-reception-desk": {
       "property": "pearl-towers",
       "kind": "interior",
@@ -1167,6 +1119,62 @@
       "alt": {
         "en": "The Liberation Tower from an office window, Pearl Towers",
         "ar": "برج التحرير من نافذة أحد المكاتب، أبراج اللؤلؤة"
+      }
+    },
+    "downtown-tower/photo-rooftop": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage DOWN TOWN TOWER",
+      "placement": "supplied by the company, December 2026",
+      "focus": [
+        0.5,
+        0.35
+      ],
+      "alt": {
+        "en": "Downtown Tower: the glazed rooftop floors lit in the evening, beside the tower sign",
+        "ar": "برج داون تاون: طوابق السطح الزجاجية مضاءة مساءً بجانب لوحة البرج"
+      }
+    },
+    "shaikha-tower/photo-evening": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "identifiedBy": "Signage SHEIKHA TOWER",
+      "placement": "supplied by the company, December 2026",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "Shaikha Tower with its sign lit in the evening",
+        "ar": "برج شيخة ولوحته مضاءة مساءً"
+      }
+    },
+    "shaikha-tower/photo-twins": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "identifiedBy": "Arabic signage شيخة on the right-hand tower",
+      "placement": "supplied by the company, December 2026",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "Shaikha Tower, on the right, beside its twin",
+        "ar": "برج شيخة، إلى اليمين، بجانب توأمه"
+      }
+    },
+    "silk-tower/photo-corner": {
+      "property": "silk-tower",
+      "kind": "exterior",
+      "identifiedBy": "Podium signage SILK TOWER (outside the crop)",
+      "placement": "supplied by the company, December 2026",
+      "focus": [
+        0.6,
+        0.4
+      ],
+      "alt": {
+        "en": "Silk Tower from the street, its curved line against the sky",
+        "ar": "برج الحرير من الشارع وخطه المنحني أمام السماء"
       }
     }
   },
