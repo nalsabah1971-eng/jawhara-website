@@ -2,13 +2,14 @@
 /** Link-preview images (1200×630): the seven windows for the company, one tower and its name for each tower. Needs Playwright with Chromium. */
 import { createServer } from "vite";
 import { createRequire } from "node:module";
+import { existsSync } from "node:fs";
 import { mkdir, readFile } from "node:fs/promises";
 const { chromium } = createRequire("/")("playwright");
 const vite = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
 const [{ riwaq }, { stages }] = await Promise.all(["/src/data/riwaq.ts", "/src/data/stages.ts"].map((p) => vite.ssrLoadModule(p)));
 const uri = async (f, t) => `data:${t};base64,${(await readFile(f)).toString("base64")}`;
 const [serif, mark] = await Promise.all([uri("src/fonts/newsreader-display.woff2", "font/woff2"), uri("public/brand/mark.png", "image/png")]);
-const pic = (id) => uri(`public/media/${id}-1200.webp`, "image/webp");
+const pic = (id) => uri([`public/media/${id}-silver-1200.webp`, `public/media/${id}-1200.webp`].find(existsSync), "image/webp");
 const css = `@font-face{font-family:S;src:url(${serif});font-weight:200 400}*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#e7dfd2;color:#141412;font:300 44px/1 S;letter-spacing:-.02em;overflow:hidden}.w{background-size:cover;background-position-y:0}`;
 await mkdir("public/og", { recursive: true });
 const browser = await chromium.launch();

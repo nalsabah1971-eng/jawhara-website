@@ -1,23 +1,24 @@
-# The direction: Riwaq
+# The direction: Silver and madder
 
-A *riwaq* is an arcade: one wall, a row of equal openings. The company has seven towers. They stand side by side in seven tall windows,
-each a whole photograph of one real building, all under one sky. Touch a window and it widens until the photograph is seen; the words under it change to that tower.
+Seven real towers, printed like one photographer's work: black and white, a deep sky, each filling the screen. Colour is kept for two things,
+the rooms a tenant will work in and one deep red (madder) taken from the company's own material.
 
 ## Why this one
-What the photographs can carry decided it. Seven of them show a tower whole, sharp, in sunlight, from the street looking up. Side by side
-they become one picture, and it can belong to no other company. It needs no 3D, no cut-outs and no scrolling: the seven towers, their names and the way to leasing are there in the first second.
+The company's photographs come from phones, drones and brochures, and they disagree about every colour. Printed in black and white they become one body of work.
+Then a building can be shown at the full size of the screen, which no arrangement of small windows can do.
 
 ## The rules of the picture
-* The towers are photographs. Nothing on a building is painted, extended or added.
-* The sky is graded to one common blue (`tools/riwaq.py`), and where a photograph is too short plain sky is added above the roof. Never building.
-* No text over buildings. Words stand on the limestone.
-* A tower is centred in its window by its own axis (`src/data/riwaq.ts`), so a narrow window still shows it whole.
-* Silk touches the top of every photograph we have. It stays so until the company supplies one with the whole crown.
-* Motion shows something or it goes. Scrolling is never held. Reduced motion shows the same picture at rest.
+* The towers are photographs. Black and white changes tone only (`tools/silver.py`). Nothing on a building is painted, extended or added.
+* The `riwaq/*` photographs have plain sky added above the roof where the original was too short. Never building.
+* The top of a tower stays in the picture, and a name never stands on a tower's sign. Silk touches the top of every photograph we have; it stays so until the company supplies one with the whole crown.
+* Rooms have no black-and-white print: they are always in colour.
 
-## Where it is used
-Home: the opening is the explorer. Portfolio: the windows as a table, with a shortlist. Leasing and the search pages: towers that suit the brief stay, the others fade.
-Towers: seven different arrangements of the same windows (`hero.kind` in `src/data/stages.ts`). Brochures and link previews use the same pictures.
+## How the seven change
+* Each tower opens inside the one before it, through a window cut to its own footprint (`src/lib/aperture.ts`, from the city map).
+* Scrolling chooses the tower, the clock runs the change: 0.56 s, always finished, never half open. Closing is a little quicker.
+* One change at a time. A fast flick finishes the one under way at double speed and goes straight to where the page stopped.
+* A tower opens only when its photographs are ready, so the frame is never empty.
+* The page itself always scrolls freely. With reduced motion the seven are simply seven full screens, one under another.
 
 ## Before this
-The skyline in the bay ("The Pearl") is kept on the branch `backup/pearl`.
+"The Pearl" is on the branch `backup/pearl`, "Riwaq" (seven windows side by side, in colour) on `backup/riwaq`.

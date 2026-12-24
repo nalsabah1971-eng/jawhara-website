@@ -6,6 +6,7 @@
  */
 import { createServer } from "vite";
 import { createRequire } from "node:module";
+import { existsSync } from "node:fs";
 import { mkdir, readFile } from "node:fs/promises";
 import sharp from "sharp";
 const { chromium } = createRequire("/")("playwright");
@@ -14,7 +15,7 @@ const vite = await createServer({ server: { middlewareMode: true }, appType: "cu
 const load = (p) => vite.ssrLoadModule(p);
 const [{ properties }, { stages }, { site, spaceTypeLabels }, { copy }, { nearby }, { riwaq }] = await Promise.all(["/src/data/properties.ts", "/src/data/stages.ts", "/src/data/site.ts", "/src/data/copy.ts", "/src/lib/nearby.ts", "/src/data/riwaq.ts"].map(load));
 const uri = async (f, type) => `data:${type};base64,${(await readFile(f)).toString("base64")}`;
-const pic = async (id, w = 1500) => { const s = await sharp(`public/media/${id}-1200.webp`).resize({ width: w, withoutEnlargement: true }).jpeg({ quality: 84 }).toBuffer(); return `data:image/jpeg;base64,${s.toString("base64")}`; };
+const pic = async (id, w = 1500) => { const s = await sharp([`public/media/${id}-silver-1200.webp`, `public/media/${id}-1200.webp`].find(existsSync)).resize({ width: w, withoutEnlargement: true }).jpeg({ quality: 84 }).toBuffer(); return `data:image/jpeg;base64,${s.toString("base64")}`; };
 const [serif, sans, ar3, ar4, ar5, mark] = await Promise.all([uri("src/fonts/newsreader-display.woff2", "font/woff2"), uri("node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2", "font/woff2"),
   ...[300, 400, 500].map((w) => uri(`node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-${w}-normal.woff2`, "font/woff2")), uri("public/brand/mark.png", "image/png")]);
 const css = `@font-face{font-family:S;src:url(${serif});font-weight:200 400}@font-face{font-family:H;src:url(${sans});font-weight:100 900}${[[300, ar3], [400, ar4], [500, ar5]].map(([w, f]) => `@font-face{font-family:A;src:url(${f});font-weight:${w}}`).join("")}

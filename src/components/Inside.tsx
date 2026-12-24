@@ -6,7 +6,7 @@ import Lightbox from "./Lightbox";
 import Photo from "./Photo";
 import { Arrow } from "./Bits";
 
-const ROOMS = ["salwa-tower/ig-reception", "pearl-towers/ig-executive", "salwa-tower/ig-lift-lobby", "pearl-towers/ig-office-view", "pearl-towers/interior-reception", "pearl-towers/ig-boardroom", "pearl-towers/ig-kuwait-relief", "pearl-towers/ig-reception-desk"];
+const ROOMS = ["salwa-tower/ig-reception", "pearl-towers/ig-executive", "pearl-towers/interior-reception", "pearl-towers/ig-office-view", "pearl-towers/ig-kuwait-relief", "pearl-towers/ig-boardroom", "salwa-tower/ig-lift-lobby", "pearl-towers/ig-reception-desk"];
 
 /** Where the page turns to colour: the rooms. A strip that moves with a finger, a trackpad, the keyboard, the arrows or by dragging; a photograph opens full size. */
 export default function Inside() {

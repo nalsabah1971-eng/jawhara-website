@@ -2,11 +2,11 @@
 
 React 19 · TypeScript · Vite · GSAP (ScrollTrigger) · Lenis. Bilingual (English / Arabic, full RTL).
 
-**The design.** The photographs in the colours they were taken in, limestone paper, black ink, and one deep red taken from
+**The design.** Every exterior as one body of black-and-white prints, the rooms in colour, limestone paper, black ink, and one deep red taken from
 Sadu weaving, which is also the ground of the city plan. Gold belongs to the feather mark only. Newsreader for display,
 Hanken Grotesk for text, IBM Plex Sans Arabic.
 
-**The riwaq.** Seven towers in seven tall windows, side by side (`docs/CONCEPT.md`). Art direction per tower is in `src/data/stages.ts`.
+**The seven.** Seven full screens, each tower opening inside the one before it (`docs/CONCEPT.md`, `src/components/Seven.tsx`). Art direction per tower is in `src/data/stages.ts`.
 
 ## Run it
 
@@ -61,6 +61,7 @@ tools/
   client_photos.py              the photographs supplied by the company, cropped → media/originals
   city_data.py, city_map.py     open map data → public/media/map/plan.svg + src/data/city.json (city_marks.json: landmark and street names)
   cutout.py, riwaq.py           finds each building in its photograph and grades the sky to one common blue → media/graded  (npm run graded)
+  silver.py                     the black-and-white prints of every exterior → media/silver  (npm run silver)
   og.mjs                        link-preview images → public/og  (npm run og)
   brochure.mjs                  a two-page PDF per tower and language → public/brochures  (npm run brochures; run again after changing facts or photographs)
   build-media.mjs               responsive AVIF/WebP + src/data/media.manifest.json  (npm run media)
@@ -107,7 +108,7 @@ English + Arabic content. Components never hard-code property facts.
    The network is a restoration model, not a generative one: it cannot add floors, windows or landmarks.
 2. `python3 tools/natural.py` — needs `numpy`, `pillow`. Colour, light and contrast of the original file, with 40% of the finest
    detail from step 1 → `media/natural` (not in git). 
-   Then `npm run graded` for the common sky.
+   Then `npm run graded` for the common sky and `npm run silver` for the black-and-white prints.
 3. `npm run media` — applies the crops in `catalog.json`, then AVIF + WebP at 480 to 2400 px, manifest. Then `npm run og` and `npm run brochures`.
 
 **Downtown Tower.** Only photographs with the rooftop glazed, or without the rooftop in view, are shown. The files with the open steel

@@ -10,6 +10,7 @@
     "media": "node tools/build-media.mjs",
     "og": "node tools/og.mjs",
     "typecheck": "tsc --noEmit",
+    "silver": "python3 tools/silver.py",
     "graded": "python3 tools/cutout.py && python3 tools/riwaq.py",
     "brochures": "node tools/brochure.mjs"
   },

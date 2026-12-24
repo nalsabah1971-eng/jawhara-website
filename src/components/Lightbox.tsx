@@ -10,7 +10,7 @@ import { Arrow } from "./Bits";
 /** The tower a photograph belongs to. The two Pearl towers share one set, so theirs leads to the first of them. */
 const towerOf = (id: string) => { const s = id.split("/")[0]; return bySlug(s === "pearl-towers" ? "pearl-tower-1" : s); };
 
-/** Photographs full size, in colour, side by side: swipe, scroll, arrow keys or buttons. The caption says what is shown and where. */
+/** Photographs full size, side by side: swipe, scroll, arrow keys or buttons. The caption says what is shown and where. */
 export default function Lightbox({ ids, open, onClose }: { ids: string[]; open: number | null; onClose: () => void }) {
   const { t, lang, pick, href } = useI18n(), g = t.tower;
   const dialog = useRef<HTMLDialogElement>(null), track = useRef<HTMLDivElement>(null), [at, setAt] = useState(0);

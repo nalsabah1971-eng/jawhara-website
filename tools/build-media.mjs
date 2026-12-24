@@ -51,6 +51,18 @@ const build = async ([id, meta]) => {
     if (!(await fresh(base + ".avif", master.file))) await img.clone().resize({ width: w }).avif({ quality: 58, effort: 3 }).toFile(base + ".avif");
     if (!(await fresh(base + ".webp", master.file))) await img.clone().resize({ width: w }).webp({ quality: 80 }).toFile(base + ".webp");
   }
+  // the black-and-white print (tools/silver.py), same crop, written beside the colour file as <id>-silver-<width>
+  const print = path.join(ROOT, "media/silver", id + ".png");
+  let silver = [];
+  if (await exists(print)) {
+    const m = await sharp(print).metadata(), box = { left: Math.round(cl * m.width), top: Math.round(ct * m.height), width: Math.round(m.width * (1 - cl - cr)), height: Math.round(m.height * (1 - ct - cb)) };
+    silver = WIDTHS.filter((w) => w <= box.width); if (!silver.length) silver = [box.width];
+    for (const w of silver) {
+      const base = path.join(outDir, `${path.basename(id)}-silver-${w}`), im = sharp(print).extract(box).resize({ width: w });
+      if (!(await fresh(base + ".avif", print))) await im.clone().avif({ quality: 56, effort: 4, chromaSubsampling: "4:2:0" }).toFile(base + ".avif");
+      if (!(await fresh(base + ".webp", print))) await im.clone().webp({ quality: 78 }).toFile(base + ".webp");
+    }
+  }
   const tiny = await img.clone().resize({ width: 16 }).webp({ quality: 40 }).toBuffer();
   const { dominant } = await img.clone().resize(64).stats();
   const r = report[id];
@@ -64,6 +76,7 @@ const build = async ([id, meta]) => {
     process: !r ? [] : master.stage === "ai-enhanced" ? r.process : ["natural", "level", "graded"].includes(master.stage) ? [...(master.stage === "graded" ? ["sky graded to one common blue (tools/riwaq.py)"] : []), ...(master.stage === "level" ? ["camera tilt partly corrected (tools/level.py)"] : []), "original colour and tone", "fine detail 40% from super-resolution"] : [],
     ratio: +(width / height).toFixed(4),
     widths,
+    ...(silver.length ? { silver } : {}),
     base: `/media/${id}`,
     placeholder: `data:image/webp;base64,${tiny.toString("base64")}`,
     color: `rgb(${dominant.r},${dominant.g},${dominant.b})`,
@@ -74,6 +87,6 @@ const todo = Object.entries(catalog.assets), order = todo.map(([id]) => id);
 await Promise.all(Array.from({ length: 4 }, async () => { while (todo.length) await build(todo.shift()); }));
 manifest.assets = Object.fromEntries(order.filter((id) => manifest.assets[id]).map((id) => [id, manifest.assets[id]]));
 await writeFile(path.join(ROOT, "media/manifest.full.json"), JSON.stringify(manifest, null, 2));
-const slim = Object.fromEntries(Object.entries(manifest.assets).map(([id, { alt, ratio, widths, base, color }]) => [id, { alt, ratio, widths, base, color }]));
+const slim = Object.fromEntries(Object.entries(manifest.assets).map(([id, { alt, ratio, widths, silver, base, color }]) => [id, { alt, ratio, widths, ...(silver ? { silver } : {}), base, color }]));
 await writeFile(path.join(ROOT, "src/data/media.manifest.json"), JSON.stringify({ assets: slim }));
 console.log(`\n${Object.keys(manifest.assets).length} assets -> src/data/media.manifest.json`);
