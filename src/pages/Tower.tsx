@@ -6,7 +6,7 @@ import { stages } from "../data/stages";
 import { districts, site, spaceTypeLabels } from "../data/site";
 import { useI18n } from "../lib/i18n";
 import { scrollToEl, usePictures } from "../lib/motion";
-import { setTowers, useNeed } from "../lib/need";
+import { NONE, setTowers, useNeed } from "../lib/need";
 import { useNeedMessage } from "../lib/need-message";
 import { track } from "../lib/track";
 import { useSeo } from "../lib/seo";
@@ -36,7 +36,7 @@ function TowerView({ slug }: { slug: string }) {
   const twin = bySlug(p.twin);
   const units = free(useInventory().units).filter((u) => u.tower === slug);
   const maps = mapUrl(p);
-  const url = site.url + href(`/towers/${slug}`), { need, towers } = useNeed(), kept = towers.includes(slug), wa = waLink(useNeedMessage((!need.district||need.district===p.district)&&(!need.space||p.spaceTypes.includes(need.space))?need:{district:"",space:"",area:""},[slug]));
+  const url = site.url + href(`/towers/${slug}`), { towers } = useNeed(), kept = towers.includes(slug), wa = waLink(useNeedMessage(NONE,[slug]));
   const num = (n: number) => n.toLocaleString(lang === "ar" ? "ar-KW-u-nu-arab" : "en", { maximumFractionDigits: 1 });
   const dist = (m: number) => `${w.about} ${m >= 1000 ? `${num(m / 1000)} ${w.km}` : `${num(m)} ${w.metres}`}`;
 

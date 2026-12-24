@@ -1,9 +1,5 @@
-/**
- * The seven windows, in the order they stand on the homepage, on the portfolio and wherever the towers are shown together.
- *  axis  where the middle of the tower is in its photograph (0 left … 1 right): a narrow window is centred on it, so that the tower is always whole
- *  wide  another photograph for the open window, where the first one is too narrow to open far
- */
-export const riwaq: { slug: string; axis: number; wide?: { id: string; axis: number } }[] = [
+/** The horizontal focal point of each portrait, measured from its left edge. */
+export const riwaq: { slug: string; axis: number; wide?: { id: string; axis: number }; }[] = [
   { slug: "al-jawhara-tower", axis: 0.454 },
   { slug: "salwa-tower", axis: 0.438 },
   { slug: "pearl-tower-2", axis: 0.45 },

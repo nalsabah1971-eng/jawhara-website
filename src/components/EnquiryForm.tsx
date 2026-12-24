@@ -69,7 +69,7 @@ export default function EnquiryForm({ tower, kind: first = "enquiry", scope="loc
       const { website: _, ...fields } = v;
       // A Google sheet cannot answer the browser's advance question about JSON, so it is sent the same JSON as plain text.
       const sheet = /^https:\/\/script\.google\.com\//.test(site.enquiryEndpoint);
-      const res = await fetch(site.enquiryEndpoint, { method: "POST", signal: stop.signal, headers: { "Content-Type": sheet ? "text/plain;charset=utf-8" : "application/json", ...(sheet ? {} : { Accept: "application/json" }) }, body: JSON.stringify({ kind, towers, unit: unit && `${unitTower}/${unit}`, space, area, district, ...fields, lang, subject, summary: message, page: window.location.pathname, source: attribution() }) });
+      const res = await fetch(site.enquiryEndpoint, { method: "POST", signal: stop.signal, headers: { "Content-Type": sheet ? "text/plain;charset=utf-8" : "application/json", ...(sheet ? {} : { Accept: "application/json" }) }, body: JSON.stringify({ kind, towers, unit: unit && `${unitTower}/${unit}`, space, area, district, ...fields, date:kind==="viewing"?v.date:"", lang, subject, summary: message, page: window.location.pathname, source: attribution() }) });
       const answer = await res.json().catch(() => null) as { ok?: boolean } | null;
       // "Received" is said only when the other side has said so. A sheet answers 200 even when it fails, so there the word "ok" is required.
       const ok = res.ok && answer?.ok === true;

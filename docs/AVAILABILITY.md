@@ -35,8 +35,15 @@ out rows of *Availability* marked `available`. The *Enquiries* tab stays private
 | `area_sqm` | Number only. Left empty, the site says that the team confirms the area | |
 | `rent_kwd` | Per month, number only. Left empty, the site says "on request" | |
 | `status` | `available` shows it. `let`, `hidden` or anything else does not | yes |
-| `available_from` | A date, if it is not free today | |
+| `available_from` | Use YYYY-MM-DD. A blank value displays “On request” | |
 | `plan` | A link (`https://…`) to the floor plan of the unit | |
 | `note_en`, `note_ar` | One short line in each language | |
 
 A row with an unknown tower or kind of space, or without a unit number, is left out.
+
+## Publication controls
+
+* Publish inventory only after the leasing team verifies each row. When an area is requested, a matching unit must have a numeric area at least as large. Search results for buildings use district and space type only.
+* A unit selected for a viewing applies to that request only. A separate property or contact page starts a new enquiry. The portfolio and leasing page share the session shortlist. Clear it from the bottom bar or remove individual entries from comparison.
+* For an existing Apps Script sheet append `district` after `source` in the Enquiries sheet. Keep sharing restricted to authorised employees. Only the allowlisted public fields for available units should leave the script.
+* Where no direct endpoint is configured, the visitor reviews the completed message and sends it in their own app. To enable delivery, have the company provision the service, configure notifications, set the repository variables, and verify successful storage, failure, rate limits, and bilingual receipt with authorised test contact details. Review the privacy copy and retention settings before switching it on.

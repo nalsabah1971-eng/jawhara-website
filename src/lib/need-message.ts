@@ -19,5 +19,5 @@ export function useContactMessage(){
  const {pathname}=useLocation(),{need,towers}=useNeed();
  const p=bySlug(/\/towers\/([^/]+)/.exec(pathname)?.[1]);
  const shared=/\/(leasing|portfolio)\/?$/.test(pathname);
- return useNeedMessage(shared?need:p&&(!need.space||p.spaceTypes.includes(need.space))&&(!need.district||need.district===p.district)?need:NONE,p?[p.slug]:shared?towers:[]);
+ return useNeedMessage(shared?need:NONE,p?[p.slug]:shared?towers:[]);
 }

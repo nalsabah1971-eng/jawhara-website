@@ -15,9 +15,9 @@ export default function Tray({ ask }: { ask?: string }) {
   const { t, pick, href, lang } = useI18n(), { need, towers } = useNeed(), msg = useNeedMessage(need, towers), on = towers.length > 0;
   const [away,set]=useState(false);
   useEffect(()=>{
-   const target=document.querySelector(ask||"footer");
+   const target=ask?document.querySelector(ask):null;
    if(!target)return;
-   const observer=new IntersectionObserver(([entry])=>set(entry.isIntersecting));
+   const observer=new IntersectionObserver(([entry])=>set(entry.isIntersecting),{rootMargin:"0px 0px -100px"});
    observer.observe(target);return ()=>observer.disconnect();
   },[ask]);
   return (

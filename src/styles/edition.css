@@ -98,10 +98,20 @@ input,select,textarea{min-width:0}
 .tray>p,.tray>div{min-width:0}
 .form .unit-request{margin-bottom:1rem}
 @media(max-width:899px){.lease-head{display:block;padding-top:calc(var(--nav) + 2rem)}.lease-pic{height:clamp(11rem,32svh,20rem);margin-top:2rem}.filters{gap:.85rem}.tray{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:490px){.filters label{flex-basis:9.3rem}.filters .ulink{font-size:.9rem}.lease-actions{gap:.8rem}.tray>div{gap:.5rem}.tray .btn{padding:.62rem .35rem;font-size:.9rem;min-height:2.8rem}.tray .arrow{display:none}.tray>p{font-size:.88rem}.ls-pick legend .display{font-size:1.9rem}.ls-name{font-size:1.63rem}}
+@media(max-width:490px){.filters label{flex-basis:9.3rem}.filters .ulink{font-size:.9rem}.lease-actions{gap:.8rem}.tray>div{gap:.5rem}.tray .btn{padding:.62rem .35rem;font-size:.9rem;min-height:2.8rem}.tray .arr{display:none}.tray>p{font-size:.88rem}.tray .ulink{padding-inline:.2rem}.tray .btn{font-size:.87rem}.ls-pick legend .display{font-size:1.9rem}.ls-name{font-size:1.63rem}}
 .register .ulink,.atlas-links .ulink{display:inline-flex;align-items:center;column-gap:.5rem}
 .register .filters{position:relative}
 .register-body .match-note{padding-block:.5rem}
 .lease-head .eyebrow{margin-bottom:1.1rem}
 .ab-hero>div:first-child{align-self:center}
 @media(max-width:490px){.register .filters{margin-bottom:0}.register .filters .ulink{position:absolute;inset-block-start:100%;inset-inline-end:0}.register-body .match-note{padding:.85rem 0}}
+.route-fallback{min-height:100svh;background:var(--paper)}
+/* Let the browser defer the off-screen tenant notes. */
+@supports(content-visibility:auto){
+ .ground .why{content-visibility:auto;contain-intrinsic-block-size:auto 23rem}
+ @media(max-width:899px){
+  .ground .why{contain-intrinsic-block-size:auto 40rem}
+ }
+}
+.atlas-list button,.atlas-switch button{min-width:44px}
+.plate{contain:layout paint}

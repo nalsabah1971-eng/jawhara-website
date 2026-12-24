@@ -14,9 +14,10 @@ export default function ContactBar() {
   useEffect(() => {
     const check = () => {
       const near = (q: string) => { const r = document.querySelector(q)?.getBoundingClientRect(); return !!r && r.top < innerHeight * 0.8 && r.bottom > innerHeight * 0.2; };
+      if (innerWidth>=900) { setOn(false); return; }
       setOn(scrollY > innerHeight * 0.85 && !near("#brief, #enquire") && !near(".facade") && !near(".closing") && !near(".ls-pick") && !document.querySelector(".tray.is-on") && !near(".footer"));
     };
-    check(); addEventListener("scroll", check, { passive: true }); return () => removeEventListener("scroll", check);
+    check(); addEventListener("scroll", check, { passive: true }); addEventListener("resize",check);return () => {removeEventListener("scroll",check);removeEventListener("resize",check)};
   }, [pathname]);
   return (
     <div className={`cbar ${on ? "is-on" : ""}`} inert={!on} data-place="bar">

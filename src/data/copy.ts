@@ -119,7 +119,7 @@ const en = {
       ["Manages", "Our teams coordinate building maintenance and security from our office in Al Jawhara Tower."],
     ],
     registerTitle: "The portfolio",
-    quote: "Our headquarters shares a street with two of the towers we manage.", quoteBy: "Our approach",
+    quote: "We plan offices above shops, restaurants and showrooms, keeping the street active throughout the working day.", quoteBy: "Our approach",
   },
   contact: {
     title: "Contact",
@@ -279,7 +279,7 @@ const ar: Copy = {
       ["الرعاية", "فرق أمن وأنظمة مراقبة في الموقع ليل نهار، وفرق صيانة سريعة الاستجابة."],
     ],
     registerTitle: "محفظة الأبراج",
-    quote: "يقع مقرّنا الرئيسي في شارع علي السالم، على مقربة من برجَي اللؤلؤة اللذين نديرهما.", quoteBy: "إدارة العقارات",
+    quote: "نصمّم المكاتب فوق المحلات والمطاعم والمعارض لتبقى الشوارع المحيطة بالأبراج حيوية على مدار يوم العمل.", quoteBy: "نهجنا في التطوير",
   },
   contact: {
     title: "اتصل بنا",

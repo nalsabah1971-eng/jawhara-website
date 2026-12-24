@@ -54,20 +54,24 @@ export function useNeed() {
 /** The same, on pages whose address says what is being looked for, so that the page can be shared, reloaded and linked from an advertisement. */
 export function useNeedInAddress() {
   const [params] = useSearchParams(), navigate=useNavigate();
-  const { state: nav } = useLocation();
+  const { state: nav, key } = useLocation();
   const all = useNeed();
   const own = !!(nav as { need?: boolean } | null)?.need; // this address was written here, a moment ago
   useEffect(() => { if (!own) adopt(params); }, [params, own]);
   const { space, district, area } = all.need;
   useEffect(() => {
+    // A route chunk can be loading while the previous screen remains mounted.
+    // An old search must never replace the destination the visitor just selected.
+    const origin = window.location.href;
     const id = window.setTimeout(() => {
+      if (window.location.href !== origin || (history.state?.key ?? "default") !== key) return;
       const next = new URLSearchParams(params), n = currentNeed();
       (Object.keys(NONE) as (keyof Need)[]).forEach((k) => (n[k] ? next.set(k, n[k]) : next.delete(k)));
       next.delete("tower");
       if (next.toString() !== params.toString()) navigate({search:next.toString(),hash:window.location.hash}, { replace: true, preventScrollReset: true, state: { need: true } });
     }, 250);
     return () => clearTimeout(id);
-  }, [space, district, area]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [space, district, area, key, navigate, params]);
   const first = useRef(true);
   useEffect(() => {
     if (first.current || !isSet(currentNeed())) { first.current = false; return; }

@@ -27,7 +27,12 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const withLang = (lang, p) => (lang === "ar" ? "/ar" : "") + p.replace(/\/?$/, "/"); // as in src/lib/i18n.tsx
 const built = await readdir(path.join(DIST, "assets"));
 const font = (name) => `<link rel="preload" as="font" type="font/woff2" href="${BASE}/assets/${built.find((f) => f.startsWith(name) && f.endsWith(".woff2"))}" crossorigin />`;
-const template = await readFile(path.join(DIST, "index.html"), "utf8");
+const shell = await readFile(path.join(DIST, "index.html"), "utf8");
+// Let the browser discover render-blocking styles before optional preloads or scripts.
+const sheet = shell.match(/<link rel="stylesheet"[^>]+>/)?.[0];
+if (!sheet) throw new Error("Expected the production stylesheet");
+const template = shell.replace(sheet,"").replace("<!--seo-->",sheet+"\n    <!--seo-->")
+  .replace('<script type="module" crossorigin','<script type="module" fetchpriority="low" crossorigin');
 
 const paths = ["/", "/portfolio", "/leasing", "/about", "/contact", "/privacy", ...properties.map((p) => `/towers/${p.slug}`), ...landings.map((l) => `/${l.slug}`)];
 const routes = ["en", "ar"].flatMap((lang) => paths.map((path) => ({ lang, path })));
@@ -59,9 +64,9 @@ for (const r of routes) {
     `<meta property="og:image" content="${HOST + seo.image}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
+    ...firstPicture(body),
     ...(r.path === "/" && r.lang === "en" ? [font("newsreader-tower")] : []),
     ...(r.lang === "ar" ? [font("ibm-plex-sans-arabic-arabic-300"), font("ibm-plex-sans-arabic-arabic-400")] : [font("newsreader-display"), font("hanken-grotesk")]),
-    ...firstPicture(body),
     seo.json ? `<script type="application/ld+json" id="jsonld-page">${seo.json.replace(/</g, "\\u003c")}</script>` : "",
     NOINDEX ? `<meta name="robots" content="noindex, nofollow" />` : "",
   ].filter(Boolean).join("\n    ");

@@ -1,29 +1,25 @@
-# Jawhara Al-Shuwaikh — flagship website
+# Jawhara Al-Shuwaikh International Real Estate
 
-React 19 · TypeScript · Vite · GSAP (ScrollTrigger) · Lenis. Bilingual (English / Arabic, full RTL).
+A bilingual, statically rendered React and TypeScript website. Each address has its own complete HTML, content, canonical URL, language links, metadata and JSON-LD. The browser adds interaction and routes between pages. No WebGL, video playback, external map keys or continuous animation loop is required.
 
-**The design.** The photographs in the colours they were taken in, limestone paper, black ink, and one deep red taken from
-Sadu weaving, which is also the ground of the city plan. Gold belongs to the feather mark only. Newsreader for display,
-Hanken Grotesk for text, IBM Plex Sans Arabic.
-
-**The riwaq.** Seven towers in seven tall windows, side by side (`docs/CONCEPT.md`). Art direction per tower is in `src/data/stages.ts`.
+[Design and asset audit](docs/CONCEPT.md) · [Availability and enquiries](docs/AVAILABILITY.md) · [Release checks](docs/DELIVERY.md)
 
 ## Run it
 
 ```bash
-npm install
+npm ci
 npm run dev        # http://localhost:5173
 npm run build      # type-check, bundle, then write per-route HTML + sitemap.xml + robots.txt into dist/
 npm run preview    # serve dist/ locally
 ```
 
-Node 20+ is required.
+Use Node 22 as in the deployment workflow.
 
 ## Configure (`.env`, see `.env.example`)
 
 | Variable | Purpose |
 | --- | --- |
-| `VITE_SITE_URL` | Public origin, e.g. `https://www.jawhara.com.kw`. Used for canonical URLs, Open Graph and the sitemap. **Set before deploying.** |
+| `VITE_SITE_URL` | Approved public origin including any path prefix. Used for canonical URLs, Open Graph and the sitemap. **Set before deploying.** |
 | `VITE_INVENTORY_URL` | Optional. Address of the available units, JSON or CSV (`docs/AVAILABILITY.md`). |
 | `VITE_ENQUIRY_ENDPOINT` | Optional. URL that accepts a JSON `POST` for enquiries (see below). |
 | `VITE_GTM_ID`, `VITE_GA4_ID`, `VITE_GADS_*`, `VITE_META_PIXEL_ID`, `VITE_CLARITY_ID` | Optional measurement (see Measurement). On GitHub: Settings → Secrets and variables → Actions → **Variables**. |
@@ -38,52 +34,30 @@ Node 20+ is required.
   again; for a custom domain set
   `VITE_BASE=/` and `VITE_SITE_URL=https://your-domain` (plus the domain under Settings → Pages).
 * **Build variables** — `VITE_BASE` (sub-path the site is served from, default `/`), `VITE_SITE_URL`,
-  `VITE_NOINDEX`, `VITE_ENQUIRY_ENDPOINT`. Example: `VITE_BASE=/jawhara/ npm run build`.
+  `VITE_NOINDEX`, `VITE_ENQUIRY_ENDPOINT`. Example: `VITE_BASE=/jawhara-website/ VITE_SITE_URL=https://nalsabah1971-eng.github.io/jawhara-website npm run build`.
 
 * **Vercel / Netlify / Cloudflare Pages** — build command `npm run build`, output directory `dist`.
   Every route already has its own `index.html` (`/portfolio/`, `/towers/silk-tower/`, `/ar/...`), so deep links
   work without rewrite rules. Add a catch-all fallback to `/404.html` (or `/index.html`) for unknown URLs.
 * **Nginx** — `try_files $uri $uri/ /404.html;` and long-cache `/assets/` and `/media/` (file names are content-stable).
 
-## Where things live
+## Editing the public site
 
-```
-media/
-  originals/<property>/…        untouched source files extracted from the company profile
-  enhanced/<property>/…         AI-restored lossless masters (tools/enhance.py)
-  overrides/<id>.(jpg|png|tif)  ← drop better originals here, same id, then `npm run media`
-  catalog.json                  hand-written facts per asset: property, how it was identified, alt text (EN/AR), placement
-tools/
-  enhance.py                    Real-ESRGAN super-resolution + conservative grade (Python, PyTorch)
-  brand.py                      logo → transparent lock-up, mark, alpha mask, icons
-  natural.py                    the photographs at twice their size, in their own colours → media/natural
-  fonts.py                      the subset display font → src/fonts
-  client_photos.py              the photographs supplied by the company, cropped → media/originals
-  city_data.py, city_map.py     open map data → public/media/map/plan.svg + src/data/city.json (city_marks.json: landmark and street names)
-  cutout.py, riwaq.py           finds each building in its photograph and grades the sky to one common blue → media/graded  (npm run graded)
-  og.mjs                        link-preview images → public/og  (npm run og)
-  brochure.mjs                  a two-page PDF per tower and language → public/brochures  (npm run brochures; run again after changing facts or photographs)
-  build-media.mjs               responsive AVIF/WebP + src/data/media.manifest.json  (npm run media)
-  postbuild.mjs                 static route documents, sitemap.xml, robots.txt
-src/
-  data/properties.ts            THE property database (bilingual). Single source of truth.
-  data/site.ts                  company contact details, districts, space types, WhatsApp switch
-  data/copy.ts                  all interface + editorial copy, English and Arabic
-  data/stages.ts                art direction per tower: the hero, its photographs, the views
-  data/media.manifest.json      generated — the only media file the app reads
-  lib/motion.tsx                Lenis ⇄ GSAP clock, scoped GSAP hook with cleanup, reduced-motion handling
-  lib/reveal.ts                 the motion vocabulary; lib/transition.ts is the page transition
-  data/riwaq.ts                 the seven windows: their order and the axis of each tower
-  lib/need.ts                   what the visitor is looking for; one store shared by every page, the address bar and the messages
-  lib/track.ts                  consent, campaign source and events (see Measurement)
-  data/landings.ts              the search landing pages: address, texts and preselected filter, English and Arabic
-  entry-server.tsx              renders each page to HTML at build time (tools/postbuild.mjs); the browser hydrates it
-  components/Riwaq.tsx          the opening; Row.tsx the seven windows small; Bay.tsx one window; Tray.tsx the shortlist
-  components/CityMap.tsx        the plan of the city, list and photographs in step
-  components/BriefLine.tsx, LeaseLine.tsx   the leasing filter as a sentence, to the towers or to WhatsApp
-  components/EnquiryForm.tsx    leasing enquiry / viewing request
-  pages/                        Home, Portfolio, Tower, Leasing, About, Contact
-```
+| File | What to update |
+| --- | --- |
+| `src/data/site.ts` | Contact details, company name, districts, categories and WhatsApp switch |
+| `src/data/properties.ts` | Property facts, address, location precision, uses, facilities, editorial and SEO copy |
+| `src/data/copy.ts` | English and Arabic interface labels, enquiry wording and company content |
+| `src/data/landings.ts` | Commercial search routes, descriptions and default filters |
+| `src/data/stages.ts` | Composition, galleries and supporting photography for each tower |
+| `src/data/riwaq.ts` | The focal point used by portraits and PDF covers |
+| `src/components/Facade.tsx` | Opening crops, navigation symbols and controls |
+| `src/components/CityMap.tsx` | Geographic views, marker offsets and the Google Maps handoff |
+| `src/lib/need.ts` | Session shortlist, search parameters and building matching |
+| `src/lib/units.ts` | CSV and JSON parsing for public unit records |
+| `public/data/availability.csv` | Public listings approved by the leasing team |
+
+Authorised staff can make reviewed GitHub changes or maintain a controlled availability feed. Keep records for tenants, contact requests, staff and prospects out of the repository and out of every public download. Public build variables must never contain secrets. After editing data, check both languages and regenerate affected downloads.
 
 ## Data architecture
 
@@ -104,18 +78,18 @@ English + Arabic content. Components never hard-code property facts.
 1. `python3 tools/enhance.py --models <dir>` — needs `torch`, `numpy`, `pillow` and the two
    `realesr-general-x4v3` weight files from the Real-ESRGAN v0.2.5.0 release. Each photograph is
    upscaled 4× by the network, super-sampled back to a ≤4320 px master and lightly graded.
-   The network is a restoration model, not a generative one: it cannot add floors, windows or landmarks.
+   Check every result against the original. Reject invented detail, changed signs or altered outlines.
 2. `python3 tools/natural.py` — needs `numpy`, `pillow`. Colour, light and contrast of the original file, with 40% of the finest
    detail from step 1 → `media/natural` (not in git). 
    Then `npm run graded` for the common sky.
-3. `npm run media` — applies the crops in `catalog.json`, then AVIF + WebP at 480 to 2400 px, manifest. Then `npm run og` and `npm run brochures`.
+3. `npm run media` — applies the crops in `catalog.json`, then AVIF + WebP at 480 to 2400 px, manifest. Then `npm run studies`, `npm run og` and `npm run brochures`.
 
 **Downtown Tower.** Only photographs with the rooftop glazed, or without the rooftop in view, are shown. The files with the open steel
 frame (`photo-gulf`, `ig-aerial`, `ig-roof-terrace`, the reel) stay in `media/originals` and are not published.
 
 **Replacing photographs:** save the new file as `media/overrides/<asset id>.jpg` (ids are the keys in
 `media/catalog.json`, e.g. `silk-tower/exterior-street-a`) and run `npm run media`. New photographs: add an
-entry to `catalog.json`, reference its id in `stages.ts`.
+entry to `catalog.json`, reference its id in `stages.ts`. Keep the seven `riwaq/<slug>` identifiers for the portrait series and replace those exports as well when the opening changes. Run `npm run studies` after replacing a portrait. The alternate drawing is derived from that exact 1200 pixel WebP export. Recheck focal points, line drawings and silhouette controls.
 
 **Instagram (@jawhara.kwt).** `media/instagram/edl.json` is the edit decision list: which public posts were
 used, which tower each shows and how it was identified (signage, caption), which were rejected and why, the
@@ -145,18 +119,18 @@ video tracks (silent) live in `media/originals/instagram/`.
 
 ## Enquiries
 
-The ready-made backend is `backend/google-apps-script/Code.gs`: it stores each enquiry in the company's own Google Sheet, e-mails the team and
-serves the available units. `docs/AVAILABILITY.md` sets it up. Any other endpoint works as described here.
+The optional backend example is `backend/google-apps-script/Code.gs`: it stores each enquiry in the company's own Google Sheet, e-mails the team and
+serves the available units. `docs/AVAILABILITY.md` sets it up. Any other endpoint must implement the response contract below.
 
 No message is ever reported as sent unless a server confirmed it.
 
 * **Default (no backend):** the form composes the message and hands it to the visitor's e-mail app
   (`mailto:`) or WhatsApp, or copies it.
 * **With a backend:** set `VITE_ENQUIRY_ENDPOINT`. The form sends
-  `POST application/json { kind, towers[], space, name, company, phone, email, area, budget, timing, date, message, lang, subject, page, source }`
-  and shows success only on a 2xx response. Any form service or serverless function that accepts JSON works.
+  `POST application/json { kind, towers[], district, unit, space, name, company, phone, email, area, budget, timing, date, message, lang, subject, page, source }`
+  and shows success only on a 2xx JSON response containing `{"ok":true}`. Return it after durable storage or confirmed delivery. Google Apps Script receives the same body using text/plain.
   `source` is the campaign the visitor came from (`utm_*`, `gclid`, landing page). A hidden honeypot field is checked in the
-  browser; add rate limiting or Turnstile on the endpoint.
+  browser. Validate again on the server and rate-limit requests. Use private notification credentials on the server only.
 
 ## Measurement
 
@@ -186,25 +160,21 @@ Links for advertisements: `/offices-for-rent-sharq/?utm_source=…`, or any filt
 * Shaikha Tower district: the profile says Al-Qibla, an Instagram caption says Salhiya.
 * A podium banner in a Pearl Towers reel shows a different leasing number (5599 6992); not used on the site.
 
-## Accessibility & performance notes
+## Testing and rollback
 
-* `prefers-reduced-motion`: no smooth scrolling, no scrubbed or entrance animation.
-* The homepage sequence is held with CSS `position: sticky`; scrolling is never hijacked.
-* Every route is a finished HTML page before any script runs; opening animations are CSS and start with the first paint.
-* Images are lazy-loaded with honest `sizes`; routes are code-split; fonts are preloaded per language.
+The GitHub Pages job builds the root site and an archival redirect under `/preview/`. The old model experiment is retained in `v2` for historical reference only. Restore a previous release by creating a reviewed revert on top of the deployed branch. The untouched branch `backup/before-jawhara-edition` identifies the original tree. Never overwrite work that arrived after the release.
 
-## v2/: the 3D site (preview)
+Run against the production subdirectory after `npm ci`. Playwright uses its installed browser by default. Set `CHROME_PATH` to use a specific executable. The presentation generators also accept this setting.
 
-A separate site in `v2/`, built by the same workflow and published at `<site>/preview/` (kept out of search engines). It shares this site's facts
-(`src/data`) and photographs; the design and code are its own. `cd v2 && npm ci && npm run dev`.
+```bash
+node node_modules/playwright-core/cli.js install chromium webkit
+VITE_BASE=/jawhara-website/ VITE_SITE_URL=https://nalsabah1971-eng.github.io/jawhara-website npm run build
+npm run qa
+npm run journeys
+QA_BROWSER=webkit NO_AXE=1 NO_SHOTS=1 npm run qa
+QA_BROWSER=webkit npm run journeys
+```
 
-| | |
-| --- | --- |
-| `src/three/registry.ts` | every tower the explorer can open; how to add the next one |
-| `src/three/jawhara.ts`, `plan.ts`, `furnish.ts` | Al Jawhara Tower, drawn from photographs and its footprint on the open city map. **Illustrative**: floor count, floor numbers, rooms and furniture are examples |
-| `src/three/glb.ts` | loads a tower exported from CAD/BIM as GLB; the naming of its parts is described there |
-| `src/three/city.ts`, `public/model/` | Kuwait City from OpenStreetMap and Overture Maps (`tools/city3d.py`). Pearl 1, Pearl 2 and Silk are markers: only their street is known |
-| `src/lib/units.ts` | units to let: from `properties.ts`, or live from `VITE_INVENTORY_URL` (JSON). Shown per floor only on a `measured` model |
-| `public/stills/` | pictures of the model for devices without 3D; made with `lab.html` after a change to camera or light |
+The tests intercept the built files at their canonical paths. They never send a real request to a leasing agent. `QA_OUT` selects the output directory. The journeys use synthetic data intercepted in the test browser. Leave the production CSV empty until management provides a verified schedule. The optional analytics settings in the existing workflow stay inactive until configured.
 
-To make it the main site: build `v2` to `dist` with the main `VITE_BASE`, add the measurement variables, and copy `public/media`, `public/brand` and `public/og` next to it.
+Use the Pages URL as the canonical address until the organisation approves a domain. For a domain migration update Pages and DNS, configure HTTPS, set the base path and site URL, update redirects, then recheck all 40 routes. A project on a shared origin does not control the origin-level robots file. At the new domain root publish the generated robots file and sitemap and submit the latter to the search console.
