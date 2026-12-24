@@ -108,7 +108,7 @@ export default function EnquiryForm({ tower, kind: first = "enquiry", scope="loc
           <label htmlFor={id("space")}>{f.space}</label>
           <select id={id("space")} value={space} disabled={!!asked} onChange={(e) => setNeed({ ...need, space: e.target.value as SpaceType | "" })}>
             <option value="">{f.anySpace}</option>
-            {(Object.keys(spaceTypeLabels) as SpaceType[]).map((s) => <option key={s} value={s}>{pick(spaceTypeLabels[s])}</option>)}
+            {(property?.spaceTypes??Object.keys(spaceTypeLabels) as SpaceType[]).map((s) => <option key={s} value={s}>{pick(spaceTypeLabels[s])}</option>)}
           </select>
         </div>
         <div className="field">

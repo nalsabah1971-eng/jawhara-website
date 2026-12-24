@@ -6,8 +6,8 @@ import type { District, SpaceType } from "../data/types";
 import { track } from "./track";
 
 /**
- * What the visitor is looking for. One answer for the whole visit: it follows from the opening to the towers, the leasing
- * page, the form and every WhatsApp message, in both languages. Kept for the browser session only.
+ * The finder and leasing shortlist share these filters for this browser tab. A property-specific,
+ * contact or unit request gets its own scope in EnquiryForm.
  * An address can set it: ?space=office&district=sharq&area=300&tower=silk-tower
  */
 export interface Need { space: SpaceType | ""; district: District | ""; area: string }

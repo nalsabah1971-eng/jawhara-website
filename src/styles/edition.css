@@ -106,12 +106,5 @@ input,select,textarea{min-width:0}
 .ab-hero>div:first-child{align-self:center}
 @media(max-width:490px){.register .filters{margin-bottom:0}.register .filters .ulink{position:absolute;inset-block-start:100%;inset-inline-end:0}.register-body .match-note{padding:.85rem 0}}
 .route-fallback{min-height:100svh;background:var(--paper)}
-/* Let the browser defer the off-screen tenant notes. */
-@supports(content-visibility:auto){
- .ground .why{content-visibility:auto;contain-intrinsic-block-size:auto 23rem}
- @media(max-width:899px){
-  .ground .why{contain-intrinsic-block-size:auto 40rem}
- }
-}
 .atlas-list button,.atlas-switch button{min-width:44px}
 .plate{contain:layout paint}

@@ -171,6 +171,7 @@ node node_modules/playwright-core/cli.js install chromium webkit
 VITE_BASE=/jawhara-website/ VITE_SITE_URL=https://nalsabah1971-eng.github.io/jawhara-website npm run build
 npm run qa
 npm run journeys
+node tools/collection.cjs
 QA_BROWSER=webkit NO_AXE=1 NO_SHOTS=1 npm run qa
 QA_BROWSER=webkit npm run journeys
 ```
