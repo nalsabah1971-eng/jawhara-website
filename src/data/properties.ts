@@ -17,7 +17,7 @@ export const properties: Property[] = [
     name: { en: "Al Jawhara Tower", ar: "برج الجوهرة" },
     district: "qibla",
     address: { en: "Al-Qibla, Block 11, Ali Al-Salem Street", ar: "القبلة، قطعة ١١، شارع علي السالم" },
-    tagline: { en: "The company's own address, on Ali Al-Salem Street.", ar: "عنوان الشركة نفسها على شارع علي السالم." },
+    tagline: { en: "Our headquarters on Ali Al-Salem Street, with offices above shops and restaurants.", ar: "مقرّنا الرئيسي في شارع علي السالم، حيث تعلو المكاتب المحلات والمطاعم." },
     lead: { en: "Al Jawhara Tower is the headquarters of Jawhara Al-Shuwaikh. Its offices suit regional headquarters and financial consultancies; shops and restaurants open onto the street below.", ar: "برج الجوهرة هو المقر الرئيسي لجوهرة الشويخ. مكاتبه مهيأة للمقار الإقليمية ومكاتب الاستشارات المالية، وتفتح المحلات والمطاعم أسفله على الشارع." },
     propertyType: {
       en: "Administrative offices, shops and restaurants",
@@ -51,7 +51,7 @@ export const properties: Property[] = [
     name: { en: "Shaikha Tower", ar: "برج شيخة" },
     district: "qibla",
     address: { en: "Al-Qibla District, Kuwait City", ar: "منطقة القبلة، مدينة الكويت" },
-    tagline: { en: "A twin-tower design in the heart of Al-Qibla.", ar: "تصميم لبرجين توأم في قلب القبلة." },
+    tagline: { en: "Twin façades frame an address for offices and retail in Al-Qibla.", ar: "واجهتان متقابلتان لمكاتب ومحلات في قلب القبلة." },
     lead: { en: "Shaikha Tower brings offices, shops and restaurants together at the centre of Al-Qibla. The offices are planned for multinational companies, financial institutions and advisory firms.", ar: "يجمع برج شيخة المكاتب والمحلات والمطاعم في وسط القبلة. ومكاتبه مهيأة للشركات متعددة الجنسيات والمؤسسات المالية وبيوت الاستشارات." },
     propertyType: {
       en: "Administrative offices, shops and restaurants",
@@ -85,7 +85,7 @@ export const properties: Property[] = [
     name: { en: "Downtown Tower", ar: "برج داون تاون" },
     district: "sharq",
     address: { en: "Sharq District, opposite Al Hamra Tower and Al Raya Tower", ar: "منطقة شرق، مقابل برج الحمراء وبرج الراية" },
-    tagline: { en: "Opposite Al Hamra Tower, in the business hub of Sharq.", ar: "مقابل برج الحمراء، في مركز أعمال شرق." },
+    tagline: { en: "Offices opposite Al Hamra Tower, with valet and multi-storey parking.", ar: "مكاتب مقابل برج الحمراء، مع خدمة صف السيارات ومواقف متعددة الأدوار." },
     lead: { en: "Downtown Tower faces the Al Hamra and Al Raya towers. Its floors are laid out to use every square metre, in a contemporary style with high-end finishes.", ar: "يقابل برج داون تاون برجي الحمراء والراية. خُططت أدواره للاستفادة من كل متر مربع، بأسلوب معاصر وتشطيبات راقية." },
     propertyType: {
       en: "Administrative offices, shops and restaurants",
@@ -119,7 +119,7 @@ export const properties: Property[] = [
     name: { en: "Pearl Tower 1", ar: "برج اللؤلؤة ١" },
     district: "qibla",
     address: { en: "Al-Qibla, Block 11, Ali Al-Salem Street", ar: "القبلة، قطعة ١١، شارع علي السالم" },
-    tagline: { en: "The first of two towers, side by side on Ali Al-Salem Street.", ar: "أول برجين متجاورين على شارع علي السالم." },
+    tagline: { en: "Quiet offices overlooking Ali Al-Salem Street, with fibre connections.", ar: "مكاتب هادئة تطل على شارع علي السالم وتخدمها شبكة ألياف ضوئية." },
     lead: { en: "Pearl Tower 1 looks out over Ali Al-Salem Street. Its offices are quiet, served by high-speed elevators and a fiber-optic network, above shops and restaurants.", ar: "يطل برج اللؤلؤة ١ على شارع علي السالم. مكاتبه هادئة، تخدمها مصاعد سريعة وشبكة ألياف ضوئية، وتعلو محلات ومطاعم." },
     propertyType: {
       en: "Administrative offices, shops and restaurants",
@@ -154,7 +154,7 @@ export const properties: Property[] = [
     name: { en: "Pearl Tower 2", ar: "برج اللؤلؤة ٢" },
     district: "qibla",
     address: { en: "Al-Qibla, Block 11, Ali Al-Salem Street", ar: "القبلة، قطعة ١١، شارع علي السالم" },
-    tagline: { en: "The second of the pair, on the same street.", ar: "ثاني البرجين، على الشارع نفسه." },
+    tagline: { en: "The second of the Pearl towers, with high-speed lifts and views of Ali Al-Salem Street.", ar: "ثاني برجي اللؤلؤة، بمصاعد سريعة وإطلالة على شارع علي السالم." },
     lead: { en: "Pearl Tower 2 stands beside Pearl Tower 1 and shares its address, its geometric design and its services. Offices, shops and restaurants can be leased in either tower.", ar: "يقف برج اللؤلؤة ٢ بجوار برج اللؤلؤة ١، ويشاركه العنوان والتصميم الهندسي والخدمات. ويمكن استئجار المكاتب والمحلات والمطاعم في أي من البرجين." },
     propertyType: {
       en: "Administrative offices, shops and restaurants",
@@ -189,7 +189,7 @@ export const properties: Property[] = [
     name: { en: "Silk Tower", ar: "برج الحرير" },
     district: "sharq",
     address: { en: "Sharq District, Jaber Al-Mubarak Street", ar: "منطقة شرق، شارع جابر المبارك" },
-    tagline: { en: "Curved glass beside the banking quarter.", ar: "زجاج منحني بجوار حي المصارف." },
+    tagline: { en: "Curved glass above showrooms near the banking district.", ar: "واجهة زجاجية منحنية تعلو المعارض بالقرب من حيّ المصارف." },
     lead: { en: "Glass curves fold across the front of Silk Tower, above Jaber Al-Mubarak Street. Investment banks, asset managers and sovereign financial institutions are its neighbours.", ar: "تنثني منحنيات الزجاج على واجهة برج الحرير فوق شارع جابر المبارك. ومن جيرانه بنوك الاستثمار ومديرو الأصول والمؤسسات المالية السيادية." },
     propertyType: {
       en: "Administrative offices, showrooms and shops",
@@ -223,7 +223,7 @@ export const properties: Property[] = [
     name: { en: "Salwa Tower", ar: "برج سلوى" },
     district: "qibla",
     address: { en: "Al-Qibla, Abdulaziz Hamad Al-Saqr Street", ar: "القبلة، شارع عبدالعزيز حمد الصقر" },
-    tagline: { en: "Panoramic views, and offices divided to suit the tenant.", ar: "إطلالات بانورامية ومكاتب تُقسَّم حسب حاجة المستأجر." },
+    tagline: { en: "Panoramic views and offices that can be partitioned for your team.", ar: "إطلالات بانورامية ومكاتب يمكن تقسيمها بما يلائم احتياجات فريقك." },
     lead: { en: "Salwa Tower is easily reached from the highways and main roads. Its office floors can be partitioned to each tenant's needs, above showrooms and shops.", ar: "يسهل الوصول إلى برج سلوى من الطرق السريعة والرئيسية. ويمكن تقسيم مساحاته المكتبية وفق حاجة كل مستأجر، فوق معارض ومحلات." },
     propertyType: {
       en: "Administrative offices, showrooms and shops",

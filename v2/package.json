@@ -5,7 +5,8 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node tools/postbuild.mjs"
+    "build": "node tools/archive-preview.mjs",
+    "build:archive": "tsc --noEmit && vite build && node tools/postbuild.mjs"
   },
   "dependencies": {
     "@fontsource-variable/alexandria": "^5.3.1",

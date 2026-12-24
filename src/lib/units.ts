@@ -81,5 +81,5 @@ export function useInventory() {
   return inv;
 }
 export const free = (units: LiveUnit[]) => units.filter((u) => u.available);
-/** The units that answer a brief: the same kind, and at least four fifths of the area asked for. A unit without an area is kept, and says so. */
+/** Only include a unit for an area requirement when its published area meets that requirement. */
 export const unitsFor = (units: LiveUnit[], n: { space: string; area: string }) => { const a = amount(n.area) ?? 0; return free(units).filter((u) => (!n.space || u.type === n.space) && (!a || (u.areaSqm != null && u.areaSqm >= a))); };

@@ -66,4 +66,26 @@ export const landings: Landing[] = [
     picture: { id: "shaikha-tower/photo-crowns", focus: "50% 55%", m: "shaikha-tower/photo-skyline", mf: "50% 35%" },
     seo: { en: { title: "Full-floor offices for rent in Kuwait City | Jawhara Al-Shuwaikh", description: "Request a full office floor or a corporate headquarters over several floors in seven commercial towers in Al-Qibla and Sharq, Kuwait City." }, ar: { title: "دور كامل للإيجار — أدوار مكتبية في مدينة الكويت | جوهرة الشويخ", description: "اطلب دورًا مكتبيًا بالكامل أو مقرًا رئيسيًا على عدة أدوار في سبعة أبراج تجارية في القبلة وشرق بمدينة الكويت." } },
   },
+  {
+    slug: "showrooms-kuwait-city", need: { space: "showroom" },
+    h1:{en:"Commercial showrooms in Kuwait City",ar:"معارض تجارية في مدينة الكويت"},
+    lead:{en:"Compare Silk Tower on Jaber Al-Mubarak Street in Sharq with Salwa Tower on Abdulaziz Hamad Al-Saqr Street in Al-Qibla.",ar:"قارن بين برج الحرير في شارع جابر المبارك بشرق وبرج سلوى في شارع عبدالعزيز حمد الصقر بالقبلة."},
+    picture:{id:"silk-tower/photo-curves",focus:"50% 60%",m:"silk-tower/photo-corner",mf:"50% 50%"},
+    body:{
+      en:[["Two addresses","Silk is close to the banking district. Salwa connects to main roads and highways."],["Your frontage","Tell us about your products and the visibility, access and display area they need."],["Before a visit","Request a plan and confirm the entrance, signage conditions and rent for the specific unit."]],
+      ar:[["موقعان","يقع برج الحرير قرب حي المصارف، ويسهل الوصول إلى برج سلوى من الطرق الرئيسية والسريعة."],["واجهة المعرض","حدّد طبيعة المنتجات وعرض الواجهة والمساحة التي تحتاجها للعرض والاستقبال."],["قبل المعاينة","اطلب مخطط الوحدة واستفسر عن المدخل وشروط اللوحات وقيمة الإيجار."]]
+    },
+    seo:{en:{title:"Commercial showrooms in Kuwait City | Jawhara Al-Shuwaikh",description:"Explore showroom locations at Silk Tower in Sharq and Salwa Tower in Al-Qibla. Ask about available units, frontage, plans and rents."},ar:{title:"معارض تجارية للإيجار في مدينة الكويت | جوهرة الشويخ",description:"تعرّف على مواقع المعارض في برج الحرير بشرق وبرج سلوى بالقبلة واستفسر عن الواجهات والشواغر والإيجارات."}}
+  },
+  {
+    slug:"corporate-headquarters-kuwait",need:{space:"headquarters"},
+    h1:{en:"Corporate headquarters in Kuwait",ar:"مقارّ الشركات في الكويت"},
+    lead:{en:"Explore seven business addresses across Al-Qibla and Sharq, including our own headquarters in Al Jawhara Tower.",ar:"اختر من بين سبعة عناوين في القبلة وشرق، من بينها برج الجوهرة الذي يضم مقرّ شركتنا."},
+    picture:{id:"salwa-tower/ig-reception",focus:"50% 57%",m:"pearl-towers/ig-office-view",mf:"50% 56%"},
+    body:{
+      en:[["Office layout","Salwa offers partitionable offices. The Pearl towers offer fibre connections and high-speed lifts."],["Floor requirements","If you need one or more full floors, include your total area, number of staff and target move-in date."],["Next steps","Our leasing team can confirm which floors are available together and arrange a viewing."]],
+      ar:[["توزيع المكاتب","يمكن تقسيم مكاتب برج سلوى حسب الحاجة، ويضم برجا اللؤلؤة شبكة ألياف ضوئية ومصاعد سريعة."],["احتياجات المقرّ","لطلب دور كامل أو عدة أدوار، حدّد المساحة الإجمالية وعدد الموظفين والموعد المتوقع للانتقال."],["ترتيب المعاينة","يتحقق فريق التأجير من الأدوار المتاحة في الوقت نفسه ويرتّب موعد المعاينة."]]
+    },
+    seo:{en:{title:"Corporate headquarters in Kuwait | Jawhara Al-Shuwaikh",description:"Compare office locations for your headquarters in Sharq and Al-Qibla. Ask the team about full floors, office layouts and availability."},ar:{title:"مقارّ الشركات في مدينة الكويت | جوهرة الشويخ",description:"قارن بين مواقع مقارّ الشركات في شرق والقبلة واستفسر عن الأدوار الكاملة وتقسيم المكاتب والشواغر."}}
+  },
 ];

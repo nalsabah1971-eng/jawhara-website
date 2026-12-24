@@ -7,26 +7,25 @@
 
 /* ---------- tokens ---------- */
 :root {
-  --paper: #e7dfd2; /* limestone */
-  --paper-2: #dacfbe;
-  --ink: #141412;
-  --madder: #571517; /* the red of Sadu weaving; also the ground of the plan (tools/city_map.py) */
+  --paper: #f8f8f5; 
+  --paper-2: #e6edf1;
+  --ink: #102539;
+  --madder: #153448; 
   --gold: #c29a52; /* the feather mark only */
-  --fg: var(--ink); --bg: var(--paper); --soft: #57524a; --rule: rgb(20 20 18 / 0.2);
-  --gut: max(clamp(1.25rem, 3.6vw, 4rem), env(safe-area-inset-left), env(safe-area-inset-right));
+  --fg: var(--ink); --bg: var(--paper); --soft: #465764; --rule: rgb(20 20 18 / 0.2);
+  --gut: max(clamp(1.25rem, 4.6vw, 5rem), env(safe-area-inset-left), env(safe-area-inset-right));
   --gap: clamp(4.5rem, 8.5vw, 9rem);
   --out: cubic-bezier(0.16, 1, 0.3, 1);
   --nav: 5.25rem;
   color-scheme: light;
 }
-.on-ink { --fg: #ece6db; --bg: var(--ink); --soft: #aba497; --rule: rgb(236 230 219 / 0.22); background: var(--bg); color: var(--fg); color-scheme: dark; }
-.on-madder { --fg: #efe4d8; --bg: var(--madder); --soft: #d0ada0; --rule: rgb(239 228 216 / 0.24); background: var(--bg); color: var(--fg); color-scheme: dark; }
+.on-ink { --fg: #f8f8f5; --bg: var(--ink); --soft: #c4d0d9; --rule: rgb(236 230 219 / 0.22); background: var(--bg); color: var(--fg); color-scheme: dark; }
+.on-madder { --fg: #f4f7f9; --bg: var(--madder); --soft: #c5d8e6; --rule: rgb(239 228 216 / 0.24); background: var(--bg); color: var(--fg); color-scheme: dark; }
 
 /* ---------- ground ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html.is-locked { overflow: hidden; }
-html.lenis, html.lenis body { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; } .lenis.lenis-stopped { overflow: clip; }
 body { font: 400 1.0625rem/1.6 "Hanken", "Plex Arabic", system-ui, sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 [dir="rtl"] body { font-family: "Plex Arabic", "Hanken", system-ui, sans-serif; line-height: 1.85; }
 #main { overflow-x: clip; }
@@ -37,7 +36,7 @@ button, input, select, textarea { font: inherit; color: inherit; background: non
 button { cursor: pointer; text-align: start; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 h1:focus { outline: none; }
-::selection { background: var(--madder); color: #efe4d8; }
+::selection { background: var(--madder); color: #f4f7f9; }
 [hidden] { display: none !important; }
 p { text-wrap: pretty; }
 
@@ -68,7 +67,7 @@ p { text-wrap: pretty; }
 .more { display: inline-flex; align-items: center; gap: 0.9rem; min-height: 2.75rem; font-size: 1rem; }
 .ulink { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.32em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 0.3s; }
 @media (hover: hover) {
-  .btn:hover { color: #efe4d8; } .btn:hover::before { transform: none; }
+  .btn:hover { color: #f4f7f9; } .btn:hover::before { transform: none; }
   .btn:hover .arr, .more:hover .arr { transform: translateX(0.4rem); } .ulink:hover { text-decoration-color: currentColor; }
 }
 .mark { display: inline-block; height: 2.75rem; aspect-ratio: 246 / 707; background: currentColor; -webkit-mask: url(/brand/mark-mask.png) center / contain no-repeat; mask: url(/brand/mark-mask.png) center / contain no-repeat; flex: none; }

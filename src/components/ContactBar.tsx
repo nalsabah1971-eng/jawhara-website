@@ -14,7 +14,7 @@ export default function ContactBar() {
   useEffect(() => {
     const check = () => {
       const near = (q: string) => { const r = document.querySelector(q)?.getBoundingClientRect(); return !!r && r.top < innerHeight * 0.8 && r.bottom > innerHeight * 0.2; };
-      setOn(scrollY > innerHeight * 0.85 && !near("#brief, #enquire") && !near(".rw") && !near(".closing") && !near(".ls-pick") && !document.querySelector(".tray.is-on") && !near(".footer"));
+      setOn(scrollY > innerHeight * 0.85 && !near("#brief, #enquire") && !near(".facade") && !near(".closing") && !near(".ls-pick") && !document.querySelector(".tray.is-on") && !near(".footer"));
     };
     check(); addEventListener("scroll", check, { passive: true }); return () => removeEventListener("scroll", check);
   }, [pathname]);
