@@ -179,3 +179,15 @@ QA_BROWSER=webkit npm run journeys
 The tests intercept the built files at their canonical paths. They never send a real request to a leasing agent. `QA_OUT` selects the output directory. The journeys use synthetic data intercepted in the test browser. Leave the production CSV empty until management provides a verified schedule. The optional analytics settings in the existing workflow stay inactive until configured.
 
 Use the Pages URL as the canonical address until the organisation approves a domain. For a domain migration update Pages and DNS, configure HTTPS, set the base path and site URL, update redirects, then recheck all 40 routes. A project on a shared origin does not control the origin-level robots file. At the new domain root publish the generated robots file and sitemap and submit the latter to the search console.
+
+## Repeat the mobile performance test
+
+Run the production build above before testing. Put Lighthouse and the test browser controller in a temporary directory. The public site has no dependency on either package. Set `CHROME_PATH` to an installed Chrome or Chromium executable.
+
+```bash
+export LAB_DIRECTORY="$(mktemp -d)"
+npm install --prefix "$LAB_DIRECTORY" lighthouse@13.9.1 puppeteer-core@26.3.0
+node tools/measure.mjs 0 1 0 1 0 1 2 4 16
+```
+
+The arguments are zero-based positions in the built sitemap. The runner serves the built project path on localhost with gzip, starts a fresh process for each mobile navigation and emits one JSON record per run. Compare medians from a quiet machine, record the browser version and avoid extrapolating lab data to actual tenant devices.
