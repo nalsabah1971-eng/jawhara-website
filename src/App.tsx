@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from "react";
 import { Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import { I18nProvider, langOf, stripLang } from "./lib/i18n";
-import { MotionProvider, ScrollTrigger, getLenis, scrollToTop } from "./lib/motion";
-import { uncover } from "./lib/transition";
+import { scrollToTop } from "./lib/motion";
+
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import ContactBar from "./components/ContactBar";
@@ -31,7 +31,7 @@ const pages = [
   ...landings.map((l) => ({ path: l.slug, el: <Landing key={l.slug} landing={l} /> })),
 ];
 
-const jump = (y: number) => { const l = getLenis(); if (l) { l.resize(); l.scrollTo(y, { immediate: true, force: true }); } else window.scrollTo(0, y); };
+const jump = (y:number)=>window.scrollTo({top:y,behavior:"instant"});
 
 /** Rendered inside Suspense next to the routes, so its effects run only once the new page is really there. */
 function RouteEffects() {
@@ -46,8 +46,8 @@ function RouteEffects() {
     if (prev.current === pathname) saved.current.set(key, scrollY); // same page under a new address
     if (prev.current === null || prev.current === pathname) return;
     const sameInOtherLanguage = stripLang(prev.current) === stripLang(pathname) && langOf(prev.current) !== langOf(pathname);
-    if (sameInOtherLanguage) { const r = ratio.current; requestAnimationFrame(() => { ScrollTrigger.refresh(); jump(r * (document.documentElement.scrollHeight - innerHeight)); }); }
-    else if (type === "POP") { const y = saved.current.get(key) ?? 0; scrollToTop(true); window.setTimeout(() => { ScrollTrigger.refresh(); jump(y); }, 60); }
+    if (sameInOtherLanguage) { const r = document.querySelector(".facade") && scrollY<innerHeight*.65 ? 0 : ratio.current; requestAnimationFrame(() => { jump(r * (document.documentElement.scrollHeight - innerHeight)); }); }
+    else if (type === "POP") { const y = saved.current.get(key) ?? 0; scrollToTop(true); window.setTimeout(() => { jump(y); }, 60); }
     else if (!hash) scrollToTop(true);
   }, [pathname, hash, key, type]);
 
@@ -63,32 +63,22 @@ function RouteEffects() {
       if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
     }
     prev.current = pathname;
-    uncover();
     pageView();
-    const id = window.setTimeout(() => ScrollTrigger.refresh(), 200);
-    return () => window.clearTimeout(id);
-  }, [pathname]);
+  },[pathname]);
+  useEffect(()=>{
+    if(!hash||!/^#[a-zA-Z][-a-zA-Z0-9]*$/.test(hash))return;
+    const frame=requestAnimationFrame(()=>{
+      const el=document.getElementById(hash.slice(1));
+      if(el){el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView({block:"start",behavior:"instant"})}
+    });
+    return ()=>cancelAnimationFrame(frame);
+  },[hash,pathname]);
   return null;
 }
-
-/** The other pages are fetched while the visitor reads, so that opening one never waits for the network. */
-function prefetch() {
-  const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  if (c?.saveData) return;
-  void import("./pages/Tower"); void import("./pages/Leasing"); void import("./pages/Portfolio"); void import("./pages/About"); void import("./pages/Contact");
-}
-
-export default function App() {
-  useEffect(() => {
-    start();
-    const off = listen(); let id = 0;
-    const later = () => { id = window.setTimeout(prefetch, 3500); };
-    if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
-    return () => { off(); clearTimeout(id); window.removeEventListener("load", later); };
-  }, []);
+export default function App(){
+  useEffect(()=>{start();return listen()},[]);
   return (
     <I18nProvider>
-      <MotionProvider>
         <Nav />
         <main id="main">
           <Suspense fallback={<div className="route-fallback" aria-hidden="true" />}>
@@ -106,7 +96,7 @@ export default function App() {
         <Footer />
         <ContactBar />
         <Consent />
-      </MotionProvider>
+
     </I18nProvider>
   );
 }

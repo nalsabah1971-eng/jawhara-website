@@ -2,17 +2,15 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { site } from "../data/site";
 import { useI18n } from "../lib/i18n";
-import { bySlug } from "../data/properties";
-import { useNeed } from "../lib/need";
-import { useNeedMessage } from "../lib/need-message";
+import { useContactMessage } from "../lib/need-message";
 import { waLink } from "../lib/wa";
 
 /** Phones: once the first screen is behind, the leasing team stays one tap away. Steps aside where the page itself offers the form or the footer. */
 export default function ContactBar() {
-  const { t } = useI18n(), { need, towers } = useNeed();
+  const { t } = useI18n();
   const { pathname } = useLocation();
   const [on, setOn] = useState(false);
-  const slug = /\/towers\/([^/]+)/.exec(pathname)?.[1], tower = bySlug(slug), msg = useNeedMessage(need, tower ? [tower.slug] : towers);
+  const msg=useContactMessage();
   useEffect(() => {
     const check = () => {
       const near = (q: string) => { const r = document.querySelector(q)?.getBoundingClientRect(); return !!r && r.top < innerHeight * 0.8 && r.bottom > innerHeight * 0.2; };

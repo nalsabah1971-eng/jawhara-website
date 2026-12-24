@@ -22,7 +22,7 @@ export interface Seo { title: string; description: string; image?: string; jsonL
 /** Per-route <head>: title, description, canonical, hreflang, Open Graph, JSON-LD. Written into the HTML at build time by tools/postbuild.mjs. */
 export function useSeo({ title, description, image, jsonLd }: Seo) {
   const { pathname } = useLocation();
-  const json = jsonLd ? plain(JSON.stringify(jsonLd)) : "";
+  const json = plain(JSON.stringify(jsonLd ?? {"@context":"https://schema.org","@type":"WebPage",name:title,description,inLanguage:langOf(pathname),url:site.url+withLang(langOf(pathname),stripLang(pathname))}));
   title = plain(title); description = plain(description);
   if (typeof window === "undefined") head.current = { title, description, image, json };
   useEffect(() => {

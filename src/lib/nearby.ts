@@ -1,5 +1,5 @@
 import city from "../data/city.json";
-import { spots } from "../components/CityMap";
+const spots=city.towers as Record<string,{at:number[]}>;
 
 /** Landmarks nearest to a tower, in metres on the plan (1 unit = 1 m), rounded to 50 m. */
 export function nearby(slug: string, n = 5) {

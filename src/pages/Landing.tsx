@@ -3,19 +3,17 @@ import type { Landing as L } from "../data/landings";
 import { site } from "../data/site";
 import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
-import { MQ, scrollToEl, useGsap } from "../lib/motion";
+import { scrollToEl, usePictures } from "../lib/motion";
 import { currentNeed, setNeed, towersFor, NONE } from "../lib/need";
-import { settle, unveil } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
 import EnquiryForm from "../components/EnquiryForm";
 import Go from "../components/Go";
 import LeaseLine from "../components/LeaseLine";
 import { Line, Ltr } from "../components/Bits";
-import Row from "../components/Row";
+import Photo from "../components/Photo";
 import Bay from "../components/Bay";
 import { riwaq, riwaqPhoto } from "../data/riwaq";
 
-const answered = new Set<string>(); // a visitor who has since changed the sentence keeps the change when coming back
 
 export default function Landing({ landing: l }: { landing: L }) {
   const { t, pick, href, lang } = useI18n();
@@ -28,21 +26,16 @@ export default function Landing({ landing: l }: { landing: L }) {
     ] },
   });
   useEffect(() => {
-    if (answered.has(l.slug)) return; answered.add(l.slug);
     const q = new URLSearchParams(window.location.search);
     if (!["space", "district", "area"].some((k) => q.has(k))) setNeed({ ...NONE, area: currentNeed().area, ...l.need });
   }, [l]);
-  const scope = useGsap<HTMLDivElement>(({ mm }) => {
-    mm.add(MQ.motion, () => {
-      settle(".lp-body > div, .enq-head > *"); unveil(".lp-list .lp-pic");
-    });
-  }, [lang, l.slug]);
+  const scope = usePictures<HTMLDivElement>(lang);
   return (
     <div ref={scope}>
       <header className="band is-lp wrap" data-place="landing">
         <h1 className="display page-h1"><Line>{pick(l.h1)}</Line></h1>
         <div className="lp-top"><p className="lead">{pick(l.lead)}</p><LeaseLine preset={l.need} /></div>
-        <Row match={towers.map((p) => p.slug)} />
+        <div className="lp-cover"><Photo shot={l.picture} fill={{w:100,h:46,mw:100,mh:40}} eager/></div>
       </header>
       <div>
       <section className="lp wrap" aria-labelledby="lp-h">
@@ -63,7 +56,7 @@ export default function Landing({ landing: l }: { landing: L }) {
             <h2 id="brief-h" className="display h2">{t.leasing.brief}</h2><p>{t.leasing.inventoryNote}</p>
             <p className="direct"><a className="ulink" href={site.phone.href}><Ltr>{site.phone.display}</Ltr></a><button type="button" className="ulink" onClick={() => scrollToEl("#main")}>{t.footer.top}</button></p>
           </div>
-          <EnquiryForm />
+          <EnquiryForm scope="landing" />
         </div>
       </section>
       </div>

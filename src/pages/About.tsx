@@ -2,8 +2,7 @@ import { properties } from "../data/properties";
 import { site, spaceTypeLabels } from "../data/site";
 import { useI18n } from "../lib/i18n";
 import { asset, pub } from "../lib/media";
-import { MQ, useGsap } from "../lib/motion";
-import { settle, unveil } from "../lib/reveal";
+import { usePictures } from "../lib/motion";
 import { useSeo } from "../lib/seo";
 import Bay from "../components/Bay";
 import Closing from "../components/Closing";
@@ -20,9 +19,7 @@ export default function About() {
   const { t, lang, pick, href } = useI18n(), a = t.about;
   useSeo({ ...t.seo.about, image: pub("/og/home.jpg"), jsonLd: { "@context": "https://schema.org", "@type": "Organization", name: site.name.en, alternateName: site.name.ar, url: site.url + href("/"), telephone: "+96522433335", address: { "@type": "PostalAddress", streetAddress: pick(site.headquarters), addressLocality: "Kuwait City", addressCountry: "KW" }, sameAs: [site.instagram] } });
   const [h1a, h1b] = a.h1.split(/(?<=\.)\s/);
-  const scope = useGsap<HTMLDivElement>(({ mm }) => {
-    mm.add(MQ.motion, () => { settle(".ab-work li, .ab-ch-text > *, .ab-quote > *, .ab-reg li, .closing-in > *"); unveil(".ab-ch figure > div"); });
-  }, [lang]);
+  const scope = usePictures<HTMLDivElement>(lang);
   return (
     <div ref={scope}>
       <header className="ab-hero"><div>

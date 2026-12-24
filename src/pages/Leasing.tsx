@@ -1,48 +1,44 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
 import { site, spaceTypeLabels } from "../data/site";
 import { stages } from "../data/stages";
 import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
-import { MQ, scrollToEl, useGsap } from "../lib/motion";
+import { scrollToEl, usePictures } from "../lib/motion";
 import { setNeed, setTowers, useNeedInAddress } from "../lib/need";
-import { settle } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
 import { track } from "../lib/track";
 import { free, unitsFor, useInventory } from "../lib/units";
-import BriefLine from "../components/BriefLine";
+import Filters from "../components/Filters";
 import Compare from "../components/Compare";
 import EnquiryForm from "../components/EnquiryForm";
 import Go from "../components/Go";
 import Units from "../components/Units";
 import { Line, Ltr } from "../components/Bits";
-import Row from "../components/Row";
+import Photo from "../components/Photo";
 import Tray from "../components/Tray";
 
 /** Say what is needed, keep the towers that fit, send it. */
 export default function Leasing() {
   const { t, pick, lang, href } = useI18n(), l = t.leasing;
   const { need, towers, matches } = useNeedInAddress();
-  const { hash } = useLocation();
   useSeo({ ...t.seo.leasing, image: pub("/og/home.jpg") });
-  useEffect(() => { if (hash === "#brief") { const id = setTimeout(() => scrollToEl("#brief"), 450); return () => clearTimeout(id); } }, [hash]);
   const { units, updated } = useInventory(), live = free(units).length > 0;
   const fit = unitsFor(units, need).filter((u) => matches.some((p) => p.slug === u.tower)), perTower = (slug: string) => fit.filter((u) => u.tower === slug).length;
-  const scope = useGsap<HTMLDivElement>(({ mm }) => { mm.add(MQ.motion, () => { settle(".enq-head > *"); }); }, [lang]);
+  const scope = usePictures<HTMLDivElement>(lang);
   const toggle = (slug: string) => { if (!towers.includes(slug)) track("property_select", { tower: slug }); setTowers(towers.includes(slug) ? towers.filter((s) => s !== slug) : [...towers, slug]); };
 
   return (
     <div ref={scope}>
-      <header className="band wrap">
-        <h1 className="display page-h1"><Line>{l.title}</Line></h1>
-        <BriefLine need={need} onNeed={setNeed} onEnter={() => scrollToEl(".ls-pick", -90)} />
-        <p className="band-n" aria-live="polite">{matches.length ? l.towersTitle(matches.length) : l.none}</p>
-        <Row match={matches.map((p) => p.slug)} chosen={towers} onToggle={toggle} />
+      <header className="lease-head">
+        <div><p className="eyebrow">{pick(site.division)}</p><h1 className="display page-h1"><Line>{l.title}</Line></h1><p className="lead">{l.lede}</p>
+          <Filters need={need} onNeed={setNeed} area/>
+          <div className="lease-actions"><button type="button" className="btn" onClick={()=>scrollToEl("#brief")}>{t.form.title}</button><a className="ulink" href={site.phone.href}><Ltr>{site.phone.display}</Ltr></a></div>
+        </div>
+        <div className="lease-pic"><Photo shot={{id:"pearl-towers/ig-boardroom",focus:"51% 48%"}} fill={{w:30,h:61,mw:100,mh:26}} eager/></div>
       </header>
       <div>
       <section className="ls wrap">
         <fieldset className="ls-pick">
-          <legend><span className="display">{matches.length ? l.choose : l.none}</span>{matches.length > 0 && <span className="ls-match">{live ? l.matchLive : l.match} {l.confirm}</span>}</legend>
+          <legend><span className="display" aria-live="polite">{matches.length ? l.towersTitle(matches.length) : l.none}</span>{matches.length > 0 && <span className="ls-match">{live ? l.matchLive : l.match} {l.confirm}</span>}</legend>
           <ul>
             {matches.map((p) => {
               const on = towers.includes(p.slug);
@@ -89,7 +85,7 @@ export default function Leasing() {
               <a className="ulink" href={`mailto:${site.email}`}>{site.email}</a>
             </p>
           </div>
-          <EnquiryForm />
+          <EnquiryForm scope="leasing" />
         </div>
       </section>
       </div>

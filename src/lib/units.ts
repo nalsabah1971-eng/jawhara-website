@@ -26,7 +26,7 @@ const TYPES: Record<string, SpaceType> = {
 const YES = new Set(["available", "yes", "true", "1", "vacant", "متاح", "متاحة", "نعم", "شاغر", "شاغرة"]);
 const plainKey = (v: unknown) => String(v ?? "").replace(/[\u200e\u200f\ufeff]/g, "").trim().toLowerCase().replace(/\s+/g, " ");
 const digits = (v: unknown) => String(v ?? "").replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[,٬\s]/g, "").replace("٫", ".");
-const amount = (v: unknown) => { const m = /^\d+(\.\d+)?/.exec(digits(v)), n = m ? Number(m[0]) : 0; return n > 0 ? n : undefined; };
+const amount = (v: unknown) => { const m = /^\d+(\.\d+)?$/.exec(digits(v)), n = m ? Number(m[0]) : 0; return Number.isFinite(n) && n > 0 ? n : undefined; };
 const towers = new Map<string, string>();
 for (const p of properties) for (const k of [p.slug, p.slug.replace(/-tower|-/g, (x) => (x === "-" ? " " : "")), p.name.en, p.name.en.replace(/ Tower/, ""), p.name.ar, p.name.ar.replace(/^برج /, "")]) towers.set(plainKey(k), p.slug);
 const link = (v: unknown) => { const s = String(v ?? "").trim(); return /^https:\/\/\S+$/.test(s) ? s : undefined; };
@@ -34,12 +34,12 @@ const link = (v: unknown) => { const s = String(v ?? "").trim(); return /^https:
 const day = (v: unknown) => {
   const s = digits(v).slice(0, 10), iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(s), dmy = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/.exec(s);
   const out = iso ? `${iso[1]}-${iso[2]}-${iso[3]}` : dmy ? `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}` : "";
-  return out && !Number.isNaN(Date.parse(out)) ? out : undefined;
+  return out && !Number.isNaN(Date.parse(out)) && new Date(out).toISOString().startsWith(out) ? out : undefined;
 };
 
 export function cleanRow(r: Record<string, unknown>): LiveUnit | null {
   const tower = towers.get(plainKey(r.tower)), type = TYPES[plainKey(r.type)], id = String(r.unit ?? r.id ?? "").trim();
-  if (!tower || !type || !id || !bySlug(tower)) return null;
+  if (!tower || !Object.hasOwn(TYPES,plainKey(r.type)) || !type || !id || !bySlug(tower)) return null;
   const en = String(r.note_en ?? "").trim(), ar = String(r.note_ar ?? "").trim();
   const floor = String(r.floor ?? "").trim();
   return { id, tower, type, floor: floor || undefined, areaSqm: amount(r.area_sqm ?? r.areaSqm), monthlyRentKwd: amount(r.rent_kwd ?? r.monthlyRentKwd), available: YES.has(plainKey(r.status ?? r.available)), availableFrom: day(r.available_from ?? r.availableFrom), plan: link(r.plan), note: en || ar ? ({ en: en || ar, ar: ar || en } as L10n) : undefined };
@@ -82,4 +82,4 @@ export function useInventory() {
 }
 export const free = (units: LiveUnit[]) => units.filter((u) => u.available);
 /** The units that answer a brief: the same kind, and at least four fifths of the area asked for. A unit without an area is kept, and says so. */
-export const unitsFor = (units: LiveUnit[], n: { space: string; area: string }) => { const a = amount(n.area) ?? 0; return free(units).filter((u) => (!n.space || u.type === n.space) && (!a || !u.areaSqm || u.areaSqm >= a * 0.8)); };
+export const unitsFor = (units: LiveUnit[], n: { space: string; area: string }) => { const a = amount(n.area) ?? 0; return free(units).filter((u) => (!n.space || u.type === n.space) && (!a || (u.areaSqm != null && u.areaSqm >= a))); };

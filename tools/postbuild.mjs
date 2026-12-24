@@ -38,7 +38,7 @@ function firstPicture(body) {
   const pic = /<picture[^>]*>(?:(?!<\/picture>)[\s\S])*?fetchPriority="high"[\s\S]*?<\/picture>/.exec(body)?.[0] ?? "";
   return [...pic.matchAll(/<source[^>]*type="image\/avif"[^>]*>/g)].map(([tag]) => {
     const get = (k) => new RegExp(`${k}="([^"]*)"`, "i").exec(tag)?.[1], tall = get("media");
-    return `<link rel="preload" as="image" type="image/avif" imagesrcset="${get("srcSet")}" imagesizes="${get("sizes")}" media="${tall ?? "(min-width: 900px)"}" fetchpriority="high" />`;
+    return `<link rel="preload" as="image" type="image/avif" imagesrcset="${get("srcSet")}" imagesizes="${get("sizes")}" media="${tall ?? (pic.includes("media=") ? "(min-width: 900px)" : "all")}" fetchpriority="high" />`;
   });
 }
 
@@ -46,7 +46,7 @@ const U = ORIGIN || BASE; // relative fallback still honours the sub-path
 for (const r of routes) {
   const url = U + withLang(r.lang, r.path);
   // GitHub Pages answers with a trailing slash, so the page is rendered for that address.
-  const { html: body, head: seo } = await render(BASE + withLang(r.lang, r.path), BASE);
+  const { html: body, head: seo } = await render(BASE + withLang(r.lang, r.path), BASE + "/");
   const head = [
     `<link rel="canonical" href="${url}" />`,
     `<link rel="alternate" hreflang="en" href="${U + withLang("en", r.path)}" />`,
@@ -59,6 +59,7 @@ for (const r of routes) {
     `<meta property="og:image" content="${HOST + seo.image}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
+    ...(r.path === "/" && r.lang === "en" ? [font("newsreader-tower")] : []),
     ...(r.lang === "ar" ? [font("ibm-plex-sans-arabic-arabic-300"), font("ibm-plex-sans-arabic-arabic-400")] : [font("newsreader-display"), font("hanken-grotesk")]),
     ...firstPicture(body),
     seo.json ? `<script type="application/ld+json" id="jsonld-page">${seo.json.replace(/</g, "\\u003c")}</script>` : "",
@@ -67,9 +68,6 @@ for (const r of routes) {
   const html = template
     .replace(/<html lang="en" dir="ltr">/, `<html lang="${r.lang}" dir="${r.lang === "ar" ? "rtl" : "ltr"}">`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(seo.title)}</title>`)
-    // The page is complete without its script, so the first picture and the words go first and the script starts right after they are painted.
-    // A tab opened in the background paints nothing: there the short timer starts it.
-    .replace(/<script type="module" crossorigin src="([^"]+)"><\/script>/, (_, src) => `<link rel="modulepreload" crossorigin fetchpriority="low" href="${src}" />\n    <script type="module">let on=0;const go=()=>{if(!on){on=1;import("${src}")}};requestAnimationFrame(()=>setTimeout(go));setTimeout(go,400)</script>`)
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(seo.description)}" />`)
     .replace("<!--seo-->", () => head)
     .replace("<!--prerender-->", () => body);

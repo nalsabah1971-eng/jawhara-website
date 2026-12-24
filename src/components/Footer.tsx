@@ -3,8 +3,7 @@ import { useI18n } from "../lib/i18n";
 import { site } from "../data/site";
 import { landings } from "../data/landings";
 import { properties } from "../data/properties";
-import { useNeed } from "../lib/need";
-import { useNeedMessage } from "../lib/need-message";
+import { useContactMessage } from "../lib/need-message";
 import { scrollToTop } from "../lib/motion";
 import { measured } from "../lib/track";
 import { waLink } from "../lib/wa";
@@ -12,7 +11,7 @@ import Go from "./Go";
 import { Ltr, Mark } from "./Bits";
 
 export default function Footer() {
-  const { t, href, pick, switchTo, lang } = useI18n(), { need, towers } = useNeed(), msg = useNeedMessage(need, towers), f = t.footer;
+  const { t, href, pick, switchTo, lang } = useI18n(), msg = useContactMessage(), f = t.footer;
   return (
     <footer className="footer on-ink" data-place="footer">
       <div className="wrap footer-top">

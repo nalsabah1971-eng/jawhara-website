@@ -1,11 +1,9 @@
 import { useI18n } from "../lib/i18n";
 import { asset, pub } from "../lib/media";
-import { MQ, useGsap } from "../lib/motion";
-import { settle } from "../lib/reveal";
+import { usePictures } from "../lib/motion";
 import { useSeo } from "../lib/seo";
 import { site } from "../data/site";
-import { useNeed } from "../lib/need";
-import { useNeedMessage } from "../lib/need-message";
+import { useContactMessage } from "../lib/need-message";
 import { waLink } from "../lib/wa";
 import Bay from "../components/Bay";
 import EnquiryForm from "../components/EnquiryForm";
@@ -13,9 +11,9 @@ import { Line, Ltr } from "../components/Bits";
 
 export default function Contact() {
   const { t, pick, lang } = useI18n(), c = t.contact;
-  const { need, towers } = useNeed(), msg = useNeedMessage(need, towers);
+  const msg = useContactMessage();
   useSeo({ ...t.seo.contact, image: pub("/og/al-jawhara-tower.jpg") });
-  const scope = useGsap<HTMLDivElement>(({ mm }) => { mm.add(MQ.motion, () => settle(".enq-head > *")); }, [lang]);
+  const scope = usePictures<HTMLDivElement>(lang);
   return (
     <div ref={scope}>
       <section className="ct">

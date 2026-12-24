@@ -1,19 +1,18 @@
 import { useEffect, type CSSProperties, type ReactNode } from "react";
-import { useLocation, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { bySlug, properties } from "../data/properties";
 import { riwaq, riwaqPhoto } from "../data/riwaq";
 import { stages } from "../data/stages";
 import { districts, site, spaceTypeLabels } from "../data/site";
 import { useI18n } from "../lib/i18n";
-import { MQ, scrollToEl, useGsap } from "../lib/motion";
+import { scrollToEl, usePictures } from "../lib/motion";
 import { setTowers, useNeed } from "../lib/need";
 import { useNeedMessage } from "../lib/need-message";
 import { track } from "../lib/track";
-import { drift, settle, unveil } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
 import { asset, pub, src } from "../lib/media";
 import { waLink } from "../lib/wa";
-import CityMap, { spots } from "../components/CityMap";
+import CityMap, { spots, mapUrl } from "../components/CityMap";
 import Bay from "../components/Bay";
 import Explore from "../components/Explore";
 import Sign from "../components/Sign";
@@ -33,12 +32,11 @@ export default function Tower() {
 function TowerView({ slug }: { slug: string }) {
   const p = bySlug(slug)!, s = stages[slug], i = properties.indexOf(p);
   const { t, pick, href, lang } = useI18n(), w = t.tower;
-  const { hash } = useLocation();
   const next = properties[(i + 1) % properties.length], prev = properties[(i + properties.length - 1) % properties.length];
   const twin = bySlug(p.twin);
   const units = free(useInventory().units).filter((u) => u.tower === slug);
-  const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name.en}, ${p.address.en}, Kuwait City`)}`;
-  const url = site.url + href(`/towers/${slug}`), { need, towers } = useNeed(), kept = towers.includes(slug), wa = waLink(useNeedMessage(need, [slug]));
+  const maps = mapUrl(p);
+  const url = site.url + href(`/towers/${slug}`), { need, towers } = useNeed(), kept = towers.includes(slug), wa = waLink(useNeedMessage((!need.district||need.district===p.district)&&(!need.space||p.spaceTypes.includes(need.space))?need:{district:"",space:"",area:""},[slug]));
   const num = (n: number) => n.toLocaleString(lang === "ar" ? "ar-KW-u-nu-arab" : "en", { maximumFractionDigits: 1 });
   const dist = (m: number) => `${w.about} ${m >= 1000 ? `${num(m / 1000)} ${w.km}` : `${num(m)} ${w.metres}`}`;
 
@@ -50,7 +48,7 @@ function TowerView({ slug }: { slug: string }) {
         {
           "@type": ["Place", "LocalBusiness"], "@id": `${url}#place`, name: pick(p.name), description: p.seo[lang].description, url, telephone: "+96522433335",
           address: { "@type": "PostalAddress", streetAddress: pick(p.address), addressLocality: "Kuwait City", addressCountry: "KW" },
-          image: site.url + src(asset(p.media.hero), 1200), hasMap: maps,
+          image: (site.url?new URL(site.url).origin:"")+src(asset(riwaqPhoto(slug)),1200), hasMap: maps,
           ...(p.coordinates.precision === "building" ? { geo: { "@type": "GeoCoordinates", latitude: p.coordinates.lat, longitude: p.coordinates.lng } } : {}),
           amenityFeature: [...pick(p.spec.building), ...pick(p.spec.services)].map((a) => ({ "@type": "LocationFeatureSpecification", name: a, value: true })),
         },
@@ -59,24 +57,21 @@ function TowerView({ slug }: { slug: string }) {
     },
   });
   useEffect(() => track("property_view", { tower: slug }), [slug]);
-  useEffect(() => { if (hash === "#enquire") { const id = setTimeout(() => scrollToEl("#enquire"), 450); return () => clearTimeout(id); } }, [hash]);
 
-  const scope = useGsap<HTMLElement>(({ mm }) => {
-    mm.add(MQ.motion, () => {
-      settle(".tw-lead, .spec > *, .near > *, .sg-text > *, .ex-side > *"); unveil(".sg:not(.is-curve) figure > div"); drift(".sg.is-tall img", 4);
-    });
-  }, [slug, lang]);
+  const scope = usePictures<HTMLElement>(lang);
 
   return (
     <article ref={scope} className={`tw tw-${slug}`} style={{ "--tone": s.tone } as CSSProperties}>
       <header className={`hero hero-${s.hero.kind} ${s.hero.dark ? "is-dark" : ""}`}>
         <div className="hero-text">
+          <p className="eyebrow">{pick(districts[p.district])}{lang==="ar"?"، مدينة الكويت":", Kuwait City"}</p>
           <h1 className="display tw-name" style={{ "--len": pick(s.name).length } as CSSProperties}><span className="sr">{pick(p.name)}</span><span className="ln" aria-hidden="true"><span className="ln-i">{pick(s.name)}</span></span></h1>
           <p className="tw-tag">{pick(p.tagline)}</p>
           <p className="hero-where">{pick(p.address)}</p>
           <div className="tw-act">
-            <button className="btn" type="button" onClick={() => scrollToEl("#enquire")}>{w.viewing}<Arrow /></button>
+            <button className="btn" type="button" onClick={()=>{dispatchEvent(new CustomEvent("jawhara:kind",{detail:"viewing"}));scrollToEl("#enquire")}}>{w.viewing}<Arrow /></button>
             {site.whatsapp.enabled && <a className="btn ghost" href={wa} target="_blank" rel="noopener noreferrer">{t.contact.wa}</a>}
+            {kept&&towers.length>1&&<Go className="ulink" to={href("/portfolio")+"#compare"}>{t.compare.go}</Go>}
             <button type="button" className="keep" aria-pressed={kept} onClick={() => setTowers(kept ? towers.filter((x) => x !== slug) : [...towers, slug])}>{kept ? t.short.kept : t.short.keep}</button>
           </div>
         </div>
@@ -84,6 +79,9 @@ function TowerView({ slug }: { slug: string }) {
       </header>
 
       <div>
+      <nav className="tower-jump wrap" aria-label={pick(p.name)}>
+        {([["spec-h",w.spec],["ex-h",w.gallery],["loc-h",w.location],["enquire",t.nav.enquire]]).map(([id,label])=><Go to={"#"+id} className="ulink" key={id}>{label}</Go>)}
+      </nav>
       <section className="tw-over wrap" aria-labelledby="spec-h">
         <p className="tw-lead display">{pick(p.lead)}</p>
         <div>

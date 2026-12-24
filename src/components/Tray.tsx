@@ -1,3 +1,4 @@
+import {useEffect,useState} from "react";
 import { bySlug } from "../data/properties";
 import { site } from "../data/site";
 import { stages } from "../data/stages";
@@ -12,8 +13,15 @@ import { Arrow } from "./Bits";
 /** The shortlist, at the foot of the screen while there is one: compare the towers in it, or ask about them. */
 export default function Tray({ ask }: { ask?: string }) {
   const { t, pick, href, lang } = useI18n(), { need, towers } = useNeed(), msg = useNeedMessage(need, towers), on = towers.length > 0;
+  const [away,set]=useState(false);
+  useEffect(()=>{
+   const target=document.querySelector(ask||"footer");
+   if(!target)return;
+   const observer=new IntersectionObserver(([entry])=>set(entry.isIntersecting));
+   observer.observe(target);return ()=>observer.disconnect();
+  },[ask]);
   return (
-    <aside className={`tray ${on ? "is-on" : ""}`} aria-label={t.short.title} inert={!on} data-place="shortlist">
+    <aside className={`tray ${on && !away ? "is-on" : ""}`} aria-label={t.short.title} inert={!on||away} data-place="shortlist">
       <p aria-live="polite"><b>{t.short.title}</b> <span>{towers.map((s) => pick(stages[bySlug(s)!.slug].name)).join(lang === "ar" ? "، " : ", ")}</span></p>
       <div>
         <button type="button" className="ulink" onClick={() => setTowers([])}>{t.short.clear}</button>

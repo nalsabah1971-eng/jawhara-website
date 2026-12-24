@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { createContext, useContext, useInsertionEffect, useMemo, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { copy, type Copy } from "../data/copy";
 import { joined } from "./text";
@@ -39,10 +39,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [lang, pathname, search, hash]);
 
   // Before children lay out: their first measurement must already see the right direction.
-  if (typeof document !== "undefined" && document.documentElement.lang !== lang) {
+  useInsertionEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = value.dir;
-  }
+  }, [lang,value.dir]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

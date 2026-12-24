@@ -5,56 +5,53 @@ import { stages } from "../data/stages";
 import { site } from "../data/site";
 import { toneOf } from "../lib/tone";
 import { useI18n } from "../lib/i18n";
-import { gsap, lockScroll, useMotion } from "../lib/motion";
-import { lines, rise } from "../lib/reveal";
-import { useNeed } from "../lib/need";
-import { useNeedMessage } from "../lib/need-message";
+import { lockScroll } from "../lib/motion";
+import { landings } from "../data/landings";
+import { useContactMessage } from "../lib/need-message";
 import { waLink } from "../lib/wa";
 import Go from "./Go";
 import { Line, Ltr, Mark } from "./Bits";
 
 export default function Nav() {
   const { t, href, switchTo, lang, pick } = useI18n();
-  const { need, towers } = useNeed(), msg = useNeedMessage(need, towers);
-  const { reduced } = useMotion();
+  const msg = useContactMessage();
+
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  const [bar, setBar] = useState<"top" | "shown" | "hidden">("top");
+  const [bar, setBar] = useState<"top" | "shown">("top");
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   /** Light over a dark ground, ink on paper. */
   const over = toneOf(pathname);
   const links = [["/portfolio", t.nav.portfolio], ["/leasing", t.nav.leasing], ["/about", t.nav.about], ["/contact", t.nav.contact]];
 
-  useEffect(() => setOpen(false), [pathname]);
-
-  // Transparent at the top of the page; steps aside while reading down; returns on a solid ground when scrolling up.
-  useEffect(() => {
-    let last = window.scrollY;
-    const on = () => {
-      const y = window.scrollY;
-      if (y < 40) setBar("top"); else if (Math.abs(y - last) > 6) setBar(y > last ? "hidden" : "shown");
-      last = y;
-    };
-    on(); window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, [pathname]);
-
-  useEffect(() => {
-    const el = panel.current; if (!el || !open) return;
+  const tower=properties.find(p=>pathname===href("/towers/"+p.slug));
+  const hasBrief=pathname===href("/contact")||pathname===href("/leasing")||landings.some(l=>pathname===href("/"+l.slug));
+  const ask=hasBrief?"#brief":tower?"#enquire":href("/leasing")+"#brief";
+  useEffect(()=>setOpen(false),[pathname]);
+  useEffect(()=>{
+    const on=()=>setBar(scrollY<32?"top":"shown");on();
+    addEventListener("scroll",on,{passive:true});return ()=>removeEventListener("scroll",on);
+  },[pathname]);
+  useEffect(()=>{
+    const el=panel.current;if(!el||!open)return;
     lockScroll(true);
-    document.getElementById("main")?.setAttribute("inert", "");
-    const ctx = gsap.context(() => {
-      if (reduced) return;
-      gsap.fromTo(el, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.6, ease: "power3.inOut" });
-      lines(".menu-links .ln-i", { delay: 0.22 }); rise(".menu-foot > *", { delay: 0.4 });
-    }, el);
+    const outside=document.querySelectorAll<HTMLElement>("#main,.footer,.cbar,.skip-link,.consent");
+    outside.forEach(x=>x.inert=true);
+    const desktop=matchMedia("(min-width:900px)"),close=()=>setOpen(false);
+    desktop.addEventListener("change",close);
     el.querySelector<HTMLElement>("a")?.focus();
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); toggle.current?.focus(); } };
-    window.addEventListener("keydown", key);
-    return () => { ctx.revert(); window.removeEventListener("keydown", key); lockScroll(false); document.getElementById("main")?.removeAttribute("inert"); };
-  }, [open, reduced]);
-
+    const key=(e:KeyboardEvent)=>{
+      if(e.key==="Escape"){close();toggle.current?.focus()}
+      if(e.key==="Tab"){
+        const last=Array.from(el.querySelectorAll("a")).at(-1);
+        if(e.shiftKey&&document.activeElement===toggle.current){e.preventDefault();last?.focus()}
+        if(!e.shiftKey&&document.activeElement===last){e.preventDefault();toggle.current?.focus()}
+      }
+    };
+    addEventListener("keydown",key);
+    return ()=>{desktop.removeEventListener("change",close);removeEventListener("keydown",key);lockScroll(false);outside.forEach(x=>x.inert=x.classList.contains("cbar")&&!x.classList.contains("is-on"))};
+  },[open]);
   return (
     <>
       <a className="skip-link" href="#main">{t.nav.skip}</a>
@@ -64,12 +61,12 @@ export default function Nav() {
           {links.map(([to, label]) => <NavItem key={to} to={href(to)} label={label} />)}
         </nav>
         <div className="nav-tools">
-          <Link className="nav-lang" data-lang to={switchTo} lang={lang === "ar" ? "en" : "ar"} aria-label={t.nav.langLabel}>{t.nav.lang}</Link>
-          <Go className="nav-cta" to={href("/leasing") + "#brief"}>{t.nav.enquire}</Go>
-          <button ref={toggle} className="nav-toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>{open ? t.nav.close : t.nav.menu}</button>
+          <Link className="nav-lang" data-lang to={switchTo} lang={lang === "ar" ? "en" : "ar"} aria-label={t.nav.lang+" · "+t.nav.langLabel}><svg viewBox="0 0 20 20" width="16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="9"/><ellipse cx="10" cy="10" rx="4" ry="9"/><path d="M1 10h18"/></svg>{t.nav.lang}</Link>
+          <Go className="nav-cta" to={ask}>{t.nav.enquire}</Go>
+          <button ref={toggle} className="nav-toggle" aria-label={open?t.nav.close:t.nav.menu} aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>{open ? t.nav.close : t.nav.menu}</button>
         </div>
       </header>
-      <div id="menu" className="menu" ref={panel} hidden={!open} role="dialog" aria-modal="true" aria-label={t.nav.menu}>
+      <div id="menu" className="menu" ref={panel} hidden={!open} onClick={e=>{if((e.target as Element).closest("a"))setOpen(false)}} role="region" aria-label={t.nav.menu}>
         <nav className="menu-links display" aria-label={t.nav.menu}>
           {links.map(([to, label]) => <Go key={to} to={href(to)}><Line>{label}</Line></Go>)}
         </nav>

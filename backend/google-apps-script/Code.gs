@@ -9,7 +9,7 @@ var AVAILABILITY = 'Availability', ENQUIRIES = 'Enquiries';
 var UNIT = ['tower', 'unit', 'type', 'floor', 'area_sqm', 'rent_kwd', 'status', 'available_from', 'plan', 'note_en', 'note_ar'];
 var TOWERS = ['Al Jawhara Tower', 'Shaikha Tower', 'Downtown Tower', 'Pearl Tower 1', 'Pearl Tower 2', 'Silk Tower', 'Salwa Tower'];
 var TYPES = ['office', 'full floor', 'headquarters', 'retail', 'showroom', 'restaurant'];
-var LEAD = ['received', 'status', 'kind', 'towers', 'space', 'area', 'name', 'phone', 'company', 'email', 'date', 'timing', 'budget', 'message', 'unit', 'lang', 'page', 'source'];
+var LEAD = ['received', 'status', 'kind', 'towers', 'space', 'area', 'name', 'phone', 'company', 'email', 'date', 'timing', 'budget', 'message', 'unit', 'lang', 'page', 'source', 'district'];
 var LIMIT_PER_HOUR = 60; // more than this in one hour is a machine, not a busy day
 
 /** Run this once from the editor. It makes the two tabs with their lists to choose from. Existing rows are never touched. */
@@ -48,14 +48,14 @@ function doPost(e) {
     if (body.length > 20000) return json({ ok: false, error: 'too long' });
     var d = JSON.parse(body), phone = text(d.phone, 40), name = text(d.name, 120);
     if (d.website) return json({ ok: false, error: 'refused' });
-    if (!name || phone.replace(/\D/g, '').length < 8 && !/[\u0660-\u0669]{8}/.test(phone.replace(/\s/g, ''))) return json({ ok: false, error: 'incomplete' });
+    if (!name || !/^(enquiry|plans|viewing)$/.test(d.kind) || !/^[+0-9٠-٩ ()-]{8,20}$/.test(phone) || phone.replace(/[^0-9٠-٩]/g, '').length < 8) return json({ ok: false, error: 'incomplete' });
     lock.waitLock(20000);
-    var cache = CacheService.getScriptCache(), n = Number(cache.get('hour') || 0);
+    var key = 'hour:'+Math.floor(Date.now()/3600000), cache = CacheService.getScriptCache(), n = Number(cache.get(key) || 0);
     if (n >= LIMIT_PER_HOUR) return json({ ok: false, error: 'busy' });
-    cache.put('hour', String(n + 1), 3600);
+    cache.put(key, String(n + 1), 3600);
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ENQUIRIES);
     var towers = Array.isArray(d.towers) ? d.towers.join(', ') : d.towers, source = d.source ? JSON.stringify(d.source) : '';
-    sheet.appendRow([new Date(), 'new', text(d.kind, 20), text(towers, 200), text(d.space, 40), text(d.area, 10), name, phone, text(d.company, 160), text(d.email, 160), text(d.date, 20), text(d.timing, 80), text(d.budget, 40), text(d.message, 4000), text(d.unit, 80), text(d.lang, 4), text(d.page, 160), text(source, 600)].map(safe));
+    sheet.appendRow([new Date(), 'new', text(d.kind, 20), text(towers, 200), text(d.space, 40), text(d.area, 10), name, phone, text(d.company, 160), text(d.email, 160), text(d.date, 20), text(d.timing, 80), text(d.budget, 40), text(d.message, 4000), text(d.unit, 80), text(d.lang, 4), text(d.page, 160), text(source, 600), text(d.district, 40)].map(safe));
     SpreadsheetApp.flush();
     lock.releaseLock();
     try { // a full mailbox must not lose the enquiry: it is already in the sheet

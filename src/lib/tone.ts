@@ -4,5 +4,5 @@ import { stages } from "../data/stages";
 /** What the navigation stands on at the top of a page: "tone" (the dark ground of a tower), or paper. */
 export function toneOf(path: string): "tone" | "paper" {
   const p = stripLang(path).replace(/\/$/, "") || "/", s = stages[/^\/towers\/([^/]+)$/.exec(p)?.[1] ?? ""];
-  return s?.hero.dark ? "tone" : "paper";
+  return p==='/' || s?.hero.dark ? "tone" : "paper";
 }

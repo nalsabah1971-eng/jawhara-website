@@ -1,0 +1,25 @@
+.atlas{display:grid;grid-template-columns:28% 1fr;grid-template-rows:auto 1fr;gap:1rem 3vw;margin-inline:var(--gut);padding-bottom:var(--gap);align-items:start}
+.atlas.single{display:block;height:100%;margin:0;padding:0}
+.city-frame{grid-column:2;grid-row:1/3;position:relative;isolation:isolate;overflow:hidden;background:#17374e;color:white;min-height:32rem;align-self:stretch;container-type:inline-size}
+.single .city-frame{height:100%;min-height:30rem}
+.base-plan,.leaders{position:absolute;inset:0 auto auto 0;transform-origin:0 0;max-width:none;pointer-events:none}
+.base-plan img{height:100%;width:100%;max-width:none}
+.pin,.place-name,.road{position:absolute;translate:-50% -50%;font-size:.88rem;white-space:nowrap;text-align:center;line-height:1.4}
+.pin{display:grid;place-items:center;min-width:5.4rem;min-height:2.8rem;padding:.3rem .72rem;background:#0c2438;border:1px solid #bcccdc;color:#fff;transition:color .2s,background .2s}
+.pin[aria-pressed=true],.pin.selected,.pin:hover{background:#f9e1b9;border-color:#f9e1b9;color:#102539}
+.pin:focus-visible{outline:3px solid white;outline-offset:3px}
+.place-name,.road{font-size:.81rem;text-shadow:0 0 4px #04192c,1px 1px 2px #04192c;pointer-events:none}
+.road{color:#c0d6e7;font-style:italic}
+[dir=rtl].road{font-style:normal}
+.north{position:absolute;top:.65rem;right:1rem;width:2.75rem}
+.city-credit{position:absolute;bottom:0;right:0;font-size:.75rem;color:#eee;background:#102539;padding:.15rem .6rem}
+.city-credit a{text-decoration:underline}
+.atlas-switch,.atlas-list,.atlas-links{display:flex;gap:0 1.1rem;flex-wrap:wrap}
+.atlas-switch{border-bottom:1px solid var(--rule);gap:0 1rem}
+.atlas-switch button,.atlas-list button{font-size:.97rem;min-height:44px;line-height:1.4;color:#d1e0eb;border-bottom:1px solid transparent}
+.atlas button[aria-pressed=true]:not(.pin),.atlas button:hover:not(.pin){color:#fae0b7;border-bottom-color:currentColor}
+.atlas-info h3{font-size:clamp(2.2rem,3vw,3.5rem);margin:2rem 0 1rem}
+.atlas-info p{color:#e2e9ee;font-size:1rem;margin-bottom:.35rem}
+.atlas-links{margin-top:1.25rem;gap:.6rem 1.35rem;align-items:center}
+@media(max-width:1050px){.atlas{display:flex;flex-direction:column;align-items:stretch}.city-frame{min-height:26rem}.city-frame[data-view=both]{min-height:clamp(16rem,50vw,29rem)}.single .city-frame{min-height:25rem}.atlas-list{gap:0 1rem}.atlas-info h3{margin-top:1rem}.atlas-switch button,.atlas-list button{font-size:1rem}}
+@container(max-width:415px){.pin{min-width:4.6rem;font-size:.84rem}.north{width:2.1rem}}
