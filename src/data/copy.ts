@@ -2,20 +2,23 @@ import type { Lang } from "./types";
 
 /** All interface + editorial copy. Arabic is written for Arabic, not transliterated; edit freely. */
 const en = {
-  nav: { portfolio: "Towers", leasing: "Leasing", about: "Company", contact: "Contact", menu: "Menu", close: "Close", enquire: "Enquire", lang: "العربية", langLabel: "عرض الموقع بالعربية", skip: "Skip to content", brand: "International Real Estate" },
+  nav: { portfolio: "Towers", leasing: "Leasing", about: "Company", contact: "Contact", menu: "Menu", close: "Close", enquire: "Book a viewing", lang: "العربية", langLabel: "عرض الموقع بالعربية", skip: "Skip to content", brand: "International Real Estate" },
   home: {
-    h1a: "Where Kuwait City",
-    h1b: "does business",
-    lede: "Seven commercial towers in Al-Qibla and Sharq, developed, leased and looked after by one Kuwaiti company.",
+    h1a: "Offices to lease",
+    h1b: "in Kuwait City",
+    lede: "Offices, full floors, shops and showrooms in seven towers in Al-Qibla and Sharq. You lease directly from the company that developed them.",
+    find: { space: "Type of space", anySpace: "Any space", district: "District", anyDistrict: "Al-Qibla or Sharq", area: "Floor area, m²", anyArea: "Any size", go: "Find a space" },
+    spaces: { title: "What you can lease", body: "Choose the kind of space. You will see the towers that have it, and the leasing team confirms what is available and the rent.", kinds: ["Offices", "Headquarters and full floors", "Shops and showrooms", "Restaurants and cafes"], towers: (n: number) => `In ${n === 7 ? "all seven" : n} towers`, shown: "Pictured:" },
+    toLease: (d: string) => `To lease in ${d}:`, kinds: { office: "offices", "full-floor": "full floors", retail: "shops", showroom: "showrooms", dining: "restaurants" } as Record<string, string>, inTower: "Space to lease in",
     cta: "Find a space",
-    intro: "Jawhara Al-Shuwaikh develops and leases commercial towers in the business centre of Kuwait City.",
+    intro: "Jawhara Al-Shuwaikh develops commercial towers in Kuwait City, leases them and looks after them.",
     pause: "Pause", play: "Play", show: "Show",
     facts: [["7", "commercial towers"], ["5", "in Al-Qibla"], ["2", "in Sharq"], ["24/7", "security on site"]],
     insideTitle: "Inside", insideBody: "Lobbies, offices and meeting rooms, photographed in the towers named below each picture.",
     companyTitle: "A Kuwaiti company", companyCta: "About the company",
     leaseWa: "Ask on WhatsApp",
     enter: "View tower",
-    mapTitle: "Two districts, one commercial centre",
+    mapTitle: "Where Kuwait City does business",
     mapBody: "Government institutions and bank headquarters are close by. Choose a tower to see where it stands.",
     whyTitle: "What a tenant can expect",
     leaseTitle: "Tell us what you need",
@@ -163,11 +166,14 @@ export type Copy = typeof en;
 const ar7 = (n: number) => n.toLocaleString("ar-KW-u-nu-arab");
 
 const ar: Copy = {
-  nav: { portfolio: "الأبراج", leasing: "التأجير", about: "الشركة", contact: "اتصل بنا", menu: "القائمة", close: "إغلاق", enquire: "استفسار", lang: "English", langLabel: "View this site in English", skip: "انتقل إلى المحتوى", brand: "العالمية العقارية" },
+  nav: { portfolio: "الأبراج", leasing: "التأجير", about: "الشركة", contact: "اتصل بنا", menu: "القائمة", close: "إغلاق", enquire: "احجز معاينة", lang: "English", langLabel: "View this site in English", skip: "انتقل إلى المحتوى", brand: "العالمية العقارية" },
   home: {
-    h1a: "حيث تُدار أعمال",
-    h1b: "مدينة الكويت",
-    lede: "سبعة أبراج تجارية في القبلة وشرق، تطورها وتؤجرها وترعاها شركة كويتية واحدة.",
+    h1a: "مكاتب للإيجار",
+    h1b: "في مدينة الكويت",
+    lede: "مكاتب وأدوار كاملة ومحلات ومعارض في سبعة أبراج في القبلة وشرق. تستأجر مباشرة من الشركة التي طوّرتها.",
+    find: { space: "نوع المساحة", anySpace: "أي مساحة", district: "المنطقة", anyDistrict: "القبلة أو شرق", area: "المساحة، م²", anyArea: "أي مساحة", go: "ابحث عن مساحة" },
+    spaces: { title: "ما الذي يمكنك استئجاره", body: "اختر نوع المساحة لترى الأبراج التي توفرها. ويؤكد لك فريق التأجير المتاح والإيجار.", kinds: ["مكاتب", "مقار رئيسية وأدوار كاملة", "محلات ومعارض", "مطاعم ومقاهٍ"], towers: (n: number) => (n === 7 ? "في الأبراج السبعة" : `في ${ar7(n)} أبراج`), shown: "في الصورة:" },
+    toLease: (d: string) => `للإيجار في ${d}:`, kinds: { office: "مكاتب", "full-floor": "أدوار كاملة", retail: "محلات", showroom: "معارض", dining: "مطاعم" } as Record<string, string>, inTower: "مساحات للإيجار في",
     cta: "ابحث عن مساحة",
     intro: "تطوّر جوهرة الشويخ أبراجًا تجارية وتؤجرها في مركز أعمال مدينة الكويت.",
     pause: "إيقاف", play: "تشغيل", show: "اعرض",
@@ -176,7 +182,7 @@ const ar: Copy = {
     companyTitle: "شركة كويتية", companyCta: "عن الشركة",
     leaseWa: "اسأل عبر واتساب",
     enter: "استعرض البرج",
-    mapTitle: "منطقتان في قلب الأعمال",
+    mapTitle: "حيث تُدار أعمال مدينة الكويت",
     mapBody: "على مقربة من المؤسسات الحكومية ومقار البنوك. اختر برجًا لترى موقعه.",
     whyTitle: "ما الذي يجده المستأجر",
     leaseTitle: "أخبرنا بما تحتاج",

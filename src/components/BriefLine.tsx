@@ -27,8 +27,8 @@ export default function BriefLine({ need, onNeed, onEnter }: Props) {
  * A word of the sentence that can be changed. It is a real <select>: on a phone it opens the phone's own wheel, and the
  * keyboard and screen readers use it as they use any other. Only the mouse gets the list drawn here.
  */
-function Pick({ label, value, onChange, any, options }: { label: string; value: string; onChange: (v: string) => void; any: string; options: string[][] }) {
-  const [open, setOpen] = useState<null | { up: boolean; end: boolean }>(null);
+export function Pick({ label, value, onChange, any, options }: { label: string; value: string; onChange: (v: string) => void; any: string; options: string[][] }) {
+  const [open, setOpen] = useState<null | { up: boolean; end: boolean; max: number }>(null);
   const box = useRef<HTMLSpanElement>(null), select = useRef<HTMLSelectElement>(null), mouse = useRef(false);
   const all = [["", any], ...options];
   useEffect(() => {
@@ -39,8 +39,8 @@ function Pick({ label, value, onChange, any, options }: { label: string; value: 
   }, [open]);
   const toggle = () => {
     if (open) { setOpen(null); return; }
-    const r = box.current!.getBoundingClientRect(), high = all.length * 46 + 24, wide = 300;
-    setOpen({ up: innerHeight - r.bottom < high && r.top - 70 > high, end: document.documentElement.dir === "rtl" ? r.right < wide : innerWidth - r.left < wide });
+    const r = box.current!.getBoundingClientRect(), high = all.length * 46 + 24, wide = 300, above = r.top - 48, below = innerHeight - r.bottom - 36, up = below < high && above > below;
+    setOpen({ up, max: Math.max(140, up ? above : below), end: document.documentElement.dir === "rtl" ? r.right < wide : innerWidth - r.left < wide });
   };
   return (
     <span className={`bpick ${open ? "is-open" : ""}`} ref={box}>
@@ -52,7 +52,7 @@ function Pick({ label, value, onChange, any, options }: { label: string; value: 
         {all.map(([k, v]) => <option key={k} value={k}>{v}</option>)}
       </select>
       {open && (
-        <span className={`bpanel ${open.up ? "is-up" : ""} ${open.end ? "is-end" : ""}`} aria-hidden="true">
+        <span className={`bpanel ${open.up ? "is-up" : ""} ${open.end ? "is-end" : ""}`} aria-hidden="true" data-lenis-prevent style={{ maxHeight: open.max }}>
           {all.map(([k, v]) => <span key={k} className={k === value ? "is-on" : ""} onMouseDown={(e) => e.preventDefault()} onClick={() => { onChange(k); setOpen(null); }}>{v}</span>)}
         </span>
       )}

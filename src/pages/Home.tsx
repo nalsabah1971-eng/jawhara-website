@@ -11,6 +11,7 @@ import Go from "../components/Go";
 import Inside from "../components/Inside";
 import Photo from "../components/Photo";
 import Opening from "../components/Opening";
+import Spaces from "../components/Spaces";
 import Seven from "../components/Seven";
 import { properties } from "../data/properties";
 import { stages } from "../data/stages";
@@ -25,28 +26,23 @@ export default function Home() {
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
       gsap.to(".op-in", { yPercent: -14, ease: "none", scrollTrigger: { trigger: ".op", start: "top top", end: "bottom top", scrub: true } });
-      settle(".claim > div > *, .co-text > *, .inside-head > :not(.lb-ctl), .why dl > *, .city-head > *, .closing-in > *");
-      unveil(".claim-pic, .co-pic"); drift(".claim-pic img, .co-pic img", 7);
+      settle(".spaces-head > *, .spaces li, .co-text > *, .inside-head > :not(.lb-ctl), .why dl > *, .city-head > *, .closing-in > *");
+      unveil(".co-pic"); drift(".co-pic img", 7);
     });
   }, [lang]);
   return (
     <div ref={scope}>
       <Opening />
       <div className="ground">
-        <section className="claim" aria-label={pick(site.name)}>
-          <div>
-            <p className="display claim-text">{h.intro}</p>
-            <Figures />
-          </div>
-          <div className="claim-pic"><Photo shot={{ id: "pearl-towers/ig-beside-al-jawhara", focus: "50% 30%" }} fill={{ w: 42, h: 110, mw: 100, mh: 100 }} /></div>
-        </section>
+        <Spaces />
         <Seven />
         <Inside />
         <section className="co" aria-labelledby="co-h">
           <div className="co-pic"><Photo shot={{ id: "al-jawhara-tower/ig-lattice-sea", focus: "60% 40%" }} fill={{ w: 40, h: 110, mw: 100, mh: 70 }} /></div>
           <div className="co-text">
             <h2 id="co-h" className="display h2">{h.companyTitle}</h2>
-            <p className="lead">{t.about.lede}</p>
+            <p className="lead">{h.intro}</p>
+            <Figures />
             <Go className="more" to={href("/about")}>{h.companyCta}<Arrow /></Go>
             <ul className="co-index" aria-label={t.map.select}>{properties.map((p) => <li key={p.slug}><Go className="ulink" to={href(`/towers/${p.slug}`)}>{pick(stages[p.slug].name)}</Go></li>)}</ul>
           </div>

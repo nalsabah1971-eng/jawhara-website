@@ -91,7 +91,8 @@ export default function Seven() {
               <div className="sc-text">
                 <h2 className="display sc-name"><Go to={href(`/towers/${p.slug}`)}>{pick(s.name)}</Go></h2>
                 <p className="sc-tag">{pick(p.tagline)}</p>
-                <p className="sc-more"><span>{pick(districts[p.district])}</span><Go className="more" to={href(`/towers/${p.slug}`)} aria-label={`${t.home.enter}: ${pick(p.name)}`}>{t.home.enter}<Arrow /></Go></p>
+<p className="sc-lease"><b>{t.home.toLease(pick(districts[p.district]))}</b> {p.spaceTypes.map((x) => t.home.kinds[x]).filter(Boolean).join(lang === "ar" ? "، " : ", ")}</p>
+                <p className="sc-more"><Go className="btn" to={`${href(`/towers/${p.slug}`)}#enquire`} aria-label={`${t.tower.viewing}: ${pick(p.name)}`}>{t.tower.viewing}<Arrow /></Go><Go className="more" to={href(`/towers/${p.slug}`)} aria-label={`${t.home.enter}: ${pick(p.name)}`}>{t.home.enter}<Arrow /></Go></p>
               </div>
               <span className="sc-other" aria-hidden="true"><bdi lang={lang === "ar" ? "en" : "ar"}>{s.name[lang === "ar" ? "en" : "ar"]}</bdi></span>
             </article>

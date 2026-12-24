@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { bySlug } from "../data/properties";
-import { districts } from "../data/site";
 import { stages, type Shot } from "../data/stages";
 import { aperture } from "../lib/aperture";
 import { useI18n } from "../lib/i18n";
 import { prefersReducedMotion } from "../lib/motion";
 import Go from "./Go";
 import Photo from "./Photo";
-import LeaseLine from "./LeaseLine";
+import Finder from "./Finder";
+import { site } from "../data/site";
+import { useNeed } from "../lib/need";
+import { useNeedMessage } from "../lib/need-message";
+import { waLink } from "../lib/wa";
+import { Ltr } from "./Bits";
 
 /**
  * The order of the opening: contrast between neighbours, not the order of the portfolio.
@@ -59,12 +63,12 @@ export default function Opening() {
 
   useEffect(() => {
     if (!run || !ready) return;
-    const id = window.setInterval(() => { if (scrollY < innerHeight * 0.7 && !document.hidden && !root.current?.querySelector(".lline :focus")) show((on + 1) % OPENING.length); }, HOLD);
+    const id = window.setInterval(() => { if (scrollY < innerHeight * 0.7 && !document.hidden && !root.current?.querySelector(".find :focus")) show((on + 1) % OPENING.length); }, HOLD);
     return () => clearInterval(id);
   }, [on, run, ready, show]);
 
   const choose = (i: number) => { setReady(true); setRun(false); show((i + OPENING.length) % OPENING.length); };
-  const p = bySlug(OPENING[on].slug)!;
+  const p = bySlug(OPENING[on].slug)!, { need } = useNeed(), wa = waLink(useNeedMessage(need));
   return (
     <section className="op" ref={root}
       onTouchStart={(e) => { touch.current = (e.target as Element).closest("select, input") ? null : [e.touches[0].clientX, e.touches[0].clientY]; }}
@@ -77,14 +81,18 @@ export default function Opening() {
       <div className="op-shade" />
       <div className="op-in">
         <h1 className="display op-h1"><span className="ln"><span className="ln-i">{t.home.h1a}</span></span> <span className="ln"><span className="ln-i">{t.home.h1b}</span></span></h1>
+        <div className="op-say">
+          <p>{t.home.lede}</p>
+          <p className="op-direct"><a className="ulink" href={site.phone.href}><Ltr>{site.phone.display}</Ltr></a>{site.whatsapp.enabled && <a className="ulink" href={wa} target="_blank" rel="noopener noreferrer">{t.home.leaseWa}</a>}</p>
+        </div>
         <div className="op-now">
-          <Go to={href(`/towers/${p.slug}`)} className="op-name"><span key={p.slug} className="swap">{pick(p.name)}<span className="op-where">{lang === "ar" ? "، " : ", "}{pick(districts[p.district])}</span></span></Go>
+          <Go to={href(`/towers/${p.slug}`)} className="op-name"><span key={p.slug} className="swap"><span className="op-where">{t.home.inTower} </span>{pick(p.name)}</span></Go>
           <div className="op-ticks" role="group" aria-label={t.map.select}>
             {OPENING.map(({ slug }, i) => <button key={slug} type="button" aria-label={`${t.home.show}: ${pick(bySlug(slug)!.name)}`} aria-pressed={i === on} onClick={() => choose(i)} />)}
             <button type="button" className="op-run" aria-label={run ? t.home.pause : t.home.play} onClick={() => setRun((r) => !r)}><svg viewBox="0 0 12 12" aria-hidden="true">{run ? <path d="M3.5 1.5v9M8.5 1.5v9" stroke="currentColor" strokeWidth="1.3" /> : <path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor" />}</svg></button>
           </div>
         </div>
-        <LeaseLine />
+        <Finder />
       </div>
     </section>
   );
