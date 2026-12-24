@@ -2,8 +2,8 @@
 
 React 19 · TypeScript · Vite · GSAP (ScrollTrigger) · Lenis. Bilingual (English / Arabic, full RTL).
 
-**The design.** Every exterior as one body of black-and-white prints, the rooms in colour, limestone paper, black ink, and one deep red taken from
-Sadu weaving, which is also the ground of the city plan. Gold belongs to the feather mark only. Newsreader for display,
+**The design.** Every exterior as one body of black-and-white prints, the rooms in colour, two beiges (limestone and sand, which is also
+the ground of the city plan) and black ink. Gold belongs to the feather mark only. Newsreader for display,
 Hanken Grotesk for text, IBM Plex Sans Arabic.
 
 **The seven.** Seven full screens, each tower opening inside the one before it (`docs/CONCEPT.md`, `src/components/Seven.tsx`). Art direction per tower is in `src/data/stages.ts`.

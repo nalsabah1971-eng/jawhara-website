@@ -105,7 +105,7 @@ function TowerView({ slug }: { slug: string }) {
 
       {units.length > 0 && <section className="tw-units wrap" id="units" aria-labelledby="un-h"><h2 id="un-h" className="display h2">{t.units.title}</h2><p>{t.units.lede}</p><Units units={units} form="#enquire" named={false} /></section>}
 
-      <section className="tw-loc on-madder" aria-labelledby="loc-h">
+      <section className="tw-loc on-sand" aria-labelledby="loc-h">
         <div className="near">
           <h2 id="loc-h" className="display h2">{pick(districts[p.district])}</h2>
           <p>{pick(p.address)}</p>

@@ -35,7 +35,7 @@ export default function Seven() {
       /** The one change under way: `top` opens over `base`, or closes back to it. Never two at once, however fast the page is thrown. */
       let run: { a: Animation; top: number; base: number; open: boolean } | null = null, now = 0, want = 0, live = true;
 
-      const mark = (k: number) => { dots.forEach((d, i) => d.setAttribute("aria-current", String(i === k))); count.textContent = num(k + 1); };
+      const mark = (k: number) => { frame.dataset.on = properties[k].slug; dots.forEach((d, i) => d.setAttribute("aria-current", String(i === k))); count.textContent = num(k + 1); };
       const paint = () => scenes.forEach((s, i) => { s.style.visibility = (run ? i === run.top || i === run.base : i === now) ? "visible" : "hidden"; });
       const enter = (s: HTMLElement) => {
         after.splice(0).forEach((x) => x.finish());

@@ -66,11 +66,11 @@ for g, p in load("building"):
     if slug: own[slug] = area([g], .4)
     else: rest.append(g.intersection(FRAME))
 tall = [g for g in rest]
-svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">', f'<path fill="#571517" d="M0 0h{W}v{H}H0z"/>',
-       f'<path fill="#4f1214" d="{area(green, 2, 300)}"/>']
+svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">', f'<path fill="#d1c3ab" d="M0 0h{W}v{H}H0z"/>',
+       f'<path fill="#c9bca0" d="{area(green, 2, 300)}"/>']
 for w, ls in sorted(roads.items()):
-    svg.append(f'<path fill="none" stroke="#451012" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" d="{"".join(d(l.coords, False) for l in ls)}"/>')
-svg += [f'<path fill="#260a0b" fill-rule="evenodd" d="{area([sea], 1.5)}"/>', f'<path fill="#6b2220" fill-rule="evenodd" d="{area(rest, 1, 50)}"/>', "</svg>"]
+    svg.append(f'<path fill="none" stroke="#e4dac8" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" d="{"".join(d(l.coords, False) for l in ls)}"/>')
+svg += [f'<path fill="#aba08b" fill-rule="evenodd" d="{area([sea], 1.5)}"/>', f'<path fill="#bfb095" fill-rule="evenodd" d="{area(rest, 1, 50)}"/>', "</svg>"]
 out = ROOT / "public/media/map"; out.mkdir(parents=True, exist_ok=True); (out / "plan.svg").write_text("".join(svg))
 (ROOT / "src/data/city.json").write_text(json.dumps({"w": W, "h": H,
   "towers": {k: {"at": at(la, ln), "exact": how == "building", "shape": own.get(k, "")} for k, (la, ln, how) in TOWERS.items()},

@@ -1,7 +1,7 @@
-# The direction: Silver and madder
+# The direction: Silver and sand
 
-Seven real towers, printed like one photographer's work: black and white, a deep sky, each filling the screen. Colour is kept for two things,
-the rooms a tenant will work in and one deep red (madder) taken from the company's own material.
+Seven real towers, printed like one photographer's work: black and white, a deep sky, each filling the screen. Colour is kept for
+the rooms a tenant will work in. The pages stand on two beiges, limestone and sand, with black for words and buttons.
 
 ## Why this one
 The company's photographs come from phones, drones and brochures, and they disagree about every colour. Printed in black and white they become one body of work.
@@ -10,6 +10,7 @@ Then a building can be shown at the full size of the screen, which no arrangemen
 ## Leasing first
 The first screen has to say what this is without anyone scrolling: "Offices to lease in Kuwait City", what is let and by whom, and a property search (`Finder.tsx`).
 The second screen shows the kinds of space with photographs of real rooms (`Spaces.tsx`; the line under each says exactly what is pictured, and the number counts towers, not free units).
+The opening is not written over a photograph: words and search stand on limestone, a whole tower and a real room beside them.
 Every tower says what is to lease there and has a "Request a viewing" button.
 
 ## The rules of the picture

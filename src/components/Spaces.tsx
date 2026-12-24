@@ -7,7 +7,7 @@ import Photo from "./Photo";
 import { Arrow } from "./Bits";
 
 /** What is let, with real photographs of such rooms. The line under each says exactly what the picture shows; the number counts towers with this kind of space, not free units. */
-const KINDS: Array<[SpaceType, string, string]> = [["office", "pearl-towers/ig-office", "50% 60%"], ["headquarters", "pearl-towers/ig-executive", "50% 45%"], ["retail", "shaikha-tower/ig-retail-unit", "50% 50%"], ["dining", "al-jawhara-tower/photo-terrace", "70% 100%"]];
+const KINDS: Array<[SpaceType, string, string]> = [["office", "pearl-towers/ig-office", "50% 60%"], ["headquarters", "pearl-towers/ig-boardroom", "50% 70%"], ["retail", "shaikha-tower/ig-retail-unit", "50% 50%"], ["dining", "al-jawhara-tower/photo-terrace", "70% 100%"]];
 
 export default function Spaces() {
   const { t, lang, href } = useI18n(), s = t.home.spaces;

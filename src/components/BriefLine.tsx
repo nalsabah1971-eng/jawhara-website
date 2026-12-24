@@ -39,7 +39,7 @@ export function Pick({ label, value, onChange, any, options }: { label: string; 
   }, [open]);
   const toggle = () => {
     if (open) { setOpen(null); return; }
-    const r = box.current!.getBoundingClientRect(), high = all.length * 46 + 24, wide = 300, above = r.top - 48, below = innerHeight - r.bottom - 36, up = below < high && above > below;
+    const r = box.current!.getBoundingClientRect(), high = all.length * 46 + 24, wide = 300, above = r.top - 132 /* clear of the navigation */, below = innerHeight - r.bottom - 36, up = below < high && above > below;
     setOpen({ up, max: Math.max(140, up ? above : below), end: document.documentElement.dir === "rtl" ? r.right < wide : innerWidth - r.left < wide });
   };
   return (

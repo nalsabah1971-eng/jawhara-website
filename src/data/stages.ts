@@ -5,7 +5,7 @@ import type { L10n } from "./types";
  *  hero   the opening of its own page: one to three windows, a different composition for each tower (styles/riwaq.css, .hero-*).
  *         axis: where the tower stands in the photograph, so that a narrower window stays centred on it. dark: the page opens on its tone
  *  scene  its chapter on the homepage (components/Seven.tsx, styles .sc-*). from: the point its window opens at
- *  tone   the dark ground of its page: black, or madder for Salwa
+ *  tone   the dark ground of its page: near black
  *  views  the places the visitor can stand, outside first, then inside (components/Explore.tsx). Real photographs only, always whole
  *  sign   the one thing that sets the tower apart, from the company profile, in a composition of its own (components/Sign.tsx)
  *  flow   the order in which its page tells it
@@ -81,7 +81,7 @@ export const stages: Record<string, Stage> = {
     name: { en: "Salwa", ar: "سلوى" },
     hero: { kind: "climb", shots: [["riwaq/salwa-tower", 0.438], [W + "photo-up", 0.5], [W + "ig-reception", 0.5]] },
     scene: { kind: "climb", main: { id: W + "photo-up", focus: "50% 60%" }, side: W + "ig-aerial-signage", from: [0.22, 0.4] },
-    tone: "#571517", flow: ["explore", "sign"],
+    tone: "#1b1a17", flow: ["explore", "sign"],
     sign: { kind: "wide", ids: [W + "photo-entrance"], title: { en: "Offices divided to suit you", ar: "مكاتب تُقسَّم كما تريد" },
       body: { en: "Floors can be partitioned to the tenant's needs. The building is managed by an automated system, with energy-efficient climate control, and is easy to reach from the highways.", ar: "يمكن تقسيم الأدوار حسب حاجة المستأجر. ويُدار المبنى بنظام آلي مع تكييف موفّر للطاقة، ويسهل الوصول إليه من الطرق السريعة." } },
     views: [{ id: W + "photo-palms", at: "avenue" }, { id: W + "photo-facade", at: "street" }, { id: W + "photo-up", at: "up" }, { id: W + "photo-entrance", at: "entrance" }, { id: W + "ig-aerial-stadium", at: "air" }, { id: W + "ig-liberation", at: "side" }, { id: W + "ig-reception", at: "reception", inside: true }, { id: W + "ig-sign", at: "sign", inside: true }, { id: W + "ig-lift-lobby", at: "lifts", inside: true }, { id: W + "ig-retail-unit", at: "unit", inside: true }],

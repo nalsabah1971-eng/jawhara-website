@@ -1,7 +1,7 @@
 import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
 import { site } from "../data/site";
-import { gsap, MQ, useGsap } from "../lib/motion";
+import { MQ, useGsap } from "../lib/motion";
 import { drift, settle, unveil } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
 import CityMap from "../components/CityMap";
@@ -25,7 +25,6 @@ export default function Home() {
   });
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
-      gsap.to(".op-in", { yPercent: -14, ease: "none", scrollTrigger: { trigger: ".op", start: "top top", end: "bottom top", scrub: true } });
       settle(".spaces-head > *, .spaces li, .co-text > *, .inside-head > :not(.lb-ctl), .why dl > *, .city-head > *, .closing-in > *");
       unveil(".co-pic"); drift(".co-pic img", 7);
     });
@@ -47,7 +46,7 @@ export default function Home() {
             <ul className="co-index" aria-label={t.map.select}>{properties.map((p) => <li key={p.slug}><Go className="ulink" to={href(`/towers/${p.slug}`)}>{pick(stages[p.slug].name)}</Go></li>)}</ul>
           </div>
         </section>
-        <section className="plan on-madder" aria-labelledby="plan-h">
+        <section className="plan on-sand" aria-labelledby="plan-h">
           <header className="wrap city-head"><h2 id="plan-h" className="display h2">{h.mapTitle}</h2><p>{h.mapBody}</p></header>
           <CityMap />
         </section>

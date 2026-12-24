@@ -41,7 +41,7 @@ export default function About() {
           <div className="ab-ch-text"><h2 className="display h2">{title}</h2><p>{body}</p></div>
         </section>
       ))}
-      <section className="ab-quote on-madder"><p className="ab-by">{a.quoteBy}</p><p className="display">{a.quote}</p></section>
+      <section className="ab-quote on-sand"><p className="ab-by">{a.quoteBy}</p><p className="display">{a.quote}</p></section>
       <section className="ab-reg wrap" aria-labelledby="val-h">
         <h2 id="val-h" className="display h2">{a.registerTitle}</h2>
         <ul>{properties.map((p) => <li key={p.slug}><Go to={href(`/towers/${p.slug}`)}><span className="display">{pick(p.name)}</span><span>{pick(p.address)}</span><span>{p.spaceTypes.filter((x) => x !== "full-floor" && x !== "headquarters").map((x) => pick(spaceTypeLabels[x])).join(lang === "ar" ? "، " : ", ")}</span></Go></li>)}</ul>

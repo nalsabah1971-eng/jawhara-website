@@ -41,7 +41,7 @@ export default function Portfolio() {
             </li>
           );
         })}
-        <li className="pf-help on-madder"><p className="display">{t.short.help}</p><p>{t.short.helpBody}</p><Go className="btn" to={href("/leasing") + "#brief"}>{t.short.helpCta}<Arrow /></Go></li>
+        <li className="pf-help on-sand"><p className="display">{t.short.help}</p><p>{t.short.helpBody}</p><Go className="btn" to={href("/leasing") + "#brief"}>{t.short.helpCta}<Arrow /></Go></li>
       </ul>
       {towers.length > 1 && (
         <section className="ls-cmp" id="compare" aria-labelledby="cmp-h">
