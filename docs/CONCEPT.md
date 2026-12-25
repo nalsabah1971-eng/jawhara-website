@@ -10,7 +10,6 @@ Then a building can be shown at the full size of the screen, which no arrangemen
 ## Leasing first
 The first screen has to say what this is without anyone scrolling: "Offices to lease in Kuwait City", what is let and by whom, and a property search (`Finder.tsx`).
 The second screen shows the kinds of space with photographs of real rooms (`Spaces.tsx`; the line under each says exactly what is pictured, and the number counts towers, not free units).
-The opening is not written over a photograph: words and search stand on limestone, a whole tower and a real room beside them.
 Every tower says what is to lease there and has a "Request a viewing" button.
 
 ## The rules of the picture

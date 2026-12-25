@@ -1,7 +1,7 @@
 import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
 import { site } from "../data/site";
-import { MQ, useGsap } from "../lib/motion";
+import { gsap, MQ, useGsap } from "../lib/motion";
 import { drift, settle, unveil } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
 import CityMap from "../components/CityMap";
@@ -25,6 +25,7 @@ export default function Home() {
   });
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
+      gsap.to(".op-in", { yPercent: -14, ease: "none", scrollTrigger: { trigger: ".op", start: "top top", end: "bottom top", scrub: true } });
       settle(".spaces-head > *, .spaces li, .co-text > *, .inside-head > :not(.lb-ctl), .why dl > *, .city-head > *, .closing-in > *");
       unveil(".co-pic"); drift(".co-pic img", 7);
     });
