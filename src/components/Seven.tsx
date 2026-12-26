@@ -5,11 +5,12 @@ import { stages } from "../data/stages";
 import { aperture } from "../lib/aperture";
 import { useI18n } from "../lib/i18n";
 import { MQ, ScrollTrigger, scrollToY, useGsap } from "../lib/motion";
+import Ask from "./Ask";
 import Go from "./Go";
 import Photo from "./Photo";
 import { Arrow } from "./Bits";
 
-const STEP = 0.55;  // screens of scrolling per tower
+const STEP = 0.4;  // screens of scrolling per tower
 const OPEN = 560;   // ms for a window to open. It takes this long however slowly or quickly the page is scrolled
 const EASE = "cubic-bezier(0.6, 0, 0.15, 1)", SOFT = "cubic-bezier(0.16, 1, 0.3, 1)";
 /** Pixels of scrolling per tower, measured rather than assumed: browser bars change the height of a phone screen. */
@@ -79,7 +80,7 @@ export default function Seven() {
   const goTo = (i: number) => { const el = scope.current!; jump.current = i; scrollToY(el.getBoundingClientRect().top + scrollY + i * step(el) + 2, false); };
 
   return (
-    <section className="seven" ref={scope} style={{ "--len": (n - 1) * STEP } as React.CSSProperties} aria-label={t.map.select}>
+    <section className="seven" ref={scope} style={{ "--len": (n - 1) * STEP } as React.CSSProperties} aria-label={t.map.select} data-place="seven">
       <div className="seven-frame">
         {properties.map((p, i) => {
           const s = stages[p.slug], sc = s.scene, split = !!sc.side;
@@ -90,11 +91,9 @@ export default function Seven() {
               <div className="sc-shade" />
               <div className="sc-text">
                 <h2 className="display sc-name"><Go to={href(`/towers/${p.slug}`)}>{pick(s.name)}</Go></h2>
-                <p className="sc-tag">{pick(p.tagline)}</p>
-<p className="sc-lease"><b>{t.home.toLease(pick(districts[p.district]))}</b> {p.spaceTypes.map((x) => t.home.kinds[x]).filter(Boolean).join(lang === "ar" ? "، " : ", ")}</p>
-                <p className="sc-more"><Go className="btn" to={`${href(`/towers/${p.slug}`)}#enquire`} aria-label={`${t.tower.viewing}: ${pick(p.name)}`}>{t.tower.viewing}<Arrow /></Go><Go className="more" to={href(`/towers/${p.slug}`)} aria-label={`${t.home.enter}: ${pick(p.name)}`}>{t.home.enter}<Arrow /></Go></p>
+                <p className="sc-lease"><b>{t.home.toLease(pick(districts[p.district]))}</b> {p.spaceTypes.map((x) => t.home.kinds[x]).filter(Boolean).join(lang === "ar" ? "، " : ", ")}</p>
+                <p className="sc-more"><Ask towers={[p.slug]} label={`${t.tower.wa}: ${pick(p.name)}`}>{t.tower.wa}</Ask><Go className="more" to={href(`/towers/${p.slug}`)} aria-label={`${t.home.enter}: ${pick(p.name)}`}>{t.home.enter}<Arrow /></Go></p>
               </div>
-              <span className="sc-other" aria-hidden="true"><bdi lang={lang === "ar" ? "en" : "ar"}>{s.name[lang === "ar" ? "en" : "ar"]}</bdi></span>
             </article>
           );
         })}

@@ -18,10 +18,10 @@ const CHAPTERS = ["al-jawhara-tower/photo-street", "al-jawhara-tower/photo-palm"
 /** The company, from its own profile: what it does, how it began, where it works, and the buildings it answers for. No date, client or figure that it has not stated. */
 export default function About() {
   const { t, lang, pick, href } = useI18n(), a = t.about;
-  useSeo({ ...t.seo.about, image: pub("/og/home.jpg"), jsonLd: { "@context": "https://schema.org", "@type": "Organization", name: site.name.en, alternateName: site.name.ar, url: site.url + href("/"), telephone: "+96522433335", address: { "@type": "PostalAddress", streetAddress: pick(site.headquarters), addressLocality: "Kuwait City", addressCountry: "KW" }, sameAs: [site.instagram] } });
+  useSeo({ ...t.seo.about, image: pub("/og/home.jpg"), jsonLd: { "@context": "https://schema.org", "@type": "Organization", name: site.name.en, alternateName: site.name.ar, url: site.url + href("/"), telephone: `+${site.whatsapp.number}`, address: { "@type": "PostalAddress", streetAddress: pick(site.headquarters), addressLocality: "Kuwait City", addressCountry: "KW" }, sameAs: [site.instagram] } });
   const [h1a, h1b] = a.h1.split(/(?<=\.)\s/);
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
-    mm.add(MQ.motion, () => { settle(".ab-work li, .ab-ch-text > *, .ab-quote > *, .ab-reg li, .closing-in > *"); unveil(".ab-ch figure > div"); });
+    mm.add(MQ.motion, () => { settle(".ab-work li, .ab-ch-text > *, .why > *, .ab-reg li, .closing-in > *"); unveil(".ab-ch figure > div"); });
   }, [lang]);
   return (
     <div ref={scope}>
@@ -41,7 +41,10 @@ export default function About() {
           <div className="ab-ch-text"><h2 className="display h2">{title}</h2><p>{body}</p></div>
         </section>
       ))}
-      <section className="ab-quote on-sand"><p className="ab-by">{a.quoteBy}</p><p className="display">{a.quote}</p></section>
+      <section className="why on-sand" aria-labelledby="why-h">
+        <h2 id="why-h" className="display h2">{t.home.whyTitle}</h2>
+        <dl>{t.why.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </section>
       <section className="ab-reg wrap" aria-labelledby="val-h">
         <h2 id="val-h" className="display h2">{a.registerTitle}</h2>
         <ul>{properties.map((p) => <li key={p.slug}><Go to={href(`/towers/${p.slug}`)}><span className="display">{pick(p.name)}</span><span>{pick(p.address)}</span><span>{p.spaceTypes.filter((x) => x !== "full-floor" && x !== "headquarters").map((x) => pick(spaceTypeLabels[x])).join(lang === "ar" ? "، " : ", ")}</span></Go></li>)}</ul>

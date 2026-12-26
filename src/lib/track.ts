@@ -1,21 +1,19 @@
 /**
  * Measurement for advertising. Nothing here runs, loads or stores a cookie unless an ID is configured (.env.example) AND the
- * visitor has agreed. No name, telephone number, e-mail address or message is ever passed to it.
+ * visitor has agreed. No name, telephone number or message is ever passed to it.
  *
  * A click is a click, not a lead:
- *   whatsapp_click, phone_click, email_click   a contact link was opened
- *   enquiry_handoff                            the composed form was handed to WhatsApp or the mail app; nobody knows if it was sent
- *   viewing_request   {status}                 the same for viewings: "handoff" or "confirmed"
- *   enquiry_submitted                          the form service answered that it has the enquiry. The only verified lead.
+ *   whatsapp_click    {intent, place, tower}   WhatsApp was opened with a written message. Nobody here knows whether it was sent.
+ *   viewing_request   the same, for a viewing
+ * A lead is a message that has arrived in the company's WhatsApp. This site cannot see that, so it never reports one.
  *   property_search, property_view, property_select, language_change
  *   model_open, floor_select, suite_select     used the 3D model (v2)
  */
-import { site } from "../data/site";
 const env = import.meta.env as Record<string, string | undefined>;
-const ids = { gtm: env.VITE_GTM_ID, ga4: env.VITE_GA4_ID, ads: env.VITE_GADS_ID, contact: env.VITE_GADS_LABEL_CONTACT, lead: env.VITE_GADS_LABEL_LEAD, meta: env.VITE_META_PIXEL_ID, clarity: env.VITE_CLARITY_ID };
+const ids = { gtm: env.VITE_GTM_ID, ga4: env.VITE_GA4_ID, ads: env.VITE_GADS_ID, contact: env.VITE_GADS_LABEL_CONTACT, meta: env.VITE_META_PIXEL_ID, clarity: env.VITE_CLARITY_ID };
 export const measured = !!(ids.gtm || ids.ga4 || ids.ads || ids.meta || ids.clarity);
 
-export type Event = "whatsapp_click" | "phone_click" | "email_click" | "enquiry_handoff" | "viewing_request" | "enquiry_submitted" | "property_search" | "property_view" | "tower_view" | "tower_open" | "brochure_download" | "property_select" | "language_change" | "model_open" | "floor_select" | "suite_select";
+export type Event = "whatsapp_click" | "viewing_request" | "property_search" | "property_view" | "tower_view" | "tower_open" | "brochure_download" | "property_select" | "language_change" | "model_open" | "floor_select" | "suite_select";
 type Params = Record<string, string | number | undefined>;
 export interface Consent { analytics: boolean; marketing: boolean }
 type Fbq = ((...a: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue: unknown[]; loaded: boolean; version: string; push: unknown; disablePushState: boolean };
@@ -102,7 +100,7 @@ export function pageView(again = false) {
   else { if (on.google && consent()?.analytics && ids.ga4) gtag("event", "page_view", { ...p, send_to: ids.ga4 }); window.fbq?.("track", "PageView"); }
 }
 const live = () => on.google || on.meta || on.clarity;
-const META: Partial<Record<Event, string>> = { whatsapp_click: "Contact", phone_click: "Contact", email_click: "Contact", property_search: "Search", property_view: "ViewContent", enquiry_submitted: "Lead" };
+const META: Partial<Record<Event, string>> = { whatsapp_click: "Contact", property_search: "Search", property_view: "ViewContent" };
 
 export function track(event: Event, params: Params = {}) {
   if (!live()) return;
@@ -110,7 +108,7 @@ export function track(event: Event, params: Params = {}) {
   if (ids.gtm) { window.dataLayer!.push({ event, ...p }); return; }
   if (c?.analytics && ids.ga4) gtag("event", event, { ...p, send_to: ids.ga4 });
   if (c?.marketing) {
-    const label = event === "enquiry_submitted" ? ids.lead : event === "whatsapp_click" || event === "phone_click" ? ids.contact : "";
+    const label = event === "whatsapp_click" ? ids.contact : "";
     if (ids.ads && label) gtag("event", "conversion", { send_to: `${ids.ads}/${label}` });
     if (META[event]) window.fbq?.("track", META[event], p.tower ? { content_name: p.tower } : {});
   }
@@ -123,9 +121,7 @@ export function listen() {
     if (e.defaultPrevented) { const l = (e.target as Element).closest?.("a[data-lang]"); if (l) track("language_change", { to: l.getAttribute("lang") ?? "" }); return; }
     const a = (e.target as Element).closest?.("a"); if (!a) return;
     const at = { place: a.closest("[data-place]")?.getAttribute("data-place") ?? "page", tower: /\/towers\/([^/]+)/.exec(window.location.pathname)?.[1] };
-    if (a.href.startsWith("https://wa.me/")) track("whatsapp_click", at);
-    else if (a.protocol === "tel:") track("phone_click", { ...at, line: a.href.endsWith(site.phone.href.slice(-8)) ? "office" : "mobile" });
-    else if (a.protocol === "mailto:") track("email_click", at);
+    if (a.href.startsWith("https://wa.me/")) { const intent = a.dataset.intent ?? "ask"; track("whatsapp_click", { ...at, intent }); if (intent === "viewing") track("viewing_request", at); }
   };
   document.addEventListener("click", click); return () => document.removeEventListener("click", click);
 }

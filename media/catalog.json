@@ -234,7 +234,13 @@
       "alt": {
         "en": "Silk Tower: stepped, curved glass bands above the street",
         "ar": "برج الحرير: أشرطة زجاجية منحنية ومتدرجة فوق الشارع"
-      }
+      },
+      "crop": [
+        0,
+        0,
+        0,
+        0.35
+      ]
     },
     "silk-tower/exterior-street-b": {
       "property": "silk-tower",
@@ -1287,7 +1293,13 @@
       "alt": {
         "en": "Silk Tower seen from its corner",
         "ar": "برج الحرير من زاويته"
-      }
+      },
+      "crop": [
+        0,
+        0,
+        0,
+        0.35
+      ]
     },
     "riwaq/salwa-tower": {
       "property": "salwa-tower",
@@ -1297,6 +1309,342 @@
       "alt": {
         "en": "Salwa Tower behind the palms of Abdulaziz Hamad Al-Saqr Street",
         "ar": "برج سلوى خلف نخيل شارع عبدالعزيز حمد الصقر"
+      }
+    },
+    "detail/al-jawhara-tower-a": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "from": "al-jawhara-tower/photo-corner",
+      "crop": [
+        0.26,
+        0.05,
+        0.3,
+        0.566
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "An open lattice. Detail of: Al Jawhara Tower and its street-level shops at the corner of Ali Al-Salem Street",
+        "ar": "شبكة مفتوحة. جزء من: برج الجوهرة ومحلاته على مستوى الشارع عند زاوية شارع علي السالم"
+      }
+    },
+    "detail/al-jawhara-tower-b": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "from": "al-jawhara-tower/photo-palm",
+      "crop": [
+        0.42,
+        0.02,
+        0.16,
+        0.38
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "A rounded front. Detail of: The curved glass side of Al Jawhara Tower behind a palm",
+        "ar": "واجهة مستديرة. جزء من: الواجهة الزجاجية المنحنية لبرج الجوهرة خلف نخلة"
+      }
+    },
+    "detail/al-jawhara-tower-c": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "from": "al-jawhara-tower/photo-street",
+      "crop": [
+        0,
+        0.07,
+        0.5,
+        0
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "Shops at the foot. Detail of: Shops at the foot of Al Jawhara Tower on Ali Al-Salem Street",
+        "ar": "محلات عند القاعدة. جزء من: المحلات أسفل برج الجوهرة على شارع علي السالم"
+      }
+    },
+    "detail/shaikha-tower-a": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "from": "shaikha-tower/photo-twins",
+      "crop": [
+        0.1,
+        0.04,
+        0.14,
+        0.26
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "A pair. Detail of: Shaikha Tower, on the right, beside its twin",
+        "ar": "برجان توأم. جزء من: برج شيخة، إلى اليمين، بجانب توأمه"
+      }
+    },
+    "detail/shaikha-tower-b": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "from": "shaikha-tower/ig-facade-up",
+      "crop": [
+        0,
+        0.08,
+        0,
+        0.22
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "Light bands, dark glass. Detail of: Looking up the glass facade at Shaikha Tower",
+        "ar": "أشرطة فاتحة وزجاج داكن. جزء من: نظرة إلى أعلى على الواجهة الزجاجية في برج شيخة"
+      }
+    },
+    "detail/shaikha-tower-c": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "from": "shaikha-tower/photo-crowns",
+      "crop": [
+        0.24,
+        0.14,
+        0.32,
+        0.114
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "A name you can read. Detail of: The two towers seen from the street in warm light",
+        "ar": "اسم يُقرأ من بعيد. جزء من: البرجان من الشارع في ضوء دافئ"
+      }
+    },
+    "detail/downtown-tower-a": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "from": "downtown-tower/photo-front",
+      "crop": [
+        0.24,
+        0,
+        0.26,
+        0.494
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "Glass beside white. Detail of: Downtown Tower from the street",
+        "ar": "زجاج بجوار البياض. جزء من: برج داون تاون من الشارع"
+      }
+    },
+    "detail/downtown-tower-b": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "from": "downtown-tower/photo-arrival",
+      "crop": [
+        0.25,
+        0.08,
+        0.35,
+        0.52
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "A line of openings. Detail of: The entrance side of Downtown Tower",
+        "ar": "خط من الفتحات. جزء من: واجهة مدخل برج داون تاون"
+      }
+    },
+    "detail/downtown-tower-c": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "from": "downtown-tower/photo-arrival",
+      "crop": [
+        0.2,
+        0.375,
+        0.18,
+        0
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "A broad base. Detail of: The entrance side of Downtown Tower",
+        "ar": "قاعدة عريضة. جزء من: واجهة مدخل برج داون تاون"
+      }
+    },
+    "detail/pearl-tower-1-a": {
+      "property": "pearl-tower-1",
+      "kind": "exterior",
+      "from": "pearl-towers/photo-dusk",
+      "crop": [
+        0.18,
+        0,
+        0.14,
+        0.133
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "Two dark towers. Detail of: Pearl Tower 2, left, and Pearl Tower 1 at dusk",
+        "ar": "برجان داكنان. جزء من: برج اللؤلؤة ٢ يسارًا وبرج اللؤلؤة ١ عند الغروب"
+      }
+    },
+    "detail/pearl-tower-1-b": {
+      "property": "pearl-tower-1",
+      "kind": "exterior",
+      "from": "pearl-towers/photo-dusk",
+      "crop": [
+        0.42,
+        0,
+        0.22,
+        0.54
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "A curved crown. Detail of: Pearl Tower 2, left, and Pearl Tower 1 at dusk",
+        "ar": "تاج منحنٍ. جزء من: برج اللؤلؤة ٢ يسارًا وبرج اللؤلؤة ١ عند الغروب"
+      }
+    },
+    "detail/pearl-tower-1-c": {
+      "property": "pearl-tower-1",
+      "kind": "interior",
+      "from": "pearl-towers/ig-lobby",
+      "crop": [
+        0,
+        0,
+        0,
+        0.3
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "Light in the lobby. Detail of: Pearl reception lobby",
+        "ar": "ضوء في البهو. جزء من: بهو الاستقبال في برج اللؤلؤة"
+      }
+    },
+    "detail/pearl-tower-2-a": {
+      "property": "pearl-tower-2",
+      "kind": "exterior",
+      "from": "pearl-towers/photo-avenue",
+      "crop": [
+        0.14,
+        0.02,
+        0.36,
+        0.56
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "White wall, dark glass. Detail of: The Pearl towers above Ali Al-Salem Street",
+        "ar": "جدار أبيض وزجاج داكن. جزء من: برجا اللؤلؤة فوق شارع علي السالم"
+      }
+    },
+    "detail/pearl-tower-2-b": {
+      "property": "pearl-tower-2",
+      "kind": "exterior",
+      "from": "pearl-towers/photo-avenue",
+      "crop": [
+        0.14,
+        0.62,
+        0.4,
+        0
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "Open to the street. Detail of: The Pearl towers above Ali Al-Salem Street",
+        "ar": "مفتوح على الشارع. جزء من: برجا اللؤلؤة فوق شارع علي السالم"
+      }
+    },
+    "detail/pearl-tower-2-c": {
+      "property": "pearl-tower-2",
+      "kind": "interior",
+      "from": "pearl-towers/ig-lobby-wide",
+      "crop": [
+        0,
+        0,
+        0,
+        0.3
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "A warm lobby. Detail of: Pearl lobby with lifts",
+        "ar": "بهو دافئ. جزء من: بهو اللؤلؤة والمصاعد"
+      }
+    },
+    "detail/silk-tower-a": {
+      "property": "silk-tower",
+      "kind": "exterior",
+      "from": "silk-tower/photo-curves",
+      "crop": [
+        0.24,
+        0.05,
+        0.4,
+        0.45
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "The curve. Detail of: Glass curves folding across the front of Silk Tower",
+        "ar": "المنحنى. جزء من: منحنيات الزجاج على واجهة برج الحرير"
+      }
+    },
+    "detail/silk-tower-b": {
+      "property": "silk-tower",
+      "kind": "exterior",
+      "from": "silk-tower/photo-front",
+      "crop": [
+        0.14,
+        0.47,
+        0.36,
+        0.014
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "Bands around the corner. Detail of: Silk Tower seen from its corner",
+        "ar": "أشرطة حول الزاوية. جزء من: برج الحرير من زاويته"
+      }
+    },
+    "detail/silk-tower-c": {
+      "property": "silk-tower",
+      "kind": "exterior",
+      "from": "silk-tower/photo-corner",
+      "crop": [
+        0.32,
+        0,
+        0.26,
+        0.315
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "A different side. Detail of: Silk Tower from the street, its curved line against the sky",
+        "ar": "وجه آخر. جزء من: برج الحرير من الشارع وخطه المنحني أمام السماء"
+      }
+    },
+    "detail/salwa-tower-a": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "from": "salwa-tower/photo-up",
+      "crop": [
+        0.12,
+        0.35,
+        0.12,
+        0.1
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "Lines in the glass. Detail of: Looking up the glass front of Salwa Tower",
+        "ar": "خطوط على الزجاج. جزء من: نظرة إلى أعلى واجهة برج سلوى الزجاجية"
+      }
+    },
+    "detail/salwa-tower-b": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "from": "salwa-tower/photo-entrance",
+      "crop": [
+        0.03,
+        0.08,
+        0.38,
+        0
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "A folded entrance. Detail of: The entrance front of Salwa Tower",
+        "ar": "مدخل منكسر الخطوط. جزء من: واجهة مدخل برج سلوى"
+      }
+    },
+    "detail/salwa-tower-c": {
+      "property": "salwa-tower",
+      "kind": "interior",
+      "from": "salwa-tower/ig-reception",
+      "crop": [
+        0,
+        0.2,
+        0,
+        0.1
+      ],
+      "placement": "tower page, Architecture",
+      "alt": {
+        "en": "The reception. Detail of: The reception hall of Salwa Tower",
+        "ar": "بهو الاستقبال. جزء من: بهو الاستقبال في برج سلوى"
       }
     }
   },

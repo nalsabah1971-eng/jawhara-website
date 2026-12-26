@@ -3,14 +3,14 @@ import type { Landing as L } from "../data/landings";
 import { site } from "../data/site";
 import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
-import { MQ, scrollToEl, useGsap } from "../lib/motion";
+import { MQ, useGsap } from "../lib/motion";
 import { currentNeed, setNeed, towersFor, NONE } from "../lib/need";
 import { settle, unveil } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
-import EnquiryForm from "../components/EnquiryForm";
+import { AskPanel } from "../components/Ask";
 import Go from "../components/Go";
 import LeaseLine from "../components/LeaseLine";
-import { Line, Ltr } from "../components/Bits";
+import { Line } from "../components/Bits";
 import Row from "../components/Row";
 import Bay from "../components/Bay";
 import { riwaq, riwaqPhoto } from "../data/riwaq";
@@ -34,7 +34,7 @@ export default function Landing({ landing: l }: { landing: L }) {
   }, [l]);
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
-      settle(".lp-body > div, .enq-head > *"); unveil(".lp-list .lp-pic");
+      settle(".lp-body > div, .ask-in > *"); unveil(".lp-list .lp-pic");
     });
   }, [lang, l.slug]);
   return (
@@ -57,15 +57,7 @@ export default function Landing({ landing: l }: { landing: L }) {
         </ul>
         <div className="lp-body">{pick(l.body).map(([h, b]) => <div key={h}><h3>{h}</h3><p>{b}</p></div>)}</div>
       </section>
-      <section className="enq" id="brief" aria-labelledby="brief-h">
-        <div className="wrap enq-in">
-          <div className="enq-head">
-            <h2 id="brief-h" className="display h2">{t.leasing.brief}</h2><p>{t.leasing.inventoryNote}</p>
-            <p className="direct"><a className="ulink" href={site.phone.href}><Ltr>{site.phone.display}</Ltr></a><button type="button" className="ulink" onClick={() => scrollToEl("#main")}>{t.footer.top}</button></p>
-          </div>
-          <EnquiryForm />
-        </div>
-      </section>
+      <AskPanel id="brief" />
       </div>
     </div>
   );

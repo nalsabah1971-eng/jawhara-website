@@ -1,29 +1,24 @@
+import { useLocation } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { useI18n } from "../lib/i18n";
 import { site } from "../data/site";
 import { landings } from "../data/landings";
 import { properties } from "../data/properties";
-import { useNeed } from "../lib/need";
-import { useNeedMessage } from "../lib/need-message";
 import { scrollToTop } from "../lib/motion";
 import { measured } from "../lib/track";
-import { waLink } from "../lib/wa";
+import Ask from "./Ask";
 import Go from "./Go";
 import { Ltr, Mark } from "./Bits";
 
 export default function Footer() {
-  const { t, href, pick, switchTo, lang } = useI18n(), { need, towers } = useNeed(), msg = useNeedMessage(need, towers), f = t.footer;
+  const { t, href, pick, switchTo, lang } = useI18n(), f = t.footer, tower = /\/towers\/([^/]+)/.exec(useLocation().pathname)?.[1], about = tower ? [tower] : undefined;
   return (
     <footer className="footer on-ink" data-place="footer">
       <div className="wrap footer-top">
         <div className="footer-call">
-          <p>{pick(site.division)}</p>
-          <a className="footer-phone display" href={site.phone.href}><Ltr>{site.phone.display}</Ltr></a>
-          <div className="footer-direct">
-            {site.whatsapp.enabled && <a className="ulink" href={waLink(msg)} target="_blank" rel="noopener noreferrer">{t.contact.wa}</a>}
-            <a className="ulink" href={site.mobile.href}><Ltr>{site.mobile.display}</Ltr></a>
-            <a className="ulink" href={`mailto:${site.email}`}>{site.email}</a>
-          </div>
+          <p>{t.contact.wa}</p>
+          <Ask towers={about} className="footer-phone display" icon={false} label={`${t.tower.wa}: ${site.whatsapp.display}`}><Ltr>{site.whatsapp.display}</Ltr></Ask>
+          <Ask towers={about}>{t.tower.wa}</Ask>
           <address><a href={site.maps} target="_blank" rel="noopener noreferrer">{pick(site.headquarters)}</a></address>
         </div>
         <nav className="footer-cols" aria-label={pick(site.name)}>

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { properties } from "@data/properties";
-import { site } from "@data/site";
 import { stripLang } from "@shared/i18n";
 import { agree, consent, measured, track, type Consent as Choice } from "@shared/track";
 import { toggleTower, useBrief } from "../lib/brief";
@@ -19,13 +18,13 @@ export function Shortlist({ slug, small }: { slug: string; small?: boolean }) {
   const { w, pick } = useWords(), { towers } = useBrief(), on = towers.includes(slug), p = properties.find((x) => x.slug === slug)!;
   return <button type="button" className={`pickb ${on ? "is-on" : ""} ${small ? "is-small" : ""}`} aria-pressed={on} aria-label={`${on ? w.towers.added : w.towers.add}: ${pick(p.name)}`} onClick={() => { if (toggleTower(slug)) track("property_select", { tower: slug }); }}><Icon n={on ? "check" : "plus"} /><span>{on ? w.towers.added : w.towers.add}</span></button>;
 }
-/** On phones: WhatsApp and telephone within reach of the thumb. */
+/** On phones: WhatsApp within reach of the thumb. */
 export function Dock() {
   const { w, t, pick } = useWords(), { pathname } = useLocation(), path = stripLang(pathname), tower = properties.find((p) => path.startsWith(`/towers/${p.slug}`)), { towers } = useBrief(), { href } = useWords();
   const [twice, setTwice] = useState(false); // steps aside while the page's own WhatsApp button is on screen
   useEffect(() => { const seen = new Set<Element>(), io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); setTwice(seen.size > 0); }), id = setTimeout(() => document.querySelectorAll('main a.btn[href*="wa.me"]').forEach((a) => io.observe(a)), 80); setTwice(false); return () => { clearTimeout(id); io.disconnect(); }; }, [pathname]);
   if (/^\/(explore|map|leasing|contact|shortlist)/.test(path)) return null;
-  return <div className={`dock ${twice ? "is-away" : ""}`} data-place="dock"><a className="btn" href={wa(tower ? w.tower.msg(pick(tower.name)) : t.wa.general)} target="_blank" rel="noopener noreferrer"><Icon n="wa" />{w.wa}</a><a className="btn is-plain" href={site.phone.href}><Icon n="call" />{w.call}</a>{towers.length > 0 && <Go className="btn is-plain" to={href("/shortlist")}>{w.list.tray(towers.length)}</Go>}</div>;
+  return <div className={`dock ${twice ? "is-away" : ""}`} data-place="dock"><a className="btn" href={wa(tower ? w.tower.msg(pick(tower.name)) : t.wa.general)} target="_blank" rel="noopener noreferrer"><Icon n="wa" />{w.wa}</a>{towers.length > 0 && <Go className="btn is-plain" to={href("/shortlist")}>{w.list.tray(towers.length)}</Go>}</div>;
 }
 export function Consent() {
   const { t, href } = useWords(), c = t.consent, [open, setOpen] = useState(false), [detail, setDetail] = useState(false), [v, setV] = useState<Choice>({ analytics: false, marketing: false });

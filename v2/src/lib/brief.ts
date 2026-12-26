@@ -27,5 +27,5 @@ export const latin = (s: string) => Number(s.replace(/[٠-٩]/g, (d) => String("
 export const parkingOf = (p: Property) => { const i = p.spec.services.en.findIndex((s) => /parking|car park/i.test(s)); return i < 0 ? null : { en: p.spec.services.en.filter((s) => /parking|car park/i.test(s)), ar: p.spec.services.ar.filter((s) => /مواقف|صف السيارات/.test(s)) }; };
 /** Units on record that suit the brief. Empty until the company supplies its inventory (units.ts). */
 export const unitsFor = (units: Unit[], b: Brief): Unit[] => units.filter((u) => u.available && (!b.space || u.type === b.space) && (!b.area || !u.areaSqm || Math.abs(u.areaSqm - latin(b.area)) <= latin(b.area) * 0.3) && (!b.budget || !u.monthlyRentKwd || u.monthlyRentKwd <= latin(b.budget)) && (!b.move || !u.availableFrom || u.availableFrom.slice(0, 7) <= b.move));
-/** Towers whose verified description fits. Area, budget and date never rule a tower out: without inventory nobody but the leasing team knows. */
+/** Towers whose verified description fits. Area, budget and date never rule a tower out: without inventory only the company knows. */
 export const matches = (b: Brief) => properties.filter((p) => (!b.district || p.district === b.district) && (!b.space || p.spaceTypes.includes(b.space)) && (!b.parking || parkingOf(p)));

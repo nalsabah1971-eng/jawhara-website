@@ -8,9 +8,9 @@ The company's photographs come from phones, drones and brochures, and they disag
 Then a building can be shown at the full size of the screen, which no arrangement of small windows can do.
 
 ## Leasing first
-The first screen has to say what this is without anyone scrolling: "Offices to lease in Kuwait City", what is let and by whom, and a property search (`Finder.tsx`).
+The first screen has to say what this is without anyone scrolling: "Offices and retail for rent in Kuwait City", one button that opens WhatsApp and one that shows the seven towers. Al Jawhara leads.
 The second screen shows the kinds of space with photographs of real rooms (`Spaces.tsx`; the line under each says exactly what is pictured, and the number counts towers, not free units).
-Every tower says what is to lease there and has a "Request a viewing" button.
+Every tower says what is to lease there and opens WhatsApp with that tower in the message.
 
 ## The rules of the picture
 * The towers are photographs. Black and white changes tone only (`tools/silver.py`). Nothing on a building is painted, extended or added.

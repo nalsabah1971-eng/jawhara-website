@@ -6,23 +6,20 @@ import { stages } from "../data/stages";
 import { districts, site, spaceTypeLabels } from "../data/site";
 import { useI18n } from "../lib/i18n";
 import { MQ, scrollToEl, useGsap } from "../lib/motion";
-import { setTowers, useNeed } from "../lib/need";
-import { useNeedMessage } from "../lib/need-message";
 import { track } from "../lib/track";
-import { drift, settle, unveil } from "../lib/reveal";
+import { settle, unveil } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
 import { asset, pub, src } from "../lib/media";
-import { waLink } from "../lib/wa";
 import CityMap, { spots } from "../components/CityMap";
 import Bay from "../components/Bay";
 import Explore from "../components/Explore";
-import Sign from "../components/Sign";
+import Features from "../components/Features";
 import Units from "../components/Units";
 import { nearby } from "../lib/nearby";
 import { free, useInventory } from "../lib/units";
-import EnquiryForm from "../components/EnquiryForm";
+import Ask, { AskPanel } from "../components/Ask";
 import Go from "../components/Go";
-import { Arrow, Ltr } from "../components/Bits";
+import { Arrow } from "../components/Bits";
 import NotFound from "./NotFound";
 
 export default function Tower() {
@@ -38,7 +35,7 @@ function TowerView({ slug }: { slug: string }) {
   const twin = bySlug(p.twin);
   const units = free(useInventory().units).filter((u) => u.tower === slug);
   const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name.en}, ${p.address.en}, Kuwait City`)}`;
-  const url = site.url + href(`/towers/${slug}`), { need, towers } = useNeed(), kept = towers.includes(slug), wa = waLink(useNeedMessage(need, [slug]));
+  const url = site.url + href(`/towers/${slug}`), me = [slug];
   const num = (n: number) => n.toLocaleString(lang === "ar" ? "ar-KW-u-nu-arab" : "en", { maximumFractionDigits: 1 });
   const dist = (m: number) => `${w.about} ${m >= 1000 ? `${num(m / 1000)} ${w.km}` : `${num(m)} ${w.metres}`}`;
 
@@ -48,7 +45,7 @@ function TowerView({ slug }: { slug: string }) {
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": ["Place", "LocalBusiness"], "@id": `${url}#place`, name: pick(p.name), description: p.seo[lang].description, url, telephone: "+96522433335",
+          "@type": ["Place", "LocalBusiness"], "@id": `${url}#place`, name: pick(p.name), description: p.seo[lang].description, url, telephone: `+${site.whatsapp.number}`,
           address: { "@type": "PostalAddress", streetAddress: pick(p.address), addressLocality: "Kuwait City", addressCountry: "KW" },
           image: site.url + src(asset(p.media.hero), 1200), hasMap: maps,
           ...(p.coordinates.precision === "building" ? { geo: { "@type": "GeoCoordinates", latitude: p.coordinates.lat, longitude: p.coordinates.lng } } : {}),
@@ -63,7 +60,7 @@ function TowerView({ slug }: { slug: string }) {
 
   const scope = useGsap<HTMLElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
-      settle(".tw-lead, .spec > *, .near > *, .sg-text > *, .ex-side > *"); unveil(".sg:not(.is-curve) figure > div"); drift(".sg.is-tall img", 4);
+      settle(".tw-lead, .spec > *, .near > *, .ft h2, .ft h3, .ft li > p, .ex-side > *, .ask-in > *"); unveil(".ft-pic");
     });
   }, [slug, lang]);
 
@@ -75,9 +72,8 @@ function TowerView({ slug }: { slug: string }) {
           <p className="tw-tag">{pick(p.tagline)}</p>
           <p className="hero-where">{pick(p.address)}</p>
           <div className="tw-act">
-            <button className="btn" type="button" onClick={() => scrollToEl("#enquire")}>{w.viewing}<Arrow /></button>
-            {site.whatsapp.enabled && <a className="btn ghost" href={wa} target="_blank" rel="noopener noreferrer">{t.contact.wa}</a>}
-            <button type="button" className="keep" aria-pressed={kept} onClick={() => setTowers(kept ? towers.filter((x) => x !== slug) : [...towers, slug])}>{kept ? t.short.kept : t.short.keep}</button>
+            <Ask towers={me} className="btn is-big">{w.wa}</Ask>
+            <Ask intent="viewing" towers={me} className="btn ghost" icon={false}>{w.viewing}</Ask>
           </div>
         </div>
         {s.hero.shots.map(([id, axis], k) => <div key={id} className={`hero-w is-${k + 1}`}><Bay id={id} axis={axis} h="100vh" alt={asset(id).alt[lang]} eager /></div>)}
@@ -94,16 +90,17 @@ function TowerView({ slug }: { slug: string }) {
             <Row label={w.building} items={pick(p.spec.building)} />
             <Row label={w.services} items={pick(p.spec.services)} />
             {twin && <Row label={w.twin} items={[<Go className="ulink" to={href(`/towers/${twin.slug}`)}>{pick(twin.name)}</Go>]} />}
-            <Row label={w.plans} items={[<button type="button" className="ulink" onClick={() => { dispatchEvent(new CustomEvent("jawhara:kind", { detail: "plans" })); scrollToEl("#enquire"); }}>{w.askPlans}</button>]} />
+            <Row label={w.plans} items={[<Ask intent="plans" towers={me} className="ulink" icon={false}>{w.askPlans}</Ask>]} />
             <Row label={w.brochure} items={[<a className="ulink" href={pub(`/brochures/${slug}-${lang}.pdf`)} target="_blank" rel="noopener" onClick={() => track("brochure_download", { tower: slug })}>{w.getBrochure}</a>]} />
-            <Row label={w.terms} items={[<button type="button" className="ulink" onClick={() => scrollToEl(units.length ? "#units" : "#enquire")}>{units.length ? t.units.count(units.length) : w.onRequest}</button>]} />
+            <Row label={w.terms} items={[units.length ? <button type="button" className="ulink" onClick={() => scrollToEl("#units")}>{t.units.count(units.length)}</button> : <Ask intent="available" towers={me} className="ulink" icon={false}>{w.askFree}</Ask>]} />
           </dl>
         </div>
       </section>
 
-      {s.flow.map((part) => part === "sign" ? <Sign key={part} sign={s.sign} /> : <Explore key={part} slug={slug} views={s.views} />)}
+      <Features features={s.features} flip={i % 2 === 1} />
+      <Explore slug={slug} views={s.views} />
 
-      {units.length > 0 && <section className="tw-units wrap" id="units" aria-labelledby="un-h"><h2 id="un-h" className="display h2">{t.units.title}</h2><p>{t.units.lede}</p><Units units={units} form="#enquire" named={false} /></section>}
+      {units.length > 0 && <section className="tw-units wrap" id="units" aria-labelledby="un-h"><h2 id="un-h" className="display h2">{t.units.title}</h2><p>{t.units.lede}</p><Units units={units} named={false} /></section>}
 
       <section className="tw-loc on-sand" aria-labelledby="loc-h">
         <div className="near">
@@ -117,16 +114,7 @@ function TowerView({ slug }: { slug: string }) {
         <CityMap tower={slug} />
       </section>
 
-      <section className="enq" id="enquire" aria-labelledby="lease-h">
-        <div className="wrap enq-in">
-          <div className="enq-head">
-            <h2 className="display h2" id="lease-h">{w.enquire}</h2>
-            <p>{w.spacesBody}</p>
-            <p className="direct"><a className="ulink" href={site.phone.href}><Ltr>{site.phone.display}</Ltr></a></p>
-          </div>
-          <EnquiryForm tower={slug} kind="viewing" />
-        </div>
-      </section>
+      <AskPanel id="enquire" slug={slug} />
 
       </div>
       <nav className="next" aria-label={t.map.select} style={{ "--tone": stages[next.slug].tone } as CSSProperties}>

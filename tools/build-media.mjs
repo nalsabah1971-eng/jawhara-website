@@ -33,13 +33,14 @@ try { report = Object.fromEntries(JSON.parse(await readFile(path.join(ROOT, "med
 
 const manifest = { generatedAt: new Date().toISOString(), origin: catalog.origin, unavailable: catalog.unavailable, assets: {} };
 const build = async ([id, meta]) => {
-  const master = await findMaster(id);
+  const from = meta.from ?? id; // a detail is a part of another photograph (`from` + `crop`)
+  const master = await findMaster(from);
   if (!master) { console.warn("missing master for", id); return; }
   // `crop` (catalog.json): fractions trimmed from left, top, right, bottom — baked-in corners, frames and badges.
   const full = await sharp(master.file).metadata();
   const [cl, ct, cr, cb] = meta.crop ?? [0, 0, 0, 0];
   const left = Math.round(cl * full.width), top = Math.round(ct * full.height);
-  const width = Math.round(full.width * (1 - cl - cr)), height = Math.round(full.height * (1 - ct - cb));
+  const width = Math.min(full.width - left, Math.round(full.width * (1 - cl - cr))), height = Math.min(full.height - top, Math.round(full.height * (1 - ct - cb)));
   const img = sharp(master.file).extract({ left, top, width, height });
   const outDir = path.join(ROOT, "public/media", path.dirname(id));
   await mkdir(outDir, { recursive: true });
@@ -52,10 +53,10 @@ const build = async ([id, meta]) => {
     if (!(await fresh(base + ".webp", master.file))) await img.clone().resize({ width: w }).webp({ quality: 80 }).toFile(base + ".webp");
   }
   // the black-and-white print (tools/silver.py), same crop, written beside the colour file as <id>-silver-<width>
-  const print = path.join(ROOT, "media/silver", id + ".png");
+  const print = path.join(ROOT, "media/silver", from + ".png");
   let silver = [];
   if (await exists(print)) {
-    const m = await sharp(print).metadata(), box = { left: Math.round(cl * m.width), top: Math.round(ct * m.height), width: Math.round(m.width * (1 - cl - cr)), height: Math.round(m.height * (1 - ct - cb)) };
+    const m = await sharp(print).metadata(), box = { left: Math.round(cl * m.width), top: Math.round(ct * m.height), width: Math.round(m.width * (1 - cl - cr)), height: Math.round(m.height * (1 - ct - cb)) }; box.width = Math.min(box.width, m.width - box.left); box.height = Math.min(box.height, m.height - box.top);
     silver = WIDTHS.filter((w) => w <= box.width); if (!silver.length) silver = [box.width];
     for (const w of silver) {
       const base = path.join(outDir, `${path.basename(id)}-silver-${w}`), im = sharp(print).extract(box).resize({ width: w });

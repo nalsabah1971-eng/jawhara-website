@@ -1,15 +1,12 @@
 import { bySlug } from "../data/properties";
-import { site, spaceTypeLabels } from "../data/site";
+import { spaceTypeLabels } from "../data/site";
 import { useI18n } from "../lib/i18n";
-import { scrollToEl } from "../lib/motion";
-import { askUnit } from "../lib/need";
-import { track } from "../lib/track";
 import type { LiveUnit } from "../lib/units";
-import { waLink } from "../lib/wa";
+import Ask from "./Ask";
 import Go from "./Go";
 
-/** Units the leasing team has marked as available (lib/units.ts). Whatever a row does not state is said to be on request, never filled in. */
-export default function Units({ units, form, named = true }: { units: LiveUnit[]; form: string; named?: boolean }) {
+/** Units marked as available (lib/units.ts). Whatever a row does not state is said to be on request, never filled in. */
+export default function Units({ units, named = true }: { units: LiveUnit[]; named?: boolean }) {
   const { t, pick, lang, href } = useI18n(), u = t.units, num = (n: number) => n.toLocaleString(lang === "ar" ? "ar-KW-u-nu-arab" : "en");
   const date = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString(lang === "ar" ? "ar-KW-u-nu-arab" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
   const today = new Date().toISOString().slice(0, 10);
@@ -25,8 +22,7 @@ export default function Units({ units, form, named = true }: { units: LiveUnit[]
             <div><dt>{u.from}</dt><dd>{x.availableFrom && x.availableFrom > today ? date(x.availableFrom) : u.now}</dd></div>
           </dl>
           <div className="un-act">
-            <button type="button" className="btn" onClick={() => { askUnit(x.tower, x.id); track("property_select", { tower: x.tower, unit: x.id }); scrollToEl(form); }}>{t.tower.viewing}</button>
-            {site.whatsapp.enabled && <a className="ulink" href={waLink(t.wa.unit(x.id, pick(p.name)))} target="_blank" rel="noopener noreferrer">{t.tower.wa}</a>}
+            <Ask unit={x.id} towers={[x.tower]} need={{ space: x.type }}>{t.tower.viewing}</Ask>
             {x.plan && <a className="ulink" href={x.plan} target="_blank" rel="noopener noreferrer">{u.plan}</a>}
           </div>
         </li>

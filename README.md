@@ -25,7 +25,6 @@ Node 20+ is required.
 | --- | --- |
 | `VITE_SITE_URL` | Public origin, e.g. `https://www.jawhara.com.kw`. Used for canonical URLs, Open Graph and the sitemap. **Set before deploying.** |
 | `VITE_INVENTORY_URL` | Optional. Address of the available units, JSON or CSV (`docs/AVAILABILITY.md`). |
-| `VITE_ENQUIRY_ENDPOINT` | Optional. URL that accepts a JSON `POST` for enquiries (see below). |
 | `VITE_GTM_ID`, `VITE_GA4_ID`, `VITE_GADS_*`, `VITE_META_PIXEL_ID`, `VITE_CLARITY_ID` | Optional measurement (see Measurement). On GitHub: Settings → Secrets and variables → Actions → **Variables**. |
 
 ## Deploy
@@ -38,7 +37,7 @@ Node 20+ is required.
   again; for a custom domain set
   `VITE_BASE=/` and `VITE_SITE_URL=https://your-domain` (plus the domain under Settings → Pages).
 * **Build variables** — `VITE_BASE` (sub-path the site is served from, default `/`), `VITE_SITE_URL`,
-  `VITE_NOINDEX`, `VITE_ENQUIRY_ENDPOINT`. Example: `VITE_BASE=/jawhara/ npm run build`.
+  `VITE_NOINDEX`. Example: `VITE_BASE=/jawhara/ npm run build`.
 
 * **Vercel / Netlify / Cloudflare Pages** — build command `npm run build`, output directory `dist`.
   Every route already has its own `index.html` (`/portfolio/`, `/towers/silk-tower/`, `/ar/...`), so deep links
@@ -68,7 +67,7 @@ tools/
   postbuild.mjs                 static route documents, sitemap.xml, robots.txt
 src/
   data/properties.ts            THE property database (bilingual). Single source of truth.
-  data/site.ts                  company contact details, districts, space types, WhatsApp switch
+  data/site.ts                  company name, the WhatsApp number, districts, space types
   data/copy.ts                  all interface + editorial copy, English and Arabic
   data/stages.ts                art direction per tower: the hero, its photographs, the views
   data/media.manifest.json      generated — the only media file the app reads
@@ -82,7 +81,7 @@ src/
   components/Riwaq.tsx          the opening; Row.tsx the seven windows small; Bay.tsx one window; Tray.tsx the shortlist
   components/CityMap.tsx        the plan of the city, list and photographs in step
   components/BriefLine.tsx, LeaseLine.tsx   the leasing filter as a sentence, to the towers or to WhatsApp
-  components/EnquiryForm.tsx    leasing enquiry / viewing request
+  components/Ask.tsx            every enquiry: a WhatsApp link with its message (lib/wa.ts writes it), and the panel at the end of a page
   pages/                        Home, Portfolio, Tower, Leasing, About, Contact
 ```
 
@@ -92,8 +91,8 @@ src/
 lead sentence, property type, specification (location, building, services), media ids, coordinates, **units**, SEO and
 English + Arabic content. Components never hard-code property facts.
 
-* **Inventory.** No availability is published until the leasing team writes it in a table: the office sheet or `public/data/availability.csv`
-  (`docs/AVAILABILITY.md`, `src/lib/units.ts`). Until then every page says that the team confirms what is free.
+* **Inventory.** No availability is published until the company writes it in a table: a Google Sheet or `public/data/availability.csv`
+  (`docs/AVAILABILITY.md`, `src/lib/units.ts`). Until then every page says that availability is confirmed on WhatsApp.
 * **Coordinates.** `precision: "building"` means the footprint was matched on the map (Al Jawhara, Shaikha, Downtown, Salwa).
   `precision: "street"` (Pearl 1, Pearl 2, Silk) comes from address records and can be some tens of metres out; the map says so.
   To correct one: change `lat`/`lng` and the precision, then run `tools/city_map.py`.
@@ -146,18 +145,10 @@ video tracks (silent) live in `media/originals/instagram/`.
 
 ## Enquiries
 
-The ready-made backend is `backend/google-apps-script/Code.gs`: it stores each enquiry in the company's own Google Sheet, e-mails the team and
-serves the available units. `docs/AVAILABILITY.md` sets it up. Any other endpoint works as described here.
-
-No message is ever reported as sent unless a server confirmed it.
-
-* **Default (no backend):** the form composes the message and hands it to the visitor's e-mail app
-  (`mailto:`) or WhatsApp, or copies it.
-* **With a backend:** set `VITE_ENQUIRY_ENDPOINT`. The form sends
-  `POST application/json { kind, towers[], space, name, company, phone, email, area, budget, timing, date, message, lang, subject, page, source }`
-  and shows success only on a 2xx response. Any form service or serverless function that accepts JSON works.
-  `source` is the campaign the visitor came from (`utm_*`, `gclid`, landing page). A hidden honeypot field is checked in the
-  browser; add rate limiting or Turnstile on the endpoint.
+Every enquiry, viewing, availability and floor-plan request is a link to `https://wa.me/<number>` with the message already written, in the language
+of the page: the tower, kind of space, district and square metres chosen (`src/lib/wa.ts`, `src/components/Ask.tsx`). The number is in one place,
+`whatsapp` in `src/data/site.ts`; after changing it run `npm run brochures`, because the 14 PDFs carry it too. There is no form, telephone or e-mail
+link, and the site never says that a message was sent: that happens in WhatsApp.
 
 ## Measurement
 
@@ -166,17 +157,18 @@ changed on the Privacy page. Set `VITE_GTM_ID` alone (tags are then managed in T
 
 | Event | Means |
 | --- | --- |
-| `whatsapp_click`, `phone_click` | a button was pressed. **Not a lead**: nobody knows whether a message or call followed |
+| `whatsapp_click` | WhatsApp was opened; `intent` is ask, viewing, plans or available. **Not a lead**: nobody here knows whether the message was sent |
 | `property_search`, `property_select`, `property_view`, `language_change` | use of the site |
-| `viewing_request` | `status: handoff` when passed to WhatsApp or e-mail (also sent as `enquiry_handoff`), `confirmed` when the server accepted it |
-| `enquiry_submitted` | the enquiry endpoint answered 2xx. The only event that counts as a lead (`VITE_GADS_LABEL_LEAD`, Meta `Lead`) |
+| `viewing_request` | the same click, for a viewing |
+
+A lead is a message that has arrived in the company's WhatsApp. This site cannot see that and never reports one.
 
 Names, telephone numbers, e-mail addresses and message texts are never passed to an event.
 Links for advertisements: `/offices-for-rent-sharq/?utm_source=…`, or any filter, e.g. `/leasing/?space=office&district=sharq&area=400`.
 
 ## To confirm before launch
 
-* `site.whatsapp` in `src/data/site.ts` — confirm +965 5190 5666 is registered on WhatsApp, or set `enabled: false`.
+* `site.whatsapp` in `src/data/site.ts` — confirm that +965 566 65190 is registered on WhatsApp.
 * Arabic tower names (`برج الحرير`, `برج اللؤلؤة`, `برج داون تاون`) and all Arabic copy — professional draft for native review.
 * The positions of Pearl 1, Pearl 2 and Silk (see above).
 * Spelling: the site says Shaikha, the sign on the building says SHEIKHA.
@@ -185,7 +177,7 @@ Links for advertisements: `/offices-for-rent-sharq/?utm_source=…`, or any filt
   Two profile photographs previously assumed to be Al Jawhara (a curved striped tower and a domed tower) are kept
   in `media/catalog.json` as `kuwait-city/*` with `published: false` until their identity is confirmed.
 * Shaikha Tower district: the profile says Al-Qibla, an Instagram caption says Salhiya.
-* A podium banner in a Pearl Towers reel shows a different leasing number (5599 6992); not used on the site.
+* Some banners on the buildings show other telephone numbers. Those photographs are cropped above the banner or not used (`crop` in `media/catalog.json`).
 
 ## Accessibility & performance notes
 

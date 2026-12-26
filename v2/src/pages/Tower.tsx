@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { bySlug, properties } from "@data/properties";
-import { districts, site, spaceTypeLabels } from "@data/site";
+import { districts, spaceTypeLabels } from "@data/site";
 import { useSeo } from "@shared/seo";
 import { track } from "@shared/track";
 import { Head, Shortlist } from "../components/Bits";
@@ -26,7 +26,7 @@ function Page({ slug }: { slug: string }) {
         <div className="tw-pic"><Photo id={PORTRAIT[slug]} sizes="(max-width: 900px) 100vw, 46vw" first /></div>
         <div className="tw-text">
           <p className="where">{pick(districts[p.district])}</p><Head as="h1">{pick(p.name)}</Head><p className="lede">{pick(p.lead)}</p>
-          <div className="row"><a className="btn is-lamp" href={wa(x.msg(pick(p.name)))} target="_blank" rel="noopener noreferrer"><Icon n="wa" />{x.ask}</a><a className="btn is-line" href={site.phone.href}><Icon n="call" />{x.call}</a><Shortlist slug={slug} /></div>
+          <div className="row"><a className="btn is-lamp" href={wa(x.msg(pick(p.name)))} target="_blank" rel="noopener noreferrer"><Icon n="wa" />{x.ask}</a><Shortlist slug={slug} /></div>
         </div>
       </header>
       {sourceOf(slug) && <Go className="tw-3d" to={href(`/explore/${slug}`)}><picture><source media="(max-width: 700px)" srcSet={`${import.meta.env.BASE_URL}stills/floor-tall.webp`} /><img src={`${import.meta.env.BASE_URL}stills/floor-wide.webp`} alt="" loading="lazy" width="1920" height="900" /></picture><span><Head>{x.open3d}</Head><b>{x.open3dP}</b><i className="btn">{w.home.enter}<Icon n="go" flip /></i></span><em>{w.ex.illus}</em></Go>}

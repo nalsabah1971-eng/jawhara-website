@@ -11,7 +11,7 @@ export default function Closing() {
       <div className="wrap closing-in">
         <h2 id="closing-h" className="closing-h">{t.home.leaseTitle}</h2>
         <LeaseLine />
-        <p className="closing-note">{t.home.leaseBody} <a className="ulink" href={site.phone.href}><Ltr>{site.phone.display}</Ltr></a></p>
+        <p className="closing-note">{t.home.leaseBody} <Ltr>{site.whatsapp.display}</Ltr></p>
       </div>
     </section>
   );

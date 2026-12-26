@@ -4,26 +4,18 @@ import type { L10n } from "./types";
 export const site = {
   url: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") || "",
   /**
-   * The office sheet (backend/google-apps-script): one address that takes enquiries and answers with the units that are free.
-   * Paste it here, or set the two repository variables instead. Empty: enquiries are handed to WhatsApp or e-mail, and no availability is shown.
+   * The list of free units (docs/AVAILABILITY.md): the office sheet (backend/google-apps-script) or any CSV or JSON address.
+   * Paste it here, or set the repository variable instead. Empty: no availability is shown.
    */
-  office: "",
-  get enquiryEndpoint() { return (import.meta.env.VITE_ENQUIRY_ENDPOINT as string | undefined) || this.office; },
-  get inventoryUrl() { return (import.meta.env.VITE_INVENTORY_URL as string | undefined) || this.office; },
+  inventory: "",
+  get inventoryUrl() { return (import.meta.env.VITE_INVENTORY_URL as string | undefined) || this.inventory; },
   name: {
     en: "Jawhara Al-Shuwaikh International Real Estate",
     ar: "جوهرة الشويخ العالمية العقارية",
   } as L10n,
   shortName: { en: "Jawhara", ar: "جوهرة" } as L10n,
-  division: { en: "Commercial Leasing Division", ar: "إدارة التأجير التجاري" } as L10n,
-  phone: { display: "+965 2243 3335", href: "tel:+96522433335" },
-  mobile: { display: "+965 5190 5666", href: "tel:+96551905666" },
-  /**
-   * WhatsApp deep link for the mobile number.
-   * TODO(client): confirm this number is registered on WhatsApp; set `enabled: false` to hide every WhatsApp action.
-   */
-  whatsapp: { enabled: true, number: "96551905666" },
-  email: "Waleed.Elgohary@outlook.com",
+  /** The one way to reach the company: every enquiry on the site, in the brochures and in the preview opens this WhatsApp number. */
+  whatsapp: { number: "96556665190", display: "+965 566 65190" },
   maps: "https://www.google.com/maps/search/?api=1&query=Al%20Jawhara%20Tower%2C%20Ali%20Al-Salem%20Street%2C%20Kuwait%20City",
   instagram: "https://www.instagram.com/jawhara.kwt/",
   headquarters: {

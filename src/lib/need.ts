@@ -43,7 +43,6 @@ const subscribe = (l: () => void) => { listeners.add(l); return () => { listener
 export const currentNeed = () => state.need;
 export const setNeed = (need: Need) => write({ ...state, need: clean(need) });
 export const setTowers = (towers: string[]) => write({ ...state, towers, unit: towers.includes(state.unit?.split("/")[0] ?? "") ? state.unit : undefined });
-export const askUnit = (tower: string, id: string) => write({ ...state, unit: `${tower}/${id}`, towers: state.towers.includes(tower) ? state.towers : [...state.towers, tower] });
 export const isSet = (n: Need) => !!(n.space || n.district || n.area);
 export const towersFor = (n: Pick<Need, "space" | "district">) => properties.filter((p) => (!n.space || p.spaceTypes.includes(n.space)) && (!n.district || p.district === n.district));
 export const query = (n: Need) => new URLSearchParams(Object.entries(n).filter(([, v]) => v)).toString();

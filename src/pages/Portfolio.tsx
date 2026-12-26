@@ -8,12 +8,13 @@ import { setNeed, setTowers, useNeedInAddress } from "../lib/need";
 import { useSeo } from "../lib/seo";
 import { track } from "../lib/track";
 import { useInventory } from "../lib/units";
+import Ask from "../components/Ask";
 import Bay from "../components/Bay";
 import BriefLine from "../components/BriefLine";
 import Compare from "../components/Compare";
 import Go from "../components/Go";
 import Tray from "../components/Tray";
-import { Arrow, Line } from "../components/Bits";
+import { Line } from "../components/Bits";
 
 /** The seven, at a glance: filter them, keep some, set them side by side. */
 export default function Portfolio() {
@@ -41,7 +42,7 @@ export default function Portfolio() {
             </li>
           );
         })}
-        <li className="pf-help on-sand"><p className="display">{t.short.help}</p><p>{t.short.helpBody}</p><Go className="btn" to={href("/leasing") + "#brief"}>{t.short.helpCta}<Arrow /></Go></li>
+        <li className="pf-help on-sand"><p className="display">{t.short.help}</p><p>{t.short.helpBody}</p><Ask>{t.short.helpCta}</Ask></li>
       </ul>
       {towers.length > 1 && (
         <section className="ls-cmp" id="compare" aria-labelledby="cmp-h">

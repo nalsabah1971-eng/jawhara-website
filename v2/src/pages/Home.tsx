@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { properties } from "@data/properties";
-import { site, spaceTypeLabels } from "@data/site";
+import { spaceTypeLabels } from "@data/site";
 import type { SpaceType } from "@data/types";
 import { useSeo } from "@shared/seo";
 import { Head } from "../components/Bits";
@@ -14,7 +14,7 @@ import { setBrief } from "../lib/brief";
 import { org, PORTRAIT, share } from "../lib/ld";
 import { ScrollTrigger } from "../lib/scroll";
 import { live, setStage, useStage } from "../lib/stage";
-import { num, useWords, wa } from "../lib/use";
+import { useWords, wa } from "../lib/use";
 
 const INSIDE = ["salwa-tower/ig-reception", "pearl-towers/ig-executive", "salwa-tower/ig-lift-lobby", "pearl-towers/ig-boardroom", "downtown-tower/photo-rooftop"];
 export default function Home() {
@@ -68,7 +68,7 @@ export default function Home() {
 
       <section className="end" ref={end}><div>
         <Head>{h.endH}</Head><p className="lede">{h.endP}</p>
-        <div className="row"><a className="btn is-lamp" href={wa(t.wa.general)} target="_blank" rel="noopener noreferrer"><Icon n="wa" />{w.ex.ask}</a><a className="btn is-line" href={site.phone.href}><Icon n="call" /><bdi dir="ltr">{num("en", site.phone.display)}</bdi></a></div>
+        <div className="row"><a className="btn is-lamp" href={wa(t.wa.general)} target="_blank" rel="noopener noreferrer"><Icon n="wa" />{w.ex.ask}</a></div>
       </div></section>
     </>
   );

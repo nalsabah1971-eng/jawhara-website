@@ -1,29 +1,18 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { site } from "../data/site";
 import { useI18n } from "../lib/i18n";
 import { bySlug } from "../data/properties";
-import { useNeed } from "../lib/need";
-import { useNeedMessage } from "../lib/need-message";
-import { waLink } from "../lib/wa";
+import Ask from "./Ask";
 
-/** Phones: once the first screen is behind, the leasing team stays one tap away. Steps aside where the page itself offers the form or the footer. */
+/** Once the first screen is behind, WhatsApp stays one press away. Steps aside where the page itself shows such a button. */
 export default function ContactBar() {
-  const { t } = useI18n(), { need, towers } = useNeed();
-  const { pathname } = useLocation();
-  const [on, setOn] = useState(false);
-  const slug = /\/towers\/([^/]+)/.exec(pathname)?.[1], tower = bySlug(slug), msg = useNeedMessage(need, tower ? [tower.slug] : towers);
+  const { t } = useI18n(), { pathname } = useLocation(), [on, setOn] = useState(false), tower = bySlug(/\/towers\/([^/]+)/.exec(pathname)?.[1]);
   useEffect(() => {
     const check = () => {
-      const near = (q: string) => { const r = document.querySelector(q)?.getBoundingClientRect(); return !!r && r.top < innerHeight * 0.8 && r.bottom > innerHeight * 0.2; };
-      setOn(scrollY > innerHeight * 0.85 && !near("#brief, #enquire") && !near(".closing") && !near(".ls-pick") && !document.querySelector(".tray.is-on") && !near(".footer"));
+      const near = (q: string) => [...document.querySelectorAll(q)].some((e) => { const r = e.getBoundingClientRect(); return r.top < innerHeight * 0.85 && r.bottom > innerHeight * 0.15; });
+      setOn(scrollY > innerHeight * 0.7 && !document.querySelector(".tray.is-on") && !near(".seven, .ask, .closing, .footer, .spaces" + (innerWidth < 900 ? "" : ", .ft")));
     };
-    check(); addEventListener("scroll", check, { passive: true }); return () => removeEventListener("scroll", check);
+    check(); addEventListener("scroll", check, { passive: true }); addEventListener("resize", check); return () => { removeEventListener("scroll", check); removeEventListener("resize", check); };
   }, [pathname]);
-  return (
-    <div className={`cbar ${on ? "is-on" : ""}`} inert={!on} data-place="bar">
-      <a href={site.phone.href}>{t.contact.call}</a>
-      {site.whatsapp.enabled && <a className="is-main" href={waLink(msg)} target="_blank" rel="noopener noreferrer">{t.contact.wa}</a>}
-    </div>
-  );
+  return <div className={`cbar ${on ? "is-on" : ""}`} inert={!on} data-place="bar"><Ask towers={tower ? [tower.slug] : undefined}>{t.tower.wa}</Ask></div>;
 }

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { site, spaceTypeLabels } from "../data/site";
+import { spaceTypeLabels } from "../data/site";
 import { stages } from "../data/stages";
 import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
@@ -12,10 +12,10 @@ import { track } from "../lib/track";
 import { free, unitsFor, useInventory } from "../lib/units";
 import BriefLine from "../components/BriefLine";
 import Compare from "../components/Compare";
-import EnquiryForm from "../components/EnquiryForm";
+import { AskPanel } from "../components/Ask";
 import Go from "../components/Go";
 import Units from "../components/Units";
-import { Line, Ltr } from "../components/Bits";
+import { Line } from "../components/Bits";
 import Row from "../components/Row";
 import Tray from "../components/Tray";
 
@@ -28,7 +28,7 @@ export default function Leasing() {
   useEffect(() => { if (hash === "#brief") { const id = setTimeout(() => scrollToEl("#brief"), 450); return () => clearTimeout(id); } }, [hash]);
   const { units, updated } = useInventory(), live = free(units).length > 0;
   const fit = unitsFor(units, need).filter((u) => matches.some((p) => p.slug === u.tower)), perTower = (slug: string) => fit.filter((u) => u.tower === slug).length;
-  const scope = useGsap<HTMLDivElement>(({ mm }) => { mm.add(MQ.motion, () => { settle(".enq-head > *"); }); }, [lang]);
+  const scope = useGsap<HTMLDivElement>(({ mm }) => { mm.add(MQ.motion, () => { settle(".ask-in > *"); }); }, [lang]);
   const toggle = (slug: string) => { if (!towers.includes(slug)) track("property_select", { tower: slug }); setTowers(towers.includes(slug) ? towers.filter((s) => s !== slug) : [...towers, slug]); };
 
   return (
@@ -67,7 +67,7 @@ export default function Leasing() {
       {live && (
         <section className="ls-units wrap" id="units" aria-labelledby="un-h">
           <header><h2 id="un-h" className="display h2">{t.units.title}</h2><p>{fit.length ? t.units.lede : t.units.none}{updated && <> <time dateTime={updated}>{updated}</time></>}</p></header>
-          {fit.length > 0 && <Units units={fit} form="#brief" />}
+          {fit.length > 0 && <Units units={fit} />}
         </section>
       )}
 
@@ -78,22 +78,9 @@ export default function Leasing() {
         </section>
       )}
 
-      <section className="enq" id="brief" aria-labelledby="brief-h">
-        <div className="wrap enq-in">
-          <div className="enq-head">
-            <h2 id="brief-h" className="display h2">{l.brief}</h2>
-            <p>{l.inventoryNote}</p>
-            <p className="direct">
-              <a className="ulink" href={site.phone.href}><Ltr>{site.phone.display}</Ltr></a>
-              <a className="ulink" href={site.mobile.href}><Ltr>{site.mobile.display}</Ltr></a>
-              <a className="ulink" href={`mailto:${site.email}`}>{site.email}</a>
-            </p>
-          </div>
-          <EnquiryForm />
-        </div>
-      </section>
+      <AskPanel id="brief" />
       </div>
-      <Tray ask="#brief" />
+      <Tray />
     </div>
   );
 }

@@ -7,15 +7,12 @@ import { toneOf } from "../lib/tone";
 import { useI18n } from "../lib/i18n";
 import { gsap, lockScroll, useMotion } from "../lib/motion";
 import { lines, rise } from "../lib/reveal";
-import { useNeed } from "../lib/need";
-import { useNeedMessage } from "../lib/need-message";
-import { waLink } from "../lib/wa";
+import Ask from "./Ask";
 import Go from "./Go";
 import { Line, Ltr, Mark } from "./Bits";
 
 export default function Nav() {
   const { t, href, switchTo, lang, pick } = useI18n();
-  const { need, towers } = useNeed(), msg = useNeedMessage(need, towers);
   const { reduced } = useMotion();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
@@ -23,7 +20,7 @@ export default function Nav() {
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   /** Light over a dark ground, ink on paper. */
-  const over = toneOf(pathname);
+  const over = toneOf(pathname), tower = /\/towers\/([^/]+)/.exec(pathname)?.[1], about = tower ? [tower] : undefined;
   const links = [["/portfolio", t.nav.portfolio], ["/leasing", t.nav.leasing], ["/about", t.nav.about], ["/contact", t.nav.contact]];
 
   useEffect(() => setOpen(false), [pathname]);
@@ -65,7 +62,7 @@ export default function Nav() {
         </nav>
         <div className="nav-tools">
           <Link className="nav-lang" data-lang to={switchTo} lang={lang === "ar" ? "en" : "ar"} aria-label={t.nav.langLabel}>{t.nav.lang}</Link>
-          <Go className="nav-cta" to={href("/leasing") + "#brief"}>{t.nav.enquire}</Go>
+          <span data-place="nav"><Ask className="nav-cta" towers={about}>{t.nav.enquire}</Ask></span>
           <button ref={toggle} className="nav-toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>{open ? t.nav.close : t.nav.menu}</button>
         </div>
       </header>
@@ -75,9 +72,7 @@ export default function Nav() {
         </nav>
         <ul className="menu-towers">{properties.map((p) => <li key={p.slug}><Go to={href(`/towers/${p.slug}`)}>{pick(stages[p.slug].name)}</Go></li>)}</ul>
         <div className="menu-foot" data-place="menu">
-          <a href={site.phone.href}><Ltr>{site.phone.display}</Ltr></a>
-          {site.whatsapp.enabled && <a href={waLink(msg)} target="_blank" rel="noopener noreferrer">{t.contact.wa}</a>}
-          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <Ask towers={about}>{t.nav.enquire}</Ask><Ltr>{site.whatsapp.display}</Ltr>
         </div>
       </div>
     </>

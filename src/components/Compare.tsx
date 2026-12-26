@@ -7,6 +7,7 @@ import { useI18n } from "../lib/i18n";
 import { nearby } from "../lib/nearby";
 import { setTowers } from "../lib/need";
 import { free, type LiveUnit } from "../lib/units";
+import Ask from "./Ask";
 import Go from "./Go";
 import Bay from "./Bay";
 import { riwaq, riwaqPhoto } from "../data/riwaq";
@@ -25,11 +26,11 @@ export default function Compare({ towers, units }: { towers: string[]; units: Li
         ))}</tr></thead>
         <tbody>
           {row(t.portfolio.street, (p) => pick(p.address))}
-          {(Object.keys(spaceTypeLabels) as SpaceType[]).map((s) => row(pick(spaceTypeLabels[s]), (p) => (p.spaceTypes.includes(s) ? <span className="cmp-yes"><span className="sr">{c.yes}</span></span> : <span className="muted">{c.ask}</span>)))}
+          {(Object.keys(spaceTypeLabels) as SpaceType[]).map((s) => row(pick(spaceTypeLabels[s]), (p) => (p.spaceTypes.includes(s) ? <span className="cmp-yes"><span className="sr">{c.yes}</span></span> : <Ask className="ulink muted" icon={false} towers={[p.slug]} need={{ space: s }}>{c.ask}</Ask>)))}
           {row(t.tower.building, (p) => list(pick(p.spec.building)))}
           {row(t.tower.services, (p) => list(pick(p.spec.services)))}
           {row(t.tower.nearby, (p) => list(nearby(p.slug, 3).map((l) => `${pick(l.name)}, ${t.tower.about} ${l.m >= 1000 ? `${num(l.m / 1000)} ${t.tower.km}` : `${num(l.m)} ${t.tower.metres}`}`)))}
-          {row(c.free, (p) => { const n = free(units).filter((u) => u.tower === p.slug).length; return n ? t.units.count(n) : c.confirm; })}
+          {row(c.free, (p) => { const n = free(units).filter((u) => u.tower === p.slug).length; return n ? t.units.count(n) : <Ask className="ulink" icon={false} intent="available" towers={[p.slug]}>{c.confirm}</Ask>; })}
         </tbody>
       </table>
     </div>

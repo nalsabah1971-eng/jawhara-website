@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { site } from "@data/site";
 import { pub } from "@shared/media";
 import { stripLang } from "@shared/i18n";
 import { useBrief } from "../lib/brief";
@@ -35,7 +34,7 @@ export default function Nav() {
       </div>
       <div id="menu" className="menu" ref={box} inert={!open}>
         <ul>{PAGES.map(([k, p], i) => <li key={k} style={{ "--i": PAGES.length - i } as React.CSSProperties}><Go to={href(p)} aria-current={here(p)}><small>{num(lang, PAGES.length - i)}</small>{w.nav[k]}</Go></li>)}</ul>
-        <div className="menu-foot"><a className="btn" href={wa(t.wa.general)} target="_blank" rel="noopener noreferrer"><Icon n="wa" />{w.wa}</a><a className="btn is-line" href={site.phone.href}><Icon n="call" /><bdi dir="ltr">{site.phone.display}</bdi></a></div>
+        <div className="menu-foot"><a className="btn" href={wa(t.wa.general)} target="_blank" rel="noopener noreferrer"><Icon n="wa" />{w.wa}</a></div>
       </div>
     </header>
   );

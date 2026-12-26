@@ -4,11 +4,11 @@ import { site } from "../data/site";
 import type { L10n, SpaceType, Unit } from "../data/types";
 
 /**
- * Confirmed availability. The leasing team keeps it in a table, never in code:
+ * Confirmed availability. The company keeps it in a table, never in code:
  *   VITE_INVENTORY_URL   the office sheet (backend/google-apps-script) or any address that answers with JSON or CSV
  *   otherwise            /data/availability.csv, a file of this site that opens in Excel (docs/AVAILABILITY.md)
  * A row that is not complete, or names an unknown tower, is left out. No answer, or an empty table, means that nothing is
- * claimed: the pages then say that the leasing team confirms what is available.
+ * claimed: the pages then say that availability is confirmed on WhatsApp.
  */
 export type LiveUnit = Unit & { tower: string; suite?: string; plan?: string };
 export interface Inventory { units: LiveUnit[]; updated?: string }
