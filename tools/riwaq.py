@@ -23,7 +23,7 @@ LOOK = {
     "pearl-tower-1": dict(photo="pearl-towers/photo-dusk", mask=1, trim=(.12, 0, 0, 0), above=.09, keep=.12, gain=1.08, warm=1.03),
     "pearl-tower-2": dict(photo="pearl-towers/photo-avenue", trim=(.004, .006, .004, .004), clouds=.45, above=.06, keep=.12, gain=1.04, warm=1.0),
     "silk-tower": dict(photo="silk-tower/exterior-street-a", mask=1, above=0, keep=.15, gain=1.06, warm=1.03),
-    "salwa-tower": dict(photo="salwa-tower/photo-palms", mask=1, trim=(.02, .04, .02, .08), above=0, keep=.2, gain=1.04, warm=1.0),
+    "salwa-tower": dict(photo="salwa-tower/photo-palms", mask=1, trim=(.02, .04, .02, .08), tight=1, above=0, keep=.2, gain=1.04, warm=1.0),
 }
 # Light walls in full sun that a sky mask would take for sky: outlined by hand, in shares of the picture.
 KEEP = {"silk-tower/photo-front": [(.30, 0), (.297, .02), (.217, .15), (.187, .40), (.128, .78), (.108, 1), (.733, 1), (.70, .55), (.665, .35), (.638, .1), (.48, 0)]}
@@ -61,8 +61,15 @@ def sky_mask(im, tower):
     return np.clip(m, 0, 1) * (1 - tower / 255.)
 
 
+def tight(m, a):
+    """Beside the roof the outline of the tower is exact and the sky open: the sky begins where the outline ends, with nothing left between them."""
+    near = cv2.dilate((a > 8).astype(np.uint8), np.ones((121, 121), np.uint8)); near[int(a.shape[0] * .3):] = 0
+    near = cv2.GaussianBlur(near.astype(np.float32), (0, 0), 12)
+    return m * (1 - near) + (1 - cv2.GaussianBlur(a, (0, 0), .8) / 255.) * near
+
+
 def grade(im, a, look):
-    m = sky_mask(im, a)[..., None]
+    m = sky_mask(im, a); m = (tight(m, a) if look.get("tight") else m)[..., None]
     if look.get("corner"):  # the file has rounded corners: they are sky
         c = int(im.shape[1] * look["corner"] * 2); m[:c, :c] = 1; m[:c, -c:] = 1; im = im.copy(); im[:c, :c] = im[c, :c][None]; im[:c, -c:] = im[c, -c:][None]
     H, W = im.shape[:2]

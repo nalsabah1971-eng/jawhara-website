@@ -16,6 +16,15 @@ from enhance import prepare, ROOT, SRC
 SEVEN = ["al-jawhara-tower/photo-avenue", "silk-tower/exterior-street-a", "shaikha-tower/exterior-twin-signage", "salwa-tower/photo-palms",
          "downtown-tower/photo-front", "pearl-towers/photo-avenue", "pearl-towers/photo-dusk"]
 TILE, PAD, TALL, DAT, DETAIL = 192, 16, 1300, .6, .85
+# Lettering is never guessed at: inside these boxes (left, top, right, bottom, in shares of the picture) every sign keeps the detail of the original file.
+SIGNS = {
+    "salwa-tower/photo-palms": [(.468, .19, .525, .36), (.49, .595, .55, .615)],
+    "downtown-tower/photo-front": [(.52, .01, .575, .13), (.32, .73, .55, .80), (.58, .77, .73, .82), (.59, .94, .68, .98)],
+    "pearl-towers/photo-avenue": [(.285, .08, .335, .235), (.49, .76, .64, .83)],
+    "shaikha-tower/exterior-twin-signage": [(.66, .24, .79, .70), (.35, .15, .47, .24), (.22, .21, .35, .29)],
+    "silk-tower/exterior-street-a": [(0, .64, 1, .79), (0, .93, .36, 1)],
+    "al-jawhara-tower/photo-avenue": [(.37, .80, .80, 1)],
+}
 f = lambda im: np.asarray(im, "f4")
 
 def run(nets, im):
@@ -34,6 +43,13 @@ def run(nets, im):
             out[y0 * 4:y1 * 4, x0 * 4:x1 * 4] += o * w; sum_[y0 * 4:y1 * 4, x0 * 4:x1 * 4] += w
     return Image.fromarray((out / sum_ * 255 + .5).clip(0, 255).astype("u1"))
 
+def signs(name, a, base):
+    """a: the restored picture, base: the original enlarged. Returns a, with the signs of the original."""
+    m = Image.new("L", base.size); W, H = base.size
+    for l, t, r, b in SIGNS.get(name, []): m.paste(255, (round(l * W), round(t * H), round(r * W), round(b * H)))
+    m = f(m.filter(ImageFilter.GaussianBlur(5)))[..., None] / 255
+    return a * (1 - m) + f(base) * m
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--models", required=True); ap.add_argument("--only", nargs="*"); o = ap.parse_args()
     torch.set_num_threads(4); nets = {n: ModelLoader().load_from_file(str(Path(o.models) / f"{n}.pth")).eval() for n in ("x4plus", "dat")}
@@ -43,4 +59,4 @@ if __name__ == "__main__":
         size = (im.width * 2, im.height * 2); e, base = run(nets, small).resize(size, Image.LANCZOS), im.resize(size, Image.LANCZOS)
         soft = lambda p: f(p.filter(ImageFilter.GaussianBlur(5))); low = soft(base)
         a = low + (1 - DETAIL) * (f(base) - low) + DETAIL * (f(e) - soft(e))
-        Image.fromarray((a + .5).clip(0, 255).astype("u1")).save(ROOT / f"media/natural/{name}.jpg", quality=96, subsampling=0); print(name, size, round(time.time() - t), "s", flush=True)
+        a = signs(name, a, base); Image.fromarray((a + .5).clip(0, 255).astype("u1")).save(ROOT / f"media/natural/{name}.jpg", quality=96, subsampling=0); print(name, size, round(time.time() - t), "s", flush=True)

@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { bySlug } from "../data/properties";
 import { riwaq, riwaqPhoto } from "../data/riwaq";
 import { stages } from "../data/stages";
 import { useI18n } from "../lib/i18n";
@@ -25,8 +24,8 @@ export default function Opening() {
       </div>
       <div className="op-wall">
         {ORDER.map((slug, i) => (
-          <Go key={slug} className="op-bay" style={{ "--i": i } as CSSProperties} to={href(`/towers/${slug}`)} aria-label={`${h.enter}: ${pick(bySlug(slug)!.name)}`}>
-            <span className="op-w"><Bay id={riwaqPhoto(slug)} axis={riwaq.find((r) => r.slug === slug)!.axis} h="62vh" eager /></span>
+          <Go key={slug} className="op-bay" style={{ "--i": i } as CSSProperties} to={href(`/towers/${slug}`)}>
+            <span className="op-w"><Bay id={riwaqPhoto(slug)} axis={riwaq.find((r) => r.slug === slug)!.axis} h="62vh" mh="26vh" eager /></span>
             <span className="op-n">{pick(stages[slug].name)}</span>
           </Go>
         ))}
