@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from "react";
 import { Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import { I18nProvider, langOf, stripLang } from "./lib/i18n";
-import { MotionProvider, ScrollTrigger, getLenis, scrollToTop } from "./lib/motion";
+import { MotionProvider, ScrollTrigger, getLenis, scrollToEl, scrollToTop } from "./lib/motion";
 import { uncover } from "./lib/transition";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
@@ -33,26 +33,42 @@ const pages = [
 
 const jump = (y: number) => { const l = getLenis(); if (l) { l.resize(); l.scrollTo(y, { immediate: true, force: true }); } else window.scrollTo(0, y); };
 
+const placed = () => window.dispatchEvent(new Event("jawhara:placed")); // the navigation chooses its ground for the new position
+
+/**
+ * Where the reader is: which part of the page crosses a line a third of the way down, and how far into it. Both languages have
+ * the same parts in the same order, so a change of language returns to the same part however long its text is.
+ */
+const parts = () => [...document.querySelectorAll<HTMLElement>("main header, main section, main nav, .footer")].filter((e) => e.offsetHeight > 0);
+const where = () => {
+  if (scrollY < 40) return { i: -1, at: 0 };
+  const line = innerHeight / 3, all = parts(); let i = -1;
+  all.forEach((e, k) => { if (e.getBoundingClientRect().top <= line) i = k; });
+  if (i < 0) return { i, at: 0 };
+  const r = all[i].getBoundingClientRect(); return { i, at: (line - r.top) / r.height };
+};
+const back = ({ i, at }: { i: number; at: number }) => { const e = parts()[i]; if (!e) { jump(0); return; } const r = e.getBoundingClientRect(); jump(r.top + scrollY + at * r.height - innerHeight / 3); };
+
 /** Rendered inside Suspense next to the routes, so its effects run only once the new page is really there. */
 function RouteEffects() {
   const { pathname, hash, key } = useLocation();
   const type = useNavigationType();
   const prev = useRef<string | null>(null);
   const saved = useRef(new Map<string, number>());
-  const ratio = useRef(0);
+  const place = useRef({ i: 0, at: 0 });
 
   useLayoutEffect(() => {
     document.documentElement.dataset.at = key; // scroll events of the new page belong to the new page
     if (prev.current === pathname) saved.current.set(key, scrollY); // same page under a new address
     if (prev.current === null || prev.current === pathname) return;
     const sameInOtherLanguage = stripLang(prev.current) === stripLang(pathname) && langOf(prev.current) !== langOf(pathname);
-    if (sameInOtherLanguage) { const r = ratio.current; requestAnimationFrame(() => { ScrollTrigger.refresh(); jump(r * (document.documentElement.scrollHeight - innerHeight)); }); }
-    else if (type === "POP") { const y = saved.current.get(key) ?? 0; scrollToTop(true); window.setTimeout(() => { ScrollTrigger.refresh(); jump(y); }, 60); }
+    if (sameInOtherLanguage) { const p = place.current; requestAnimationFrame(() => { ScrollTrigger.refresh(); back(p); placed(); window.setTimeout(() => { back(p); placed(); }, 260); }); }
+    else if (type === "POP") { const y = saved.current.get(key) ?? 0; scrollToTop(true); window.setTimeout(() => { ScrollTrigger.refresh(); jump(y); placed(); }, 60); }
     else if (!hash) scrollToTop(true);
   }, [pathname, hash, key, type]);
 
   useEffect(() => {
-    const on = () => { if (document.documentElement.dataset.at !== key) return; saved.current.set(key, scrollY); ratio.current = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight); };
+    const on = () => { if (document.documentElement.dataset.at !== key) return; saved.current.set(key, scrollY); place.current = where(); };
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, [key]);
@@ -68,6 +84,12 @@ function RouteEffects() {
     const id = window.setTimeout(() => ScrollTrigger.refresh(), 200);
     return () => window.clearTimeout(id);
   }, [pathname]);
+  // Links from before (#brief, #enquire) land on the question, ready to press. Nothing is opened for the visitor.
+  useEffect(() => {
+    if (!["#brief", "#enquire", "#compare"].includes(hash)) return;
+    const id = window.setTimeout(() => { const el = document.querySelector<HTMLElement>(hash) ?? (hash === "#compare" ? null : document.querySelector<HTMLElement>(".ask, .closing")); if (el) scrollToEl(el, -60); }, 450);
+    return () => clearTimeout(id);
+  }, [pathname, hash]);
   return null;
 }
 

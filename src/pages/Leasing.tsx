@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
 import { spaceTypeLabels } from "../data/site";
 import { stages } from "../data/stages";
 import { useI18n } from "../lib/i18n";
@@ -12,20 +10,19 @@ import { track } from "../lib/track";
 import { free, unitsFor, useInventory } from "../lib/units";
 import BriefLine from "../components/BriefLine";
 import Compare from "../components/Compare";
-import { AskPanel } from "../components/Ask";
+import Ask, { AskPanel } from "../components/Ask";
 import Go from "../components/Go";
 import Units from "../components/Units";
 import { Line } from "../components/Bits";
 import Row from "../components/Row";
+import { Result } from "../components/Towers";
 import Tray from "../components/Tray";
 
 /** Say what is needed, keep the towers that fit, send it. */
 export default function Leasing() {
   const { t, pick, lang, href } = useI18n(), l = t.leasing;
   const { need, towers, matches } = useNeedInAddress();
-  const { hash } = useLocation();
   useSeo({ ...t.seo.leasing, image: pub("/og/home.jpg") });
-  useEffect(() => { if (hash === "#brief") { const id = setTimeout(() => scrollToEl("#brief"), 450); return () => clearTimeout(id); } }, [hash]);
   const { units, updated } = useInventory(), live = free(units).length > 0;
   const fit = unitsFor(units, need).filter((u) => matches.some((p) => p.slug === u.tower)), perTower = (slug: string) => fit.filter((u) => u.tower === slug).length;
   const scope = useGsap<HTMLDivElement>(({ mm }) => { mm.add(MQ.motion, () => { settle(".ask-in > *"); }); }, [lang]);
@@ -33,10 +30,11 @@ export default function Leasing() {
 
   return (
     <div ref={scope}>
-      <header className="band wrap">
+      <header className="band wrap" data-place="leasing">
         <h1 className="display page-h1"><Line>{l.title}</Line></h1>
         <BriefLine need={need} onNeed={setNeed} onEnter={() => scrollToEl(".ls-pick", -90)} />
-        <p className="band-n" aria-live="polite">{matches.length ? l.towersTitle(matches.length) : l.none}</p>
+        <Result need={need} n={matches.length} />
+        <p className="band-go"><Ask className="btn is-big">{live ? t.tower.wa : t.tower.askFree}</Ask></p>
         <Row match={matches.map((p) => p.slug)} chosen={towers} onToggle={toggle} />
       </header>
       <div>

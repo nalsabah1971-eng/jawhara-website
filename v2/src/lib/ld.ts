@@ -1,8 +1,8 @@
 import { asset, src } from "@shared/media";
-import { districts, site } from "@data/site";
+import { chat, districts, site } from "@data/site";
 import type { Lang, Property } from "@data/types";
 export const share = (id: string) => src(asset(id), 1200);
-export const org = (lang: Lang) => ({ "@context": "https://schema.org", "@type": "RealEstateAgent", name: site.name[lang], url: site.url || undefined, telephone: `+${site.whatsapp.number}`, address: { "@type": "PostalAddress", streetAddress: lang === "ar" ? "برج الجوهرة، شارع علي السالم، القبلة" : "Al Jawhara Tower, Ali Al-Salem Street, Al-Qibla", addressLocality: lang === "ar" ? "مدينة الكويت" : "Kuwait City", addressCountry: "KW" }, sameAs: [site.instagram] });
+export const org = (lang: Lang) => ({ "@context": "https://schema.org", "@type": "RealEstateAgent", name: site.name[lang], url: site.url || undefined, contactPoint: chat, address: { "@type": "PostalAddress", streetAddress: lang === "ar" ? "برج الجوهرة، شارع علي السالم، القبلة" : "Al Jawhara Tower, Ali Al-Salem Street, Al-Qibla", addressLocality: lang === "ar" ? "مدينة الكويت" : "Kuwait City", addressCountry: "KW" }, sameAs: [site.instagram] });
 export const place = (p: Property, lang: Lang) => ({ "@context": "https://schema.org", "@type": "Place", name: p.name[lang], description: p.lead[lang], address: { "@type": "PostalAddress", streetAddress: p.address[lang], addressLocality: districts[p.district][lang], addressCountry: "KW" }, ...(p.coordinates.precision === "building" ? { geo: { "@type": "GeoCoordinates", latitude: p.coordinates.lat, longitude: p.coordinates.lng } } : {}) });
 /** The photograph each tower is known by: whole, upright, in its own proportions. */
 export const PORTRAIT: Record<string, string> = { "al-jawhara-tower": "al-jawhara-tower/photo-corner", "shaikha-tower": "shaikha-tower/photo-skyline", "downtown-tower": "downtown-tower/photo-front", "pearl-tower-1": "pearl-towers/photo-avenue", "pearl-tower-2": "pearl-towers/ig-pearls-coast", "silk-tower": "silk-tower/photo-front", "salwa-tower": "salwa-tower/photo-facade" };

@@ -3,8 +3,8 @@
  * visitor has agreed. No name, telephone number or message is ever passed to it.
  *
  * A click is a click, not a lead:
- *   whatsapp_click    {intent, place, tower}   WhatsApp was opened with a written message. Nobody here knows whether it was sent.
- *   viewing_request   the same, for a viewing
+ *   whatsapp_click    {intent, source, tower, language}   once per press: WhatsApp was opened with a written message.
+ *                     Nobody here knows whether it was sent, or whether a viewing followed. The message and the address of the link are never passed on.
  * A lead is a message that has arrived in the company's WhatsApp. This site cannot see that, so it never reports one.
  *   property_search, property_view, property_select, language_change
  *   model_open, floor_select, suite_select     used the 3D model (v2)
@@ -13,7 +13,7 @@ const env = import.meta.env as Record<string, string | undefined>;
 const ids = { gtm: env.VITE_GTM_ID, ga4: env.VITE_GA4_ID, ads: env.VITE_GADS_ID, contact: env.VITE_GADS_LABEL_CONTACT, meta: env.VITE_META_PIXEL_ID, clarity: env.VITE_CLARITY_ID };
 export const measured = !!(ids.gtm || ids.ga4 || ids.ads || ids.meta || ids.clarity);
 
-export type Event = "whatsapp_click" | "viewing_request" | "property_search" | "property_view" | "tower_view" | "tower_open" | "brochure_download" | "property_select" | "language_change" | "model_open" | "floor_select" | "suite_select";
+export type Event = "whatsapp_click" | "property_search" | "property_view" | "tower_view" | "tower_open" | "brochure_download" | "property_select" | "language_change" | "model_open" | "floor_select" | "suite_select";
 type Params = Record<string, string | number | undefined>;
 export interface Consent { analytics: boolean; marketing: boolean }
 type Fbq = ((...a: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue: unknown[]; loaded: boolean; version: string; push: unknown; disablePushState: boolean };
@@ -37,9 +37,6 @@ if (typeof window !== "undefined") {
     if (kept && Date.now() - kept.at < DAYS * 864e5) source = kept;
   }
 }
-/** Campaign of this visit, sent along with an enquiry to the form service so that a real lead can be traced to its advertisement. */
-export const attribution = () => (source ? { ...source.params, landing: source.landing } : undefined);
-
 /* ---------- consent ---------- */
 export const consent = () => (typeof window === "undefined" ? null : read<Consent>(localStorage, OK));
 export function agree(c: Consent) {
@@ -120,8 +117,7 @@ export function listen() {
   const click = (e: MouseEvent) => {
     if (e.defaultPrevented) { const l = (e.target as Element).closest?.("a[data-lang]"); if (l) track("language_change", { to: l.getAttribute("lang") ?? "" }); return; }
     const a = (e.target as Element).closest?.("a"); if (!a) return;
-    const at = { place: a.closest("[data-place]")?.getAttribute("data-place") ?? "page", tower: /\/towers\/([^/]+)/.exec(window.location.pathname)?.[1] };
-    if (a.href.startsWith("https://wa.me/")) { const intent = a.dataset.intent ?? "ask"; track("whatsapp_click", { ...at, intent }); if (intent === "viewing") track("viewing_request", at); }
+    if (a.href.startsWith("https://wa.me/")) track("whatsapp_click", { source: a.closest("[data-place]")?.getAttribute("data-place") ?? "page", intent: a.dataset.intent ?? "ask", tower: a.dataset.tower });
   };
   document.addEventListener("click", click); return () => document.removeEventListener("click", click);
 }

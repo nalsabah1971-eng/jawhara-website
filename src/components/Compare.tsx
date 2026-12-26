@@ -30,7 +30,7 @@ export default function Compare({ towers, units }: { towers: string[]; units: Li
           {row(t.tower.building, (p) => list(pick(p.spec.building)))}
           {row(t.tower.services, (p) => list(pick(p.spec.services)))}
           {row(t.tower.nearby, (p) => list(nearby(p.slug, 3).map((l) => `${pick(l.name)}, ${t.tower.about} ${l.m >= 1000 ? `${num(l.m / 1000)} ${t.tower.km}` : `${num(l.m)} ${t.tower.metres}`}`)))}
-          {row(c.free, (p) => { const n = free(units).filter((u) => u.tower === p.slug).length; return n ? t.units.count(n) : <Ask className="ulink" icon={false} intent="available" towers={[p.slug]}>{c.confirm}</Ask>; })}
+          {row(c.free, (p) => { const n = free(units).filter((u) => u.tower === p.slug).length; return n ? t.units.count(n) : <Ask className="ulink" icon={false} towers={[p.slug]}>{c.confirm}</Ask>; })}
         </tbody>
       </table>
     </div>

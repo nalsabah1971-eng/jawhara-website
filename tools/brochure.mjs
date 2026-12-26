@@ -2,14 +2,13 @@
 /**
  * A brochure for every tower in both languages → public/brochures/<slug>-<lang>.pdf (two A4 pages, ready to print).
  * Everything in it comes from src/data; what the company has not stated is said to be on request. Run it again after changing the data or the photographs.
- *   npm run brochures        needs Playwright with Chromium
+ *   npm run brochures        needs a Chromium for Playwright: tools/browser.mjs
  */
 import { createServer } from "vite";
-import { createRequire } from "node:module";
 import { existsSync } from "node:fs";
 import { mkdir, readFile } from "node:fs/promises";
 import sharp from "sharp";
-const { chromium } = createRequire("/")("playwright");
+import { browser as launch } from "./browser.mjs";
 
 const vite = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
 const load = (p) => vite.ssrLoadModule(p);
@@ -27,7 +26,7 @@ const css = `@font-face{font-family:S;src:url(${serif});font-weight:200 400}@fon
 dl.s>div{display:grid;grid-template-columns:44mm 1fr;padding:2.3mm 0;border-top:.25mm solid rgb(20 20 18/.25)}dt{color:#57524a}.cols{display:grid;grid-template-columns:1.55fr 1fr;gap:12mm}.near div{display:flex;justify-content:space-between;padding:2.3mm 0;border-top:.25mm solid rgb(20 20 18/.25)}h2{font-size:10pt;font-weight:500;margin-bottom:2.5mm}
 .foot{text-decoration:none;position:absolute;inset:auto 0 0;background:#d1c3ab;color:#141412;padding:8mm 14mm;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm}.foot .d{font-size:24pt;white-space:nowrap}[dir=rtl] .foot .d{font-family:S}.foot p{font-size:9pt;line-height:1.55}bdi{unicode-bidi:isolate;direction:ltr}`;
 await mkdir("public/brochures", { recursive: true });
-const browser = await chromium.launch();
+const browser = await launch();
 const jobs = properties.flatMap((p) => ["en", "ar"].map((lang) => ({ p, lang })));
 const make = async ({ p, lang }) => {
   const x = (v) => v[lang], t = copy[lang], w = t.tower, sep = lang === "ar" ? "، " : ", ", s = stages[p.slug], b = riwaq.find((r) => r.slug === p.slug), wide = b.wide?.id ?? `riwaq/${p.slug}`;

@@ -14,6 +14,7 @@ import BriefLine from "../components/BriefLine";
 import Compare from "../components/Compare";
 import Go from "../components/Go";
 import Tray from "../components/Tray";
+import { Result } from "../components/Towers";
 import { Line } from "../components/Bits";
 
 /** The seven, at a glance: filter them, keep some, set them side by side. */
@@ -25,15 +26,15 @@ export default function Portfolio() {
     <div className="pf">
       <header className="wrap pf-head">
         <h1 className="display page-h1"><Line>{t.portfolio.title}</Line></h1>
-        <div><BriefLine need={need} onNeed={setNeed} /><p aria-live="polite">{matches.length ? t.portfolio.count(matches.length) : t.portfolio.noMatch}</p></div>
+        <div><BriefLine need={need} onNeed={setNeed} /><Result need={need} n={matches.length} /></div>
       </header>
       <ul className="wrap pf-list">
-        {properties.map((p) => {
+        {properties.map((p, i) => {
           const w = riwaq.find((r) => r.slug === p.slug)!, on = towers.includes(p.slug);
           return (
             <li key={p.slug} className={matches.includes(p) ? "" : "is-off"}>
               <Go to={href(`/towers/${p.slug}`)} aria-label={`${t.home.enter}: ${pick(p.name)}`}>
-                <span className="pf-pic"><Bay id={riwaqPhoto(p.slug)} axis={w.axis} h="min(72vh, 46rem)" eager /></span>
+                <span className="pf-pic"><Bay id={riwaqPhoto(p.slug)} axis={w.axis} h="min(72vh, 46rem)" eager={i < 4} /></span>
                 <span className="display pf-name">{pick(stages[p.slug].name)}</span>
                 <span className="pf-where">{pick(districts[p.district])}</span>
                 <span className="muted">{p.spaceTypes.filter((x) => x !== "full-floor" && x !== "headquarters").map((x) => pick(spaceTypeLabels[x])).join(lang === "ar" ? "، " : ", ")}</span>
@@ -42,7 +43,7 @@ export default function Portfolio() {
             </li>
           );
         })}
-        <li className="pf-help on-sand"><p className="display">{t.short.help}</p><p>{t.short.helpBody}</p><Ask>{t.short.helpCta}</Ask></li>
+        <li className="pf-help on-sand"><p className="display">{t.short.help}</p><p>{t.short.helpBody}</p><Ask towers={[]}>{t.short.helpCta}</Ask></li>
       </ul>
       {towers.length > 1 && (
         <section className="ls-cmp" id="compare" aria-labelledby="cmp-h">

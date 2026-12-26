@@ -13,7 +13,7 @@ export default function Row({ match, chosen = [], onToggle }: { match?: string[]
     <div className="row7" role="group" aria-label={t.map.select}>
       {(match && !onToggle ? [...riwaq].sort((a, b) => +match.includes(b.slug) - +match.includes(a.slug)) : riwaq).map(({ slug, axis }, i) => {
         const fits = !match || match.includes(slug), on = chosen.includes(slug), name = pick(bySlug(slug)!.name), style = { "--i": i } as CSSProperties;
-        const inner = <><span className="bay-w"><Bay id={riwaqPhoto(slug)} axis={axis} h="min(34vh, 24rem)" eager /></span><span className="bay-n">{onToggle && <i className="tick" />}{pick(stages[slug].name)}</span></>;
+        const inner = <><span className="bay-w"><Bay id={riwaqPhoto(slug)} axis={axis} h="min(34vh, 24rem)" eager={i < 4} /></span><span className="bay-n">{onToggle && <i className="tick" />}{pick(stages[slug].name)}</span></>;
         return onToggle
           ? <button key={slug} type="button" className="bay" style={style} aria-pressed={on} disabled={!fits} aria-label={`${t.short.keep}: ${name}`} onClick={() => onToggle(slug)}>{inner}</button>
           : <Go key={slug} className={`bay ${fits ? "" : "is-off"}`} style={style} to={href(`/towers/${slug}`)} aria-label={`${t.home.enter}: ${name}`}>{inner}</Go>;

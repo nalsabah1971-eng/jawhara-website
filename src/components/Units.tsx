@@ -22,7 +22,8 @@ export default function Units({ units, named = true }: { units: LiveUnit[]; name
             <div><dt>{u.from}</dt><dd>{x.availableFrom && x.availableFrom > today ? date(x.availableFrom) : u.now}</dd></div>
           </dl>
           <div className="un-act">
-            <Ask unit={x.id} towers={[x.tower]} need={{ space: x.type }}>{t.tower.viewing}</Ask>
+            <Ask unit={x.id} towers={[x.tower]}>{t.home.find.ask}</Ask>
+            <Ask unit={x.id} intent="viewing" towers={[x.tower]} className="ulink" icon={false}>{t.tower.viewing}</Ask>
             {x.plan && <a className="ulink" href={x.plan} target="_blank" rel="noopener noreferrer">{u.plan}</a>}
           </div>
         </li>

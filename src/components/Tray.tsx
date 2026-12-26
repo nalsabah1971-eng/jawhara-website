@@ -12,9 +12,9 @@ export default function Tray() {
     <aside className={`tray ${on ? "is-on" : ""}`} aria-label={t.short.title} inert={!on} data-place="shortlist">
       <p aria-live="polite"><b>{t.short.title}</b> <span>{towers.map((s) => pick(stages[bySlug(s)!.slug].name)).join(lang === "ar" ? "، " : ", ")}</span></p>
       <div>
-        <button type="button" className="ulink" onClick={() => setTowers([])}>{t.short.clear}</button>
+        <button type="button" className="ulink tray-x" onClick={() => setTowers([])}>{t.short.clear}</button>
         {towers.length > 1 && <button type="button" className="btn ghost" onClick={() => scrollToEl("#compare", -80)}>{t.compare.go}</button>}
-        <Ask>{t.short.ask}</Ask>
+        <Ask towers={towers}>{t.short.ask}</Ask>
       </div>
     </aside>
   );

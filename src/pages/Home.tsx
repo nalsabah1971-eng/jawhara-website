@@ -1,6 +1,6 @@
 import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
-import { site } from "../data/site";
+import { chat, site } from "../data/site";
 import { gsap, MQ, useGsap } from "../lib/motion";
 import { settle } from "../lib/reveal";
 import { useSeo } from "../lib/seo";
@@ -10,14 +10,14 @@ import Figures from "../components/Figures";
 import Go from "../components/Go";
 import Opening from "../components/Opening";
 import Spaces from "../components/Spaces";
-import Seven from "../components/Seven";
+import Towers from "../components/Towers";
 import { Arrow } from "../components/Bits";
 
 export default function Home() {
   const { t, lang, pick, href } = useI18n(), h = t.home;
   useSeo({
     ...t.seo.home, image: pub("/og/home.jpg"),
-    jsonLd: { "@context": "https://schema.org", "@type": "RealEstateAgent", name: pick(site.name), url: `${site.url}/`, telephone: `+${site.whatsapp.number}`, address: { "@type": "PostalAddress", streetAddress: pick(site.headquarters), addressLocality: "Kuwait City", addressCountry: "KW" }, sameAs: [site.instagram] },
+    jsonLd: { "@context": "https://schema.org", "@type": "RealEstateAgent", name: pick(site.name), url: `${site.url}/`, contactPoint: chat, address: { "@type": "PostalAddress", streetAddress: pick(site.headquarters), addressLocality: "Kuwait City", addressCountry: "KW" }, sameAs: [site.instagram] },
   });
   const scope = useGsap<HTMLDivElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
@@ -32,7 +32,7 @@ export default function Home() {
     <div ref={scope}>
       <Opening />
       <div className="ground">
-        <Seven />
+        <Towers />
         <Spaces />
         <section className="plan on-sand" aria-labelledby="plan-h">
           <header className="wrap city-head"><h2 id="plan-h" className="display h2">{h.mapTitle}</h2><p>{h.mapBody}</p></header>

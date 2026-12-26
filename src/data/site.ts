@@ -24,6 +24,9 @@ export const site = {
   } as L10n,
 };
 
+/** For search engines: a chat for tenants. It is not said to be a telephone line, because the company has only given it for WhatsApp. */
+export const chat = { "@type": "ContactPoint", contactType: "leasing", url: `https://wa.me/${site.whatsapp.number}`, availableLanguage: ["en", "ar"] };
+
 export const districts = {
   qibla: { en: "Al-Qibla", ar: "القبلة" },
   sharq: { en: "Sharq", ar: "شرق" },

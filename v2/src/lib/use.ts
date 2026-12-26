@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { site } from "@data/site";
 import { useI18n } from "@shared/i18n";
-import { plain } from "@shared/text";
+import { waLink } from "@shared/wa";
 import { spaceTypeLabels, districts } from "@data/site";
 import { properties } from "@data/properties";
 import { words } from "../data/words";
@@ -9,7 +8,7 @@ import type { Brief } from "./brief";
 import type { Lang } from "@data/types";
 
 export const useWords = () => { const i = useI18n(); return { ...i, w: words[i.lang] }; };
-export const wa = (text: string) => `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(plain(text))}`;
+export const wa = waLink; // the one builder of chat links, shared with the site
 /** Numbers as people write them in each language. */
 export const num = (lang: Lang, n: number | string) => (lang === "ar" ? String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]) : String(n));
 export const monthName = (lang: Lang, m: string) => (m ? new Date(`${m}-15T00:00:00Z`).toLocaleDateString(lang === "ar" ? "ar-KW" : "en-GB", { month: "long", year: "numeric", timeZone: "UTC" }) : "");

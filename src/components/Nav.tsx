@@ -20,21 +20,23 @@ export default function Nav() {
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   /** Light over a dark ground, ink on paper. */
-  const over = toneOf(pathname), tower = /\/towers\/([^/]+)/.exec(pathname)?.[1], about = tower ? [tower] : undefined;
-  const links = [["/portfolio", t.nav.portfolio], ["/leasing", t.nav.leasing], ["/about", t.nav.about], ["/contact", t.nav.contact]];
+  const over = toneOf(pathname);
+  const links = [["/portfolio", t.nav.portfolio], ["/leasing", t.nav.leasing], ["/about", t.nav.about]];
 
   useEffect(() => setOpen(false), [pathname]);
 
   // Transparent at the top of the page; steps aside while reading down; returns on a solid ground when scrolling up.
+  // "jawhara:placed": the page was put at a position (language change, Back). That is not reading down: the bar stays, on a ground of its own.
   useEffect(() => {
-    let last = window.scrollY;
+    let last = window.scrollY, placed = 0;
     const on = () => {
-      const y = window.scrollY;
-      if (y < 40) setBar("top"); else if (Math.abs(y - last) > 6) setBar(y > last ? "hidden" : "shown");
+      const y = window.scrollY, moved = Math.abs(y - last) > 6;
+      if (y < 40) setBar("top"); else if (performance.now() - placed < 400) setBar("shown"); else setBar((b) => (moved ? (y > last ? "hidden" : "shown") : b === "top" ? "shown" : b));
       last = y;
     };
-    on(); window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    const put = () => { placed = performance.now(); on(); };
+    on(); window.addEventListener("scroll", on, { passive: true }); window.addEventListener("jawhara:placed", put);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("jawhara:placed", put); };
   }, [pathname]);
 
   useEffect(() => {
@@ -62,7 +64,7 @@ export default function Nav() {
         </nav>
         <div className="nav-tools">
           <Link className="nav-lang" data-lang to={switchTo} lang={lang === "ar" ? "en" : "ar"} aria-label={t.nav.langLabel}>{t.nav.lang}</Link>
-          <span data-place="nav"><Ask className="nav-cta" towers={about}>{t.nav.enquire}</Ask></span>
+          <span data-place="nav"><Ask className="nav-cta">{t.nav.enquire}</Ask></span>
           <button ref={toggle} className="nav-toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>{open ? t.nav.close : t.nav.menu}</button>
         </div>
       </header>
@@ -72,7 +74,7 @@ export default function Nav() {
         </nav>
         <ul className="menu-towers">{properties.map((p) => <li key={p.slug}><Go to={href(`/towers/${p.slug}`)}>{pick(stages[p.slug].name)}</Go></li>)}</ul>
         <div className="menu-foot" data-place="menu">
-          <Ask towers={about}>{t.nav.enquire}</Ask><Ltr>{site.whatsapp.display}</Ltr>
+          <Ask>{t.nav.enquire}</Ask><Ltr>{site.whatsapp.display}</Ltr>
         </div>
       </div>
     </>

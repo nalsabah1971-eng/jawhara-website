@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { bySlug, properties } from "../data/properties";
 import { stages } from "../data/stages";
 import { districts, spaceTypeLabels } from "../data/site";
@@ -7,17 +7,21 @@ import { useI18n } from "../lib/i18n";
 import { pub } from "../lib/media";
 import { gsap, prefersReducedMotion } from "../lib/motion";
 import city from "../data/city.json";
+import Ask from "./Ask";
 import Go from "./Go";
 import Bay from "./Bay";
 import { riwaq, riwaqPhoto } from "../data/riwaq";
 import { Arrow } from "./Bits";
 
+let kept = "al-jawhara-tower"; // the tower chosen on the plan, for a change of language
 type View = "both" | District | "tower";
 type Spot = { at: number[]; exact: boolean; shape: string };
 export const spots = city.towers as Record<string, Spot>;
 /** Ground each view has to show, in metres: centre x, centre y, width, height. Room for the standing towers is added in pixels. */
 /** Where a name goes when the towers stand close together. */
 const SIDE: Record<string, string> = { "al-jawhara-tower": "is-beside", "shaikha-tower": "is-beside", "pearl-tower-1": "is-right", "pearl-tower-2": "is-left" };
+/** The two Pearls stand wall to wall, and their positions are approximate: on the plan their marks are drawn this many pixels apart, so that each can be pressed. */
+const APART: Record<string, [number, number]> = { "pearl-tower-1": [12, 36], "pearl-tower-2": [-34, 8] };
 const VIEWS: Record<"both" | District, number[]> = { both: [1980, 1387, 3500, 600], qibla: [992, 1392, 660, 590], sharq: [3212, 1387, 520, 600] };
 
 /**
@@ -27,18 +31,19 @@ const VIEWS: Record<"both" | District, number[]> = { both: [1980, 1387, 3500, 60
  */
 export default function CityMap({ tower }: { tower?: string }) {
   const { t, pick, href, lang } = useI18n();
-  const [active, setActive] = useState(tower ?? "al-jawhara-tower");
+  const [active, setActive] = useState(tower ?? kept);
   const [view, setView] = useState<View>(tower ? "tower" : "both");
   const frame = useRef<HTMLDivElement>(null), plan = useRef<HTMLDivElement>(null);
   const cam = useRef({ x: 0, y: 0, k: 0, base: 1 });
   const p = bySlug(active)!;
+  useEffect(() => { if (!tower) kept = active; }, [active, tower]);
 
   const draw = useCallback(() => {
     const { x, y, k, base } = cam.current;
     plan.current!.style.transform = `translate(${x}px, ${y}px) scale(${k / base})`;
     frame.current!.querySelectorAll<HTMLElement>("[data-at]").forEach((el) => {
-      const [u, v] = el.dataset.at!.split(",").map(Number);
-      el.style.transform = `translate(${x + u * k}px, ${y + v * k}px)`;
+      const [u, v] = el.dataset.at!.split(",").map(Number), [dx, dy] = APART[el.dataset.slug ?? ""] ?? [0, 0];
+      el.style.transform = `translate(${x + u * k + dx}px, ${y + v * k + dy}px)`;
     });
   }, []);
   /** Lay the plan out at its final size, so it is always drawn sharp; the movement itself is only a transform. */
@@ -88,7 +93,7 @@ export default function CityMap({ tower }: { tower?: string }) {
           {properties.filter((q) => !tower || q.slug === tower).map((q) => {
             const s = spots[q.slug], on = q.slug === active;
             return (
-              <li key={q.slug} data-at={s.at} className={`mk ${on ? "is-on" : ""} ${SIDE[q.slug] ?? ""}`} style={{ zIndex: on ? 3000 : s.at[1] }}>
+              <li key={q.slug} data-slug={tower ? undefined : q.slug} data-at={s.at} className={`mk ${on ? "is-on" : ""} ${SIDE[q.slug] ?? ""}`} style={{ zIndex: on ? 3000 : s.at[1] }}>
                 <button type="button" aria-pressed={on} aria-label={pick(stages[q.slug].name)} tabIndex={tower ? -1 : undefined}
                   onPointerEnter={(e) => { if (e.pointerType === "mouse" && !tower) setActive(q.slug); }} onClick={() => { if (!tower) choose(q.slug); }}>
                   <span className="mk-stone" />
@@ -104,7 +109,7 @@ export default function CityMap({ tower }: { tower?: string }) {
       </div>
 
       {!tower && (
-        <div className="city-side">
+        <div className="city-side" data-place="map">
           <div className="city-views" role="group" aria-label={t.map.views}>
             {(["both", "qibla", "sharq"] as const).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => show(v)}>{v === "both" ? t.map.both : pick(districts[v])}</button>)}
           </div>
@@ -116,9 +121,11 @@ export default function CityMap({ tower }: { tower?: string }) {
             ))}
           </ul>
           <div className="city-card" key={active + lang} aria-live="polite">
+            <p className="city-at">{pick(p.name)}</p>
             <p>{pick(p.address)}</p>
             <p>{p.spaceTypes.filter((x) => x !== "full-floor" && x !== "headquarters").map((x) => pick(spaceTypeLabels[x])).join(comma)}</p>
             {!spots[active].exact && <p className="city-near">{t.map.near}</p>}
+            <Ask towers={[active]} label={`${t.home.find.ask}: ${pick(p.name)}`}>{t.home.find.ask}</Ask>
             <Go className="more" to={href(`/towers/${active}`)} aria-label={`${t.home.enter}: ${pick(p.name)}`}>{t.home.enter}<Arrow /></Go>
           </div>
         </div>

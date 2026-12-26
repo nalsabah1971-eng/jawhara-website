@@ -1,10 +1,9 @@
 #!/usr/bin/env node
-/** Link-preview images (1200×630): the seven windows for the company, one tower and its name for each tower. Needs Playwright with Chromium. */
+/** Link-preview images (1200×630): the seven windows for the company, one tower and its name for each tower. Needs a Chromium: tools/browser.mjs. */
 import { createServer } from "vite";
-import { createRequire } from "node:module";
 import { existsSync } from "node:fs";
 import { mkdir, readFile } from "node:fs/promises";
-const { chromium } = createRequire("/")("playwright");
+import { browser as launch } from "./browser.mjs";
 const vite = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
 const [{ riwaq }, { stages }] = await Promise.all(["/src/data/riwaq.ts", "/src/data/stages.ts"].map((p) => vite.ssrLoadModule(p)));
 const uri = async (f, t) => `data:${t};base64,${(await readFile(f)).toString("base64")}`;
@@ -12,7 +11,7 @@ const [serif, mark] = await Promise.all([uri("src/fonts/newsreader-display.woff2
 const pic = (id) => uri([`public/media/${id}-silver-1200.webp`, `public/media/${id}-1200.webp`].find(existsSync), "image/webp");
 const css = `@font-face{font-family:S;src:url(${serif});font-weight:200 400}*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#e7dfd2;color:#141412;font:300 44px/1 S;letter-spacing:-.02em;overflow:hidden}.w{background-size:cover;background-position-y:0}`;
 await mkdir("public/og", { recursive: true });
-const browser = await chromium.launch();
+const browser = await launch();
 const shoot = async (name, body) => { const p = await browser.newPage({ viewport: { width: 1200, height: 630 } }); await p.setContent(`<style>${css}</style>${body}`); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: `public/og/${name}.jpg`, type: "jpeg", quality: 86 }); await p.close(); };
 const bays = await Promise.all(riwaq.map(async (r) => `<div class="w" style="flex:1;background-image:url(${await pic(`riwaq/${r.slug}`)});background-position-x:${r.axis * 100}%"></div>`));
 await Promise.all([

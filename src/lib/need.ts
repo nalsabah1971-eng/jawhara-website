@@ -7,12 +7,11 @@ import { track } from "./track";
 
 /**
  * What the visitor is looking for. One answer for the whole visit: it follows from the opening to the towers, the leasing
- * page, the form and every WhatsApp message, in both languages. Kept for the browser session only.
+ * page and every WhatsApp message, in both languages. Kept for the browser session only.
  * An address can set it: ?space=office&district=sharq&area=300&tower=silk-tower
  */
 export interface Need { space: SpaceType | ""; district: District | ""; area: string }
-/** `unit`: a confirmed unit the visitor asked about, as "tower/unit". */
-interface State { need: Need; towers: string[]; unit?: string }
+interface State { need: Need; towers: string[] }
 
 export const NONE: Need = { space: "", district: "", area: "" };
 const EMPTY: State = { need: NONE, towers: [] }, KEY = "jawhara:need";
@@ -35,22 +34,22 @@ function adopt(q: URLSearchParams) {
   write({ ...state, need: named ? clean(Object.fromEntries(q)) : state.need, towers: bySlug(tower) && !state.towers.includes(tower) ? [...state.towers, tower] : state.towers });
 }
 if (typeof window !== "undefined") {
-  try { const v = JSON.parse(sessionStorage.getItem(KEY) ?? "null"); if (v) state = { need: clean(v.need ?? {}), towers: (v.towers ?? []).filter((s: string) => bySlug(s)), unit: typeof v.unit === "string" ? v.unit : undefined }; } catch { /* nothing saved */ }
+  try { const v = JSON.parse(sessionStorage.getItem(KEY) ?? "null"); if (v) state = { need: clean(v.need ?? {}), towers: (v.towers ?? []).filter((s: string) => bySlug(s))}; } catch { /* nothing saved */ }
   adopt(new URLSearchParams(window.location.search));
 }
 const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
 
 export const currentNeed = () => state.need;
 export const setNeed = (need: Need) => write({ ...state, need: clean(need) });
-export const setTowers = (towers: string[]) => write({ ...state, towers, unit: towers.includes(state.unit?.split("/")[0] ?? "") ? state.unit : undefined });
+export const setTowers = (towers: string[]) => write({ ...state, towers });
 export const isSet = (n: Need) => !!(n.space || n.district || n.area);
 export const towersFor = (n: Pick<Need, "space" | "district">) => properties.filter((p) => (!n.space || p.spaceTypes.includes(n.space)) && (!n.district || p.district === n.district));
 export const query = (n: Need) => new URLSearchParams(Object.entries(n).filter(([, v]) => v)).toString();
 
 export function useNeed() {
-  const { need, towers, unit } = useSyncExternalStore(subscribe, () => state, () => EMPTY);
+  const { need, towers } = useSyncExternalStore(subscribe, () => state, () => EMPTY);
   const matches = useMemo(() => towersFor(need), [need]);
-  return { need, towers, matches, unit };
+  return { need, towers, matches };
 }
 /** The same, on pages whose address says what is being looked for, so that the page can be shared, reloaded and linked from an advertisement. */
 export function useNeedInAddress() {

@@ -8,9 +8,11 @@ The company's photographs come from phones, drones and brochures, and they disag
 Then a building can be shown at the full size of the screen, which no arrangement of small windows can do.
 
 ## Leasing first
-The first screen has to say what this is without anyone scrolling: "Offices and retail for rent in Kuwait City", one button that opens WhatsApp and one that shows the seven towers. Al Jawhara leads.
-The second screen shows the kinds of space with photographs of real rooms (`Spaces.tsx`; the line under each says exactly what is pictured, and the number counts towers, not free units).
-Every tower says what is to lease there and opens WhatsApp with that tower in the message.
+The first screen says what this is without anyone scrolling, and has one button: WhatsApp. It is Al Jawhara Tower, and it stays still.
+Directly below is the finder (`Towers.tsx`): the kind of space, the district and the size as a sentence, what that comes to ("1 tower offers showrooms in Sharq"), and all seven names.
+Then the kinds of space with photographs of real rooms (`Spaces.tsx`; the line under each says what is pictured and leads to that building; the number counts towers, not free units).
+A tower that offers a kind of space has not thereby a free one. Only confirmed units (docs/AVAILABILITY.md) are shown as available, separately. The size is the visitor's request, never a match.
+On a telephone a WhatsApp button is on every first screen; when it scrolls away, one bar takes its place (`ContactBar.tsx`), and leaves when a button of the page is in sight.
 
 ## The rules of the picture
 * The towers are photographs. Black and white changes tone only (`tools/silver.py`). Nothing on a building is painted, extended or added.
@@ -18,12 +20,10 @@ Every tower says what is to lease there and opens WhatsApp with that tower in th
 * The top of a tower stays in the picture, and a name never stands on a tower's sign. Silk touches the top of every photograph we have; it stays so until the company supplies one with the whole crown.
 * Rooms have no black-and-white print: they are always in colour.
 
-## How the seven change
-* Each tower opens inside the one before it, through a window cut to its own footprint (`src/lib/aperture.ts`, from the city map).
-* Scrolling chooses the tower, the clock runs the change: 0.56 s, always finished, never half open. Closing is a little quicker.
-* One change at a time. A fast flick finishes the one under way at double speed and goes straight to where the page stopped.
-* A tower opens only when its photographs are ready, so the frame is never empty.
-* The page itself always scrolls freely. With reduced motion the seven are simply seven full screens, one under another.
+## How the photograph changes
+* Only when the visitor chooses. The new tower opens over the last one through a window cut to its own footprint (`src/lib/aperture.ts`, from the city map), in 0.7 s.
+* It opens only when its photograph is ready, so the frame is never empty. The photograph is fetched when its tower is chosen or pointed at, not before.
+* The page always scrolls freely. On telephones the chosen tower opens inside the list. With reduced motion the photographs simply change.
 
 ## Before this
 "The Pearl" is on the branch `backup/pearl`, "Riwaq" (seven windows side by side, in colour) on `backup/riwaq`.

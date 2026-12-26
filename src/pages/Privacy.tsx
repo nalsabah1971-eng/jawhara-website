@@ -11,8 +11,8 @@ export default function Privacy() {
   const parts = [...p.always, ...p.handoff, ...(measured ? p.measured : p.unmeasured), ...p.rights];
   return (
     <section className="prv wrap">
-      <h1 className="ls-h1"><Line>{p.title}</Line></h1>
-      <p className="display h3">{p.lede}</p>
+      <h1 className="display page-h1"><Line>{p.title}</Line></h1>
+      <p className="lead">{p.lede}</p>
       <dl className="spec">{parts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <p><Ask>{t.tower.wa}</Ask></p>
     </section>

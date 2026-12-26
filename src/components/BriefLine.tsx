@@ -16,7 +16,7 @@ export default function BriefLine({ need, onNeed, onEnter }: Props) {
       <span>{h.lineB}</span>{" "}
       <span className="bkeep"><Pick label={l.step2} value={need.district} onChange={(v) => onNeed({ ...need, district: v as District | "" })} any={h.anyDistrict} options={Object.entries(districts).map(([k, v]) => [k, pick(v)])} />{lang === "ar" ? "،" : ","}</span>{" "}
       <span className="barea">{l.areaA}{" "}
-        <input inputMode="numeric" enterKeyHint="search" autoComplete="off" maxLength={5} placeholder={lang === "ar" ? "٢٥٠" : "250"} aria-label={l.areaLabel} value={need.area} onChange={(e) => onNeed({ ...need, area: e.target.value.replace(/[^0-9٠-٩]/g, "") })} onKeyDown={(e) => { if (e.key === "Enter" && onEnter) { e.preventDefault(); e.currentTarget.blur(); onEnter(); } }} />{" "}{l.areaB}
+        <input inputMode="numeric" enterKeyHint="search" autoComplete="off" maxLength={5} placeholder={lang === "ar" ? "٢٥٠" : "250"} aria-label={l.areaLabel} value={need.area} onChange={(e) => onNeed({ ...need, area: e.target.value.replace(/[^0-9٠-٩]/g, "") })} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); e.currentTarget.blur(); onEnter?.(); } }} />{" "}{l.areaB}
         <button type="button" className={`bclear ${isSet(need) ? "is-on" : ""}`} tabIndex={isSet(need) ? 0 : -1} aria-hidden={!isSet(need)} aria-label={l.clear} title={l.clear} onClick={() => onNeed(NONE)}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.2" /></svg></button>
       </span>
     </div>

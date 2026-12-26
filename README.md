@@ -6,7 +6,7 @@ React 19 · TypeScript · Vite · GSAP (ScrollTrigger) · Lenis. Bilingual (Engl
 the ground of the city plan) and black ink. Gold belongs to the feather mark only. Newsreader for display,
 Hanken Grotesk for text, IBM Plex Sans Arabic.
 
-**The seven.** Seven full screens, each tower opening inside the one before it (`docs/CONCEPT.md`, `src/components/Seven.tsx`). Art direction per tower is in `src/data/stages.ts`.
+**The finder and the seven.** Directly below a still first screen: say what you need, see which towers offer it, choose one (`docs/CONCEPT.md`, `src/components/Towers.tsx`). Art direction per tower is in `src/data/stages.ts`.
 
 ## Run it
 
@@ -78,7 +78,7 @@ src/
   lib/track.ts                  consent, campaign source and events (see Measurement)
   data/landings.ts              the search landing pages: address, texts and preselected filter, English and Arabic
   entry-server.tsx              renders each page to HTML at build time (tools/postbuild.mjs); the browser hydrates it
-  components/Riwaq.tsx          the opening; Row.tsx the seven windows small; Bay.tsx one window; Tray.tsx the shortlist
+  components/Opening.tsx        the first screen; Towers.tsx the finder and the seven; Row.tsx the seven windows small; Bay.tsx one window; Tray.tsx the shortlist
   components/CityMap.tsx        the plan of the city, list and photographs in step
   components/BriefLine.tsx, LeaseLine.tsx   the leasing filter as a sentence, to the towers or to WhatsApp
   components/Ask.tsx            every enquiry: a WhatsApp link with its message (lib/wa.ts writes it), and the panel at the end of a page
@@ -145,9 +145,11 @@ video tracks (silent) live in `media/originals/instagram/`.
 
 ## Enquiries
 
-Every enquiry, viewing, availability and floor-plan request is a link to `https://wa.me/<number>` with the message already written, in the language
-of the page: the tower, kind of space, district and square metres chosen (`src/lib/wa.ts`, `src/components/Ask.tsx`). The number is in one place,
-`whatsapp` in `src/data/site.ts`; after changing it run `npm run brochures`, because the 14 PDFs carry it too. There is no form, telephone or e-mail
+Every enquiry, viewing and floor-plan request is a link to `https://wa.me/<number>` with the message already written, in the language
+of the page. `src/lib/wa.ts` writes every message and builds every address; `src/components/Ask.tsx` is the link. A message names the unit or tower that was
+pressed, otherwise the tower of the page, otherwise none; the shortlist is named only by the shortlist's own button. A kind of space that the tower
+does not offer is left out. The number is in one place,
+`whatsapp` in `src/data/site.ts`; after changing it run `npm run brochures` (`tools/browser.mjs`: once, `npx playwright-core install chromium`), because the 14 PDFs carry it too. There is no form, telephone or e-mail
 link, and the site never says that a message was sent: that happens in WhatsApp.
 
 ## Measurement
@@ -157,13 +159,13 @@ changed on the Privacy page. Set `VITE_GTM_ID` alone (tags are then managed in T
 
 | Event | Means |
 | --- | --- |
-| `whatsapp_click` | WhatsApp was opened; `intent` is ask, viewing, plans or available. **Not a lead**: nobody here knows whether the message was sent |
+| `whatsapp_click` | once per press: WhatsApp was opened. With `source` (where on the page), `language`, `intent` (ask, viewing, plans) and `tower`. **Not a lead**: nobody here knows whether the message was sent |
 | `property_search`, `property_select`, `property_view`, `language_change` | use of the site |
-| `viewing_request` | the same click, for a viewing |
 
 A lead is a message that has arrived in the company's WhatsApp. This site cannot see that and never reports one.
 
 Names, telephone numbers, e-mail addresses and message texts are never passed to an event.
+In GA4, switch off *Enhanced measurement → Outbound clicks* (and in Tag Manager any tag that sends the click URL): it would send the address of the WhatsApp link, and the message is in it.
 Links for advertisements: `/offices-for-rent-sharq/?utm_source=…`, or any filter, e.g. `/leasing/?space=office&district=sharq&area=400`.
 
 ## To confirm before launch
