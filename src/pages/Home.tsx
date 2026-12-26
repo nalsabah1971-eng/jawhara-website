@@ -23,7 +23,6 @@ export default function Home() {
     mm.add(MQ.motion, () => {
       // Leaving the first screen: the photograph sinks more slowly than the page, and the words go ahead of it.
       const st = { trigger: ".op", start: "top top", end: "bottom top", scrub: true };
-      gsap.to(".op-film", { yPercent: 14, ease: "none", scrollTrigger: st });
       gsap.to(".op-in", { yPercent: -10, ease: "none", scrollTrigger: st });
       settle(".spaces-head > *, .spaces li, .co > *, .city-head > *, .closing-in > *");
     });

@@ -18,7 +18,7 @@
 @media (max-width: 899.98px) { :root { --nav: 4.25rem; } .nav { grid-template-columns: 1fr auto; } .nav-links { display: none; } .nav-cta { white-space: nowrap; } .nav-toggle { display: inline-flex; min-width: 3rem; justify-content: flex-end; } .nav .mark { height: 2.35rem; } .nav-word { font-size: 1.28rem; } .nav-word small { font-size: 0.74rem; margin-top: 0.22rem; } [dir="rtl"] .nav-word { font-size: 1.12rem; } }
 
 @media (max-width: 639.98px) { .nav-cta { display: none; } } /* on a telephone the button of the page, or the bar at the foot of the screen, is always in sight (ContactBar) */
-@media (max-width: 429.98px) { .nav-tools { gap: 0.9rem; } .nav-brand { gap: 0.6rem; } .nav-word { font-size: 1.12rem; } .nav-word small { font-size: 0.7rem; } } @media (max-width: 359.98px) { .nav-tools { gap: 0.6rem; } .nav-word { font-size: 1rem; } .nav-word small { font-size: 0.66rem; } .nav-toggle { min-width: 2.75rem; } }
+@media (max-width: 429.98px) { .nav-tools { gap: 0.9rem; } .nav-brand { gap: 0.6rem; } .nav-word { font-size: 1.12rem; } .nav-word small { font-size: 0.7rem; } } @media (max-width: 359.98px) { .nav-tools { gap: 0.6rem; } .nav-word { font-size: 0.92rem; } .nav-word small { font-size: 0.62rem; } .nav-toggle { min-width: 2.75rem; } }
 
 .menu { position: fixed; inset: 0; z-index: 90; background: var(--sand); color: var(--ink); padding: calc(var(--nav) + 4vh) var(--gut) calc(1.5rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 2rem; overflow-y: auto; overscroll-behavior: contain; }
 .menu-links { display: grid; font-size: clamp(3rem, 14.5vw, 5.5rem); } .menu-links a { padding-block: 0.06em; } [dir="rtl"] .menu-links { font-size: clamp(2.5rem, 12vw, 4.5rem); line-height: 1.3; }

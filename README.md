@@ -53,6 +53,7 @@ media/
   overrides/<id>.(jpg|png|tif)  ← drop better originals here, same id, then `npm run media`
   catalog.json                  hand-written facts per asset: property, how it was identified, alt text (EN/AR), placement
 tools/
+  finest.py                     the seven tower photographs of the first screen: two restoration networks together (run after natural.py)
   enhance.py                    Real-ESRGAN super-resolution + conservative grade (Python, PyTorch)
   brand.py                      logo → transparent lock-up, mark, alpha mask, icons
   natural.py                    the photographs at twice their size, in their own colours → media/natural
@@ -78,7 +79,7 @@ src/
   lib/track.ts                  consent, campaign source and events (see Measurement)
   data/landings.ts              the search landing pages: address, texts and preselected filter, English and Arabic
   entry-server.tsx              renders each page to HTML at build time (tools/postbuild.mjs); the browser hydrates it
-  components/Opening.tsx        the first screen; Towers.tsx the finder and the seven; Row.tsx the seven windows small; Bay.tsx one window; Tray.tsx the shortlist
+  components/Opening.tsx        the first screen, the seven towers side by side; Towers.tsx the finder and the seven; Row.tsx the seven windows small; Bay.tsx one window; Tray.tsx the shortlist
   components/CityMap.tsx        the plan of the city, list and photographs in step
   components/BriefLine.tsx, LeaseLine.tsx   the leasing filter as a sentence, to the towers or to WhatsApp
   components/Ask.tsx            every enquiry: a WhatsApp link with its message (lib/wa.ts writes it), and the panel at the end of a page

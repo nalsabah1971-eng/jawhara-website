@@ -8,7 +8,7 @@ The company's photographs come from phones, drones and brochures, and they disag
 Then a building can be shown at the full size of the screen, which no arrangement of small windows can do.
 
 ## Leasing first
-The first screen says what this is without anyone scrolling, and has one button: WhatsApp. It is Al Jawhara Tower, and it stays still.
+The first screen says what this is without anyone scrolling, and has one button: WhatsApp. It shows all seven towers, each whole, side by side and still (`Opening.tsx`); the words stand below them, never on a building. Each photograph is a real one in its own frame: the seven are never put together into one invented skyline.
 Directly below is the finder (`Towers.tsx`): the kind of space, the district and the size as a sentence, what that comes to ("1 tower offers showrooms in Sharq"), and all seven names.
 Then the kinds of space with photographs of real rooms (`Spaces.tsx`; the line under each says what is pictured and leads to that building; the number counts towers, not free units).
 A tower that offers a kind of space has not thereby a free one. Only confirmed units (docs/AVAILABILITY.md) are shown as available, separately. The size is the visitor's request, never a match.
