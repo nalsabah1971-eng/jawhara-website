@@ -15,7 +15,6 @@ export interface Feature { id: string; title: L10n; body: L10n }
 export interface Stage {
   name: L10n;
   hero: { kind: "avenue" | "pair" | "ledge" | "night" | "street" | "curve" | "climb"; dark?: true; shots: [id: string, axis: number][] };
-  from: [number, number];
   tone: string; views: View[]; features: Feature[];
 }
 
@@ -25,7 +24,6 @@ export const stages: Record<string, Stage> = {
   "al-jawhara-tower": {
     name: { en: "Al Jawhara", ar: "الجوهرة" },
     hero: { kind: "avenue", shots: [["riwaq/al-jawhara-tower", 0.454]] },
-    from: [0.58, 0.45],
     tone: "#1b1a17",
     features: [
       { id: "detail/al-jawhara-tower-a", title: { en: "An open lattice", ar: "شبكة مفتوحة" }, body: { en: "It climbs one whole corner of the tower, and marks it from far down the street.", ar: "تصعد على زاوية كاملة من البرج وتميزه من بعيد على امتداد الشارع." } },
@@ -37,7 +35,6 @@ export const stages: Record<string, Stage> = {
   "shaikha-tower": {
     name: { en: "Shaikha", ar: "شيخة" },
     hero: { kind: "pair", shots: [[S + "photo-twins", 0.46], [S + "photo-crowns", 0.5]] },
-    from: [0.74, 0.42],
     tone: "#1b1a17",
     features: [
       { id: "detail/shaikha-tower-a", title: { en: "A pair", ar: "برجان توأم" }, body: { en: "A twin-tower design: the pattern on one mirrors the pattern on the other.", ar: "تصميم لبرجين توأم، ينعكس نقش أحدهما على الآخر." } },
@@ -49,7 +46,6 @@ export const stages: Record<string, Stage> = {
   "downtown-tower": {
     name: { en: "Downtown", ar: "داون تاون" },
     hero: { kind: "ledge", shots: [[D + "photo-rooftop", 0.5], [D + "photo-arrival", 0.5]] },
-    from: [0.5, 0.4],
     tone: "#1b1a17",
     features: [
       { id: "detail/downtown-tower-a", title: { en: "Glass beside white", ar: "زجاج بجوار البياض" }, body: { en: "A slim glass front, held by a tall white wall that carries the name.", ar: "واجهة زجاجية نحيلة يحدها جدار أبيض عالٍ يحمل الاسم." } },
@@ -61,7 +57,6 @@ export const stages: Record<string, Stage> = {
   "pearl-tower-1": {
     name: { en: "Pearl 1", ar: "اللؤلؤة ١" },
     hero: { kind: "night", dark: true, shots: [["riwaq/pearl-tower-1", 0.6], [P + "ig-twin-podium", 0.5]] },
-    from: [0.26, 0.45],
     tone: "#1b1a17",
     features: [
       { id: "detail/pearl-tower-1-a", title: { en: "Two dark towers", ar: "برجان داكنان" }, body: { en: "Pearl 1 and Pearl 2 stand side by side, almost the same.", ar: "يقف برجا اللؤلؤة ١ و٢ جنبًا إلى جنب، متشابهين تقريبًا." } },
@@ -73,7 +68,6 @@ export const stages: Record<string, Stage> = {
   "pearl-tower-2": {
     name: { en: "Pearl 2", ar: "اللؤلؤة ٢" },
     hero: { kind: "street", shots: [["riwaq/pearl-tower-2", 0.45]] },
-    from: [0.45, 0.45],
     tone: "#1b1a17",
     features: [
       { id: "detail/pearl-tower-2-a", title: { en: "White wall, dark glass", ar: "جدار أبيض وزجاج داكن" }, body: { en: "A plain white side carries the name in English down the avenue.", ar: "جانب أبيض أملس يحمل الاسم بالإنجليزية على امتداد الشارع." } },
@@ -85,7 +79,6 @@ export const stages: Record<string, Stage> = {
   "silk-tower": {
     name: { en: "Silk", ar: "الحرير" },
     hero: { kind: "curve", dark: true, shots: [[K + "photo-front", 0.45]] },
-    from: [0.45, 0.4],
     tone: "#1b1a17",
     features: [
       { id: "detail/silk-tower-a", title: { en: "The curve", ar: "المنحنى" }, body: { en: "A ribbon of glass bends across the whole front, like a length of silk.", ar: "شريط من الزجاج ينثني على الواجهة كلها كقطعة من الحرير." } },
@@ -97,7 +90,6 @@ export const stages: Record<string, Stage> = {
   "salwa-tower": {
     name: { en: "Salwa", ar: "سلوى" },
     hero: { kind: "climb", shots: [["riwaq/salwa-tower", 0.438], [W + "photo-up", 0.5], [W + "ig-reception", 0.5]] },
-    from: [0.22, 0.4],
     tone: "#1b1a17",
     features: [
       { id: "detail/salwa-tower-a", title: { en: "Lines in the glass", ar: "خطوط على الزجاج" }, body: { en: "Pale fins of different lengths cross the façade, all the way up.", ar: "زعانف فاتحة بأطوال مختلفة تعبر الواجهة حتى أعلاها." } },

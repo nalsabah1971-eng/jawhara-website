@@ -9,7 +9,7 @@ Then a building can be shown at the full size of the screen, which no arrangemen
 
 ## Leasing first
 The first screen says what this is without anyone scrolling, and has one button: WhatsApp. It shows all seven towers, each whole, side by side and still (`Opening.tsx`); the words stand below them, never on a building. Each photograph is a real one in its own frame: the seven are never put together into one invented skyline.
-Directly below is the finder (`Towers.tsx`): the kind of space, the district and the size as a sentence, what that comes to ("1 tower offers showrooms in Sharq"), and all seven names.
+Directly below is the finder (`Towers.tsx`): the kind of space, the district and the size as a sentence, what that comes to ("1 tower offers showrooms in Sharq"), and the towers themselves in a row.
 Then the kinds of space with photographs of real rooms (`Spaces.tsx`; the line under each says what is pictured and leads to that building; the number counts towers, not free units).
 A tower that offers a kind of space has not thereby a free one. Only confirmed units (docs/AVAILABILITY.md) are shown as available, separately. The size is the visitor's request, never a match.
 On a telephone a WhatsApp button is on every first screen; when it scrolls away, one bar takes its place (`ContactBar.tsx`), and leaves when a button of the page is in sight.
@@ -20,10 +20,10 @@ On a telephone a WhatsApp button is on every first screen; when it scrolls away,
 * The top of a tower stays in the picture, and a name never stands on a tower's sign. Silk touches the top of every photograph we have; it stays so until the company supplies one with the whole crown.
 * Rooms have no black-and-white print: they are always in colour.
 
-## How the photograph changes
-* Only when the visitor chooses. The new tower opens over the last one through a window cut to its own footprint (`src/lib/aperture.ts`, from the city map), in 0.7 s.
-* It opens only when its photograph is ready, so the frame is never empty. The photograph is fetched when its tower is chosen or pointed at, not before.
-* The page always scrolls freely. On telephones the chosen tower opens inside the list. With reduced motion the photographs simply change.
+## The seven, one row
+* The first screen is the black-and-white wall. The row below the finder is the same towers in colour, each on its own card: photograph, name, district, one line, WhatsApp. Nothing has to be opened first.
+* The row is swiped, scrolled or moved with two arrows; the next card is always partly in sight. With a choice made, only the towers that offer it stand in the row.
+* All its photographs are fetched shortly before the row comes into sight, so a card is never empty.
 
 ## Before this
 "The Pearl" is on the branch `backup/pearl`, "Riwaq" (seven windows side by side, in colour) on `backup/riwaq`.

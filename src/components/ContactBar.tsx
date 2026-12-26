@@ -8,8 +8,8 @@ const seen = () => [...document.querySelectorAll<HTMLElement>(".btn[data-ask], .
   if (e.closest(".cbar, .menu")) return false;
   const r = e.getBoundingClientRect(); return r.height > 0 && r.top > -r.height / 3 && r.bottom < innerHeight + r.height / 3 && getComputedStyle(e).visibility !== "hidden";
 });
-/** The words over the featured photograph, whose own button follows a finger's width below: nothing may lie on them. */
-const captioned = () => { const r = document.querySelector(".fd-now")?.getBoundingClientRect(); return !!r?.height && r.top < innerHeight && r.bottom > 0; };
+/** On wide screens the floating button would lie on a card of the towers, and every card has its own. */
+const onCards = () => { const r = innerWidth >= 900 && document.querySelector(".fd-row")?.getBoundingClientRect(); return !!r && r.top < innerHeight - 40 && r.bottom > 0; };
 /** Typing (the keyboard covers the foot of the screen), an open menu, a photograph full screen, or the shortlist, which has its own button. */
 const busy = () => !!document.querySelector("dialog[open], .menu:not([hidden]), .tray.is-on") || !!document.activeElement?.matches("input, select, textarea");
 
@@ -18,7 +18,7 @@ export default function ContactBar() {
   const { t, lang } = useI18n(), { pathname } = useLocation(), [on, setOn] = useState(false), tower = useTowerHere();
   useEffect(() => {
     let id = 0, sure = 0;
-    const needed = () => !busy() && !seen() && !captioned();
+    const needed = () => !busy() && !seen() && !onCards();
     // It leaves at once, and comes only when it is still needed a moment later: no flicker while a page arrives or the navigation moves.
     const check = () => { cancelAnimationFrame(id); id = requestAnimationFrame(() => { if (!needed()) { clearTimeout(sure); sure = 0; setOn(false); } else if (!sure) sure = window.setTimeout(() => { sure = 0; if (needed()) setOn(true); }, 180); }); };
     // The first look waits until the page has been put together; after that, everything that can change the answer asks again.
