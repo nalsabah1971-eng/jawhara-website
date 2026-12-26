@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { bySlug } from "../data/properties";
 import { spaceTypeLabels } from "../data/site";
 import { stages } from "../data/stages";
-import type { SpaceType } from "../data/types";
 import { useI18n } from "../lib/i18n";
 import { nearby } from "../lib/nearby";
 import { setTowers } from "../lib/need";
@@ -12,12 +11,14 @@ import Go from "./Go";
 import Bay from "./Bay";
 import { riwaq, riwaqPhoto } from "../data/riwaq";
 
-/** The chosen towers side by side. Only what the company has stated about each; a fact missing for one tower is not a "no". */
+/** The chosen towers side by side. What differs comes first; what all towers share follows once. */
 export default function Compare({ towers, units }: { towers: string[]; units: LiveUnit[] }) {
   const { t, pick, lang, href } = useI18n(), c = t.compare, all = towers.map((s) => bySlug(s)!);
   const num = (n: number) => n.toLocaleString(lang === "ar" ? "ar-KW-u-nu-arab" : "en", { maximumFractionDigits: 1 });
   const list = (v: string[]) => <ul>{v.map((x) => <li key={x}>{x}</li>)}</ul>;
   const row = (label: string, cell: (p: (typeof all)[number]) => ReactNode) => <tr key={label}><th scope="row">{label}</th>{all.map((p) => <td key={p.slug}>{cell(p)}</td>)}</tr>;
+  /** The same in every tower: said once, across all the columns. */
+  const every = (label: string, v: string[]) => <tr key={label} className="cmp-all"><th scope="row">{label}</th><td colSpan={all.length}><p>{v.join(lang === "ar" ? "، " : ", ")}</p></td></tr>;
   return (
     <div className="cmp" tabIndex={0} role="region" aria-label={c.title} data-lenis-prevent-horizontal="">
       <table style={{ "--n": all.length } as React.CSSProperties}>
@@ -26,11 +27,11 @@ export default function Compare({ towers, units }: { towers: string[]; units: Li
         ))}</tr></thead>
         <tbody>
           {row(t.portfolio.street, (p) => pick(p.address))}
-          {(Object.keys(spaceTypeLabels) as SpaceType[]).map((s) => row(pick(spaceTypeLabels[s]), (p) => (p.spaceTypes.includes(s) ? <span className="cmp-yes"><span className="sr">{c.yes}</span></span> : <Ask className="ulink muted" icon={false} towers={[p.slug]} need={{ space: s }}>{c.ask}</Ask>)))}
-          {row(t.tower.building, (p) => list(pick(p.spec.building)))}
-          {row(t.tower.services, (p) => list(pick(p.spec.services)))}
           {row(t.tower.nearby, (p) => list(nearby(p.slug, 3).map((l) => `${pick(l.name)}, ${t.tower.about} ${l.m >= 1000 ? `${num(l.m / 1000)} ${t.tower.km}` : `${num(l.m)} ${t.tower.metres}`}`)))}
           {row(c.free, (p) => { const n = free(units).filter((u) => u.tower === p.slug).length; return n ? t.units.count(n) : <Ask className="ulink" icon={false} towers={[p.slug]}>{c.confirm}</Ask>; })}
+          {every(t.tower.spaces, all[0].spaceTypes.map((s) => pick(spaceTypeLabels[s])))}
+          {every(t.tower.building, pick(all[0].spec.building))}
+          {every(t.tower.services, pick(all[0].spec.services))}
         </tbody>
       </table>
     </div>

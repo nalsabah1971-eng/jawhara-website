@@ -51,7 +51,7 @@ export default function Landing({ landing: l }: { landing: L }) {
           {towers.map((p) => (
               <li key={p.slug}><Go to={href(`/towers/${p.slug}`)}>
                 <span className="lp-pic"><Bay id={riwaqPhoto(p.slug)} axis={riwaq.find((r) => r.slug === p.slug)!.axis} h="34rem" /></span>
-                <span className="display lp-name">{pick(p.name)}</span><span>{pick(p.address)}</span><span className="muted">{[...pick(p.spec.building), ...pick(p.spec.services)].slice(0, 3).join(lang === "ar" ? "، " : ", ")}</span>
+                <span className="display lp-name">{pick(p.name)}</span><span>{pick(p.address)}</span><span className="muted">{pick(p.tagline)}</span>
               </Go></li>
           ))}
         </ul>

@@ -15,7 +15,7 @@ const en = {
       size: (a: string) => `Your message will ask for about ${a} m². Size and availability are confirmed on WhatsApp.`, plain: "Availability and rent are confirmed on WhatsApp.",
       ask: "Ask about rent on WhatsApp",
     },
-    spaces: { title: "What you can rent", body: "Choose one. WhatsApp opens with your question already written.", ask: "Ask on WhatsApp", kinds: { office: "Offices", "full-floor": "Full floors", headquarters: "Headquarters", retail: "Shops", showroom: "Showrooms", dining: "Restaurants and cafes" }, towers: (n: number) => (n === 7 ? "In all seven towers" : n === 1 ? "In 1 tower" : `In ${n} towers`), shown: "Pictured:" },
+    spaces: { title: "What you can rent", body: "Every tower offers all of these. Choose one, and WhatsApp opens with your question already written.", ask: "Ask on WhatsApp", kinds: { office: "Offices", "full-floor": "Full floors", headquarters: "Headquarters", retail: "Shops", showroom: "Showrooms", dining: "Restaurants and cafes" }, towers: (n: number) => (n === 7 ? "In all seven towers" : n === 1 ? "In 1 tower" : `In ${n} towers`), shown: "Pictured:" },
     intro: "Jawhara Al-Shuwaikh develops commercial towers in Kuwait City, leases them and looks after them.",
     facts: [["7", "commercial towers"], ["5", "in Al-Qibla"], ["2", "in Sharq"], ["24/7", "security on site"]],
     companyTitle: "A Kuwaiti company", companyCta: "About the company",
@@ -39,7 +39,7 @@ const en = {
   ],
   portfolio: {
     title: "Towers",
-    lede: "Filter the seven by district or by the kind of space you need.",
+    lede: "All seven offer the same kinds of space and the same services. Choose by district.",
     glance: "At a glance", tower: "Tower", street: "Address", noMatch: "No tower matches that combination.",
     all: "All districts",
     count: (n: number) => `${n} ${n === 1 ? "tower" : "towers"}`,
@@ -71,7 +71,7 @@ const en = {
     none: "No confirmed unit fits this yet. Ask on WhatsApp what is about to come free.",
     asked: "Unit",
   },
-  compare: { title: "Side by side", lede: "What the company states about each tower.", remove: "Remove", yes: "Yes", ask: "Ask us", free: "Confirmed units", confirm: "Ask on WhatsApp", go: "Compare" },
+  compare: { title: "Side by side", lede: "Every tower offers the same spaces and services. What differs is where it stands.", remove: "Remove", free: "Confirmed units", confirm: "Ask on WhatsApp", go: "Compare" },
   leasing: {
     title: "Leasing",
     lede: "Choose a space and a district, then the towers that interest you.",
@@ -80,8 +80,8 @@ const en = {
         any: "Any",
     none: "No tower has that combination. Change the sentence above, or ask us on WhatsApp.",
     areaA: "about", areaB: "m²", areaAny: "any size", areaLabel: "Floor area in square metres",
-    choose: "Choose the towers to ask about", match: "A tower listed here has the kind of space you need. It does not mean that a unit is free: ask us and we confirm.", matchLive: "A tower listed here has the kind of space you need. Units confirmed as free are listed below.", confirm: "Select two or more to compare them.",
-    levels: [["Has this kind of space", "The towers listed here lease the kind of space you chose."], ["Could suit you", "Give us the area on WhatsApp and we check it against the building."], ["Confirmed available", "A particular unit is free. We confirm this to you in writing."]],
+    choose: "Choose the towers to ask about", match: "Every tower has the kind of space you need. It does not mean that a unit is free: ask us and we confirm.", matchLive: "Every tower has the kind of space you need. Units confirmed as free are listed below.", confirm: "Select two or more to compare them.",
+    levels: [["The same in every tower", "All seven lease the same kinds of space and give the same services."], ["Could suit you", "Give us the area on WhatsApp and we check it against the building."], ["Confirmed available", "A particular unit is free. We confirm this to you in writing."]],
     addTower: "Select",
     clear: "Clear the choices",
   },
@@ -103,7 +103,7 @@ const en = {
   },
   contact: {
     title: "Contact",
-    lede: "One number for every tower. Ask about an office, a shop, a showroom or a headquarters.",
+    lede: "One number for every tower. Ask about an office, a shop, a showroom, a restaurant or a headquarters.",
     hq: "Headquarters", wa: "WhatsApp",
   },
   wa: {
@@ -114,7 +114,7 @@ const en = {
   short: { title: "Your shortlist", keep: "Add to shortlist", kept: "In your shortlist", clear: "Clear", ask: "Ask on WhatsApp", help: "Not sure which one?", helpBody: "Tell us what you need and we suggest the tower.", helpCta: "Ask on WhatsApp" },
   footer: { rights: "All rights reserved.", top: "Back to top", privacy: "Privacy", cookies: "Cookie settings", copy: "Copy the number", copied: "Number copied", instagram: "Instagram" },
   consent: { title: "Cookies", body: "With your permission we measure visits, to see which pages and advertisements are useful. The site works the same without it.", analytics: "Visit statistics", marketing: "Advertising results", accept: "Accept", refuse: "Refuse", choose: "Choose", save: "Save choice" },
-  landing: { towers: "Towers with this kind of space" },
+  landing: { towers: "The towers" },
   privacy: {
     title: "Privacy", lede: "What this website does with your information.",
     always: [["Who we are", "Jawhara Al-Shuwaikh International Real Estate, Al Jawhara Tower, Ali Al-Salem Street, Al-Qibla, Kuwait City."], ["On your device", "The kind of space, district, area and towers you choose are kept in this browser tab (session storage), so that you do not have to choose them again. They go when you close the tab. If you arrive from an advertisement, its campaign code is kept in the same way. On the leasing and tower list pages your choices also stand in the address, so that you can share the page."], ["Hosting", "The site is served by a hosting provider, which receives your IP address as any website does."]],
@@ -125,11 +125,11 @@ const en = {
   },
   notFound: { title: "This floor does not exist.", back: "Return to the lobby" },
   seo: {
-    home: { title: "Offices and retail for rent in Kuwait City | Jawhara Al-Shuwaikh", description: "Offices, full floors, showrooms and shops for rent in seven commercial towers in Al-Qibla and Sharq, Kuwait City. Ask on WhatsApp: +965 566 65190." },
+    home: { title: "Offices and retail for rent in Kuwait City | Jawhara Al-Shuwaikh", description: "Offices, full floors, shops, showrooms and restaurant space for rent in seven commercial towers in Al-Qibla and Sharq, Kuwait City. Ask on WhatsApp: +965 566 65190." },
     portfolio: { title: "Seven commercial towers in Kuwait City | Jawhara Al-Shuwaikh", description: "Explore Al Jawhara, Shaikha, Downtown, Pearl 1, Pearl 2, Silk and Salwa towers: offices and commercial property in Al-Qibla and Sharq." },
-    leasing: { title: "Office space for rent in Kuwait City — Leasing | Jawhara Al-Shuwaikh", description: "Offices for rent in Sharq and Al-Qibla: office suites, full floors, corporate headquarters, showrooms and retail. Ask what is available on WhatsApp." },
+    leasing: { title: "Office space for rent in Kuwait City — Leasing | Jawhara Al-Shuwaikh", description: "Offices for rent in Sharq and Al-Qibla: office suites, full floors, headquarters, shops, showrooms and restaurant space. Ask what is available on WhatsApp." },
     about: { title: "Company — Jawhara Al-Shuwaikh International Real Estate", description: "A Kuwaiti real estate company that develops, leases and maintains commercial towers in Al-Qibla and Sharq, Kuwait City." },
-    contact: { title: "Contact on WhatsApp | Jawhara Al-Shuwaikh", description: "WhatsApp +965 566 65190 for offices, shops and showrooms for rent. Headquarters: Al Jawhara Tower, Ali Al-Salem Street, Al-Qibla, Kuwait City." },
+    contact: { title: "Contact on WhatsApp | Jawhara Al-Shuwaikh", description: "WhatsApp +965 566 65190 for offices, shops, showrooms and restaurant space for rent. Headquarters: Al Jawhara Tower, Ali Al-Salem Street, Al-Qibla, Kuwait City." },
     privacy: { title: "Privacy | Jawhara Al-Shuwaikh", description: "What this website does with your information: enquiries, choices kept in your browser, and measurement." },
   },
 };
@@ -152,7 +152,7 @@ const ar: Copy = {
       size: (a: string) => `ستسأل رسالتك عن نحو ${a} م². ويؤكد لك فريقنا المساحة والمتاح عبر واتساب.`, plain: "نؤكد لك المتاح والإيجار عبر واتساب.",
       ask: "استفسر عن الإيجار عبر واتساب",
     },
-    spaces: { title: "ما الذي يمكنك استئجاره", body: "اختر ما يناسبك، ويُفتح واتساب وسؤالك مكتوب وجاهز.", ask: "استفسر عبر واتساب", kinds: { office: "مكاتب", "full-floor": "أدوار كاملة", headquarters: "مقار رئيسية", retail: "محلات", showroom: "معارض", dining: "مطاعم ومقاهٍ" }, towers: (n: number) => (n === 7 ? "في الأبراج السبعة" : n === 1 ? "في برج واحد" : n === 2 ? "في برجين" : `في ${ar7(n)} أبراج`), shown: "في الصورة:" },
+    spaces: { title: "ما الذي يمكنك استئجاره", body: "كل هذه المساحات متوفرة في الأبراج السبعة. اختر ما يناسبك، ويُفتح واتساب وسؤالك مكتوب وجاهز.", ask: "استفسر عبر واتساب", kinds: { office: "مكاتب", "full-floor": "أدوار كاملة", headquarters: "مقار رئيسية", retail: "محلات", showroom: "معارض", dining: "مطاعم ومقاهٍ" }, towers: (n: number) => (n === 7 ? "في الأبراج السبعة" : n === 1 ? "في برج واحد" : n === 2 ? "في برجين" : `في ${ar7(n)} أبراج`), shown: "في الصورة:" },
     intro: "تطوّر جوهرة الشويخ أبراجًا تجارية وتؤجرها في مركز أعمال مدينة الكويت.",
     facts: [["٧", "أبراج تجارية"], ["٥", "في القبلة"], ["٢", "في شرق"], ["٢٤/٧", "أمن في الموقع"]],
     companyTitle: "شركة كويتية", companyCta: "عن الشركة",
@@ -176,7 +176,7 @@ const ar: Copy = {
   ],
   portfolio: {
     title: "الأبراج",
-    lede: "صفِّ الأبراج السبعة حسب المنطقة أو نوع المساحة.",
+    lede: "في الأبراج السبعة أنواع المساحات نفسها والخدمات نفسها. اختر حسب المنطقة.",
     glance: "نظرة سريعة", tower: "البرج", street: "العنوان", noMatch: "لا يوجد برج يطابق هذا الاختيار.",
     all: "كل المناطق",
     count: (n: number) => (n === 1 ? "برج واحد" : n === 2 ? "برجان" : `${ar7(n)} أبراج`),
@@ -208,7 +208,7 @@ const ar: Copy = {
     none: "لا توجد وحدة مؤكدة تناسب هذا الاختيار بعد. استفسر عبر واتساب عما سيتوفر قريبًا.",
     asked: "الوحدة",
   },
-  compare: { title: "جنبًا إلى جنب", lede: "ما تذكره الشركة عن كل برج.", remove: "إزالة", yes: "نعم", ask: "اسألنا", free: "وحدات مؤكدة", confirm: "استفسر عبر واتساب", go: "قارن" },
+  compare: { title: "جنبًا إلى جنب", lede: "تقدم الأبراج كلها المساحات والخدمات نفسها، والفرق في الموقع.", remove: "إزالة", free: "وحدات مؤكدة", confirm: "استفسر عبر واتساب", go: "قارن" },
   leasing: {
     title: "التأجير",
     lede: "اختر نوع المساحة والمنطقة، ثم الأبراج التي تهمك.",
@@ -217,8 +217,8 @@ const ar: Copy = {
         any: "الكل",
     none: "لا يوجد برج يطابق هذا الاختيار. غيّر الجملة أعلاه أو اسألنا عبر واتساب.",
     areaA: "بمساحة نحو", areaB: "م²", areaAny: "أي مساحة", areaLabel: "المساحة بالمتر المربع",
-    choose: "اختر الأبراج التي تسأل عنها", match: "يضم البرج المعروض هنا نوع المساحة الذي تحتاجه، ولا يعني ذلك أن فيه وحدة شاغرة الآن. اسألنا نؤكد لك المتاح.", matchLive: "يضم البرج المعروض هنا نوع المساحة الذي تحتاجه. والوحدات المؤكد توفرها مذكورة أدناه.", confirm: "اختر برجين أو أكثر للمقارنة بينها.",
-    levels: [["فيه هذا النوع من المساحات", "الأبراج المعروضة هنا تؤجر نوع المساحة الذي اخترته."], ["قد يناسبك", "اذكر لنا المساحة عبر واتساب فنراجعها على ما في المبنى."], ["متاح ومؤكد", "وحدة محددة شاغرة الآن، ونؤكد لك ذلك كتابةً."]],
+    choose: "اختر الأبراج التي تسأل عنها", match: "في كل برج نوع المساحة الذي تحتاجه، ولا يعني ذلك أن فيه وحدة شاغرة الآن. اسألنا نؤكد لك المتاح.", matchLive: "في كل برج نوع المساحة الذي تحتاجه. والوحدات المؤكد توفرها مذكورة أدناه.", confirm: "اختر برجين أو أكثر للمقارنة بينها.",
+    levels: [["المزايا نفسها في كل برج", "تؤجر الأبراج السبعة أنواع المساحات نفسها وتقدم الخدمات نفسها."], ["قد يناسبك", "اذكر لنا المساحة عبر واتساب فنراجعها على ما في المبنى."], ["متاح ومؤكد", "وحدة محددة شاغرة الآن، ونؤكد لك ذلك كتابةً."]],
     addTower: "اختر",
     clear: "مسح الاختيارات",
   },
@@ -240,7 +240,7 @@ const ar: Copy = {
   },
   contact: {
     title: "اتصل بنا",
-    lede: "رقم واحد لكل الأبراج. اسأل عن مكتب أو محل أو معرض أو مقر رئيسي.",
+    lede: "رقم واحد لكل الأبراج. اسأل عن مكتب أو محل أو معرض أو مطعم أو مقر رئيسي.",
     hq: "المقر الرئيسي", wa: "واتساب",
   },
   wa: {
@@ -250,7 +250,7 @@ const ar: Copy = {
   short: { title: "قائمتك المختصرة", keep: "أضف إلى القائمة", kept: "ضمن قائمتك", clear: "مسح", ask: "استفسر عبر واتساب", help: "لم تقرر بعد؟", helpBody: "أخبرنا بما تحتاج ونقترح عليك البرج المناسب.", helpCta: "استفسر عبر واتساب" },
   footer: { rights: "جميع الحقوق محفوظة.", top: "إلى الأعلى", privacy: "الخصوصية", cookies: "إعدادات ملفات الارتباط", copy: "انسخ الرقم", copied: "نُسخ الرقم", instagram: "إنستغرام" },
   consent: { title: "ملفات الارتباط", body: "بموافقتك نقيس الزيارات لنعرف أي الصفحات والإعلانات مفيدة. ويعمل الموقع كما هو من دونها.", analytics: "إحصاءات الزيارة", marketing: "نتائج الإعلانات", accept: "أوافق", refuse: "أرفض", choose: "أختار", save: "احفظ الاختيار" },
-  landing: { towers: "أبراج فيها هذا النوع من المساحات" },
+  landing: { towers: "الأبراج" },
   privacy: {
     title: "الخصوصية", lede: "ماذا يفعل هذا الموقع بمعلوماتك.",
     always: [["من نحن", "جوهرة الشويخ العالمية العقارية، برج الجوهرة، شارع علي السالم، القبلة، مدينة الكويت."], ["على جهازك", "يُحفظ ما تختاره من نوع المساحة والمنطقة والمساحة والأبراج في صفحة المتصفح هذه وحدها (تخزين الجلسة)، حتى لا تعيد اختياره، ويزول عند إغلاقها. وإذا وصلت من إعلان فيُحفظ رمز حملته بالطريقة نفسها. وفي صفحتي التأجير والأبراج تظهر اختياراتك في عنوان الصفحة لتتمكن من مشاركتها."], ["الاستضافة", "يعمل الموقع لدى مزود استضافة يصله عنوان الإنترنت الخاص بك كما في أي موقع."]],
@@ -261,11 +261,11 @@ const ar: Copy = {
   },
   notFound: { title: "هذا الدور غير موجود.", back: "العودة إلى البهو" },
   seo: {
-    home: { title: "مكاتب ومحلات للإيجار في مدينة الكويت | جوهرة الشويخ", description: "مكاتب وأدوار كاملة ومعارض ومحلات للإيجار في سبعة أبراج تجارية في القبلة وشرق بمدينة الكويت. استفسر عبر واتساب: ‎+965 566 65190." },
+    home: { title: "مكاتب ومحلات للإيجار في مدينة الكويت | جوهرة الشويخ", description: "مكاتب وأدوار كاملة ومحلات ومعارض ومساحات للمطاعم للإيجار في سبعة أبراج تجارية في القبلة وشرق بمدينة الكويت. استفسر عبر واتساب: ‎+965 566 65190." },
     portfolio: { title: "الأبراج — سبعة أبراج تجارية في مدينة الكويت | جوهرة الشويخ", description: "استعرض أبراج الجوهرة وشيخة وداون تاون واللؤلؤة ١ و٢ والحرير وسلوى: مكاتب وعقارات تجارية في القبلة وشرق." },
-    leasing: { title: "مكاتب للإيجار في الكويت — التأجير | جوهرة الشويخ", description: "مكاتب للإيجار في شرق ومكاتب للإيجار في القبلة: مكاتب وأدوار كاملة ومقار ومعارض ومحلات. اسأل عن المتاح عبر واتساب." },
+    leasing: { title: "مكاتب للإيجار في الكويت — التأجير | جوهرة الشويخ", description: "مكاتب للإيجار في شرق ومكاتب للإيجار في القبلة: مكاتب وأدوار كاملة ومقار ومحلات ومعارض ومساحات للمطاعم. اسأل عن المتاح عبر واتساب." },
     about: { title: "الشركة — جوهرة الشويخ العالمية العقارية", description: "شركة عقارية كويتية تطوّر الأبراج التجارية في القبلة وشرق بمدينة الكويت وتؤجرها وتصونها." },
-    contact: { title: "تواصل عبر واتساب | جوهرة الشويخ", description: "واتساب ‎+965 566 65190 لمكاتب ومحلات ومعارض للإيجار. المقر: برج الجوهرة، شارع علي السالم، القبلة، مدينة الكويت." },
+    contact: { title: "تواصل عبر واتساب | جوهرة الشويخ", description: "واتساب ‎+965 566 65190 لمكاتب ومحلات ومعارض ومساحات للمطاعم للإيجار. المقر: برج الجوهرة، شارع علي السالم، القبلة، مدينة الكويت." },
     privacy: { title: "الخصوصية | جوهرة الشويخ", description: "ماذا يفعل هذا الموقع بمعلوماتك: الاستفسارات، والاختيارات المحفوظة في متصفحك، والقياس." },
   },
 };

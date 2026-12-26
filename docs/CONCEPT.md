@@ -9,10 +9,13 @@ Then a building can be shown at the full size of the screen, which no arrangemen
 
 ## Leasing first
 The first screen says what this is without anyone scrolling, and has one button: WhatsApp. It shows all seven towers, each whole, side by side and still (`Opening.tsx`); the words stand below them, never on a building. Each photograph is a real one in its own frame: the seven are never put together into one invented skyline.
-Directly below is the finder (`Towers.tsx`): the kind of space, the district and the size as a sentence, what that comes to ("1 tower offers showrooms in Sharq"), and the towers themselves in a row.
+Directly below is the finder (`Towers.tsx`): the kind of space, the district and the size as a sentence, what that comes to ("2 towers offer showrooms in Sharq"), and the towers themselves in a row.
 Then the kinds of space with photographs of real rooms (`Spaces.tsx`; the line under each says what is pictured and leads to that building; the number counts towers, not free units).
 A tower that offers a kind of space has not thereby a free one. Only confirmed units (docs/AVAILABILITY.md) are shown as available, separately. The size is the visitor's request, never a match.
 On a telephone a WhatsApp button is on every first screen; when it scrolls away, one bar takes its place (`ContactBar.tsx`), and leaves when a button of the page is in sight.
+
+## The same in every tower
+All seven towers offer the same kinds of space and the same services (the company, December 2026). Both lists are written once, at the top of `src/data/properties.ts`; no page ties one to a single tower.
 
 ## The rules of the picture
 * The towers are photographs. Black and white changes tone only (`tools/silver.py`). Nothing on a building is painted, extended or added.

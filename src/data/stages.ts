@@ -49,7 +49,7 @@ export const stages: Record<string, Stage> = {
     features: [
       { id: "detail/downtown-tower-a", title: { en: "Glass beside white", ar: "زجاج بجوار البياض" }, body: { en: "A slim glass front, held by a tall white wall that carries the name.", ar: "واجهة زجاجية نحيلة يحدها جدار أبيض عالٍ يحمل الاسم." } },
       { id: "detail/downtown-tower-b", title: { en: "A line of openings", ar: "خط من الفتحات" }, body: { en: "It climbs between two plain walls, from the base towards the top.", ar: "يصعد بين جدارين أملسين من القاعدة نحو القمة." } },
-      { id: "detail/downtown-tower-c", title: { en: "A broad base", ar: "قاعدة عريضة" }, body: { en: "Large square windows face the street. Valet parking and a multi-storey car park serve the tower.", ar: "نوافذ مربعة كبيرة على الشارع، مع خدمة صف السيارات ومبنى مواقف متعدد الأدوار." } },
+      { id: "detail/downtown-tower-c", title: { en: "A broad base", ar: "قاعدة عريضة" }, body: { en: "Large square windows face the street.", ar: "نوافذ مربعة كبيرة تطل على الشارع." } },
     ],
     views: [{ id: D + "photo-whole", at: "whole" }, { id: D + "photo-rooftop", at: "roof" }, { id: D + "photo-arrival", at: "entrance" }, { id: D + "ig-base", at: "podium" }, { id: D + "ig-entrance", at: "forecourt" }, { id: D + "ig-avenue", at: "below" }, { id: D + "ig-car-park", at: "publicParking" }],
   },
