@@ -21,7 +21,7 @@ On a telephone a WhatsApp button is on every first screen; when it scrolls away,
 * Rooms have no black-and-white print: they are always in colour.
 
 ## The seven, one row
-* The first screen is the black-and-white wall. The row below the finder is the same towers in colour, each on its own card: photograph, name, district, one line, WhatsApp. Nothing has to be opened first.
+* The first screen is the black-and-white wall. The row below the finder is the same towers in the same prints, each on its own card: photograph, name, district, one line, WhatsApp. Nothing has to be opened first.
 * The row is swiped, scrolled or moved with two arrows; the next card is always partly in sight. With a choice made, only the towers that offer it stand in the row.
 * All its photographs are fetched shortly before the row comes into sight, so a card is never empty.
 

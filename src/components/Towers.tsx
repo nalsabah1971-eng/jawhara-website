@@ -22,7 +22,7 @@ export function Result({ need, n, children }: { need: Need; n: number; children?
 }
 
 /**
- * The space finder and the seven towers in one place. The sentence says what is needed; below it stand the towers that offer it, in colour, side by side:
+ * The space finder and the seven towers in one place. The sentence says what is needed; below it stand the towers that offer it, side by side:
  * photograph, name, district and the way to ask, with nothing to open first. The row is swiped, scrolled, or moved with the two arrows.
  */
 export default function Towers() {
@@ -62,7 +62,7 @@ export default function Towers() {
       <ul className="fd-row" ref={rail} aria-label={f.list}>
         {shown.map((p) => { const name = pick(p.name), to = href(`/towers/${p.slug}`); return (
           <li key={p.slug} data-slug={p.slug}>
-            <Go className="fd-pic" to={to} tabIndex={-1} aria-hidden="true"><Bay id={riwaqPhoto(p.slug)} axis={riwaq.find((r) => r.slug === p.slug)!.axis} tone="colour" h="27rem" mh="24rem" alt={asset(riwaqPhoto(p.slug)).alt[lang]} /></Go>
+            <Go className="fd-pic" to={to} tabIndex={-1} aria-hidden="true"><Bay id={riwaqPhoto(p.slug)} axis={riwaq.find((r) => r.slug === p.slug)!.axis} h="27rem" mh="24rem" alt={asset(riwaqPhoto(p.slug)).alt[lang]} /></Go>
             <h3 className="display fd-name"><Go to={to}>{name}</Go></h3>
             <p className="fd-at">{pick(districts[p.district])}</p>
             <p className="fd-tag">{pick(p.tagline)}</p>
