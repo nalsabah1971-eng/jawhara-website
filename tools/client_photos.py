@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 SRC, DST = Path(sys.argv[1]), Path(__file__).resolve().parent.parent / "media/originals"
 # id: (file, left, top, right, bottom) as fractions kept
-PICK = {
+PICK = {  # downtown-tower/photo-whole came on its own, as sent; silk-tower/photo-crown is the lower middle part of general/portfolio-collage
   "al-jawhara-tower/photo-avenue": ("Jawhara_Tower/image10", 0, 0, .765, 1),
   "al-jawhara-tower/photo-palm": ("Jawhara_Tower/image2", .12, 0, .765, 1),
   "al-jawhara-tower/photo-street": ("Jawhara_Tower/image1", 0, 0, 1, .9),

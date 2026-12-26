@@ -59,6 +59,7 @@
       "slide": 5,
       "identifiedBy": "Building signage: SHEIKHA",
       "placement": "property gallery",
+      "crop": [0, 0, 0.012, 0.012],
       "focus": [
         0.65,
         0.4
@@ -1249,17 +1250,17 @@
       "property": "shaikha-tower",
       "kind": "exterior",
       "placement": "the seven windows (Riwaq, Row, portfolio)",
-      "identifiedBy": "same photograph as shaikha-tower/photo-skyline",
+      "identifiedBy": "same photograph as shaikha-tower/photo-twins",
       "alt": {
-        "en": "Shaikha Tower from the air with Kuwait Bay behind",
-        "ar": "برج شيخة من الجو وخلفه جون الكويت"
+        "en": "Shaikha Tower, on the right, beside its twin",
+        "ar": "برج شيخة، إلى اليمين، بجانب توأمه"
       }
     },
     "riwaq/downtown-tower": {
       "property": "downtown-tower",
       "kind": "exterior",
       "placement": "the seven windows (Riwaq, Row, portfolio)",
-      "identifiedBy": "same photograph as downtown-tower/photo-front",
+      "identifiedBy": "same photograph as downtown-tower/photo-whole",
       "alt": {
         "en": "Downtown Tower from the street",
         "ar": "برج داون تاون من الشارع"
@@ -1645,6 +1646,306 @@
       "alt": {
         "en": "The reception. Detail of: The reception hall of Salwa Tower",
         "ar": "بهو الاستقبال. جزء من: بهو الاستقبال في برج سلوى"
+      }
+    },
+    "al-jawhara-tower/ig-liberation": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DHq-LQjM6j2/",
+      "frameTime": 1.0,
+      "identifiedBy": "Caption: برج الجوهرة",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "Al Jawhara Tower from the air, with the Liberation Tower behind",
+        "ar": "برج الجوهرة من الجو وخلفه برج التحرير"
+      }
+    },
+    "al-jawhara-tower/ig-dome": {
+      "property": "al-jawhara-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DHq-LQjM6j2/",
+      "frameTime": 26.3,
+      "identifiedBy": "Caption: برج الجوهرة",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The open dome on the roof of Al Jawhara Tower, and the Liberation Tower",
+        "ar": "القبة المفتوحة على سطح برج الجوهرة، وبرج التحرير"
+      }
+    },
+    "al-jawhara-tower/ig-shop": {
+      "property": "al-jawhara-tower",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DHq-LQjM6j2/",
+      "frameTime": 15.2,
+      "identifiedBy": "Caption: برج الجوهرة",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "A retail unit in Al Jawhara Tower with a wooden floor",
+        "ar": "وحدة تجارية في برج الجوهرة بأرضية خشبية"
+      }
+    },
+    "shaikha-tower/ig-gardens": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DJFNbcAMwtB/",
+      "frameTime": 28.5,
+      "identifiedBy": "Caption: برج شيخه",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The lower floors of the twin towers, above the car park and palms",
+        "ar": "الأدوار السفلى من البرجين التوأم فوق مبنى المواقف والنخيل"
+      }
+    },
+    "shaikha-tower/ig-car-park": {
+      "property": "shaikha-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DJFNbcAMwtB/",
+      "frameTime": 26.2,
+      "identifiedBy": "Caption: برج شيخه",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The multi-storey car park across the road from Shaikha Tower",
+        "ar": "مبنى المواقف متعدد الأدوار مقابل برج شيخة"
+      }
+    },
+    "shaikha-tower/ig-fitted-unit": {
+      "property": "shaikha-tower",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DJFNbcAMwtB/",
+      "frameTime": 11.7,
+      "identifiedBy": "Caption: برج شيخه",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "A retail unit in Shaikha Tower with ceiling and floor finished",
+        "ar": "وحدة تجارية في برج شيخة بسقف وأرضية جاهزين"
+      }
+    },
+    "downtown-tower/ig-base": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIwRw_OsGfz/",
+      "frameTime": 17.5,
+      "identifiedBy": "Caption: #داونتاون_تاور",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The base of Downtown Tower and its forecourt, from the air",
+        "ar": "قاعدة برج داون تاون وساحته الأمامية من الجو"
+      }
+    },
+    "downtown-tower/ig-avenue": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIwRw_OsGfz/",
+      "frameTime": 13.6,
+      "identifiedBy": "Caption: #داونتاون_تاور",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The avenue below Downtown Tower, from the air",
+        "ar": "الشارع أسفل برج داون تاون من الجو"
+      }
+    },
+    "downtown-tower/ig-car-park": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIwRw_OsGfz/",
+      "frameTime": 21.8,
+      "identifiedBy": "Reel lettering: مواقف عامة",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The public multi-storey car park near Downtown Tower",
+        "ar": "مبنى المواقف العامة متعدد الأدوار قرب برج داون تاون"
+      }
+    },
+    "pearl-towers/ig-corridor": {
+      "property": "pearl-towers",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIHOxgBsBV0/",
+      "frameTime": 8.2,
+      "identifiedBy": "Caption: برج بيرل",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "Glass doors and a corridor in the Pearl Towers",
+        "ar": "أبواب زجاجية وممر في برجي اللؤلؤة"
+      }
+    },
+    "pearl-towers/ig-small-office": {
+      "property": "pearl-towers",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIHOxgBsBV0/",
+      "frameTime": 25.8,
+      "identifiedBy": "Caption: برج بيرل",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "A small office with a desk in the Pearl Towers",
+        "ar": "مكتب صغير في برجي اللؤلؤة"
+      }
+    },
+    "pearl-towers/ig-shop": {
+      "property": "pearl-towers",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DIWeD_9sicK/",
+      "frameTime": 20.6,
+      "identifiedBy": "Caption: ابراج بيرل",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "A corner retail unit in the Pearl Towers, open to the street",
+        "ar": "وحدة تجارية على الزاوية في برجي اللؤلؤة، مطلة على الشارع"
+      }
+    },
+    "salwa-tower/ig-city": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DQreUZmjKNi/",
+      "frameTime": 1.6,
+      "identifiedBy": "SALWA signage visible",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "Salwa Tower whole, from the air above Al-Qibla",
+        "ar": "برج سلوى كاملًا من الجو فوق منطقة القبلة"
+      }
+    },
+    "salwa-tower/ig-arcade": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DQreUZmjKNi/",
+      "frameTime": 26.9,
+      "identifiedBy": "Caption: برج سلوى",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "The covered walkway along the shops of Salwa Tower",
+        "ar": "الممر المسقوف أمام محلات برج سلوى"
+      }
+    },
+    "salwa-tower/ig-shopfront": {
+      "property": "salwa-tower",
+      "kind": "exterior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DQreUZmjKNi/",
+      "frameTime": 12.6,
+      "identifiedBy": "Caption: برج سلوى",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "Shopfronts at the foot of Salwa Tower",
+        "ar": "واجهات المحلات عند قاعدة برج سلوى"
+      }
+    },
+    "salwa-tower/ig-corner-unit": {
+      "property": "salwa-tower",
+      "kind": "interior",
+      "origin": "Instagram @jawhara.kwt",
+      "post": "https://www.instagram.com/reel/DQreUZmjKNi/",
+      "frameTime": 17.2,
+      "identifiedBy": "Caption: برج سلوى",
+      "placement": "gallery",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "alt": {
+        "en": "A retail unit in Salwa Tower with full-height glass, before fit-out",
+        "ar": "وحدة تجارية في برج سلوى بزجاج كامل الارتفاع، قبل التجهيز"
+      }
+    },
+    "downtown-tower/photo-whole": {
+      "property": "downtown-tower",
+      "kind": "exterior",
+      "identifiedBy": "DOWNTOWN signage visible",
+      "placement": "supplied by the company, December 2026",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "Downtown Tower whole, from the street in Sharq",
+        "ar": "برج داون تاون كاملًا من الشارع في شرق"
+      }
+    },
+    "silk-tower/photo-crown": {
+      "property": "silk-tower",
+      "kind": "exterior",
+      "identifiedBy": "SILK TOWER signage; part of the company's own collage",
+      "placement": "supplied by the company, December 2026",
+      "focus": [
+        0.5,
+        0.4
+      ],
+      "alt": {
+        "en": "The top of Silk Tower and its name, from the air",
+        "ar": "قمة برج الحرير واسمه من الجو"
       }
     }
   },

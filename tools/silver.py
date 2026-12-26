@@ -20,13 +20,13 @@ DEEP = (0.76, 0.30, -0.06)
 DEFAULT = (RED, 0.4, 99.5, 1.0, 0.22)
 PRINTS = {
     **{f"riwaq/{t}": (RED, .3, 99.7, 1.0, .22) for t in ("al-jawhara-tower", "salwa-tower", "downtown-tower")},
-    "riwaq/pearl-tower-1": (PLAIN, .3, 99.8, 1.25, .3), "riwaq/pearl-tower-2": (RED, .4, 99.6, 1.05, .24), "riwaq/silk-tower": (SOFT, .2, 99.7, 1.0, .24), "riwaq/shaikha-tower": (SOFT, .1, 99.7, .9, .25),
-    "downtown-tower/photo-rooftop": (SOFT, .3, 99.6, 1.0, .24), "silk-tower/photo-corner": (SOFT, .2, 99.7, 1.0, .24), "shaikha-tower/photo-evening": (DEEP, .1, 99.8, .9, .25), "shaikha-tower/photo-twins": (SOFT, .2, 99.6, 1.0, .25),
+    "riwaq/pearl-tower-1": (PLAIN, .3, 99.8, 1.25, .3), "riwaq/pearl-tower-2": (RED, .4, 99.6, 1.05, .24), "riwaq/silk-tower": (SOFT, .2, 99.7, 1.0, .24), "riwaq/shaikha-tower": (SOFT, .2, 99.2, 1.32, .26),
+    "downtown-tower/photo-rooftop": (SOFT, .3, 99.6, 1.0, .24), "silk-tower/photo-corner": (SOFT, .2, 99.7, 1.0, .24), "shaikha-tower/photo-evening": (DEEP, .1, 99.8, .9, .25), "shaikha-tower/photo-twins": (SOFT, .2, 99.2, 1.32, .26),
     "al-jawhara-tower/photo-avenue": (RED, .4, 99.6, 1.06, .22), "al-jawhara-tower/photo-corner": (RED, .4, 99.6, 1.0, .2),
     "al-jawhara-tower/photo-palm": (RED, .4, 99.6, 1.0, .2), "al-jawhara-tower/photo-street": (SOFT, .4, 99.4, 1.05, .22),
     "al-jawhara-tower/photo-terrace": (SOFT, .3, 99.4, 1.1, .2), "al-jawhara-tower/ig-lattice-sea": (SOFT, .3, 99.6, .95, .25),
     "shaikha-tower/photo-crowns": (DEEP, .05, 99.8, .92, .25), "shaikha-tower/photo-skyline": (SOFT, .1, 99.6, .9, .25),
-    "shaikha-tower/photo-white-face": (SOFT, .05, 99.9, .8, .22), "shaikha-tower/ig-crown": (SOFT, .1, 99.5, .95, .25),
+    "shaikha-tower/photo-white-face": (SOFT, .05, 99.9, .8, .22), "shaikha-tower/ig-crown": (PLAIN, .2, 99.7, 1.3, .26),
     "shaikha-tower/ig-facade-up": (RED, .4, 99.5, 1.0, .22),
     "downtown-tower/photo-gulf": (DEEP, .4, 99.4, 1.08, .2), "downtown-tower/photo-front": (RED, .4, 99.6, 1.0, .2),
     "downtown-tower/photo-arrival": (SOFT, .4, 99.6, 1.0, .2), "downtown-tower/exterior-terrace-signage": (SOFT, .3, 99.5, 1.0, .2), "downtown-tower/ig-entrance": (SOFT, .3, 99.4, 1.0, .2),
@@ -38,6 +38,11 @@ PRINTS = {
     "salwa-tower/ig-aerial-signage": (PLAIN, .4, 99.7, 1.35, .28), "salwa-tower/photo-up": (RED, .4, 99.6, 1.05, .2), "salwa-tower/photo-palms": (RED, .3, 99.7, .95, .2),
     "salwa-tower/photo-facade": (SOFT, .3, 99.7, 1.12, .24), "salwa-tower/photo-entrance": (PLAIN, .3, 99.5, 1.05, .2), "salwa-tower/ig-aerial-stadium": (PLAIN, .3, 99.6, 1.1, .22),
     "salwa-tower/ig-liberation": (SOFT, .3, 99.8, 1.2, .24),
+    "salwa-tower/ig-city": (RED, .3, 99.7, 1.15, .24), "salwa-tower/ig-arcade": (SOFT, .2, 99.5, 1.0, .22), "salwa-tower/ig-shopfront": (SOFT, .2, 99.6, 1.0, .22),
+    "al-jawhara-tower/ig-liberation": (SOFT, .3, 99.7, 1.0, .24), "al-jawhara-tower/ig-dome": (SOFT, .3, 99.7, 1.0, .24),
+    "shaikha-tower/exterior-aerial-coast": (SOFT, .2, 99.6, 1.0, .24), "shaikha-tower/ig-gardens": (SOFT, .2, 99.6, 1.0, .24), "shaikha-tower/ig-car-park": (PLAIN, .3, 99.7, 1.35, .24),
+    "downtown-tower/photo-whole": (RED, .4, 99.6, 1.0, .2), "downtown-tower/ig-base": (SOFT, .3, 99.6, 1.05, .22), "downtown-tower/ig-avenue": (SOFT, .3, 99.6, 1.05, .22), "downtown-tower/ig-car-park": (SOFT, .3, 99.6, 1.2, .22),
+    "silk-tower/photo-crown": (PLAIN, .2, 99.7, 1.3, .26),
 }
 INK, PAPER = np.array([18, 18, 17], "f4"), np.array([238, 235, 228], "f4")
 def _box(a, r):  # two passes of a box, by running sums

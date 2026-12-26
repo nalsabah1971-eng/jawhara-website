@@ -1,0 +1,42 @@
+{
+ "length": 34.57,
+ "chapters": [
+  {
+   "slug": "al-jawhara-tower",
+   "at": 0
+  },
+  {
+   "slug": "shaikha-tower",
+   "at": 4.68
+  },
+  {
+   "slug": "downtown-tower",
+   "at": 8.8
+  },
+  {
+   "slug": "pearl-tower-1",
+   "at": 12.33
+  },
+  {
+   "slug": "pearl-tower-2",
+   "at": 17.38
+  },
+  {
+   "slug": "silk-tower",
+   "at": 21.94
+  },
+  {
+   "slug": "salwa-tower",
+   "at": 27.89
+  }
+ ],
+ "own": {
+  "al-jawhara-tower": 7.37,
+  "shaikha-tower": 8.88,
+  "downtown-tower": 3.93,
+  "pearl-tower-1": 7.26,
+  "pearl-tower-2": 8.24,
+  "silk-tower": 9.32,
+  "salwa-tower": 8.01
+ }
+}

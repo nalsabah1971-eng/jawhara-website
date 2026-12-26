@@ -1,17 +1,17 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { properties } from "../data/properties";
 import { riwaq, riwaqPhoto } from "../data/riwaq";
 import { districts } from "../data/site";
 import { useI18n } from "../lib/i18n";
 import { asset } from "../lib/media";
-import { prefersReducedMotion } from "../lib/motion";
 import { setNeed, useNeed, type Need } from "../lib/need";
+import { useRail } from "../lib/rail";
 import { free, unitsFor, useInventory } from "../lib/units";
 import Ask from "./Ask";
 import Bay from "./Bay";
 import BriefLine from "./BriefLine";
 import Go from "./Go";
-import { Arrow } from "./Bits";
+import { Arrows } from "./Bits";
 
 let kept = ""; // the tower at the start of the row, for a change of language and for coming back
 
@@ -27,27 +27,9 @@ export function Result({ need, n, children }: { need: Need; n: number; children?
  */
 export default function Towers() {
   const { t, pick, href, lang } = useI18n(), f = t.home.find, { need, matches } = useNeed(), inv = useInventory();
-  const rail = useRef<HTMLUListElement>(null), [end, setEnd] = useState<[boolean, boolean]>([true, false]);
   const fit = unitsFor(free(inv.units), need), shown = matches.length ? matches : properties, key = shown.map((p) => p.slug).join();
 
-  /** How far a card stands from the start of the row, whichever way the page reads. */
-  const off = (li: Element) => { const a = rail.current!.getBoundingClientRect(), b = li.getBoundingClientRect(), pad = parseFloat(getComputedStyle(rail.current!).paddingInlineStart); return lang === "ar" ? b.right - a.right + pad : b.left - a.left - pad; };
-  const move = (d: number) => {
-    const el = rail.current!, w = el.children[1] ? Math.abs(off(el.children[1]) - off(el.children[0])) : el.clientWidth;
-    el.scrollBy({ left: d * (lang === "ar" ? -1 : 1) * w * Math.max(1, Math.floor(el.clientWidth / w) - 1), behavior: prefersReducedMotion() ? "auto" : "smooth" });
-  };
-  useEffect(() => { // where the row was, or its start when the towers in it have changed
-    const el = rail.current!, li = kept && el.querySelector(`[data-slug="${kept}"]`);
-    el.scrollLeft = 0; if (li) el.scrollBy({ left: off(li), behavior: "instant" });
-    let id = 0;
-    const read = () => { id = 0; const x = Math.abs(el.scrollLeft), max = el.scrollWidth - el.clientWidth; setEnd([x < 8, x > max - 8]); kept = x < 8 ? "" : ([...el.children].find((c) => Math.abs(off(c)) < c.clientWidth / 2) as HTMLElement | undefined)?.dataset.slug ?? ""; };
-    const on = () => { id ||= requestAnimationFrame(read); };
-    read(); el.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on);
-    // The rest of the row is fetched as soon as the visitor moves down from the first screen, so that no card is empty when it is swiped in.
-    const fetchAll = () => el.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
-    if (window.scrollY > 0) fetchAll(); else window.addEventListener("scroll", fetchAll, { passive: true, once: true });
-    return () => { cancelAnimationFrame(id); window.removeEventListener("scroll", fetchAll); el.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
-  }, [key, lang]); // eslint-disable-line react-hooks/exhaustive-deps
+  const row = useRail(key, () => kept, (slug) => { kept = slug; });
 
   return (
     <section className="fd" id="towers" aria-labelledby="fd-h" data-place="finder">
@@ -57,9 +39,9 @@ export default function Towers() {
           <BriefLine need={need} onNeed={setNeed} />
           <Result need={need} n={matches.length}>{fit.length > 0 && <> <Go className="ulink" to={href("/leasing")}>{t.units.title}: {t.units.count(fit.length)}</Go></>}</Result>
         </div>
-        {!(end[0] && end[1]) && <div className="fd-go"><button type="button" className="is-back" disabled={end[0]} aria-label={f.back} onClick={() => move(-1)}><Arrow /></button><button type="button" disabled={end[1]} aria-label={f.next} onClick={() => move(1)}><Arrow /></button></div>}
+        <Arrows {...row} back={f.back} next={f.next} />
       </div>
-      <ul className="fd-row" ref={rail} aria-label={f.list}>
+      <ul className="fd-row" ref={row.rail} aria-label={f.list}>
         {shown.map((p) => { const name = pick(p.name), to = href(`/towers/${p.slug}`); return (
           <li key={p.slug} data-slug={p.slug}>
             <Go className="fd-pic" to={to} tabIndex={-1} aria-hidden="true"><Bay id={riwaqPhoto(p.slug)} axis={riwaq.find((r) => r.slug === p.slug)!.axis} h="27rem" mh="24rem" alt={asset(riwaqPhoto(p.slug)).alt[lang]} /></Go>

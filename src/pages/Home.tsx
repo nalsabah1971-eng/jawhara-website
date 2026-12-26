@@ -10,6 +10,7 @@ import Figures from "../components/Figures";
 import Go from "../components/Go";
 import Opening from "../components/Opening";
 import Spaces from "../components/Spaces";
+import Tour from "../components/Tour";
 import Towers from "../components/Towers";
 import { Arrow } from "../components/Bits";
 
@@ -33,6 +34,7 @@ export default function Home() {
       <div className="ground">
         <Towers />
         <Spaces />
+        <Tour />
         <section className="plan on-sand" aria-labelledby="plan-h">
           <header className="wrap city-head"><h2 id="plan-h" className="display h2">{h.mapTitle}</h2><p>{h.mapBody}</p></header>
           <CityMap />

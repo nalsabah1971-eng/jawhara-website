@@ -25,5 +25,10 @@ On a telephone a WhatsApp button is on every first screen; when it scrolls away,
 * The row is swiped, scrolled or moved with two arrows; the next card is always partly in sight. With a choice made, only the towers that offer it stand in the row.
 * All its photographs are fetched shortly before the row comes into sight, so a card is never empty.
 
+## Everything there is to see
+* A tower's page shows all its photographs in two rows, outside and inside, with nothing hidden behind a thumbnail. The first card outside is its film.
+* The towers stand whole and from far away wherever a photograph allows it (Shaikha with its twin, Downtown down to the street, Salwa above the city).
+* The homepage film sits below the spaces. The tower on the screen is named beside it, with WhatsApp; a name goes to its part of the film.
+
 ## Before this
 "The Pearl" is on the branch `backup/pearl`, "Riwaq" (seven windows side by side, in colour) on `backup/riwaq`.

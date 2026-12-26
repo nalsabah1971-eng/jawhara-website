@@ -13,8 +13,7 @@ import { useSeo } from "../lib/seo";
 import { asset, pub, src } from "../lib/media";
 import CityMap, { spots } from "../components/CityMap";
 import Bay from "../components/Bay";
-import Photo from "../components/Photo";
-import Explore from "../components/Explore";
+import Gallery from "../components/Gallery";
 import Features from "../components/Features";
 import Units from "../components/Units";
 import { nearby } from "../lib/nearby";
@@ -32,7 +31,7 @@ export default function Tower() {
 function TowerView({ slug }: { slug: string }) {
   const p = bySlug(slug)!, s = stages[slug], i = properties.indexOf(p);
   const { t, pick, href, lang } = useI18n(), w = t.tower;
-  const { towers: listed } = useNeed(), kept = listed.includes(slug), rooms = s.views.filter((v) => v.inside).slice(0, 3);
+  const { towers: listed } = useNeed(), kept = listed.includes(slug);
   const next = properties[(i + 1) % properties.length], prev = properties[(i + properties.length - 1) % properties.length];
   const twin = bySlug(p.twin);
   const units = free(useInventory().units).filter((u) => u.tower === slug);
@@ -62,7 +61,7 @@ function TowerView({ slug }: { slug: string }) {
 
   const scope = useGsap<HTMLElement>(({ mm }) => {
     mm.add(MQ.motion, () => {
-      settle(".tw-lead, .spec > *, .near > *, .ft h2, .ft h3, .ft li > p, .ex-side > *, .ask-in > *"); unveil(".ft-pic, .tw-room");
+      settle(".gal-head > *, .tw-lead, .spec > *, .near > *, .ft h2, .ft h3, .ft li > p, .ask-in > *"); unveil(".ft-pic");
     });
   }, [slug, lang]);
 
@@ -90,13 +89,7 @@ function TowerView({ slug }: { slug: string }) {
         {listed.length > 1 && <Go className="more" to={href("/portfolio") + "#compare"}>{t.compare.go} ({num(listed.length)})</Go>}
       </nav>
 
-      {rooms.length > 1 && (
-        <section className="tw-rooms wrap" aria-labelledby="rooms-h">
-          <h2 id="rooms-h" className="display h2">{w.inside}</h2>
-          <ul>{rooms.map((v) => <li key={v.id}><figure><span className="tw-room"><Photo shot={{ id: v.id, focus: "50% 55%" }} tone="colour" fill={{ w: 32, h: 1, mw: 78, mh: 1 }} /></span><figcaption>{pick(asset(v.id).alt)}</figcaption></figure></li>)}</ul>
-          {p.twin && <p className="muted">{w.shared}</p>}
-        </section>
-      )}
+      <Gallery slug={slug} name={pick(p.name)} views={s.views} shared={p.twin ? w.shared : undefined} />
 
       <section className="tw-over wrap" aria-labelledby="spec-h">
         <p className="tw-lead display">{pick(p.lead)}</p>
@@ -116,7 +109,6 @@ function TowerView({ slug }: { slug: string }) {
       {units.length > 0 && <section className="tw-units wrap" id="units" aria-labelledby="un-h"><h2 id="un-h" className="display h2">{t.units.title}</h2><p>{t.units.lede}</p><Units units={units} named={false} /></section>}
 
       <Features features={s.features} flip={i % 2 === 1} />
-      <Explore slug={slug} views={s.views} />
 
       <section className="tw-loc on-sand" aria-labelledby="loc-h">
         <div className="near">

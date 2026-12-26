@@ -125,15 +125,12 @@ video tracks (silent) live in `media/originals/instagram/`.
 
 * `python3 tools/ig_media.py --stills-only` — extracts the stills listed in the EDL into `media/originals/<tower>/ig-*.png`
   (then run `enhance.py` and `npm run media` as above; `enhance.py` only re-processes new or changed files).
-**Video is not shown on the site any more** (the reel is too soft for a full screen). The steps below remain for the day better footage arrives.
+**The films** (homepage and every tower page) come from one tool; the takes are listed at its top.
 
-* `python3 tools/ig_media.py [--only <slug|film>] [--models <dir>]` — needs `ffmpeg` built with `vidstab`,
-  `libx264`, `libvpx`, `libwebp`. Each segment is trimmed, stabilised (two-pass vidstab), lightly denoised and graded,
-  then joined with 0.35 s dissolves
-  and encoded to `public/media/video/<name>-720.mp4`, `-720.webm`, `-540.mp4` (phones) and `-poster.webp`. No audio.
-  Writes `src/data/video.manifest.json` (loops per tower, film chapters, source post URLs).
-* `python3 tools/film.py` makes the homepage film: aerial takes only, shown at 24 fps with 0.6 s dissolves. It replaces the
-  film cut still described in `edl.json`, so run it after `ig_media.py`. 
+* `python3 tools/film.py --models <dir>` steadies and restores each take, prints the outdoor ones in black and white like the photographs, keeps the rooms in
+  colour, plays 30 fps footage at 24, dissolves the takes, and writes `public/media/video/<name>-1080.mp4`, `-720.mp4`, `-poster.webp` and `src/data/film.json`.
+  They are shown in a tall frame no wider than the footage is sharp. Silk Tower has no reel: its film is a slow move over three of its photographs.
+  `tools/ig_media.py` still extracts the stills named in `edl.json`; its own loops and film are no longer used.
 * **AI video enhancement** (`--models` with the two Real-ESRGAN weight files, `tools/video_sr.py`): after
   stabilisation, every frame of every segment goes through the same Real-ESRGAN network as the photographs (4×, then
   anti-aliased down to a 1080×1920 master), and is then graded without extra sharpening. Such clips are marked `"hd": true`

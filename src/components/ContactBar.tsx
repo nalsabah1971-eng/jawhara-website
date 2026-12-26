@@ -8,8 +8,8 @@ const seen = () => [...document.querySelectorAll<HTMLElement>(".btn[data-ask], .
   if (e.closest(".cbar, .menu")) return false;
   const r = e.getBoundingClientRect(); return r.height > 0 && r.top > -r.height / 3 && r.bottom < innerHeight + r.height / 3 && getComputedStyle(e).visibility !== "hidden";
 });
-/** On wide screens the floating button would lie on a card of the towers, and every card has its own. */
-const onCards = () => { const r = innerWidth >= 900 && document.querySelector(".fd-row")?.getBoundingClientRect(); return !!r && r.top < innerHeight - 40 && r.bottom > 0; };
+/** On wide screens the floating button would lie on a card of the towers, a photograph's name or the film. The cards and the film have their own; the gallery leaves the one in the navigation. */
+const onCards = () => innerWidth >= 900 && [...document.querySelectorAll(".fd-row, .gal-row, .tour")].some((e) => { const r = e.getBoundingClientRect(); return r.top < innerHeight - 40 && r.bottom > innerHeight - 130; });
 /** Typing (the keyboard covers the foot of the screen), an open menu, a photograph full screen, or the shortlist, which has its own button. */
 const busy = () => !!document.querySelector("dialog[open], .menu:not([hidden]), .tray.is-on") || !!document.activeElement?.matches("input, select, textarea");
 
