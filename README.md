@@ -168,7 +168,7 @@ Links for advertisements: `/offices-for-rent-sharq/?utm_source=…`, or any filt
 ## To confirm before launch
 
 * `site.whatsapp` in `src/data/site.ts` — confirm that +965 566 65190 is registered on WhatsApp.
-* Arabic tower names (`برج الحرير`, `برج اللؤلؤة`, `برج داون تاون`) and all Arabic copy — professional draft for native review.
+* Arabic tower names (`برج سلك`, `برج بيرل`, `برج داون تاون`) and all Arabic copy — professional draft for native review.
 * The positions of Pearl 1, Pearl 2 and Silk (see above).
 * Spelling: the site says Shaikha, the sign on the building says SHEIKHA.
 * The official Arabic company name in `site.ts`.

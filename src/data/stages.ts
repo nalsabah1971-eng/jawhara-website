@@ -54,29 +54,29 @@ export const stages: Record<string, Stage> = {
     views: [{ id: D + "photo-whole", at: "whole" }, { id: D + "photo-rooftop", at: "roof" }, { id: D + "photo-arrival", at: "entrance" }, { id: D + "ig-base", at: "podium" }, { id: D + "ig-entrance", at: "forecourt" }, { id: D + "ig-avenue", at: "below" }, { id: D + "ig-car-park", at: "publicParking" }],
   },
   "pearl-tower-1": {
-    name: { en: "Pearl 1", ar: "اللؤلؤة ١" },
+    name: { en: "Pearl 1", ar: "بيرل ١" },
     hero: { kind: "night", dark: true, shots: [["riwaq/pearl-tower-1", 0.6], [P + "ig-lobby", 0.5]] },
     tone: "#1b1a17",
     features: [
-      { id: "detail/pearl-tower-1-a", title: { en: "Two dark towers", ar: "برجان داكنان" }, body: { en: "Pearl 1 and Pearl 2 stand side by side, almost the same.", ar: "يقف برجا اللؤلؤة ١ و٢ جنبًا إلى جنب، متشابهين تقريبًا." } },
+      { id: "detail/pearl-tower-1-a", title: { en: "Two dark towers", ar: "برجان داكنان" }, body: { en: "Pearl 1 and Pearl 2 stand side by side, almost the same.", ar: "يقف برجا بيرل ١ و٢ جنبًا إلى جنب، متشابهين تقريبًا." } },
       { id: "detail/pearl-tower-1-b", title: { en: "A curved crown", ar: "تاج منحنٍ" }, body: { en: "A pale edge rises in a curve at the top of the glass.", ar: "حافة فاتحة ترتفع بانحناءة أعلى الزجاج." } },
-      { id: "detail/pearl-tower-1-c", title: { en: "In the Pearl Towers", ar: "في برجي اللؤلؤة" }, body: { en: "Lines of light and dark slats lead to a reception. The two towers share this photograph.", ar: "خطوط من الضوء وشرائح داكنة تقود إلى الاستقبال. الصورة مشتركة بين البرجين." } },
+      { id: "detail/pearl-tower-1-c", title: { en: "In the Pearl Towers", ar: "في برجي بيرل" }, body: { en: "Lines of light and dark slats lead to a reception. The two towers share this photograph.", ar: "خطوط من الضوء وشرائح داكنة تقود إلى الاستقبال. الصورة مشتركة بين البرجين." } },
     ],
     views: [{ id: P + "photo-dusk", at: "evening" }, { id: P + "ig-beside-al-jawhara", at: "air" }, { id: P + "ig-twin-aerial", at: "city" }, { id: P + "ig-lobby", at: "lobby", inside: true }, { id: P + "ig-reception-desk", at: "reception", inside: true }, { id: P + "ig-kuwait-relief", at: "waiting", inside: true }, { id: P + "ig-boardroom", at: "boardroom", inside: true }, { id: P + "ig-office", at: "office", inside: true }, { id: P + "ig-executive", at: "executive", inside: true }, { id: P + "ig-office-view", at: "window", inside: true }, { id: P + "ig-corridor", at: "corridor", inside: true }, { id: P + "ig-shop", at: "unit", inside: true }],
   },
   "pearl-tower-2": {
-    name: { en: "Pearl 2", ar: "اللؤلؤة ٢" },
+    name: { en: "Pearl 2", ar: "بيرل ٢" },
     hero: { kind: "street", shots: [["riwaq/pearl-tower-2", 0.45]] },
     tone: "#1b1a17",
     features: [
       { id: "detail/pearl-tower-2-a", title: { en: "White wall, dark glass", ar: "جدار أبيض وزجاج داكن" }, body: { en: "A plain white side carries the name in English down the avenue.", ar: "جانب أبيض أملس يحمل الاسم بالإنجليزية على امتداد الشارع." } },
       { id: "detail/pearl-tower-2-b", title: { en: "Open to the street", ar: "مفتوح على الشارع" }, body: { en: "Shops and restaurants sit in a low white base with square openings.", ar: "محلات ومطاعم في قاعدة بيضاء منخفضة بفتحات مربعة." } },
-      { id: "detail/pearl-tower-2-c", title: { en: "In the Pearl Towers", ar: "في برجي اللؤلؤة" }, body: { en: "Dark slats and small round lights cross a lobby ceiling. The two towers share this photograph.", ar: "شرائح داكنة وأضواء صغيرة مستديرة تعبر سقف البهو. الصورة مشتركة بين البرجين." } },
+      { id: "detail/pearl-tower-2-c", title: { en: "In the Pearl Towers", ar: "في برجي بيرل" }, body: { en: "Dark slats and small round lights cross a lobby ceiling. The two towers share this photograph.", ar: "شرائح داكنة وأضواء صغيرة مستديرة تعبر سقف البهو. الصورة مشتركة بين البرجين." } },
     ],
     views: [{ id: P + "photo-avenue", at: "avenue" }, { id: P + "ig-pearls-coast", at: "bay" }, { id: P + "ig-pearls-sea", at: "air" }, { id: P + "photo-dusk", at: "evening" }, { id: P + "ig-lobby-wide", at: "lobby", inside: true }, { id: P + "ig-kuwait-relief", at: "waiting", inside: true }, { id: P + "ig-reception-desk", at: "reception", inside: true }, { id: P + "ig-office", at: "office", inside: true }, { id: P + "ig-boardroom", at: "boardroom", inside: true }, { id: P + "ig-executive", at: "executive", inside: true }, { id: P + "ig-small-office", at: "office", inside: true }, { id: P + "ig-office-view", at: "window", inside: true }],
   },
   "silk-tower": {
-    name: { en: "Silk", ar: "الحرير" },
+    name: { en: "Silk", ar: "سلك" },
     hero: { kind: "curve", dark: true, shots: [[K + "photo-front", 0.45]] },
     tone: "#1b1a17",
     features: [

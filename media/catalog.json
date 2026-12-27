@@ -147,7 +147,7 @@
       ],
       "alt": {
         "en": "Pearl Towers: stone and dark-glass tower on Ali Al-Salem Street",
-        "ar": "أبراج اللؤلؤة: برج من الحجر والزجاج الداكن في شارع علي السالم"
+        "ar": "أبراج بيرل: برج من الحجر والزجاج الداكن في شارع علي السالم"
       }
     },
     "pearl-towers/exterior-aerial": {
@@ -162,7 +162,7 @@
       ],
       "alt": {
         "en": "Pearl Towers from the air",
-        "ar": "أبراج اللؤلؤة من الجو"
+        "ar": "أبراج بيرل من الجو"
       },
       "crop": [
         0.01,
@@ -183,7 +183,7 @@
       ],
       "alt": {
         "en": "The twin glass volumes of the Pearl Towers",
-        "ar": "الكتلتان الزجاجيتان التوأم لأبراج اللؤلؤة"
+        "ar": "الكتلتان الزجاجيتان التوأم لأبراج بيرل"
       },
       "crop": [
         0.015,
@@ -204,7 +204,7 @@
       ],
       "alt": {
         "en": "Reception lobby of Pearl Tower 1",
-        "ar": "بهو الاستقبال في برج اللؤلؤة ١"
+        "ar": "بهو الاستقبال في برج بيرل ١"
       }
     },
     "pearl-towers/collage-aerial-signage": {
@@ -219,7 +219,7 @@
       ],
       "alt": {
         "en": "Pearl Towers signage above Al-Qibla",
-        "ar": "لوحة أبراج اللؤلؤة فوق القبلة"
+        "ar": "لوحة أبراج بيرل فوق القبلة"
       }
     },
     "silk-tower/exterior-street-a": {
@@ -234,7 +234,7 @@
       ],
       "alt": {
         "en": "Silk Tower: stepped, curved glass bands above the street",
-        "ar": "برج الحرير: أشرطة زجاجية منحنية ومتدرجة فوق الشارع"
+        "ar": "برج سلك: أشرطة زجاجية منحنية ومتدرجة فوق الشارع"
       },
       "crop": [
         0,
@@ -255,7 +255,7 @@
       ],
       "alt": {
         "en": "Silk Tower facade seen from below",
-        "ar": "واجهة برج الحرير من الأسفل"
+        "ar": "واجهة برج سلك من الأسفل"
       }
     },
     "silk-tower/collage-crown-signage": {
@@ -270,7 +270,7 @@
       ],
       "alt": {
         "en": "Silk Tower rooftop signage over Sharq",
-        "ar": "لوحة برج الحرير على السطح مطلة على شرق"
+        "ar": "لوحة برج سلك على السطح مطلة على شرق"
       }
     },
     "salwa-tower/exterior-street-palms": {
@@ -584,7 +584,7 @@
       ],
       "alt": {
         "en": "Pearl reception lobby",
-        "ar": "بهو الاستقبال في برج اللؤلؤة"
+        "ar": "بهو الاستقبال في برج بيرل"
       }
     },
     "pearl-towers/ig-lobby-wide": {
@@ -601,7 +601,7 @@
       ],
       "alt": {
         "en": "Pearl lobby with lifts",
-        "ar": "بهو اللؤلؤة والمصاعد"
+        "ar": "بهو بيرل والمصاعد"
       }
     },
     "pearl-towers/ig-office": {
@@ -618,7 +618,7 @@
       ],
       "alt": {
         "en": "A furnished top-floor office in the Pearl Towers",
-        "ar": "مكتب مفروش في الطابق الأعلى بأبراج اللؤلؤة"
+        "ar": "مكتب مفروش في الطابق الأعلى بأبراج بيرل"
       }
     },
     "pearl-towers/ig-boardroom": {
@@ -635,7 +635,7 @@
       ],
       "alt": {
         "en": "Boardroom with a view to the Liberation Tower, Pearl Towers",
-        "ar": "قاعة اجتماعات تطل على برج التحرير، أبراج اللؤلؤة"
+        "ar": "قاعة اجتماعات تطل على برج التحرير، أبراج بيرل"
       }
     },
     "pearl-towers/ig-twin-podium": {
@@ -652,7 +652,7 @@
       ],
       "alt": {
         "en": "The two Pearl towers rising from their shared podium",
-        "ar": "برجا اللؤلؤة فوق القاعدة المشتركة"
+        "ar": "برجا بيرل فوق القاعدة المشتركة"
       }
     },
     "pearl-towers/ig-twin-aerial": {
@@ -669,7 +669,7 @@
       ],
       "alt": {
         "en": "The Pearl twin towers above Al-Qibla",
-        "ar": "برجا اللؤلؤة التوأم فوق القبلة"
+        "ar": "برجا بيرل التوأم فوق القبلة"
       }
     },
     "pearl-towers/ig-pearls-sea": {
@@ -686,7 +686,7 @@
       ],
       "alt": {
         "en": "Pearl Towers with Kuwait Bay beyond",
-        "ar": "أبراج اللؤلؤة وخلفها جون الكويت"
+        "ar": "أبراج بيرل وخلفها جون الكويت"
       }
     },
     "pearl-towers/ig-beside-al-jawhara": {
@@ -703,7 +703,7 @@
       ],
       "alt": {
         "en": "Pearl Towers beside Al Jawhara Tower on Ali Al-Salem Street",
-        "ar": "أبراج اللؤلؤة بجوار برج الجوهرة على شارع علي السالم"
+        "ar": "أبراج بيرل بجوار برج الجوهرة على شارع علي السالم"
       }
     },
     "pearl-towers/ig-pearls-coast": {
@@ -720,7 +720,7 @@
       ],
       "alt": {
         "en": "Pearl Towers above the coast",
-        "ar": "أبراج اللؤلؤة فوق الساحل"
+        "ar": "أبراج بيرل فوق الساحل"
       }
     },
     "al-jawhara-tower/ig-lattice-sea": {
@@ -952,7 +952,7 @@
       ],
       "alt": {
         "en": "The Pearl towers above Ali Al-Salem Street",
-        "ar": "برجا اللؤلؤة فوق شارع علي السالم"
+        "ar": "برجا بيرل فوق شارع علي السالم"
       },
       "level": {
         "pitch": 6
@@ -969,7 +969,7 @@
       ],
       "alt": {
         "en": "Pearl Tower 2, left, and Pearl Tower 1 at dusk",
-        "ar": "برج اللؤلؤة ٢ يسارًا وبرج اللؤلؤة ١ عند الغروب"
+        "ar": "برج بيرل ٢ يسارًا وبرج بيرل ١ عند الغروب"
       },
       "level": {
         "pitch": 10
@@ -986,7 +986,7 @@
       ],
       "alt": {
         "en": "Glass curves folding across the front of Silk Tower",
-        "ar": "منحنيات الزجاج على واجهة برج الحرير"
+        "ar": "منحنيات الزجاج على واجهة برج سلك"
       },
       "level": {
         "pitch": 8
@@ -1003,7 +1003,7 @@
       ],
       "alt": {
         "en": "Silk Tower seen from its corner",
-        "ar": "برج الحرير من زاويته"
+        "ar": "برج سلك من زاويته"
       },
       "level": {
         "pitch": 8
@@ -1122,7 +1122,7 @@
       ],
       "alt": {
         "en": "Office reception, Pearl Towers",
-        "ar": "استقبال أحد المكاتب، أبراج اللؤلؤة"
+        "ar": "استقبال أحد المكاتب، أبراج بيرل"
       }
     },
     "pearl-towers/ig-kuwait-relief": {
@@ -1139,7 +1139,7 @@
       ],
       "alt": {
         "en": "A map of Kuwait in brass above a waiting area, Pearl Towers",
-        "ar": "خريطة الكويت بالنحاس فوق ركن الانتظار، أبراج اللؤلؤة"
+        "ar": "خريطة الكويت بالنحاس فوق ركن الانتظار، أبراج بيرل"
       }
     },
     "pearl-towers/ig-executive": {
@@ -1156,7 +1156,7 @@
       ],
       "alt": {
         "en": "An executive office, Pearl Towers",
-        "ar": "مكتب تنفيذي، أبراج اللؤلؤة"
+        "ar": "مكتب تنفيذي، أبراج بيرل"
       }
     },
     "pearl-towers/ig-office-view": {
@@ -1173,7 +1173,7 @@
       ],
       "alt": {
         "en": "The Liberation Tower from an office window, Pearl Towers",
-        "ar": "برج التحرير من نافذة أحد المكاتب، أبراج اللؤلؤة"
+        "ar": "برج التحرير من نافذة أحد المكاتب، أبراج بيرل"
       }
     },
     "downtown-tower/photo-rooftop": {
@@ -1229,7 +1229,7 @@
       ],
       "alt": {
         "en": "Silk Tower from the street, its curved line against the sky",
-        "ar": "برج الحرير من الشارع وخطه المنحني أمام السماء"
+        "ar": "برج سلك من الشارع وخطه المنحني أمام السماء"
       },
       "level": {
         "roll": 6,
@@ -1273,7 +1273,7 @@
       "identifiedBy": "same photograph as pearl-towers/photo-dusk",
       "alt": {
         "en": "Pearl Tower 2, left, and Pearl Tower 1 at dusk",
-        "ar": "برج اللؤلؤة ٢ يسارًا وبرج اللؤلؤة ١ عند الغروب"
+        "ar": "برج بيرل ٢ يسارًا وبرج بيرل ١ عند الغروب"
       }
     },
     "riwaq/pearl-tower-2": {
@@ -1283,7 +1283,7 @@
       "identifiedBy": "same photograph as pearl-towers/photo-avenue",
       "alt": {
         "en": "The Pearl towers above Ali Al-Salem Street",
-        "ar": "برجا اللؤلؤة فوق شارع علي السالم"
+        "ar": "برجا بيرل فوق شارع علي السالم"
       }
     },
     "riwaq/silk-tower": {
@@ -1293,7 +1293,7 @@
       "identifiedBy": "same photograph as silk-tower/photo-front",
       "alt": {
         "en": "Silk Tower seen from its corner",
-        "ar": "برج الحرير من زاويته"
+        "ar": "برج سلك من زاويته"
       },
       "crop": [
         0,
@@ -1469,7 +1469,7 @@
       "placement": "tower page, Architecture",
       "alt": {
         "en": "Two dark towers. Detail of: Pearl Tower 2, left, and Pearl Tower 1 at dusk",
-        "ar": "برجان داكنان. جزء من: برج اللؤلؤة ٢ يسارًا وبرج اللؤلؤة ١ عند الغروب"
+        "ar": "برجان داكنان. جزء من: برج بيرل ٢ يسارًا وبرج بيرل ١ عند الغروب"
       }
     },
     "detail/pearl-tower-1-b": {
@@ -1485,7 +1485,7 @@
       "placement": "tower page, Architecture",
       "alt": {
         "en": "A curved crown. Detail of: Pearl Tower 2, left, and Pearl Tower 1 at dusk",
-        "ar": "تاج منحنٍ. جزء من: برج اللؤلؤة ٢ يسارًا وبرج اللؤلؤة ١ عند الغروب"
+        "ar": "تاج منحنٍ. جزء من: برج بيرل ٢ يسارًا وبرج بيرل ١ عند الغروب"
       }
     },
     "detail/pearl-tower-1-c": {
@@ -1501,7 +1501,7 @@
       "placement": "tower page, Architecture",
       "alt": {
         "en": "Light in the lobby. Detail of: Pearl reception lobby",
-        "ar": "ضوء في البهو. جزء من: بهو الاستقبال في برج اللؤلؤة"
+        "ar": "ضوء في البهو. جزء من: بهو الاستقبال في برج بيرل"
       }
     },
     "detail/pearl-tower-2-a": {
@@ -1517,7 +1517,7 @@
       "placement": "tower page, Architecture",
       "alt": {
         "en": "White wall, dark glass. Detail of: The Pearl towers above Ali Al-Salem Street",
-        "ar": "جدار أبيض وزجاج داكن. جزء من: برجا اللؤلؤة فوق شارع علي السالم"
+        "ar": "جدار أبيض وزجاج داكن. جزء من: برجا بيرل فوق شارع علي السالم"
       }
     },
     "detail/pearl-tower-2-b": {
@@ -1533,7 +1533,7 @@
       "placement": "tower page, Architecture",
       "alt": {
         "en": "Open to the street. Detail of: The Pearl towers above Ali Al-Salem Street",
-        "ar": "مفتوح على الشارع. جزء من: برجا اللؤلؤة فوق شارع علي السالم"
+        "ar": "مفتوح على الشارع. جزء من: برجا بيرل فوق شارع علي السالم"
       }
     },
     "detail/pearl-tower-2-c": {
@@ -1549,7 +1549,7 @@
       "placement": "tower page, Architecture",
       "alt": {
         "en": "A warm lobby. Detail of: Pearl lobby with lifts",
-        "ar": "بهو دافئ. جزء من: بهو اللؤلؤة والمصاعد"
+        "ar": "بهو دافئ. جزء من: بهو بيرل والمصاعد"
       }
     },
     "detail/silk-tower-a": {
@@ -1565,7 +1565,7 @@
       "placement": "tower page, Architecture",
       "alt": {
         "en": "The curve. Detail of: Glass curves folding across the front of Silk Tower",
-        "ar": "المنحنى. جزء من: منحنيات الزجاج على واجهة برج الحرير"
+        "ar": "المنحنى. جزء من: منحنيات الزجاج على واجهة برج سلك"
       }
     },
     "detail/silk-tower-b": {
@@ -1581,7 +1581,7 @@
       "placement": "tower page, Architecture",
       "alt": {
         "en": "Bands around the corner. Detail of: Silk Tower seen from its corner",
-        "ar": "أشرطة حول الزاوية. جزء من: برج الحرير من زاويته"
+        "ar": "أشرطة حول الزاوية. جزء من: برج سلك من زاويته"
       }
     },
     "detail/silk-tower-c": {
@@ -1597,7 +1597,7 @@
       "placement": "tower page, Architecture",
       "alt": {
         "en": "A different side. Detail of: Silk Tower from the street, its curved line against the sky",
-        "ar": "وجه آخر. جزء من: برج الحرير من الشارع وخطه المنحني أمام السماء"
+        "ar": "وجه آخر. جزء من: برج سلك من الشارع وخطه المنحني أمام السماء"
       }
     },
     "detail/salwa-tower-a": {
@@ -1815,7 +1815,7 @@
       ],
       "alt": {
         "en": "Glass doors and a corridor in the Pearl Towers",
-        "ar": "أبواب زجاجية وممر في برجي اللؤلؤة"
+        "ar": "أبواب زجاجية وممر في برجي بيرل"
       }
     },
     "pearl-towers/ig-small-office": {
@@ -1832,7 +1832,7 @@
       ],
       "alt": {
         "en": "A small office with a desk in the Pearl Towers",
-        "ar": "مكتب صغير في برجي اللؤلؤة"
+        "ar": "مكتب صغير في برجي بيرل"
       }
     },
     "pearl-towers/ig-shop": {
@@ -1849,7 +1849,7 @@
       ],
       "alt": {
         "en": "A corner retail unit in the Pearl Towers, open to the street",
-        "ar": "وحدة تجارية على الزاوية في برجي اللؤلؤة، مطلة على الشارع"
+        "ar": "وحدة تجارية على الزاوية في برجي بيرل، مطلة على الشارع"
       }
     },
     "salwa-tower/ig-city": {
@@ -1945,7 +1945,7 @@
       ],
       "alt": {
         "en": "The top of Silk Tower and its name, from the air",
-        "ar": "قمة برج الحرير واسمه من الجو"
+        "ar": "قمة برج سلك واسمه من الجو"
       }
     }
   },

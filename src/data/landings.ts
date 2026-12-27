@@ -17,7 +17,7 @@ export const landings: Landing[] = [
     lead: { en: "Seven commercial towers in Al-Qibla and Sharq, leased directly by the company that developed them.", ar: "سبعة أبراج تجارية في القبلة وشرق، تؤجرها مباشرة الشركة التي طوّرتها." },
     body: {
       en: [["Two business districts", "Five towers stand in Al-Qibla, near government institutions and bank headquarters. Two are in Sharq: Downtown Tower opposite Al Hamra Tower, and Silk Tower on Jaber Al-Mubarak Street."], ["From a suite to a headquarters", "All seven towers have office floors, and all of them can be partitioned to the tenant's needs."], ["How it works", "Send the district and the area on WhatsApp. We confirm what is available, quote the rent and arrange the viewing."]],
-      ar: [["منطقتان للأعمال", "خمسة أبراج في القبلة قرب المؤسسات الحكومية ومقار البنوك، وبرجان في شرق: داون تاون مقابل برج الحمراء، والحرير على شارع جابر المبارك."], ["من مكتب إلى مقر رئيسي", "في الأبراج السبعة أدوار مكتبية يمكن تقسيمها حسب حاجة المستأجر."], ["كيف يتم ذلك", "أرسل المنطقة والمساحة عبر واتساب، فنؤكد لك المتاح والقيمة الإيجارية ونرتب المعاينة."]],
+      ar: [["منطقتان للأعمال", "خمسة أبراج في القبلة قرب المؤسسات الحكومية ومقار البنوك، وبرجان في شرق: داون تاون مقابل برج الحمراء، وسلك على شارع جابر المبارك."], ["من مكتب إلى مقر رئيسي", "في الأبراج السبعة أدوار مكتبية يمكن تقسيمها حسب حاجة المستأجر."], ["كيف يتم ذلك", "أرسل المنطقة والمساحة عبر واتساب، فنؤكد لك المتاح والقيمة الإيجارية ونرتب المعاينة."]],
     },
     picture: { id: "al-jawhara-tower/photo-avenue", focus: "50% 18%", m: "al-jawhara-tower/photo-corner", mf: "50% 25%" },
     seo: { en: { title: "Offices for rent in Kuwait City | Jawhara Al-Shuwaikh", description: "Office space for rent in seven commercial towers in Al-Qibla and Sharq, Kuwait City. Send what you need on WhatsApp: +965 566 65190." }, ar: { title: "مكاتب للإيجار في مدينة الكويت | جوهرة الشويخ", description: "مكاتب للإيجار في سبعة أبراج تجارية في القبلة وشرق بمدينة الكويت. أرسل طلبك عبر واتساب: ‎+965 566 65190." } },
@@ -25,24 +25,24 @@ export const landings: Landing[] = [
   {
     slug: "offices-for-rent-sharq", need: { space: "office", district: "sharq" },
     h1: { en: "Offices for rent in Sharq", ar: "مكاتب للإيجار في شرق" },
-    lead: { en: "Downtown Tower faces Al Hamra Tower. Silk Tower stands beside the banking quarter, on Jaber Al-Mubarak Street.", ar: "داون تاون مقابل برج الحمراء، والحرير بجوار حي المصارف على شارع جابر المبارك." },
+    lead: { en: "Downtown Tower faces Al Hamra Tower. Silk Tower stands beside the banking quarter, on Jaber Al-Mubarak Street.", ar: "داون تاون مقابل برج الحمراء، وسلك بجوار حي المصارف على شارع جابر المبارك." },
     body: {
       en: [["Downtown Tower", "A slim glass tower opposite Al Hamra Tower and Al Raya Tower."], ["Silk Tower", "Curved glass above Jaber Al-Mubarak Street, beside the banking quarter."], ["The same in both", "Both have the same kinds of space and the same services, and can be seen in one visit."]],
-      ar: [["برج داون تاون", "برج زجاجي نحيل مقابل برج الحمراء وبرج الراية."], ["برج الحرير", "زجاج منحني فوق شارع جابر المبارك، بجوار حي المصارف."], ["المزايا نفسها في البرجين", "في كليهما أنواع المساحات نفسها والخدمات نفسها، ويمكنك معاينتهما في زيارة واحدة."]],
+      ar: [["برج داون تاون", "برج زجاجي نحيل مقابل برج الحمراء وبرج الراية."], ["برج سلك", "زجاج منحني فوق شارع جابر المبارك، بجوار حي المصارف."], ["المزايا نفسها في البرجين", "في كليهما أنواع المساحات نفسها والخدمات نفسها، ويمكنك معاينتهما في زيارة واحدة."]],
     },
     picture: { id: "downtown-tower/photo-front", focus: "50% 10%", m: "downtown-tower/photo-rooftop", mf: "50% 12%" },
-    seo: { en: { title: "Offices for rent in Sharq, Kuwait City | Jawhara Al-Shuwaikh", description: "Office space for rent in Sharq: Downtown Tower opposite Al Hamra Tower, and Silk Tower on Jaber Al-Mubarak Street. Ask on WhatsApp what is available." }, ar: { title: "مكاتب للإيجار في شرق، مدينة الكويت | جوهرة الشويخ", description: "مكاتب للإيجار في شرق: برج داون تاون مقابل برج الحمراء، وبرج الحرير على شارع جابر المبارك. اسأل عن المتاح عبر واتساب." } },
+    seo: { en: { title: "Offices for rent in Sharq, Kuwait City | Jawhara Al-Shuwaikh", description: "Office space for rent in Sharq: Downtown Tower opposite Al Hamra Tower, and Silk Tower on Jaber Al-Mubarak Street. Ask on WhatsApp what is available." }, ar: { title: "مكاتب للإيجار في شرق، مدينة الكويت | جوهرة الشويخ", description: "مكاتب للإيجار في شرق: برج داون تاون مقابل برج الحمراء، وبرج سلك على شارع جابر المبارك. اسأل عن المتاح عبر واتساب." } },
   },
   {
     slug: "offices-for-rent-al-qibla", need: { space: "office", district: "qibla" },
     h1: { en: "Offices for rent in Al-Qibla", ar: "مكاتب للإيجار في القبلة" },
-    lead: { en: "Five towers within the same district: Al Jawhara, Shaikha, Pearl 1, Pearl 2 and Salwa.", ar: "خمسة أبراج في منطقة واحدة: الجوهرة وشيخة واللؤلؤة ١ واللؤلؤة ٢ وسلوى." },
+    lead: { en: "Five towers within the same district: Al Jawhara, Shaikha, Pearl 1, Pearl 2 and Salwa.", ar: "خمسة أبراج في منطقة واحدة: الجوهرة وشيخة وبيرل ١ وبيرل ٢ وسلوى." },
     body: {
       en: [["On Ali Al-Salem Street", "Al Jawhara Tower, Pearl Tower 1 and Pearl Tower 2 share the street."], ["In the heart of the district", "Shaikha Tower is a twin-tower design. Like the others, it has offices, shops, showrooms and restaurants."], ["Close to the highways", "Salwa Tower is on Abdulaziz Hamad Al-Saqr Street, easily reached from the main roads."]],
-      ar: [["على شارع علي السالم", "تتجاور أبراج الجوهرة واللؤلؤة ١ واللؤلؤة ٢ على الشارع نفسه."], ["في قلب المنطقة", "برج شيخة بتصميم لبرجين توأم، وفيه كبقية الأبراج مكاتب ومحلات ومعارض ومطاعم."], ["قرب الطرق السريعة", "برج سلوى على شارع عبدالعزيز حمد الصقر، ويسهل الوصول إليه من الطرق الرئيسية."]],
+      ar: [["على شارع علي السالم", "تتجاور أبراج الجوهرة وبيرل ١ وبيرل ٢ على الشارع نفسه."], ["في قلب المنطقة", "برج شيخة بتصميم لبرجين توأم، وفيه كبقية الأبراج مكاتب ومحلات ومعارض ومطاعم."], ["قرب الطرق السريعة", "برج سلوى على شارع عبدالعزيز حمد الصقر، ويسهل الوصول إليه من الطرق الرئيسية."]],
     },
     picture: { id: "salwa-tower/photo-entrance", focus: "50% 40%", m: "salwa-tower/photo-palms", mf: "40% 50%" },
-    seo: { en: { title: "Offices for rent in Al-Qibla (Qibla), Kuwait City | Jawhara Al-Shuwaikh", description: "Office space for rent in five towers in Al-Qibla: Al Jawhara, Shaikha, Pearl 1, Pearl 2 and Salwa. Ask on WhatsApp what is available." }, ar: { title: "مكاتب للإيجار في القبلة، مدينة الكويت | جوهرة الشويخ", description: "مكاتب للإيجار في خمسة أبراج في القبلة: الجوهرة وشيخة واللؤلؤة ١ و٢ وسلوى. اسأل عن المتاح عبر واتساب." } },
+    seo: { en: { title: "Offices for rent in Al-Qibla (Qibla), Kuwait City | Jawhara Al-Shuwaikh", description: "Office space for rent in five towers in Al-Qibla: Al Jawhara, Shaikha, Pearl 1, Pearl 2 and Salwa. Ask on WhatsApp what is available." }, ar: { title: "مكاتب للإيجار في القبلة، مدينة الكويت | جوهرة الشويخ", description: "مكاتب للإيجار في خمسة أبراج في القبلة: الجوهرة وشيخة وبيرل ١ و٢ وسلوى. اسأل عن المتاح عبر واتساب." } },
   },
   {
     slug: "commercial-space-for-rent-kuwait", need: {},
