@@ -32,10 +32,9 @@ Node 20+ is required.
 `dist/` is a static site; any static host works.
 
 * **GitHub Pages (set up)** — `.github/workflows/pages.yml` builds and publishes on every push to `main`.
-  In the repository: Settings → Pages → Source: **GitHub Actions**. By default it deploys to
-  `https://<owner>.github.io/<repo>/`, open to search engines. Repository variables: `VITE_NOINDEX=1` hides it
-  again; for a custom domain set
-  `VITE_BASE=/` and `VITE_SITE_URL=https://your-domain` (plus the domain under Settings → Pages).
+  In the repository: Settings → Pages → Source: **GitHub Actions**. The build takes
+  the address from Settings → Pages: the custom domain (www.jawharatshuwaikh.com) once it is saved there, otherwise
+  `https://<owner>.github.io/<repo>/`. After changing the domain, run the workflow again. `VITE_NOINDEX=1` hides the site from search engines.
 * **Build variables** — `VITE_BASE` (sub-path the site is served from, default `/`), `VITE_SITE_URL`,
   `VITE_NOINDEX`. Example: `VITE_BASE=/jawhara/ npm run build`.
 

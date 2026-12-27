@@ -1,8 +1,8 @@
 # Builds the site and publishes it to GitHub Pages on every push to main.
-# Defaults suit a project site (https://<owner>.github.io/<repo>/).
+# The address is the one under Settings -> Pages: the custom domain (www.jawharatshuwaikh.com) once it is saved there, until then
+# https://<owner>.github.io/<repo>/. After changing it, run this workflow again (Actions -> Run workflow).
 # Override with repository variables (Settings → Secrets and variables → Actions → Variables):
-#   VITE_BASE        "/" when served from a custom domain
-#   VITE_SITE_URL    public URL, e.g. https://www.example.com
+#   VITE_BASE, VITE_SITE_URL   only to force another address
 #   VITE_NOINDEX     "1" to keep search engines out, for a staging copy
 #   VITE_INVENTORY_URL     optional list of available units (see docs/AVAILABILITY.md)
 #   VITE_GTM_ID, VITE_GA4_ID, …  optional measurement (see README > Measurement)
@@ -19,11 +19,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
+      # Says where the site is served: the domain under Settings -> Pages, or <owner>.github.io/<repo> when there is none.
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run build
         env:
-          VITE_BASE: ${{ vars.VITE_BASE || format('/{0}/', github.event.repository.name) }}
-          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          VITE_BASE: ${{ vars.VITE_BASE || format('{0}/', steps.pages.outputs.base_path) }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || format('https://{0}{1}', steps.pages.outputs.host, steps.pages.outputs.base_path) }}
           VITE_NOINDEX: ${{ vars.VITE_NOINDEX || '0' }}
           VITE_INVENTORY_URL: ${{ vars.VITE_INVENTORY_URL }}
           VITE_GTM_ID: ${{ vars.VITE_GTM_ID }}
@@ -37,12 +40,11 @@ jobs:
       - run: npm ci && npm run build && mkdir -p ../dist/preview && cp -R dist/. ../dist/preview/
         working-directory: v2
         env:
-          VITE_BASE: ${{ format('{0}preview/', vars.VITE_BASE || format('/{0}/', github.event.repository.name)) }}
-          VITE_MEDIA_BASE: ${{ vars.VITE_BASE || format('/{0}/', github.event.repository.name) }}
-          VITE_SITE_URL: ${{ format('{0}/preview', vars.VITE_SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name)) }}
+          VITE_BASE: ${{ format('{0}preview/', vars.VITE_BASE || format('{0}/', steps.pages.outputs.base_path)) }}
+          VITE_MEDIA_BASE: ${{ vars.VITE_BASE || format('{0}/', steps.pages.outputs.base_path) }}
+          VITE_SITE_URL: ${{ format('{0}/preview', vars.VITE_SITE_URL || format('https://{0}{1}', steps.pages.outputs.host, steps.pages.outputs.base_path)) }}
           VITE_NOINDEX: '1'
           VITE_INVENTORY_URL: ${{ vars.VITE_INVENTORY_URL }}
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:
