@@ -14,8 +14,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @keyframes raise { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } } @keyframes closer { from { scale: 1.12; } }
-  /* the print of the row becomes the photograph of the page */
-  @keyframes colour { from, 25% { filter: grayscale(1) contrast(1.12); } to { filter: grayscale(0) contrast(1); } } .hero-w img { animation: colour 2.6s cubic-bezier(0.45, 0, 0.3, 1) 0.35s backwards; }
   .row7 .bay-w, .hero-w { animation: raise 0.95s cubic-bezier(0.7, 0, 0.15, 1) calc(var(--i, 0) * 0.05s) both; } .hero-w .bay-pic { animation: closer 1.6s var(--out) calc(var(--i, 0) * 0.05s) both; transform-origin: 50% 100%; }
 }
 

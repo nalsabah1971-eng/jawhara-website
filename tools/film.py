@@ -2,7 +2,7 @@
 """
 The films: one for the homepage (every tower in turn) and one for each tower's own row of photographs.
 Takes come from the company's public Instagram reels (media/instagram/edl.json), steadied and restored by tools/video_sr.py into media/enhanced/video.
-A tower's own film is in colour, like its page; in the homepage film the takes outside are printed in black and white, like the rows of towers, and rooms stay in colour. 30 fps footage plays at 24: every frame is an original one and the
+Everything is in colour, lightly balanced (DAY outside, ROOM inside). 30 fps footage plays at 24: every frame is an original one and the
 camera moves a quarter slower. Silk Tower has no reel: its film is a slow move over three of its photographs.
     python3 tools/film.py --models <dir>      -> public/media/video/<name>-1080.mp4, -720.mp4, -poster.webp and src/data/film.json
 """
@@ -25,7 +25,6 @@ FILMS = {
 }
 HOME = {"al-jawhara-tower": (0, 1), "shaikha-tower": (0, 1), "downtown-tower": (0, 1), "pearl-tower-1": (0, 1, 2), "pearl-tower-2": (0,), "silk-tower": (0, 1), "salwa-tower": (0, 1, 2)}
 X, FPS, SIZE = .4, 24, (1080, 1920)
-PRINT = "colorchannelmixer=.62:.36:.02:0:.62:.36:.02:0:.62:.36:.02:0,curves=all='0/0 .06/.02 .3/.25 .62/.64 .92/.98 1/1',lutrgb=r='18+val*220/255':g='18+val*217/255':b='17+val*211/255'"
 
 ROOM, DAY = 'eq=contrast=1.04:saturation=1.04:gamma=1.04', 'eq=contrast=1.04:saturation=.92:gamma=1.03'
 
@@ -44,19 +43,19 @@ def restored(reel, a, b, tmp):
         run("-i", raw, "-vf", f"vidstabtransform=input={trf}:smoothing=14:zoom=2:optzoom=0:interpol=bicubic", *X264, "-crf", 10, still); sr_clip(still, f, MODELS)
     return f
 
-def moving(shot, out, look):
+def moving(shot, out):
     """A slow, even move over a photograph: drawn in floating point, so that nothing trembles."""
     import cv2, numpy as np
     name, z0, z1, x, y = shot; im = cv2.imread(str(next(f for d in ("colour", "natural") if (f := ROOT / f"media/{d}/{name}.jpg").exists()))); h, w = im.shape[:2]; n = int(3.4 * FPS); k = max(SIZE[0] / w, SIZE[1] / h)
     if k < .8: im = cv2.resize(im, None, fx=k * 1.3, fy=k * 1.3, interpolation=cv2.INTER_AREA); h, w = im.shape[:2]; k = max(SIZE[0] / w, SIZE[1] / h)
-    enc = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{SIZE[0]}x{SIZE[1]}", "-r", str(FPS), "-i", "-", "-vf", look, *X264, "-crf", "10", str(out)], stdin=subprocess.PIPE)
+    enc = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{SIZE[0]}x{SIZE[1]}", "-r", str(FPS), "-i", "-", *X264, "-crf", "10", str(out)], stdin=subprocess.PIPE)
     for i in range(n):
         s = k * (z0 + (z1 - z0) * i / (n - 1)); M = np.float32([[s, 0, (SIZE[0] - w * s) * x], [0, s, (SIZE[1] - h * s) * y]]); enc.stdin.write(cv2.warpAffine(im, M, SIZE, flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).tobytes())
     enc.stdin.close(); enc.wait()
 
-def take(t, out, tmp, look):
-    if t in SILK: return moving(t, out, look if look == PRINT else 'null')
-    run("-i", restored(*t[:3], tmp), "-vf", f"hqdn3d=.8:.8:3:3,{ROOM if len(t) > 3 else look},setpts=PTS*30/{FPS},fps={FPS}", *X264, "-crf", 10, out)
+def take(t, out, tmp):
+    if t in SILK: return moving(t, out)
+    run("-i", restored(*t[:3], tmp), "-vf", f"hqdn3d=.8:.8:3:3,{ROOM if len(t) > 3 else DAY},setpts=PTS*30/{FPS},fps={FPS}", *X264, "-crf", 10, out)
 
 def join(parts, name):
     """Dissolves the takes into each other and writes the files for the web. Returns the length and where each take has fully arrived."""
@@ -77,11 +76,9 @@ if __name__ == "__main__":
                 for x in ts: x in SILK or restored(*x[:3], tmp)
             sys.exit()
         parts = {}
-        for slug, ts in FILMS.items(): parts[slug] = [tmp / f"{slug}{i}.mp4" for i in range(len(ts))]; [take(x, p, tmp, DAY) for x, p in zip(ts, parts[slug])]
+        for slug, ts in FILMS.items(): parts[slug] = [tmp / f"{slug}{i}.mp4" for i in range(len(ts))]; [take(x, p, tmp) for x, p in zip(ts, parts[slug])]
         own = {slug: join(ps, slug)[0] for slug, ps in parts.items()}
-        order = [(slug, tmp / f"home-{slug}{i}.mp4") for slug, use in HOME.items() for i in use]
-        for slug, use in HOME.items():
-            for i in use: take(FILMS[slug][i], tmp / f"home-{slug}{i}.mp4", tmp, PRINT); whole, at = join([p for _, p in order], "towers")
+        order = [(slug, parts[slug][i]) for slug, use in HOME.items() for i in use]; whole, at = join([p for _, p in order], "towers")
         chapters = {}
         for (slug, _), a in zip(order, at): chapters.setdefault(slug, round(a, 2))
         (ROOT / "src/data/film.json").write_text(json.dumps({"length": whole, "chapters": [{"slug": s, "at": a} for s, a in chapters.items()], "own": own}, indent=1) + "\n"); print(whole, chapters, own)

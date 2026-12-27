@@ -1,7 +1,7 @@
 import type { L10n } from "./types";
 
 /**
- * Art direction, one entry per tower. The rows of towers are black-and-white prints; on its own page a tower is shown in colour.
+ * Art direction, one entry per tower. Every photograph is shown in colour.
  *  hero   the opening of its own page: one to three windows, a different composition for each tower (styles/riwaq.css, .hero-*).
  *         axis: where the tower stands in the photograph, so that a narrower window stays centred on it. dark: the page opens on its tone
  *  tone   the dark ground of its page: near black

@@ -5,7 +5,7 @@ import type { Shot } from "../data/stages";
 
 interface Props {
   shot: Shot | string;
-  /** The black-and-white print where one exists (default), or the colour photograph. */
+  /** The colour photograph, or the black-and-white print where one exists. Default: TONE. */
   tone?: Tone;
   /** `fill`: covers its box. Give the box as w (vw) and h (vh) so the browser fetches the width the picture is really drawn at. */
   fill?: { w: number; h: number; mw?: number; mh?: number };

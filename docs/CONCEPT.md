@@ -4,8 +4,7 @@ Seven real towers, printed like one photographer's work: black and white, a deep
 the rooms a tenant will work in. The pages stand on two beiges, limestone and sand, with black for words and buttons.
 
 ## Why this one
-The company's photographs come from phones, drones and brochures, and they disagree about every colour. Printed in black and white they become one body of work: that is how the seven stand together, on the first screen and in every list.
-Whoever opens a tower wants to know the real building. There the print turns into the colour photograph, by itself, as the page opens (`.hero-w img`, `styles/riwaq.css`); its gallery, details and film are in colour. The skies are the real ones (`tools/colour.py`).
+The company's photographs come from phones, drones and brochures, and they disagree about every colour. Each is shown in its own real light, only evened: exposure, over-strong blues, tints (`tools/colour.py`). No sky is replaced. The black-and-white prints (`tools/silver.py`) remain available: `TONE` in `src/lib/media.ts`.
 Then a building can be shown at the full size of the screen, which no arrangement of small windows can do.
 
 ## Leasing first
