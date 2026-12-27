@@ -9,7 +9,7 @@ export default function Features({ features, flip }: { features: Feature[]; flip
     <section className={`ft ${flip ? "is-flip" : ""}`} aria-labelledby="ft-h">
       <h2 id="ft-h" className="display h2 wrap">{t.tower.features}</h2>
       <ul data-lenis-prevent-horizontal="">{features.map((f) => (
-        <li key={f.id}><span className="ft-pic"><Photo shot={{ id: f.id, focus: "50% 50%" }} fill={{ w: 32, h: 1, mw: 78, mh: 1 }} /></span><h3 className="display">{pick(f.title)}</h3><p>{pick(f.body)}</p></li>
+        <li key={f.id}><span className="ft-pic"><Photo tone="colour" shot={{ id: f.id, focus: "50% 50%" }} fill={{ w: 32, h: 1, mw: 78, mh: 1 }} /></span><h3 className="display">{pick(f.title)}</h3><p>{pick(f.body)}</p></li>
       ))}</ul>
     </section>
   );

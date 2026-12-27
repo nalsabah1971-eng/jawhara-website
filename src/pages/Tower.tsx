@@ -77,7 +77,7 @@ function TowerView({ slug }: { slug: string }) {
           </div>
           <p className="hero-where">{pick(districts[p.district])}. {w.uses} {p.spaceTypes.map((x) => t.home.find.offers[x]).join(sep)}.</p>
         </div>
-        {s.hero.shots.map(([id, axis], k) => <div key={id} className={`hero-w is-${k + 1}`}><Bay id={id} axis={axis} h="100vh" alt={asset(id).alt[lang]} eager /></div>)}
+        {s.hero.shots.map(([id, axis], k) => <div key={id} className={`hero-w is-${k + 1}`}><Bay id={id} tone="colour" axis={axis} h="100vh" mh="58vh" alt={asset(id).alt[lang]} eager /></div>)}
       </header>
 
       <div>

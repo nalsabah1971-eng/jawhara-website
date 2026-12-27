@@ -8,6 +8,7 @@ media/enhanced/**/*.png
 media/enhanced/video/
 __pycache__/
 media/silver/
+media/colour/
 media/manifest.full.json
 media/natural/
 media/level/

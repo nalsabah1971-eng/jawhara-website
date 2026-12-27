@@ -2,7 +2,7 @@
 
 React 19 · TypeScript · Vite · GSAP (ScrollTrigger) · Lenis. Bilingual (English / Arabic, full RTL).
 
-**The design.** Every exterior as one body of black-and-white prints, the rooms in colour, two beiges (limestone and sand, which is also
+**The design.** The seven towers together are one body of black-and-white prints; on its own page a tower turns from its print into colour. Rooms are always in colour. Two beiges (limestone and sand, which is also
 the ground of the city plan) and black ink. Gold belongs to the feather mark only. Newsreader for display,
 Hanken Grotesk for text, IBM Plex Sans Arabic.
 
@@ -61,6 +61,7 @@ tools/
   city_data.py, city_map.py     open map data → public/media/map/plan.svg + src/data/city.json (city_marks.json: landmark and street names)
   cutout.py, riwaq.py           finds each building in its photograph and grades the sky to one common blue → media/graded  (npm run graded)
   silver.py                     the black-and-white prints of every exterior → media/silver  (npm run silver)
+  colour.py                     the colour photographs of the tower pages, in the light they were taken in → media/colour
   og.mjs                        link-preview images → public/og  (npm run og)
   brochure.mjs                  a two-page PDF per tower and language → public/brochures  (npm run brochures; run again after changing facts or photographs)
   build-media.mjs               responsive AVIF/WebP + src/data/media.manifest.json  (npm run media)
@@ -107,7 +108,7 @@ English + Arabic content. Components never hard-code property facts.
    The network is a restoration model, not a generative one: it cannot add floors, windows or landmarks.
 2. `python3 tools/natural.py` — needs `numpy`, `pillow`. Colour, light and contrast of the original file, with 40% of the finest
    detail from step 1 → `media/natural` (not in git). 
-   Then `npm run graded` for the common sky and `npm run silver` for the black-and-white prints.
+   Then `npm run graded` for the common sky `npm run silver` for the black-and-white prints and `python3 tools/colour.py` for the colour photographs.
 3. `npm run media` — applies the crops in `catalog.json`, then AVIF + WebP at 480 to 2400 px, manifest. Then `npm run og` and `npm run brochures`.
 
 **Downtown Tower.** Only photographs with the rooftop glazed, or without the rooftop in view, are shown. The files with the open steel
@@ -126,8 +127,7 @@ video tracks (silent) live in `media/originals/instagram/`.
   (then run `enhance.py` and `npm run media` as above; `enhance.py` only re-processes new or changed files).
 **The films** (homepage and every tower page) come from one tool; the takes are listed at its top.
 
-* `python3 tools/film.py --models <dir>` steadies and restores each take, prints the outdoor ones in black and white like the photographs, keeps the rooms in
-  colour, plays 30 fps footage at 24, dissolves the takes, and writes `public/media/video/<name>-1080.mp4`, `-720.mp4`, `-poster.webp` and `src/data/film.json`.
+* `python3 tools/film.py --models <dir>` steadies and restores each take, keeps them in colour for the film of a tower and prints the outdoor ones in black and white for the homepage film, plays 30 fps footage at 24, dissolves the takes, and writes `public/media/video/<name>-1080.mp4`, `-720.mp4`, `-poster.webp` and `src/data/film.json`.
   They are shown in a tall frame no wider than the footage is sharp. Silk Tower has no reel: its film is a slow move over three of its photographs.
   `tools/ig_media.py` still extracts the stills named in `edl.json`; its own loops and film are no longer used.
 * **AI video enhancement** (`--models` with the two Real-ESRGAN weight files, `tools/video_sr.py`): after

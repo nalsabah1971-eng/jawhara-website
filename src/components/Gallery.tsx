@@ -18,7 +18,7 @@ export default function Gallery({ slug, name, views, shared }: { slug: string; n
     return (
       <li key={v.id} style={{ "--r": a.ratio } as CSSProperties}>
         <button type="button" className="shot" aria-label={`${x.open}: ${pick(a.alt)}`} onClick={(e) => { opener.current = e.currentTarget; setZoom(i); track("tower_view", { tower: slug, view: v.at }); }}>
-          <Photo shot={v.id} alt="" style={{ aspectRatio: "auto" }} sizes={`(max-width: 599.98px) 84vw, ${Math.round(62 * a.ratio)}vh`} />
+          <Photo shot={v.id} tone="colour" alt="" style={{ aspectRatio: "auto" }} sizes={`(max-width: 599.98px) 84vw, ${Math.round(62 * a.ratio)}vh`} />
         </button>
         <p className="gal-at">{pick(names[v.at])}</p><p className="gal-alt">{pick(a.alt)}</p>
       </li>
