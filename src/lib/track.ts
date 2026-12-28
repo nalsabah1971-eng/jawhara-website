@@ -102,11 +102,11 @@ const META: Partial<Record<Event, string>> = { whatsapp_click: "Contact", proper
 export function track(event: Event, params: Params = {}) {
   if (!live()) return;
   const c = consent(), p: Params = { ...Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined && v !== "")), language: document.documentElement.lang };
-  if (ids.gtm) { window.dataLayer!.push({ event, ...p }); return; }
+  const label = event === "whatsapp_click" ? ids.contact : "", convert = () => { if (c?.marketing && ids.ads && label) gtag("event", "conversion", { send_to: `${ids.ads}/${label}` }); };
+  if (ids.gtm) { window.dataLayer!.push({ event, ...p }); convert(); return; } // the container already holds the Google Ads account
   if (c?.analytics && ids.ga4) gtag("event", event, { ...p, send_to: ids.ga4 });
   if (c?.marketing) {
-    const label = event === "whatsapp_click" ? ids.contact : "";
-    if (ids.ads && label) gtag("event", "conversion", { send_to: `${ids.ads}/${label}` });
+    convert();
     if (META[event]) window.fbq?.("track", META[event], p.tower ? { content_name: p.tower } : {});
   }
   if (c?.analytics) window.clarity?.("event", event);

@@ -5,7 +5,7 @@
 #   VITE_BASE, VITE_SITE_URL   only to force another address
 #   VITE_NOINDEX     "1" to keep search engines out, for a staging copy
 #   VITE_INVENTORY_URL     optional list of available units (see docs/AVAILABILITY.md)
-#   VITE_GTM_ID      Google Tag Manager; the company's container is the default. VITE_GA4_ID, … optional (see README > Measurement)
+#   VITE_GTM_ID      Google Tag Manager; the company's container is the default; VITE_GADS_ID and VITE_GADS_LABEL_CONTACT its Google Ads conversion "WhatsApp click". VITE_GA4_ID, … optional (see README > Measurement)
 name: Deploy to GitHub Pages
 on:
   push: { branches: [main] }
@@ -31,8 +31,8 @@ jobs:
           VITE_INVENTORY_URL: ${{ vars.VITE_INVENTORY_URL }}
           VITE_GTM_ID: ${{ vars.VITE_GTM_ID || 'GTM-KFQBSFQN' }}
           VITE_GA4_ID: ${{ vars.VITE_GA4_ID }}
-          VITE_GADS_ID: ${{ vars.VITE_GADS_ID }}
-          VITE_GADS_LABEL_CONTACT: ${{ vars.VITE_GADS_LABEL_CONTACT }}
+          VITE_GADS_ID: ${{ vars.VITE_GADS_ID || 'AW-18649733890' }}
+          VITE_GADS_LABEL_CONTACT: ${{ vars.VITE_GADS_LABEL_CONTACT || 'pBjeCOuxytYdEIK28bxF' }}
           VITE_META_PIXEL_ID: ${{ vars.VITE_META_PIXEL_ID }}
           VITE_CLARITY_ID: ${{ vars.VITE_CLARITY_ID }}
       # The new 3D site (v2/), shown beside the current one at <site>/preview/ and kept out of search engines. It uses the current site's photographs
