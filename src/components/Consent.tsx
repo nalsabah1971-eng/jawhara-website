@@ -9,12 +9,14 @@ export default function Consent() {
   const [open, setOpen] = useState(false), [detail, setDetail] = useState(false), [v, setV] = useState<Choice>({ analytics: false, marketing: false });
   useEffect(() => {
     if (!measured) return;
-    const id = consent() ? 0 : window.setTimeout(() => setOpen(true), 1800);
+    if (!consent()) setOpen(true);
     const again = () => { setV(consent() ?? { analytics: false, marketing: false }); setDetail(true); setOpen(true); };
-    window.addEventListener("jawhara:consent", again); return () => { clearTimeout(id); window.removeEventListener("jawhara:consent", again); };
+    window.addEventListener("jawhara:consent", again); return () => window.removeEventListener("jawhara:consent", again);
   }, []);
+  // the page makes room for the bar; index.html already did so before the first paint (vite.config.ts)
+  useEffect(() => { if (!measured) return; const c = document.documentElement.classList; if (open) c.add("asking"); else if (consent()) { c.remove("asking"); window.dispatchEvent(new Event("resize")); } }, [open]);
   if (!open) return null;
-  const done = (x: Choice) => { setOpen(false); agree(x); };
+  const done = (x: Choice) => { agree(x); setOpen(false); };
   return (
     <section className="consent on-ink" role="region" aria-label={c.title}>
       <p>{c.body} <Go className="ulink" to={href("/privacy")}>{t.footer.privacy}</Go></p>

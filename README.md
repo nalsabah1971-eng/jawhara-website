@@ -25,7 +25,7 @@ Node 20+ is required.
 | --- | --- |
 | `VITE_SITE_URL` | Public origin, e.g. `https://www.jawhara.com.kw`. Used for canonical URLs, Open Graph and the sitemap. **Set before deploying.** |
 | `VITE_INVENTORY_URL` | Optional. Address of the available units, JSON or CSV (`docs/AVAILABILITY.md`). |
-| `VITE_GTM_ID`, `VITE_GA4_ID`, `VITE_GADS_*`, `VITE_META_PIXEL_ID`, `VITE_CLARITY_ID` | Optional measurement (see Measurement). On GitHub: Settings → Secrets and variables → Actions → **Variables**. |
+| `VITE_GTM_ID`, `VITE_GA4_ID`, `VITE_GADS_*`, `VITE_META_PIXEL_ID`, `VITE_CLARITY_ID` | Measurement (see Measurement). The company's Tag Manager container is the default in `.github/workflows/pages.yml`; visitors are asked first, in a bar under the menu. On GitHub: Settings → Secrets and variables → Actions → **Variables**. |
 
 ## Deploy
 

@@ -5,7 +5,7 @@
 #   VITE_BASE, VITE_SITE_URL   only to force another address
 #   VITE_NOINDEX     "1" to keep search engines out, for a staging copy
 #   VITE_INVENTORY_URL     optional list of available units (see docs/AVAILABILITY.md)
-#   VITE_GTM_ID, VITE_GA4_ID, …  optional measurement (see README > Measurement)
+#   VITE_GTM_ID      Google Tag Manager; the company's container is the default. VITE_GA4_ID, … optional (see README > Measurement)
 name: Deploy to GitHub Pages
 on:
   push: { branches: [main] }
@@ -29,7 +29,7 @@ jobs:
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL || format('https://{0}{1}', steps.pages.outputs.host, steps.pages.outputs.base_path) }}
           VITE_NOINDEX: ${{ vars.VITE_NOINDEX || '0' }}
           VITE_INVENTORY_URL: ${{ vars.VITE_INVENTORY_URL }}
-          VITE_GTM_ID: ${{ vars.VITE_GTM_ID }}
+          VITE_GTM_ID: ${{ vars.VITE_GTM_ID || 'GTM-KFQBSFQN' }}
           VITE_GA4_ID: ${{ vars.VITE_GA4_ID }}
           VITE_GADS_ID: ${{ vars.VITE_GADS_ID }}
           VITE_GADS_LABEL_CONTACT: ${{ vars.VITE_GADS_LABEL_CONTACT }}
