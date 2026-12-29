@@ -43,10 +43,12 @@ function firstPicture(body) {
 }
 
 const U = ORIGIN || BASE; // relative fallback still honours the sub-path
+const shown = new Map(); // address → the photographs on that page, for the sitemap
 for (const r of routes) {
   const url = U + withLang(r.lang, r.path);
   // GitHub Pages answers with a trailing slash, so the page is rendered for that address.
   const { html: body, head: seo } = await render(BASE + withLang(r.lang, r.path), BASE);
+  shown.set(url, [...new Set([...body.matchAll(/<img[^>]* src="([^"]+\.(?:webp|jpe?g))"/g)].map((m) => HOST + m[1]))].slice(0, 20));
   const head = [
     `<link rel="canonical" href="${url}" />`,
     `<link rel="alternate" hreflang="en" href="${U + withLang("en", r.path)}" />`,
@@ -62,7 +64,7 @@ for (const r of routes) {
     ...(r.lang === "ar" ? [font("ibm-plex-sans-arabic-arabic-300"), font("ibm-plex-sans-arabic-arabic-400")] : [font("newsreader-display"), font("hanken-grotesk")]),
     ...firstPicture(body),
     seo.json ? `<script type="application/ld+json" id="jsonld-page">${seo.json.replace(/</g, "\\u003c")}</script>` : "",
-    NOINDEX ? `<meta name="robots" content="noindex, nofollow" />` : "",
+    `<meta name="robots" content="${NOINDEX ? "noindex, nofollow" : "max-image-preview:large"}" />`,
   ].filter(Boolean).join("\n    ");
   const html = template
     .replace(/<html lang="en" dir="ltr">/, `<html lang="${r.lang}" dir="${r.lang === "ar" ? "rtl" : "ltr"}">`)
@@ -82,10 +84,11 @@ await writeFile(path.join(DIST, "404.html"), template.replace("<!--seo-->", `<me
 const today = new Date().toISOString().slice(0, 10);
 const en = routes.filter((r) => r.lang === "en");
 await writeFile(path.join(DIST, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
   en.flatMap((r) => ["en", "ar"].map((lang) =>
     `  <url><loc>${ORIGIN + withLang(lang, r.path)}</loc><lastmod>${today}</lastmod>` +
-    `<xhtml:link rel="alternate" hreflang="en" href="${ORIGIN + withLang("en", r.path)}"/><xhtml:link rel="alternate" hreflang="ar" href="${ORIGIN + withLang("ar", r.path)}"/></url>`)).join("\n") +
+    `<xhtml:link rel="alternate" hreflang="en" href="${ORIGIN + withLang("en", r.path)}"/><xhtml:link rel="alternate" hreflang="ar" href="${ORIGIN + withLang("ar", r.path)}"/>` +
+    (shown.get(U + withLang(lang, r.path)) ?? []).map((i) => `<image:image><image:loc>${i}</image:loc></image:image>`).join("") + `</url>`)).join("\n") +
   `\n</urlset>\n`);
 await writeFile(path.join(DIST, "robots.txt"), NOINDEX ? `User-agent: *\nDisallow: /\n` : `User-agent: *\nAllow: /\n${ORIGIN ? `Sitemap: ${ORIGIN}/sitemap.xml\n` : ""}`);
 console.log(`postbuild: ${routes.length} static route documents, sitemap.xml, robots.txt`);
