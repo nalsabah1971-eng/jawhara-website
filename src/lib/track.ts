@@ -1,6 +1,7 @@
 /**
- * Measurement for advertising. Nothing here runs, loads or stores a cookie unless an ID is configured (.env.example) AND the
- * visitor has agreed. No name, telephone number or message is ever passed to it.
+ * Measurement for advertising. Nothing here runs, loads or stores a cookie unless an ID is configured (.env.example) AND the visitor
+ * either arrived from one of our Google ads or has agreed under "Cookie settings". A refusal there always wins. The Privacy page says so.
+ * No name, telephone number or message is ever passed to it.
  *
  * A click is a click, not a lead:
  *   whatsapp_click    {intent, source, tower, language}   once per press: WhatsApp was opened with a written message.
@@ -39,8 +40,11 @@ if (typeof window !== "undefined") {
 }
 /* ---------- consent ---------- */
 export const consent = () => (typeof window === "undefined" ? null : read<Consent>(localStorage, OK));
+/** What applies now: the visitor's own choice, or, before any, the result of our ad for a visitor who came from it, and nothing for anyone else. */
+const AD = ["gclid", "gbraid", "wbraid"];
+export const allowed = (): Consent | null => consent() ?? (source && AD.some((k) => source!.params[k]) ? { analytics: false, marketing: true } : null);
 export function agree(c: Consent) {
-  const before = consent();
+  const before = allowed();
   save(localStorage, OK, c);
   if (!c.marketing) { try { localStorage.removeItem(SRC); } catch { /* nothing kept */ } }
   if (before && ((before.analytics && !c.analytics) || (before.marketing && !c.marketing))) { window.location.reload(); return; } // withdrawn: the tags leave with the page
@@ -53,10 +57,10 @@ function gtag(..._: unknown[]) { (window.dataLayer ??= []).push(arguments); } //
 const on = { google: false, meta: false, clarity: false };
 
 export function start() {
-  const c = consent(); if (!measured || !c || !(c.analytics || c.marketing)) return;
+  const c = allowed(); if (!measured || !c || !(c.analytics || c.marketing)) return;
   if (c.marketing && source) save(localStorage, SRC, source);
   const state = (v: boolean) => (v ? "granted" : "denied"), google = !on.google && (ids.gtm || (c.analytics && ids.ga4) || (c.marketing && ids.ads));
-  const grant = { analytics_storage: state(c.analytics), ad_storage: state(c.marketing), ad_user_data: state(c.marketing), ad_personalization: state(c.marketing) };
+  const grant = { analytics_storage: state(c.analytics), ad_storage: state(c.marketing), ad_user_data: state(c.marketing), ad_personalization: "denied" }; // results only, never a list of people to follow with ads
   if (google) {
     on.google = true;
     gtag("consent", "default", grant);
@@ -94,14 +98,14 @@ export function pageView(again = false) {
   const url = first ? landed : window.location.href; if (!again && url === seen) return; seen = url; first = false;
   const p = { page_location: url, page_title: document.title, language: document.documentElement.lang };
   if (ids.gtm) window.dataLayer!.push({ event: "page_view", ...p });
-  else { if (on.google && consent()?.analytics && ids.ga4) gtag("event", "page_view", { ...p, send_to: ids.ga4 }); window.fbq?.("track", "PageView"); }
+  else { if (on.google && allowed()?.analytics && ids.ga4) gtag("event", "page_view", { ...p, send_to: ids.ga4 }); window.fbq?.("track", "PageView"); }
 }
 const live = () => on.google || on.meta || on.clarity;
 const META: Partial<Record<Event, string>> = { whatsapp_click: "Contact", property_search: "Search", property_view: "ViewContent" };
 
 export function track(event: Event, params: Params = {}) {
   if (!live()) return;
-  const c = consent(), p: Params = { ...Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined && v !== "")), language: document.documentElement.lang };
+  const c = allowed(), p: Params = { ...Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined && v !== "")), language: document.documentElement.lang };
   const label = event === "whatsapp_click" ? ids.contact : "", convert = () => { if (c?.marketing && ids.ads && label) gtag("event", "conversion", { send_to: `${ids.ads}/${label}` }); };
   if (ids.gtm) { window.dataLayer!.push({ event, ...p }); convert(); return; } // the container already holds the Google Ads account
   if (c?.analytics && ids.ga4) gtag("event", event, { ...p, send_to: ids.ga4 });

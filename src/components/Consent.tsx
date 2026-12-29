@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "../lib/i18n";
-import { agree, consent, measured, type Consent as Choice } from "../lib/track";
+import { agree, allowed, measured, type Consent as Choice } from "../lib/track";
 import Go from "./Go";
 
-/** Never shown by itself: it opens from "Cookie settings" at the foot of the page. Until a visitor has agreed there, nothing is loaded. */
+/** Never shown by itself: it opens from "Cookie settings" at the foot of the page. What applies before a choice is in lib/track.ts (allowed). */
 export default function Consent() {
   const { t, href } = useI18n(), c = t.consent;
   const [open, setOpen] = useState(false), [v, setV] = useState<Choice>({ analytics: false, marketing: false });
   useEffect(() => {
     if (!measured) return;
-    const again = () => { setV(consent() ?? { analytics: false, marketing: false }); setOpen(true); };
+    const again = () => { setV(allowed() ?? { analytics: false, marketing: false }); setOpen(true); };
     window.addEventListener("jawhara:consent", again); return () => window.removeEventListener("jawhara:consent", again);
   }, []);
   if (!open) return null;

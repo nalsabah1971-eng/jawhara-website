@@ -25,7 +25,7 @@ Node 20+ is required.
 | --- | --- |
 | `VITE_SITE_URL` | Public origin, e.g. `https://www.jawhara.com.kw`. Used for canonical URLs, Open Graph and the sitemap. **Set before deploying.** |
 | `VITE_INVENTORY_URL` | Optional. Address of the available units, JSON or CSV (`docs/AVAILABILITY.md`). |
-| `VITE_GTM_ID`, `VITE_GA4_ID`, `VITE_GADS_*`, `VITE_META_PIXEL_ID`, `VITE_CLARITY_ID` | Measurement (see Measurement). The company's Tag Manager container is the default in `.github/workflows/pages.yml`; nothing loads until a visitor agrees under "Cookie settings" at the foot of the page. On GitHub: Settings → Secrets and variables → Actions → **Variables**. |
+| `VITE_GTM_ID`, `VITE_GA4_ID`, `VITE_GADS_*`, `VITE_META_PIXEL_ID`, `VITE_CLARITY_ID` | Measurement (see Measurement). The company's Tag Manager container is the default in `.github/workflows/pages.yml`; it loads for visitors from our Google ads, and for others only after they agree under "Cookie settings". On GitHub: Settings → Secrets and variables → Actions → **Variables**. |
 
 ## Deploy
 
@@ -151,7 +151,8 @@ link, and the site never says that a message was sent: that happens in WhatsApp.
 
 ## Measurement
 
-No banner is shown. Nothing is loaded until an ID is set and the visitor agrees under "Cookie settings" at the foot of the page. Set `VITE_GTM_ID` alone (tags are then managed in Tag Manager, from `dataLayer`), or the direct IDs without it.
+No banner is shown. Nothing is loaded until an ID is set. Then it loads for a visitor who arrives from a Google ad (`gclid`, `gbraid`, `wbraid`),
+and for anyone else only after agreeing under "Cookie settings" at the foot of the page. Refusing there stops both. Set `VITE_GTM_ID` alone (tags are then managed in Tag Manager, from `dataLayer`), or the direct IDs without it.
 
 | Event | Means |
 | --- | --- |
