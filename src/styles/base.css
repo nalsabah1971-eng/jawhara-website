@@ -17,7 +17,6 @@
   --gap: clamp(4.5rem, 8.5vw, 9rem);
   --out: cubic-bezier(0.16, 1, 0.3, 1);
   --nav: 5.25rem;
-  --bar: 0px; /* the room of the question about measuring, while it is open */
   color-scheme: light;
 }
 .on-ink { --fg: #ece6db; --bg: var(--ink); --soft: #aba497; --rule: rgb(236 230 219 / 0.22); background: var(--bg); color: var(--fg); color-scheme: dark; }

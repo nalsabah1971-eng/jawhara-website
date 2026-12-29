@@ -113,7 +113,7 @@ const en = {
   },
   short: { title: "Your shortlist", keep: "Add to shortlist", kept: "In your shortlist", clear: "Clear", ask: "Ask on WhatsApp", help: "Not sure which one?", helpBody: "Tell us what you need and we suggest the tower.", helpCta: "Ask on WhatsApp" },
   footer: { rights: "All rights reserved.", top: "Back to top", privacy: "Privacy", cookies: "Cookie settings", copy: "Copy the number", copied: "Number copied", instagram: "Instagram" },
-  consent: { title: "Cookies", body: "May we measure visits, to see which pages and ads are useful?", analytics: "Visit statistics", marketing: "Advertising results", accept: "Accept", refuse: "Refuse", choose: "Choose", save: "Save choice" },
+  consent: { title: "Cookies", body: "May we measure visits, to see which pages and ads are useful?", analytics: "Visit statistics", marketing: "Advertising results", refuse: "Refuse", save: "Save choice" },
   landing: { towers: "The towers" },
   privacy: {
     title: "Privacy", lede: "What this website does with your information.",
@@ -249,7 +249,7 @@ const ar: Copy = {
   },
   short: { title: "قائمتك المختصرة", keep: "أضف إلى القائمة", kept: "ضمن قائمتك", clear: "مسح", ask: "استفسر عبر واتساب", help: "لم تقرر بعد؟", helpBody: "أخبرنا بما تحتاج ونقترح عليك البرج المناسب.", helpCta: "استفسر عبر واتساب" },
   footer: { rights: "جميع الحقوق محفوظة.", top: "إلى الأعلى", privacy: "الخصوصية", cookies: "إعدادات ملفات الارتباط", copy: "انسخ الرقم", copied: "نُسخ الرقم", instagram: "إنستغرام" },
-  consent: { title: "ملفات الارتباط", body: "هل تسمح لنا بقياس الزيارات لنعرف أي الصفحات والإعلانات مفيدة؟", analytics: "إحصاءات الزيارة", marketing: "نتائج الإعلانات", accept: "أوافق", refuse: "أرفض", choose: "أختار", save: "احفظ الاختيار" },
+  consent: { title: "ملفات الارتباط", body: "هل تسمح لنا بقياس الزيارات لنعرف أي الصفحات والإعلانات مفيدة؟", analytics: "إحصاءات الزيارة", marketing: "نتائج الإعلانات", refuse: "أرفض", save: "احفظ الاختيار" },
   landing: { towers: "الأبراج" },
   privacy: {
     title: "الخصوصية", lede: "ماذا يفعل هذا الموقع بمعلوماتك.",

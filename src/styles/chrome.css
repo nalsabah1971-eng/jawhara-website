@@ -99,8 +99,8 @@
 }
 
 /* ---------- consent ---------- */
-.consent { position: fixed; z-index: 85; inset: var(--nav) 0 auto; min-height: var(--bar); padding: 0.35rem var(--gut); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; border-top: 1px solid rgb(255 255 255 / 0.14); animation: consent 0.5s var(--out); transition: transform 0.7s var(--out); } .nav.is-hidden:not(:focus-within) ~ .consent { transform: translateY(calc(-1 * var(--nav))); } .consent p { font-size: 0.95rem; line-height: 1.4; padding-block: 0.3rem; } .consent > div { display: flex; flex-wrap: wrap; gap: 0 0.75rem; align-items: center; } .consent .btn { min-height: 2.75rem; padding-inline: 1.2rem; } .consent .ulink { padding-block: 0.7rem; }
-.asking { --bar: 4.2rem; } .asking body { padding-top: var(--bar); } .asking .nav.is-top[data-over="tone"] { background: var(--ink); } @media (max-width: 899.98px) { .asking { --bar: 6rem; } } @media (max-width: 599.98px) { .asking { --bar: 7.4rem; } } @media (max-width: 359.98px) { .asking { --bar: 6.3rem; } .consent { padding-block: 0.2rem; } .consent p { font-size: 0.875rem; line-height: 1.3; padding-block: 0.15rem; } }
+.consent { position: fixed; z-index: 85; inset: var(--nav) 0 auto; padding: 0.35rem var(--gut); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; border-top: 1px solid rgb(255 255 255 / 0.14); animation: consent 0.5s var(--out); transition: transform 0.7s var(--out); } .nav.is-hidden:not(:focus-within) ~ .consent { transform: translateY(calc(-1 * var(--nav))); } .consent p { font-size: 0.95rem; line-height: 1.4; padding-block: 0.3rem; } .consent > div { display: flex; flex-wrap: wrap; gap: 0 0.75rem; align-items: center; } .consent .btn { min-height: 2.75rem; padding-inline: 1.2rem; } .consent .ulink { padding-block: 0.7rem; }
+@media (max-width: 359.98px) { .consent { padding-block: 0.2rem; } .consent p { font-size: 0.875rem; line-height: 1.3; padding-block: 0.15rem; } }
 @keyframes consent { from { opacity: 0; } }
 
 /* ---------- units confirmed as free ---------- */
