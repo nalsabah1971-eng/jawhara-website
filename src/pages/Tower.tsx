@@ -73,7 +73,7 @@ function TowerView({ slug }: { slug: string }) {
           <p className="tw-tag">{pick(p.tagline)}</p>
           <div className="tw-act">
             <Ask towers={me} className="btn is-big">{w.askRent}</Ask>
-            <Ask intent="viewing" towers={me} className="more ulink" icon={false}>{w.viewing}</Ask>
+            <Ask intent="viewing" towers={me} className="more ulink">{w.viewing}</Ask>
           </div>
           <p className="hero-where">{pick(districts[p.district])}. {w.uses} {p.spaceTypes.map((x) => t.home.find.offers[x]).join(sep)}.</p>
         </div>
@@ -82,7 +82,7 @@ function TowerView({ slug }: { slug: string }) {
 
       <div>
       <nav className="tw-quick wrap" aria-label={w.more} data-place="tower">
-        <Ask intent="plans" towers={me} className="more" icon={false}>{w.askPlans}</Ask>
+        <Ask intent="plans" towers={me} className="more">{w.askPlans}</Ask>
         <a className="more" href={maps} target="_blank" rel="noopener noreferrer">{w.directions}</a>
         <a className="more" href={pub(`/brochures/${slug}-${lang}.pdf`)} target="_blank" rel="noopener" onClick={() => track("brochure_download", { tower: slug })}>{w.getBrochure}</a>
         <button type="button" className="keep" aria-pressed={kept} onClick={() => { if (!kept) track("property_select", { tower: slug }); setTowers(kept ? listed.filter((x) => x !== slug) : [...listed, slug]); }}>{kept ? t.short.kept : t.short.keep}</button>
@@ -101,7 +101,7 @@ function TowerView({ slug }: { slug: string }) {
             <Row label={w.building} items={pick(p.spec.building)} />
             <Row label={w.services} items={pick(p.spec.services)} />
             {twin && <Row label={w.twin} items={[<Go className="ulink" to={href(`/towers/${twin.slug}`)}>{pick(twin.name)}</Go>]} />}
-            <Row label={w.terms} items={[units.length ? <button type="button" className="ulink" onClick={() => scrollToEl("#units")}>{t.units.count(units.length)}</button> : <Ask towers={me} className="ulink" icon={false}>{w.askFree}</Ask>]} />
+            <Row label={w.terms} items={[units.length ? <button type="button" className="ulink" onClick={() => scrollToEl("#units")}>{t.units.count(units.length)}</button> : <Ask towers={me} className="ulink">{w.askFree}</Ask>]} />
           </dl>
         </div>
       </section>

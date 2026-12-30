@@ -11,7 +11,7 @@ export default function Closing() {
       <div className="wrap closing-in">
         <h2 id="closing-h" className="display h2">{t.home.leaseTitle}</h2>
         <p className="closing-note">{t.home.leaseBody} <Ltr>{site.whatsapp.display}</Ltr></p>
-        <p className="closing-go"><Ask className="btn is-big">{t.tower.wa}</Ask><Ask intent="viewing" className="more ulink" icon={false}>{t.tower.viewing}</Ask></p>
+        <p className="closing-go"><Ask className="btn is-big">{t.tower.wa}</Ask><Ask intent="viewing" className="more ulink">{t.tower.viewing}</Ask></p>
       </div>
     </section>
   );

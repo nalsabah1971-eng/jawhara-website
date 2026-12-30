@@ -5,13 +5,15 @@
 @font-face { font-family: "Plex Arabic"; src: url("@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
 @font-face { font-family: "Plex Arabic"; src: url("@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2"); font-weight: 500 600; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
 
+@font-face { font-family: "Markazi"; src: url("../fonts/markazi-arabic.woff2") format("woff2"); font-weight: 300 400; font-display: swap; unicode-range: U+060C-0669; } /* the actions, in Arabic */
+
 /* ---------- tokens ---------- */
 :root {
   --paper: #e7dfd2; /* limestone */
   --paper-2: #dacfbe;
   --ink: #141412;
   --sand: #d1c3ab; /* the deeper beige: panels, the menu, and the ground of the plan (tools/city_map.py) */
-  --gold: #c29a52; /* the feather mark only */
+  --gold: #c29a52; /* the feather mark, and the line round an action */
   --fg: var(--ink); --bg: var(--paper); --soft: #57524a; --rule: rgb(20 20 18 / 0.2);
   --gut: max(clamp(1.25rem, 3.6vw, 4rem), env(safe-area-inset-left), env(safe-area-inset-right));
   --gap: clamp(4.5rem, 8.5vw, 9rem);
@@ -58,19 +60,22 @@ p { text-wrap: pretty; }
 
 /* ---------- actions ---------- */
 .arr { width: 1.25rem; height: 0.75rem; flex: none; transition: transform 0.6s var(--out); } [dir="rtl"] .arr { scale: -1 1; }
-.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 3.5rem; padding: 0.75rem 1.6rem; font-size: 1rem; line-height: 1.2; background: var(--fg); color: var(--bg); transition: color 0.5s var(--out); }
-.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hov, var(--sand)); transform: scaleY(0); transform-origin: bottom; transition: transform 0.6s var(--out); }
-.on-sand .btn { --hov: var(--paper); }
-.btn.ghost { background: none; color: var(--fg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 60%, transparent); }
+/* a fine gold line and the company's serif: gold lightens on dark grounds and deepens on pale ones */
+.btn, .nav-cta { --edge: color-mix(in srgb, var(--gold) 68%, var(--fg)); font-family: "Newsreader Display", "Markazi", Georgia, serif; font-weight: 400; letter-spacing: 0.004em; font-feature-settings: "lnum"; }
+.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 3.4rem; padding: 0.7rem 1.9rem; font-size: 1.28rem; line-height: 1.15; text-align: center; color: var(--fg); box-shadow: inset 0 0 0 1px var(--edge); transition: color 0.5s var(--out); }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fg); transform: scaleY(0); transform-origin: bottom; transition: transform 0.6s var(--out); }
+.btn.ghost { --edge: color-mix(in srgb, var(--fg) 38%, transparent); }
 .btn:not(:has(.arr)) { justify-content: center; }
-.btn:has(.wa-i) { gap: 0.7rem; } .btn .wa-i { width: 1.45rem; height: 1.45rem; } .wa-i { flex: none; width: 1.3rem; height: 1.3rem; } .btn.is-big { min-height: 4rem; padding-inline: 1.9rem; font-size: 1.12rem; font-weight: 500; }
-@media (max-width: 359.98px) { .btn { padding-inline: 0.9rem; } .btn.is-big { padding-inline: 0.7rem; font-size: 1.02rem; } .btn:has(.wa-i) { gap: 0.5rem; } }
+.btn.is-big { min-height: 4rem; padding-inline: 2.4rem; font-size: 1.5rem; font-weight: 300; }
+.btn > span { padding-top: 0.16em; } [dir="rtl"] .btn > span { padding-top: 0; } /* the serif sits high in its line */
+[dir="rtl"] .btn, [dir="rtl"] .nav-cta { letter-spacing: 0; } [dir="rtl"] .btn { font-size: 1.42rem; } [dir="rtl"] .btn.is-big { font-size: 1.68rem; }
+@media (max-width: 359.98px) { .btn { padding-inline: 0.9rem; } .btn.is-big { padding-inline: 0.7rem; font-size: 1.35rem; } }
 .btn:active { opacity: 0.86; }
 .btn:disabled { opacity: 0.5; }
 .more { display: inline-flex; align-items: center; gap: 0.9rem; min-height: 2.75rem; font-size: 1rem; }
 .ulink { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.32em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 0.3s; }
 @media (hover: hover) {
-  .btn:hover { color: var(--ink); } .btn:hover::before { transform: none; }
+  .btn:hover { color: var(--bg); } .btn:hover::before { transform: none; }
   .btn:hover .arr, .more:hover .arr { transform: translateX(0.4rem); } .ulink:hover { text-decoration-color: currentColor; }
 }
 .mark { display: inline-block; height: 2.75rem; aspect-ratio: 246 / 707; background: currentColor; -webkit-mask: url(/brand/mark-mask.png) center / contain no-repeat; mask: url(/brand/mark-mask.png) center / contain no-repeat; flex: none; }

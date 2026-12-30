@@ -8,10 +8,6 @@ import { setNeed, useNeed } from "../lib/need";
 import { compose, waLink, type Question } from "../lib/wa";
 import { Ltr } from "./Bits";
 
-export const WaIcon = () => (
-  <svg className="wa-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><path d="M3.6 20.4l1.2-4.2a8.6 8.6 0 1 1 3.1 3z" /><path d="M9.1 8.1c-.9 3 3.7 7.5 6.7 6.7l.6-1.8-2.2-1.1-1.1.9c-1-.5-1.8-1.3-2.3-2.3l.9-1.1-1.1-2.2z" fill="currentColor" stroke="none" /></svg>
-);
-
 /** The tower whose page this is. */
 export const useTowerHere = () => bySlug(/\/towers\/([^/]+)/.exec(useLocation().pathname)?.[1])?.slug;
 
@@ -20,9 +16,9 @@ export const useTowerHere = () => bySlug(/\/towers\/([^/]+)/.exec(useLocation().
  * It names the towers it is given (the unit, tower or list that was pressed), otherwise the tower of the page, otherwise none.
  * The shortlist is named only by the button of the shortlist, and a photograph never chooses a tower.
  */
-export default function Ask({ intent = "ask", towers, need, unit, className = "btn", icon = true, label, children }: Question & { className?: string; icon?: boolean; label?: string; children: ReactNode }) {
+export default function Ask({ intent = "ask", towers, need, unit, className = "btn", label, children }: Question & { className?: string; label?: string; children: ReactNode }) {
   const { lang } = useI18n(), kept = useNeed().need, here = useTowerHere(), about = towers ?? (here ? [here] : []);
-  return <a className={className} data-ask="" data-intent={intent} data-tower={about.length ? about.join(" ") : undefined} href={waLink(compose(lang, { intent, unit, towers: about, need: need ?? kept }))} target="_blank" rel="noopener noreferrer" aria-label={label}>{icon && <WaIcon />}<span>{children}</span></a>;
+  return <a className={className} data-ask="" data-intent={intent} data-tower={about.length ? about.join(" ") : undefined} href={waLink(compose(lang, { intent, unit, towers: about, need: need ?? kept }))} target="_blank" rel="noopener noreferrer" aria-label={label}><span>{children}</span></a>;
 }
 
 /** The last word of a page: choose the kind of space and the size, see the message, send it. Nothing to fill in is required. */
@@ -41,7 +37,7 @@ export function AskPanel({ id, slug }: { id: string; slug?: string }) {
           <p className="ask-t">{t.wa.preview}</p>
           <p className="ask-msg" aria-live="polite">{compose(lang, { towers, need })}</p>
           <Ask towers={towers} className="btn is-big">{p ? t.tower.askRent : t.tower.wa}</Ask>
-          <p className="ask-more"><Ask intent="viewing" towers={towers} className="ulink" icon={false}>{t.tower.viewing}</Ask><Ask intent="plans" towers={towers} className="ulink" icon={false}>{t.tower.askPlans}</Ask><Ltr>{site.whatsapp.display}</Ltr></p>
+          <p className="ask-more"><Ask intent="viewing" towers={towers} className="ulink">{t.tower.viewing}</Ask><Ask intent="plans" towers={towers} className="ulink">{t.tower.askPlans}</Ask><Ltr>{site.whatsapp.display}</Ltr></p>
         </div>
       </div>
     </section>

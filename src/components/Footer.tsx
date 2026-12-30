@@ -29,7 +29,7 @@ export default function Footer() {
       <div className="wrap footer-top">
         <div className="footer-call">
           <p>{t.contact.wa}</p>
-          <Ask className="footer-phone display" icon={false} label={`${t.tower.wa}: ${site.whatsapp.display}`}><Ltr>{site.whatsapp.display}</Ltr></Ask>
+          <Ask className="footer-phone display" label={`${t.tower.wa}: ${site.whatsapp.display}`}><Ltr>{site.whatsapp.display}</Ltr></Ask>
           <Ask>{t.tower.wa}</Ask>
           <CopyNumber />
           <address><a href={site.maps} target="_blank" rel="noopener noreferrer">{pick(site.headquarters)}</a></address>

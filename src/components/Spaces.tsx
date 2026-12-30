@@ -30,7 +30,7 @@ export default function Spaces() {
         const kept = !need.space || need.space === kind, district = kept && towersFor({ space: kind, district: need.district }).length ? need.district : "";
         return (
           <li key={kind}>
-            <Ask towers={[]} need={{ space: kind, district, area: kept ? need.area : "" }} className="spaces-a" icon={false}>
+            <Ask towers={[]} need={{ space: kind, district, area: kept ? need.area : "" }} className="spaces-a">
               <span className="spaces-pic"><Photo shot={{ id, focus }} tone="colour" alt="" fill={{ w: 32, h: 1, mw: 48, mh: 1 }} /></span>
               <strong>{s.kinds[kind]}</strong><span className="spaces-n">{s.towers(towersFor({ space: kind, district: "" }).length)}</span>
               <span className="spaces-go">{s.ask}</span>

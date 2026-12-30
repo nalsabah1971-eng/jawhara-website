@@ -18,7 +18,7 @@ export default function Contact() {
       <section className="ct" data-place="contact">
         <div className="ct-main">
           <h1 className="display page-h1"><Line>{c.wa}</Line></h1>
-          <p className="ct-phone display"><Ask className="" icon={false} label={`${t.tower.wa}: ${site.whatsapp.display}`}><Ltr>{site.whatsapp.display}</Ltr></Ask></p>
+          <p className="ct-phone display"><Ask className="" label={`${t.tower.wa}: ${site.whatsapp.display}`}><Ltr>{site.whatsapp.display}</Ltr></Ask></p>
           <p className="ct-lede">{c.lede}</p>
           <p className="ct-go"><Ask className="btn is-big">{t.tower.wa}</Ask></p>
           <dl className="ct-list">

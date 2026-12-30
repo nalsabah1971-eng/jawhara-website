@@ -61,7 +61,7 @@ for (const r of routes) {
     `<meta property="og:image" content="${HOST + seo.image}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    ...(r.lang === "ar" ? [font("ibm-plex-sans-arabic-arabic-300"), font("ibm-plex-sans-arabic-arabic-400")] : [font("newsreader-display"), font("hanken-grotesk")]),
+    ...(r.lang === "ar" ? [font("ibm-plex-sans-arabic-arabic-300"), font("ibm-plex-sans-arabic-arabic-400"), font("markazi-arabic")] : [font("newsreader-display"), font("hanken-grotesk")]),
     ...firstPicture(body),
     seo.json ? `<script type="application/ld+json" id="jsonld-page">${seo.json.replace(/</g, "\\u003c")}</script>` : "",
     `<meta name="robots" content="${NOINDEX ? "noindex, nofollow" : "max-image-preview:large"}" />`,

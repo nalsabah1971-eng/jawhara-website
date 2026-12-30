@@ -28,7 +28,7 @@ export default function Compare({ towers, units }: { towers: string[]; units: Li
         <tbody>
           {row(t.portfolio.street, (p) => pick(p.address))}
           {row(t.tower.nearby, (p) => list(nearby(p.slug, 3).map((l) => `${pick(l.name)}, ${t.tower.about} ${l.m >= 1000 ? `${num(l.m / 1000)} ${t.tower.km}` : `${num(l.m)} ${t.tower.metres}`}`)))}
-          {row(c.free, (p) => { const n = free(units).filter((u) => u.tower === p.slug).length; return n ? t.units.count(n) : <Ask className="ulink" icon={false} towers={[p.slug]}>{c.confirm}</Ask>; })}
+          {row(c.free, (p) => { const n = free(units).filter((u) => u.tower === p.slug).length; return n ? t.units.count(n) : <Ask className="ulink" towers={[p.slug]}>{c.confirm}</Ask>; })}
           {every(t.tower.spaces, all[0].spaceTypes.map((s) => pick(spaceTypeLabels[s])))}
           {every(t.tower.building, pick(all[0].spec.building))}
           {every(t.tower.services, pick(all[0].spec.services))}
