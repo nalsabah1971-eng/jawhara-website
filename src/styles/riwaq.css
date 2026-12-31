@@ -91,3 +91,10 @@ body:has(.tray.is-on) .footer { padding-bottom: 7rem; }
 [dir="rtl"] :is(.tw-act, .ask-r, .band-go) .btn { font-size: clamp(1.32rem, 1.8vw, 1.68rem); } [dir="rtl"] .ask-r .btn { font-size: 1.46rem; } [dir="rtl"] :is(.city-card, .pf-help) .btn { font-size: 1.24rem; }
 @media (max-width: 899.98px) { .tw-act .btn, .ask-r .btn, .band-go .btn { font-size: clamp(1.08rem, 5.3vw, 1.4rem); } [dir="rtl"] :is(.tw-act, .ask-r, .band-go) .btn { font-size: clamp(1.2rem, 5.9vw, 1.55rem); } }
 @media (max-width: 459.98px) { .pf-help .btn { font-size: clamp(0.9rem, 4.1vw, 1.12rem); padding-inline: 0.3rem; } .pf-help { padding-inline: 0.8rem; } [dir="rtl"] .pf-help .btn { font-size: clamp(1rem, 4.6vw, 1.24rem); } }
+
+/* room for the WhatsApp mark beside the words */
+:is(.tw-act, .ask-r, .city-card, .pf-help, .tray) .btn:has(.wa-i) { gap: 0.45em; } .tour-now .btn { white-space: nowrap; }
+@media (min-width: 900px) and (max-width: 1199.98px) { html:not([dir="rtl"]) { & .op-do .btn { font-size: 1.28rem; padding-inline: 1.1rem; } & .tw-act .btn { font-size: 1.02rem; } & .city-card .btn { font-size: 0.96rem; } } }
+@media (max-width: 459.98px) { .pf-help .btn { font-size: clamp(0.82rem, 3.7vw, 1.05rem); padding-inline: 0.5rem; } [dir="rtl"] .pf-help .btn { font-size: clamp(0.92rem, 4.2vw, 1.15rem); } }
+@media (max-width: 359.98px) { html:not([dir="rtl"]) { & .ask-r .btn { font-size: 0.98rem; } & .tw-act .btn { font-size: 1.04rem; } & .cbar .btn { font-size: 1.16rem; white-space: nowrap; } } }
+@media (min-width: 900px) and (max-width: 979.98px) { .op-do .arr { display: none; } }

@@ -66,6 +66,7 @@ p { text-wrap: pretty; }
 .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fg); transform: scaleY(0); transform-origin: bottom; transition: transform 0.6s var(--out); }
 .btn.ghost { --edge: color-mix(in srgb, var(--fg) 38%, transparent); }
 .btn:not(:has(.arr)) { justify-content: center; }
+.wa-i { flex: none; width: 1.02em; height: 1.02em; } .btn:has(.wa-i) { gap: 0.6em; } .nav-cta { gap: 0.5em; } /* the WhatsApp mark, beside the words */
 .btn.is-big { min-height: 4rem; padding-inline: 2.4rem; font-size: 1.5rem; font-weight: 300; }
 .btn > span { padding-top: 0.16em; } [dir="rtl"] .btn > span { padding-top: 0; } /* the serif sits high in its line */
 [dir="rtl"] .btn, [dir="rtl"] .nav-cta { letter-spacing: 0; } [dir="rtl"] .btn { font-size: 1.42rem; } [dir="rtl"] .btn.is-big { font-size: 1.68rem; }
